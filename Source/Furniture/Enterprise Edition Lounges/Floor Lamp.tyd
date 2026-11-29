@@ -1,0 +1,63 @@
+Furniture
+{
+    Name EE_LoungeFloorLamp
+    Base "Floor Lamp"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Pleated_Shade_Timber_Tripod.png
+    Models
+    [
+        {
+            File Models/Pleated_Shade_Timber_Tripod.obj
+            ComponentName LoungeFloorLamp
+            Material EE_LoungeFloorLamp
+            Replacement LoungeFloorLamp
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 1.528; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#A7A7A7"
+        intensity 0.7
+        range 12
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+    }
+    Furniture
+    {
+        LocalizedName "Lounge Floor Lamp"
+        ColorableLights [ LampEmitter ]
+        ReplacementGroups [ EE_LoungeFloorLampStyles ]
+        Replacements [ PleatedShadeTimberTripod ]
+        AltStyles
+        [
+            {
+                Color1 "0.8014706, 0.7055542, 0.4537738"
+                Color2 "#B99A57"
+                Replacement1 BrassStemOpalGlobe
+            }
+            {
+                Color1 "0.8014706, 0.7055542, 0.4537738"
+                Color2 "#975444"
+                Replacement1 PaintedSteelCone
+            }
+        ]
+        PrimaryColorName Light
+        SecondaryColorName Stand
+        ColorSecondaryDefault "#A57752"
+    }
+}

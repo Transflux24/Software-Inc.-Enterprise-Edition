@@ -144,4 +144,308 @@ EE_LoungeWaitingChairStyles
             }
         ]
     }
+    MoldedPlasticRailSeats
+    {
+        Material EE_LoungeWaitingChairs
+        Thumbnail Icons/Molded_Plastic_Rail_Seats.png
+        Meshes
+        [
+            {
+                Name LoungeWaitingChairs
+                Mesh Models/Molded_Plastic_Rail_Seats.obj
+            }
+        ]
+    }
+}
+
+EE_LoungePaddedChairStyles
+{
+    OakFrameLoungeChair
+    {
+        Material EE_LoungePaddedChair
+        Thumbnail Icons/Oak_Frame_Lounge_Chair.png
+        Meshes
+        [
+            {
+                Name LoungePaddedChair
+                Mesh Models/Oak_Frame_Lounge_Chair.obj
+            }
+        ]
+    }
+    TubularChromeChair
+    {
+        Material EE_LoungePaddedChair
+        Thumbnail Icons/Tubular_Chrome_Chair.png
+        Meshes
+        [
+            {
+                Name LoungePaddedChair
+                Mesh Models/Tubular_Chrome_Chair.obj
+            }
+        ]
+    }
+    RoundedUpholsteredBucketChair
+    {
+        Material EE_LoungePaddedChair
+        Thumbnail Icons/Rounded_Upholstered_Bucket_Chair.png
+        Meshes
+        [
+            {
+                Name LoungePaddedChair
+                Mesh Models/Rounded_Upholstered_Bucket_Chair.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeTVStyles
+{
+    BroadBezelWallMonitor
+    {
+        Material EE_LoungeTVHousing
+        Thumbnail Icons/Broad_Bezel_Wall_Monitor.png
+        Meshes
+        [
+            {
+                Name LoungeTVHousing
+                Mesh Models/Broad_Bezel_Wall_Monitor.obj
+            }
+            {
+                Name LoungeTVPanel
+                Mesh Models/Broad_Bezel_Wall_Monitor_Panel.obj
+            }
+        ]
+    }
+    BrushedSilverWidescreenTV
+    {
+        Material EE_LoungeTVHousing
+        Thumbnail Icons/Brushed_Silver_Widescreen_TV.png
+        Meshes
+        [
+            {
+                Name LoungeTVHousing
+                Mesh Models/Brushed_Silver_Widescreen_TV.obj
+            }
+            {
+                Name LoungeTVPanel
+                Mesh Models/Brushed_Silver_Widescreen_TV_Panel.obj
+            }
+        ]
+    }
+    ThinCharcoalPanelTV
+    {
+        Material EE_LoungeTVHousing
+        Thumbnail Icons/Thin_Charcoal_Panel_TV.png
+        Meshes
+        [
+            {
+                Name LoungeTVHousing
+                Mesh Models/Thin_Charcoal_Panel_TV.obj
+            }
+            {
+                Name LoungeTVPanel
+                Mesh Models/Thin_Charcoal_Panel_TV_Panel.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeTableStyles
+{
+    RoundPedestalCafeTable
+    {
+        Material EE_LoungeTable
+        Thumbnail Icons/Round_Pedestal_Cafe_Table.png
+        Meshes
+        [
+            {
+                Name LoungeTable
+                Mesh Models/Round_Pedestal_Cafe_Table.obj
+            }
+        ]
+    }
+    SquareButcherBlockTable
+    {
+        Material EE_LoungeTable
+        Thumbnail Icons/Square_Butcher_Block_Table.png
+        Meshes
+        [
+            {
+                Name LoungeTable
+                Mesh Models/Square_Butcher_Block_Table.obj
+            }
+        ]
+    }
+    RoundedLaminateTable
+    {
+        Material EE_LoungeTable
+        Thumbnail Icons/Rounded_Laminate_Table.png
+        Meshes
+        [
+            {
+                Name LoungeTable
+                Mesh Models/Rounded_Laminate_Table.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeFloorLampStyles
+{
+    PleatedShadeTimberTripod
+    {
+        Material EE_LoungeFloorLamp
+        Thumbnail Icons/Pleated_Shade_Timber_Tripod.png
+        Meshes
+        [
+            {
+                Name LoungeFloorLamp
+                Mesh Models/Pleated_Shade_Timber_Tripod.obj
+            }
+        ]
+    }
+    BrassStemOpalGlobe
+    {
+        Material EE_LoungeFloorLamp
+        Thumbnail Icons/Brass_Stem_Opal_Globe.png
+        Meshes
+        [
+            {
+                Name LoungeFloorLamp
+                Mesh Models/Brass_Stem_Opal_Globe.obj
+            }
+        ]
+    }
+    PaintedSteelCone
+    {
+        Material EE_LoungeFloorLamp
+        Thumbnail Icons/Painted_Steel_Cone.png
+        Meshes
+        [
+            {
+                Name LoungeFloorLamp
+                Mesh Models/Painted_Steel_Cone.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeBookshelfStyles
+{
+    OpenOakShelves
+    {
+        Material EE_LoungeBookshelf
+        Thumbnail Icons/Open_Oak_Shelves.png
+        Meshes
+        [
+            {
+                Name LoungeBookshelf
+                Mesh Models/Open_Oak_Shelves.obj
+            }
+        ]
+    }
+    SteelLibraryShelving
+    {
+        Material EE_LoungeBookshelf
+        Thumbnail Icons/Steel_Library_Shelving.png
+        Meshes
+        [
+            {
+                Name LoungeBookshelf
+                Mesh Models/Steel_Library_Shelving.obj
+            }
+        ]
+    }
+    WalnutBookcase
+    {
+        Material EE_LoungeBookshelf
+        Thumbnail Icons/Walnut_Bookcase.png
+        Meshes
+        [
+            {
+                Name LoungeBookshelf
+                Mesh Models/Walnut_Bookcase.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeWaterCoolerStyles
+{
+    BottledCoolerWithCupDispenser
+    {
+        Material EE_LoungeWaterCooler
+        Thumbnail Icons/Bottled_Cooler_With_Cup_Dispenser.png
+        Meshes
+        [
+            {
+                Name LoungeWaterCooler
+                Mesh Models/Bottled_Cooler_With_Cup_Dispenser.obj
+            }
+        ]
+    }
+    StainlessBottlelessTower
+    {
+        Material EE_LoungeWaterCooler
+        Thumbnail Icons/Stainless_Bottleless_Tower.png
+        Meshes
+        [
+            {
+                Name LoungeWaterCooler
+                Mesh Models/Stainless_Bottleless_Tower.obj
+            }
+        ]
+    }
+    CompactEnamelDispenser
+    {
+        Material EE_LoungeWaterCooler
+        Thumbnail Icons/Compact_Enamel_Dispenser.png
+        Meshes
+        [
+            {
+                Name LoungeWaterCooler
+                Mesh Models/Compact_Enamel_Dispenser.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeVendingStyles
+{
+    GlassFrontSnackCabinet
+    {
+        Material EE_LoungeVending
+        Thumbnail Icons/Glass_Front_Snack_Cabinet.png
+        Meshes
+        [
+            {
+                Name LoungeVendingMachine
+                Mesh Models/Glass_Front_Snack_Cabinet.obj
+            }
+        ]
+    }
+    RetroPushButtonVendingMachine
+    {
+        Material EE_LoungeVending
+        Thumbnail Icons/Retro_Push_Button_Vending_Machine.png
+        Meshes
+        [
+            {
+                Name LoungeVendingMachine
+                Mesh Models/Retro_Push_Button_Vending_Machine.obj
+            }
+        ]
+    }
+    SlimOfficeVendingCabinet
+    {
+        Material EE_LoungeVending
+        Thumbnail Icons/Slim_Office_Vending_Cabinet.png
+        Meshes
+        [
+            {
+                Name LoungeVendingMachine
+                Mesh Models/Slim_Office_Vending_Cabinet.obj
+            }
+        ]
+    }
 }

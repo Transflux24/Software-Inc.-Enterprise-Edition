@@ -32,3 +32,61 @@ EE_LoungeWaitingChairs
     Texture Textures/LoungeWaitingChairs.png
     ExtraMap Textures/LoungeWaitingChairsExtra.png
 }
+
+EE_LoungePaddedChair
+{
+    Type Standard
+    Texture Textures/LoungePaddedChair.png
+    ExtraMap Textures/LoungePaddedChairExtra.png
+}
+
+EE_LoungeTVHousing
+{
+    Type Standard
+    Texture Textures/LoungeTVHousing.png
+    ExtraMap Textures/LoungeTVHousingExtra.png
+}
+
+EE_LoungeTVBlank
+{
+    Type Unity
+    Colors
+    {
+        _Color [ 0.02; 0.024; 0.027; 1 ]
+    }
+}
+
+EE_LoungeTable
+{
+    Type Standard
+    Texture Textures/LoungeTable.png
+    ExtraMap Textures/LoungeTableExtra.png
+}
+
+EE_LoungeFloorLamp
+{
+    Type Standard
+    Texture Textures/LoungeFloorLamp.png
+    ExtraMap Textures/LoungeFloorLampExtra.png
+}
+
+EE_LoungeBookshelf
+{
+    Type Standard
+    Texture Textures/LoungeBookshelf.png
+    ExtraMap Textures/LoungeBookshelfExtra.png
+}
+
+EE_LoungeWaterCooler
+{
+    Type Standard
+    Texture Textures/LoungeWaterCooler.png
+    ExtraMap Textures/LoungeWaterCoolerExtra.png
+}
+
+EE_LoungeVending
+{
+    Type Standard
+    Texture Textures/LoungeVending.png
+    ExtraMap Textures/LoungeVendingExtra.png
+}

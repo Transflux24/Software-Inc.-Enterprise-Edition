@@ -1,0 +1,57 @@
+Furniture
+{
+    Name EE_LoungeTV
+    Base TV
+    UpgradeTo WallDeco
+    Thumbnail Icons/Broad_Bezel_Wall_Monitor.png
+    Models
+    [
+        {
+            File Models/Broad_Bezel_Wall_Monitor.obj
+            ComponentName LoungeTVHousing
+            Material EE_LoungeTVHousing
+            Replacement LoungeTVHousing
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Broad_Bezel_Wall_Monitor_Panel.obj
+            ComponentName LoungeTVPanel
+            Material EE_LoungeTVBlank
+            Replacement LoungeTVPanel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LoungeTVPanel
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Lounge TV"
+        ReplacementGroups [ EE_LoungeTVStyles ]
+        Replacements [ BroadBezelWallMonitor ]
+        AltStyles
+        [
+            {
+                Color1 "#BEC4C8"
+                Replacement1 BrushedSilverWidescreenTV
+            }
+            {
+                Color1 "#46494E"
+                Replacement1 ThinCharcoalPanelTV
+            }
+        ]
+        TheScreen LoungeTVPanel
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Housing
+        ColorPrimaryDefault "#96958A"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

@@ -1,0 +1,41 @@
+Furniture
+{
+    Name EE_LoungeBookshelf
+    Base Bookshelf
+    Thumbnail Icons/Open_Oak_Shelves.png
+    Models
+    [
+        {
+            File Models/Open_Oak_Shelves.obj
+            ComponentName LoungeBookshelf
+            Material EE_LoungeBookshelf
+            Replacement LoungeBookshelf
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Bookshelf"
+        ReplacementGroups [ EE_LoungeBookshelfStyles ]
+        Replacements [ OpenOakShelves ]
+        AltStyles
+        [
+            {
+                Color1 "#4D6469"
+                Color2 "#A0A99F"
+                Replacement1 SteelLibraryShelving
+            }
+            {
+                Color1 "#76482F"
+                Color2 "#946441"
+                Replacement1 WalnutBookcase
+            }
+        ]
+        PrimaryColorName Frame
+        ColorPrimaryDefault "#AD8051"
+        SecondaryColorName Shelves
+        ColorSecondaryDefault "#BD915F"
+    }
+}

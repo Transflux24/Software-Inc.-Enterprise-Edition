@@ -27,6 +27,10 @@ Furniture
                 Color1 "#B6C4C9"
                 Replacement1 PerforatedSteelBeamSeats
             }
+            {
+                Color1 "#B76C45"
+                Replacement1 MoldedPlasticRailSeats
+            }
         ]
         ColorPrimaryEnabled True
         ForceColorPrimary False

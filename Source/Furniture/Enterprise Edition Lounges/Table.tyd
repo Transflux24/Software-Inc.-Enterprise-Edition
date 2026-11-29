@@ -1,0 +1,42 @@
+Furniture
+{
+    Name EE_LoungeTable
+    Base Table
+    UpgradeTo "Standard Table"
+    Thumbnail Icons/Round_Pedestal_Cafe_Table.png
+    Models
+    [
+        {
+            File Models/Round_Pedestal_Cafe_Table.obj
+            ComponentName LoungeTable
+            Material EE_LoungeTable
+            Replacement LoungeTable
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Table"
+        ReplacementGroups [ EE_LoungeTableStyles ]
+        Replacements [ RoundPedestalCafeTable ]
+        AltStyles
+        [
+            {
+                Color1 "#BC8753"
+                Replacement1 SquareButcherBlockTable
+            }
+            {
+                Color1 "#80A9AD"
+                Replacement1 RoundedLaminateTable
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Tabletop
+        ColorPrimaryDefault "#427871"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

@@ -1,0 +1,42 @@
+Furniture
+{
+    Name EE_LoungeVendingMachine
+    Base "Vending Machine"
+    UpgradeTo "Misc Food"
+    Thumbnail Icons/Glass_Front_Snack_Cabinet.png
+    Models
+    [
+        {
+            File Models/Glass_Front_Snack_Cabinet.obj
+            ComponentName LoungeVendingMachine
+            Material EE_LoungeVending
+            Replacement LoungeVendingMachine
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Vending Machine"
+        ReplacementGroups [ EE_LoungeVendingStyles ]
+        Replacements [ GlassFrontSnackCabinet ]
+        AltStyles
+        [
+            {
+                Color1 "#A85442"
+                Color2 "#E4CDA2"
+                Replacement1 RetroPushButtonVendingMachine
+            }
+            {
+                Color1 "#3F4A53"
+                Color2 "#687A85"
+                Replacement1 SlimOfficeVendingCabinet
+            }
+        ]
+        PrimaryColorName Cabinet
+        ColorPrimaryDefault "#4D6579"
+        SecondaryColorName Trim
+        ColorSecondaryDefault "#2B3B49"
+    }
+}

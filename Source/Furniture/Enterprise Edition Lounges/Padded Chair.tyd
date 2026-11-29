@@ -1,0 +1,42 @@
+Furniture
+{
+    Name EE_LoungePaddedChair
+    Base "Dining Chair"
+    UpgradeTo Chair
+    Thumbnail Icons/Oak_Frame_Lounge_Chair.png
+    Models
+    [
+        {
+            File Models/Oak_Frame_Lounge_Chair.obj
+            ComponentName LoungePaddedChair
+            Material EE_LoungePaddedChair
+            Replacement LoungePaddedChair
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Padded Chair"
+        ReplacementGroups [ EE_LoungePaddedChairStyles ]
+        Replacements [ OakFrameLoungeChair ]
+        AltStyles
+        [
+            {
+                Color1 "#884E49"
+                Replacement1 TubularChromeChair
+            }
+            {
+                Color1 "#536B83"
+                Replacement1 RoundedUpholsteredBucketChair
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Upholstery
+        ColorPrimaryDefault "#506A57"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

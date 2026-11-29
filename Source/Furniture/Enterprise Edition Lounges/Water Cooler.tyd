@@ -1,0 +1,38 @@
+Furniture
+{
+    Name EE_LoungeWaterCooler
+    Base WaterCooler
+    UpgradeTo "Misc Food"
+    Thumbnail Icons/Bottled_Cooler_With_Cup_Dispenser.png
+    Models
+    [
+        {
+            File Models/Bottled_Cooler_With_Cup_Dispenser.obj
+            ComponentName LoungeWaterCooler
+            Material EE_LoungeWaterCooler
+            Replacement LoungeWaterCooler
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Water Cooler"
+        ReplacementGroups [ EE_LoungeWaterCoolerStyles ]
+        Replacements [ BottledCoolerWithCupDispenser ]
+        AltStyles
+        [
+            {
+                Color1 "#A9B6BD"
+                Replacement1 StainlessBottlelessTower
+            }
+            {
+                Color1 "#8EAA9B"
+                Replacement1 CompactEnamelDispenser
+            }
+        ]
+        PrimaryColorName Housing
+        ColorPrimaryDefault "#DDD9CC"
+    }
+}
