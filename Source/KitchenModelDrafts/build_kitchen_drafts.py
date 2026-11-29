@@ -40,6 +40,17 @@ COUNTER_PALETTE = {
     "Shaded oak": ("996B47", None, 40),
     "Golden oak": ("B78A5C", None, 44),
 }
+COOKER_PALETTE = {
+    "Cooker enamel": ("DAD6C9", "FF0000", 100),
+    "Cooker slate": ("43575A", "FF0000", 83),
+    "Cooker trim": ("B9C7CA", None, 136),
+    "Cooker cavity": ("6F7C7A", None, 70),
+    "Cooker window": ("253C42", None, 151),
+    "Cooker mesh": ("46595D", None, 52),
+    "Cooker black": ("293231", None, 34),
+    "Cooker display": ("A5D9BD", None, 85),
+    "Toaster enamel": ("A96E48", "FF0000", 100),
+}
 MATERIALS = {}
 # Blender scene coordinates for the game's (-.33661, 0, .15230) hinge.
 HINGE = Vector((.33661, -.15230, 0))
@@ -51,7 +62,7 @@ def make_materials():
         value = channel / 255
         return value / 12.92 if value <= .04045 else ((value + .055) / 1.055) ** 2.4
 
-    for name, (color, _, smoothness) in {**PALETTE, **COUNTER_PALETTE}.items():
+    for name, (color, _, smoothness) in {**PALETTE, **COUNTER_PALETTE, **COOKER_PALETTE}.items():
         material = bpy.data.materials.new(name)
         material.diffuse_color = tuple(map(linear, bytes.fromhex(color))) + (1,)
         material.use_nodes = True
@@ -168,6 +179,7 @@ def cylinder(name, x, depth, height, radius, thickness, finish, *, forward=False
     part.data.materials.append(MATERIALS[finish])
     for face in part.data.polygons:
         face.use_smooth = len(face.vertices) == 4
+    return part
 
 
 def commercial_range():
@@ -816,6 +828,101 @@ def compact_automatic_espresso_machine():
         box("Recessed drip plate slot", 0, depth, .059, .177, .007, .003, 0, "Hotplate")
 
 
+def countertop_microwave():
+    body = [
+        box("Rear shell", 0, -.145, .17, .45, .048, .286, .012, "Cooker enamel"),
+        box("Cabinet roof", 0, -.006, .299, .45, .299, .034, .009, "Cooker enamel"),
+        box("Cabinet floor", 0, -.006, .064, .45, .299, .045, .009, "Cooker enamel"),
+        box("Left sidewall", -.205, -.006, .175, .04, .30, .23, .008, "Cooker enamel"),
+        box("Control housing", .168, -.004, .179, .112, .301, .25, .008, "Cooker enamel"),
+        box("Cavity back", -.039, -.114, .177, .291, .017, .205, .006, "Cooker cavity"),
+        box("Cavity liner", -.039, 0, .093, .292, .252, .019, .005, "Cooker cavity"),
+        cylinder("Turntable", -.039, .014, .108, .111, .009, "Cooker trim", sides=16),
+        box("Control inlay", .168, .153, .185, .091, .019, .221, .006, "Cooker black"),
+        box("Display", .168, .165, .251, .061, .007, .03, .003, "Cooker window"),
+        box("Ready indicator", .178, .170, .251, .026, .004, .005, .001, "Cooker display"),
+    ]
+    for x in (-.172, .172):
+        body.append(box("Rubber foot", x, .091, .026, .049, .049, .035, .007, "Cooker black"))
+    for index in range(6):
+        x, height = .151 + .034 * (index % 2), .209 - .03 * (index // 2)
+        body.append(box("Key", x, .168, height, .023, .007, .015, .002, "Cooker trim"))
+    door = [
+        box("Door frame", -.047, .159, .18, .301, .028, .235, .01, "Cooker trim"),
+        box("Smoked viewing panel", -.054, .177, .185, .259, .012, .174, .008, "Cooker window"),
+        box("Pull handle", .077, .204, .181, .018, .025, .134, .006, "Cooker enamel"),
+    ]
+    for height in (.129, .232):
+        door.append(box("Handle mount", .077, .182, height, .015, .032, .021, .003, "Cooker trim"))
+    for height in (.124, .145, .166, .187, .208, .229, .25):
+        door.append(box("Window screen", -.061, .184, height, .223, .002, .003, .0005, "Cooker mesh"))
+    return body, door
+
+
+def basket_air_fryer():
+    body = [
+        box("Rounded heating head", 0, -.013, .323, .346, .317, .103, .025, "Cooker slate", 2),
+        box("Rear cabinet", 0, -.117, .165, .321, .112, .239, .024, "Cooker slate", 2),
+        box("Left side", -.15, -.017, .166, .053, .28, .223, .018, "Cooker slate", 2),
+        box("Right side", .15, -.017, .166, .053, .28, .223, .018, "Cooker slate", 2),
+        box("Weighted plinth", 0, -.009, .036, .333, .293, .068, .016, "Cooker black", 2),
+        box("Control panel", 0, .137, .317, .198, .026, .064, .009, "Cooker black"),
+        box("Timer display", 0, .153, .33, .075, .006, .023, .003, "Cooker window"),
+        box("Ready indicator", 0, .158, .33, .029, .004, .005, .001, "Cooker display"),
+    ]
+    for x in (-.069, .069):
+        body.append(box("Control button", x, .154, .318, .025, .009, .022, .003, "Cooker trim"))
+    for height in (.17, .191, .212, .233):
+        body.append(box("Exhaust grille", .178, -.072, height, .004, .066, .008, .001, "Cooker black"))
+    basket = [
+        box("Basket face", 0, .139, .169, .279, .045, .196, .018, "Cooker slate", 2),
+        box("Basket foot", 0, .012, .082, .231, .222, .02, .006, "Cooker black"),
+        box("Basket rear wall", 0, -.096, .146, .233, .018, .115, .006, "Cooker cavity"),
+        box("Basket left wall", -.108, .016, .144, .016, .213, .106, .005, "Cooker cavity"),
+        box("Basket right wall", .108, .016, .144, .016, .213, .106, .005, "Cooker cavity"),
+        box("Basket liner", 0, .015, .096, .201, .184, .014, .004, "Cooker mesh"),
+        box("Handle collar", 0, .167, .213, .101, .023, .038, .006, "Cooker trim"),
+        box("Basket grip", 0, .195, .163, .061, .056, .134, .013, "Cooker black", 2),
+    ]
+    return body, basket
+
+
+def compact_toaster_oven():
+    body = [
+        box("Rear shell", 0, -.138, .172, .432, .055, .259, .011, "Toaster enamel"),
+        box("Enamel hood", 0, -.008, .288, .432, .312, .058, .013, "Toaster enamel"),
+        box("Left sidewall", -.195, -.006, .174, .042, .312, .204, .008, "Toaster enamel"),
+        box("Side control housing", .159, -.006, .174, .114, .312, .204, .008, "Toaster enamel"),
+        box("Lower chassis", 0, -.008, .057, .432, .312, .039, .008, "Cooker black"),
+        box("Oven liner", -.036, -.106, .17, .286, .018, .188, .006, "Cooker cavity"),
+        box("Crumb tray", -.036, .003, .085, .283, .222, .016, .004, "Cooker cavity"),
+        box("Lower heater", -.036, .042, .102, .251, .011, .01, .003, "Cooker black"),
+        box("Upper heater", -.036, -.042, .253, .251, .012, .011, .004, "Cooker black"),
+        box("Brushed control face", .16, .151, .168, .087, .014, .195, .006, "Cooker trim"),
+        box("Ready indicator", .162, .161, .103, .024, .007, .007, .002, "Cooker display"),
+    ]
+    for x in (-.095, .025):
+        body.append(box("Oven rack rail", x, .013, .118, .008, .217, .009, .002, "Cooker trim"))
+    for depth in (-.078, -.047, -.016, .015, .046, .077, .108):
+        body.append(box("Oven rack wire", -.036, depth, .121, .268, .006, .006, .001, "Cooker trim"))
+    for x in (-.17, .17):
+        body.append(box("Front foot", x, .096, .025, .058, .052, .028, .005, "Cooker black"))
+    for height in (.218, .151):
+        body.append(cylinder("Knob", .16, .165, height, .023, .022, "Cooker black", forward=True, sides=12))
+        body.append(box("Dial index", .16, .177, height + .01, .005, .004, .012, .001, "Cooker trim"))
+
+    door = [
+        box("Brushed door frame", -.036, .149, .173, .314, .028, .207, .011, "Cooker trim"),
+        box("Smoked door window", -.036, .165, .168, .281, .011, .153, .008, "Cooker window"),
+        box("Window lower tint", -.036, .171, .12, .239, .002, .021, .001, "Cooker mesh"),
+        box("Door inner liner", -.036, .132, .167, .276, .01, .157, .006, "Cooker cavity"),
+        box("Door grip", -.036, .211, .258, .282, .022, .023, .005, "Cooker black"),
+    ]
+    for x in (-.149, .077):
+        door.append(box("Grip mount", x, .184, .258, .027, .041, .023, .005, "Cooker trim"))
+    return body, door
+
+
 def write_png(path, swatches):
     size = 32
     pixels = swatches + [bytes((0, 0, 0, 255))] * (16 - len(swatches))
@@ -907,6 +1014,7 @@ def build():
         (PACKAGE / name).mkdir(parents=True, exist_ok=True)
     write_paint_maps("KitchenPaint", PALETTE)
     write_paint_maps("WoodCounterPaint", COUNTER_PALETTE)
+    write_paint_maps("KitchenCountertopCooker", COOKER_PALETTE)
     fridge_styles = (
         ("Rounded Enamel Fridge", "Rounded_Enamel_Fridge", fridge_cabinet, fridge_door, HINGE, (0, .095, .76), 1.77),
         ("Stainless Commercial Reach-In Fridge", "Stainless_Reach_In_Fridge",
@@ -1026,6 +1134,19 @@ def build():
         model()
         export(list(scene.objects), asset)
         render_icon(scene, asset, (0, -.06, .205), .695, angle=(1.5, -3.4, 2.15))
+
+    cooker_styles = (
+        ("Countertop Microwave", "Countertop_Microwave", countertop_microwave),
+        ("Basket Air Fryer", "Basket_Air_Fryer", basket_air_fryer),
+        ("Compact Toaster Oven", "Compact_Toaster_Oven", compact_toaster_oven),
+    )
+    for name, asset, model in cooker_styles:
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        body, moving_part = model()
+        export(body, asset + "_Body", swatches=COOKER_PALETTE)
+        export(moving_part, asset + "_Motion", swatches=COOKER_PALETTE)
+        render_icon(scene, asset, (0, -.012, .18), .58, angle=(1.6, -3.4, 1.95))
 
     bpy.context.window.scene = bpy.data.scenes[fridge_styles[0][0]]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Kitchen Model Drafts.blend"))

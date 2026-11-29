@@ -11,3 +11,10 @@ EE_KitchenWoodCounter
     Texture Textures/WoodCounterPaint.png
     ExtraMap Textures/WoodCounterPaintExtra.png
 }
+
+EE_KitchenCountertopCooker
+{
+    Type Standard
+    Texture Textures/KitchenCountertopCooker.png
+    ExtraMap Textures/KitchenCountertopCookerExtra.png
+}

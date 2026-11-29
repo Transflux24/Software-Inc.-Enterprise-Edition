@@ -15,21 +15,26 @@ namespace EnterpriseEdition.Kitchens
     {
         private Furniture boundFridge;
         private Furniture boundMiniFridge;
+        private readonly CountertopCooking countertopCooking = new CountertopCooking();
 
         public override void OnActivate()
         {
             BindFridgePrefabs();
+            countertopCooking.Bind();
         }
 
         public override void OnDeactivate()
         {
             // Existing fridges and their prefab keep the stock clips for this session.
+            countertopCooking.Unbind();
         }
 
         private void Update()
         {
             // The stock furniture loader can register or replace the prefab after activation.
             BindFridgePrefabs();
+            countertopCooking.Bind();
+            countertopCooking.ResetLoadedCookers();
         }
 
         private void BindFridgePrefabs()

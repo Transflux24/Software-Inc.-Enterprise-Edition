@@ -1,0 +1,73 @@
+Furniture
+{
+    Name EE_KitchenCountertopCooker
+    Base "Mini Fridge"
+    Thumbnail Icons/Countertop_Microwave.png
+    Transforms
+    [
+        {
+            Name CookerMotion
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Countertop_Microwave_Body.obj
+            ComponentName CookerBody
+            Material EE_KitchenCountertopCooker
+            Replacement CookerBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Countertop_Microwave_Motion.obj
+            ComponentName CookerFront
+            TransformParent CookerMotion
+            Material EE_KitchenCountertopCooker
+            Replacement CookerFront
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Countertop Cooker"
+        ButtonDescription "Employees can heat a packed lunch here after taking it from a nearby mini fridge."
+        Type "Countertop Cooker"
+        Cost 250
+        Wait 8
+        Wattage 1000
+        Capacity 0
+        MaxQueue 0
+        UnitCost 0
+        RefillCapacity False
+        UnlockYear 1980
+        AlwaysOn False
+        DefaultOn False
+        OnWithParent False
+        OnWhenUsed False
+        InteractAnimation False
+        InteractOnAnimation False
+        ReplacementGroups [ EE_KitchenCountertopCookerStyles ]
+        Replacements [ CountertopMicrowave ]
+        AltStyles
+        [
+            {
+                Color1 "#43575A"
+                Replacement1 BasketAirFryer
+            }
+            {
+                Color1 "#A96E48"
+                Replacement1 CompactToasterOven
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#DAD6C9"
+    }
+}

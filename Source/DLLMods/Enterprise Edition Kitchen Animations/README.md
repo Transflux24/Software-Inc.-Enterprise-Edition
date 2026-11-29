@@ -4,4 +4,6 @@ Build the companion with `Build-KitchenAnimations.ps1`, using the game install a
 
 The companion is built against the installed game because the in-game source compiler lacks the Unity animation module reference.
 
-For mesh edits, run `build_kitchen_drafts.py` in Blender 4.2 from `Source/KitchenModelDrafts`. The Blender file includes an editable scene for each fridge and range style. The builder exports the cabinet and hinged fridge door separately, plus the range and its burners. The door is exported relative to the shared stock hinge so later fridge styles can use the same animation.
+The companion also runs the Countertop Cooker. After taking a packed lunch from a mini fridge, an employee can heat it at a free cooker in the same room. All styles share one use slot and draw 1,000 W during heating. The employee keeps the original meal and can continue straight to eating when the cooker is unavailable.
+
+For mesh edits, run `build_kitchen_drafts.py` in Blender 4.2 from `Source/KitchenModelDrafts`. The Blender file includes editable scenes for the kitchen styles. The builder exports fridge doors relative to the shared stock hinge. Cookers export their moving fronts separately for the microwave hinge, air fryer basket, and toaster oven drop-down door.

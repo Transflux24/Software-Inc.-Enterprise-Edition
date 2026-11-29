@@ -13,8 +13,9 @@ $compiler = Join-Path $Matches[2] "$($Matches[1])/Roslyn/bincore/csc.dll"
 $references = @('mscorlib', 'System', 'UnityEngine', 'UnityEngine.CoreModule', 'UnityEngine.AnimationModule',
     'Assembly-CSharp-firstpass', 'Assembly-CSharp') |
     ForEach-Object { '/reference:' + (Join-Path $managed "$_.dll") }
-$source = Join-Path $PSScriptRoot 'KitchenFridgeAnimation.cs'
+$sources = @('KitchenFridgeAnimation.cs', 'CountertopCooking.cs') |
+    ForEach-Object { Join-Path $PSScriptRoot $_ }
 $arguments = @('/nologo', '/noconfig', '/nostdlib', '/target:library', '/langversion:7.3', "/out:$OutputPath") +
-    $references + @($source)
+    $references + $sources
 & dotnet $compiler @arguments
 if ($LASTEXITCODE -ne 0) { throw 'The kitchen animation companion did not compile.' }

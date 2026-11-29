@@ -310,6 +310,58 @@ EE_KitchenCoffeeStyles
     }
 }
 
+EE_KitchenCountertopCookerStyles
+{
+    CountertopMicrowave
+    {
+        Material EE_KitchenCountertopCooker
+        Thumbnail Icons/Countertop_Microwave.png
+        Meshes
+        [
+            {
+                Name CookerBody
+                Mesh Models/Countertop_Microwave_Body.obj
+            }
+            {
+                Name CookerFront
+                Mesh Models/Countertop_Microwave_Motion.obj
+            }
+        ]
+    }
+    BasketAirFryer
+    {
+        Material EE_KitchenCountertopCooker
+        Thumbnail Icons/Basket_Air_Fryer.png
+        Meshes
+        [
+            {
+                Name CookerBody
+                Mesh Models/Basket_Air_Fryer_Body.obj
+            }
+            {
+                Name CookerFront
+                Mesh Models/Basket_Air_Fryer_Motion.obj
+            }
+        ]
+    }
+    CompactToasterOven
+    {
+        Material EE_KitchenCountertopCooker
+        Thumbnail Icons/Compact_Toaster_Oven.png
+        Meshes
+        [
+            {
+                Name CookerBody
+                Mesh Models/Compact_Toaster_Oven_Body.obj
+            }
+            {
+                Name CookerFront
+                Mesh Models/Compact_Toaster_Oven_Motion.obj
+            }
+        ]
+    }
+}
+
 EE_KitchenEspressoMachineStyles
 {
     ChromeLeverEspresso
