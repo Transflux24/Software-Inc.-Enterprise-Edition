@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_OverheadProjectorCart
+    Base Bookshelf
+    Thumbnail Icons/Overhead_Projector_Cart.png
+    Models
+    [
+        {
+            File Models/Overhead_Projector_Cart.obj
+            ComponentName OverheadProjectorCartBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Overhead_Projector_Cart_Bed.obj
+            ComponentName TransparencyBed
+            Material Glass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+            Shadows False
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Overhead Projector Cart"
+        ButtonDescription "A glass-bed overhead projector with a raised mirror head on a rolling A/V cart."
+        Type "Office Projector"
+        Category [ Meeting; Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 300
+        CanAssign False
+        Environment 1
+        UseEffects {}
+        Height1 0
+        Height2 1.447
+        BuildBoundary
+        [
+            [ 0.308; -0.247 ]
+            [ 0.308; 0.282 ]
+            [ -0.308; 0.282 ]
+            [ -0.308; -0.247 ]
+        ]
+        NavBoundary
+        [
+            [ 0.308; -0.247 ]
+            [ 0.308; 0.282 ]
+            [ -0.308; 0.282 ]
+            [ -0.308; -0.247 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Projector case"
+        SecondaryColorName "Cart and trim"
+        ColorPrimaryDefault "#D1C2A7"
+        ColorSecondaryDefault "#4D514D"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.7235; 0.0175 ]
+        size [ 0.616; 1.447; 0.529 ]
+    }
+}

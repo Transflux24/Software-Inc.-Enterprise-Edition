@@ -6,6 +6,8 @@ Small Server has an upright tabletop style with a recessed intake. Medium Server
 
 All six desktop printers snap to desk and shelf surfaces. All five standing copiers, including the department model with a separate finisher cabinet, have front-facing standing use points. Both lines are available from game start as decorative office furnishings.
 
+The Overhead Projector Cart, Portable Tabletop Projector, Ceiling-Mounted Conference Projector, and Pull-Down Projection Screen are separate decorative furnishings available from game start. The projector mounts suit different meeting-room layouts, and the screen mounts at adjustable wall heights.
+
 | Item | Vanilla base | Placement |
 | --- | --- | --- |
 | Starter Computer | Old Computer | Six styles share one desk snap and one normal PC accessory slot |

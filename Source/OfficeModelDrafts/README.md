@@ -4,6 +4,8 @@ Open `Office Server Drafts.blend` for all five server housings. Run `build_serve
 
 Open `Office Printing Drafts.blend` for the office printers and copiers. Run `build_office_printing.py` with Blender 4.2 to regenerate their meshes and catalog icons.
 
+Open `Office Projection Drafts.blend` for the overhead, tabletop, and ceiling projectors and the pull-down screen. Run `build_office_projectors.py` with Blender 4.2 to regenerate their meshes and catalog icons.
+
 Open `Office Model Drafts.blend` in Blender 4.2 or later. `00 Office Overview` shows the two furnished desks at the same scale. `01 Modular Setup` shows the four 2000 pieces assembled. `09 Computer Era Comparison` shows the ’90s, 2000, and RGB setups together. The ’90s computer is editable in scene `10`. Scene `11` shows the RGB assembly, and scenes `12`–`15` contain its individual pieces.
 
 `16 Desk Accessory Review` shows the rotary phone, push-button phone, printing calculator, pocket calculator, and wire inbox together. Edit them individually in scenes `17`–`21`.

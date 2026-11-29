@@ -1,0 +1,70 @@
+Furniture
+{
+    Name EE_CeilingConferenceProjector
+    Base "Thin Hanging Lamp"
+    Thumbnail Icons/Ceiling_Conference_Projector.png
+    Models
+    [
+        {
+            File Models/Ceiling_Conference_Projector.obj
+            ComponentName CeilingConferenceProjectorBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    LampScript
+    {
+        RemoveComponent True
+    }
+    Upgradable
+    {
+        RemoveComponent True
+    }
+    InteractionPoints []
+    Furniture
+    {
+        LocalizedName "Ceiling-Mounted Conference Projector"
+        ButtonDescription "A wide conference projector with a broad lens ring and a short ceiling drop bracket."
+        Type "Office Projector"
+        Category [ Meeting; Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 300
+        CanAssign False
+        Environment 1
+        Lighting 0
+        Wattage 0
+        Noisiness 0
+        TurnOnOccupants False
+        UseEffects {}
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        OnXEdge False
+        OnYEdge False
+        Height1 1.673
+        Height2 2
+        BuildBoundary
+        [
+            [ 0.253; -0.203 ]
+            [ 0.253; 0.190 ]
+            [ -0.253; 0.190 ]
+            [ -0.253; -0.203 ]
+        ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        ColorTertiaryEnabled False
+        PrimaryColorName Housing
+        SecondaryColorName "Bracket and trim"
+        ColorPrimaryDefault "#D4D8D5"
+        ColorSecondaryDefault "#657077"
+    }
+    BoxCollider
+    {
+        center [ 0; 1.8365; -0.0065 ]
+        size [ 0.506; 0.327; 0.393 ]
+    }
+}

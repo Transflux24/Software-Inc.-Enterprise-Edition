@@ -1,0 +1,54 @@
+Furniture
+{
+    Name EE_PullDownProjectionScreen
+    Base Painting
+    Thumbnail Icons/Pull_Down_Projection_Screen.png
+    Models
+    [
+        {
+            File Models/Pull_Down_Projection_Screen.obj
+            ComponentName ProjectionScreenBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pull-Down Projection Screen"
+        ButtonDescription "A wall-mounted matte projection screen with a roller case, weighted drawbar, and pull ring."
+        Type "Projection Screen"
+        Category [ Meeting; Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 100
+        CanAssign False
+        Environment 1
+        UseEffects {}
+        CustomHeight True
+        WallHeight 1.35
+        ValidHeights [ 1.47; 1.35; 1.22; 1.10 ]
+        WallWidth 1.51
+        Height1 -0.730
+        Height2 0.491
+        BuildBoundary
+        [
+            [ 0.755; 0.080 ]
+            [ 0.755; 0.217 ]
+            [ -0.755; 0.217 ]
+            [ -0.755; 0.080 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Roller case"
+        SecondaryColorName "Border and drawbar"
+        ColorPrimaryDefault "#777266"
+        ColorSecondaryDefault "#363B3A"
+    }
+    BoxCollider
+    {
+        center [ 0; -0.1195; 0.1485 ]
+        size [ 1.510; 1.221; 0.137 ]
+    }
+}
