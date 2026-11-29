@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_UprightFileSorter
+    Base Inbox
+    Thumbnail Icons/Upright_File_Sorter.png
+    Models
+    [
+        {
+            File Models/Upright_File_Sorter.obj
+            Material EE_OfficePaint
+            Position [ 0.028; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Upright File Sorter"
+        ButtonDescription "A stepped office sorter with three upright folders and staggered tabs."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#667684"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Dividers"
+        ColorSecondaryDefault "#35414B"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.028; 0.072; 0 ]
+        size [ 0.190; 0.144; 0.146 ]
+    }
+}

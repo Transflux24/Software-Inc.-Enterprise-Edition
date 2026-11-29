@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_DesktopAllInOne
+    Base "Table Cactus"
+    Thumbnail Icons/Desktop_All_In_One.png
+    Models
+    [
+        {
+            File Models/Desktop_All_In_One.obj
+            ComponentName DesktopAllInOneBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desktop All-in-One"
+        ButtonDescription "A desktop printer and flatbed scanner with a recessed output bay and front copy buttons."
+        Type "Office Printer"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 150
+        CanAssign False
+        AirCleaning 0
+        Environment 1
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.197
+        Height1 0
+        Height2 0.178
+        BuildBoundary
+        [
+            [ 0.200; -0.181 ]
+            [ 0.200; 0.176 ]
+            [ -0.200; 0.176 ]
+            [ -0.200; -0.181 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Case
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C4C8C3"
+        ColorSecondaryDefault "#43515A"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.089; -0.0025 ]
+        size [ 0.400; 0.178; 0.357 ]
+    }
+}

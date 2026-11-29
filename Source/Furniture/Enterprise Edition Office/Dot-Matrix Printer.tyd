@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_DotMatrixPrinter
+    Base "Table Cactus"
+    Thumbnail Icons/Dot_Matrix_Printer.png
+    Models
+    [
+        {
+            File Models/Dot_Matrix_Printer.obj
+            ComponentName DotMatrixPrinterBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Dot-Matrix Printer"
+        ButtonDescription "A compact office printer with a continuous tractor-feed paper web."
+        Type "Office Printer"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 150
+        CanAssign False
+        AirCleaning 0
+        Environment 1
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.197
+        Height1 0
+        Height2 0.234
+        BuildBoundary
+        [
+            [ 0.197; -0.140 ]
+            [ 0.197; 0.140 ]
+            [ -0.197; 0.140 ]
+            [ -0.197; -0.140 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Case
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#D0C0A4"
+        ColorSecondaryDefault "#70614F"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.117; 0 ]
+        size [ 0.394; 0.234; 0.280 ]
+    }
+}

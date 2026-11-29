@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_CompactInkjetPrinter
+    Base "Table Cactus"
+    Thumbnail Icons/Compact_Inkjet_Printer.png
+    Models
+    [
+        {
+            File Models/Compact_Inkjet_Printer.obj
+            ComponentName CompactInkjetPrinterBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Compact Inkjet Printer"
+        ButtonDescription "A low desktop inkjet with an angled sheet feed and a fold-out output tray."
+        Type "Office Printer"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 150
+        CanAssign False
+        AirCleaning 0
+        Environment 1
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.197
+        Height1 0
+        Height2 0.208
+        BuildBoundary
+        [
+            [ 0.179; -0.163 ]
+            [ 0.179; 0.185 ]
+            [ -0.179; 0.185 ]
+            [ -0.179; -0.163 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Case
+        SecondaryColorName Trays
+        ColorPrimaryDefault "#C9CCBF"
+        ColorSecondaryDefault "#4F6064"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.104; 0.011 ]
+        size [ 0.358; 0.208; 0.348 ]
+    }
+}

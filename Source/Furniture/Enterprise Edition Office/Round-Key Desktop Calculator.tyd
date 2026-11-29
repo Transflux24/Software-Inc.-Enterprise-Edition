@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_RoundKeyDesktopCalculator
+    Base Calculator
+    Thumbnail Icons/Round_Key_Desktop_Calculator.png
+    Models
+    [
+        {
+            File Models/Round_Key_Desktop_Calculator.obj
+            Material EE_OfficePaint
+            Position [ 0.092; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Round-Key Desktop Calculator"
+        ButtonDescription "A broad desktop calculator with raised round keys and an angled readout."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#C3C3B8"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Key Deck and Display Rim"
+        ColorSecondaryDefault "#515B62"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.092; 0.0295; 0.0035 ]
+        size [ 0.168; 0.059; 0.155 ]
+    }
+}

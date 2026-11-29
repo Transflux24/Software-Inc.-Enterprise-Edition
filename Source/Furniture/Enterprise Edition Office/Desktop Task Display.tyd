@@ -1,0 +1,48 @@
+Furniture
+{
+    Name EE_DesktopTaskDisplay
+    Base Inbox
+    Thumbnail Icons/Desktop_Task_Display.png
+    Models
+    [
+        {
+            File Models/Desktop_Task_Display.obj
+            Material EE_OfficePaint
+            Position [ 0.135; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Desktop_Task_Display_Light.obj
+            ComponentName TaskDisplayLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0.135; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desktop Task Display"
+        ButtonDescription "An upright desktop organizer with a monochrome checklist and dedicated control keys."
+        OnWithParent True
+        DisableObjs [ TaskDisplayLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#C5C9C5"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Bezel and Stand"
+        ColorSecondaryDefault "#434A4B"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.135; 0.104; -0.016 ]
+        size [ 0.132; 0.208; 0.116 ]
+    }
+}

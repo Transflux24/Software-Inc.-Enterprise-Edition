@@ -50,6 +50,144 @@ EE_PedestalDeskStyles
     }
 }
 
+EE_OfficeWallClockStyles
+{
+    SquareQuartzClock
+    {
+        Material EE_OfficeClockPalette
+        Thumbnail Icons/Square_Quartz_Clock.png
+        Meshes
+        [
+            { Name OfficeClockBody; Mesh Models/Square_Quartz_Clock.obj }
+            { Name OfficeClockGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    OakBezelClock
+    {
+        Material EE_OfficeClockPalette
+        Thumbnail Icons/Oak_Bezel_Clock.png
+        Meshes
+        [
+            { Name OfficeClockBody; Mesh Models/Oak_Bezel_Clock.obj }
+            { Name OfficeClockGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    RecessedInstrumentClock
+    {
+        Material EE_OfficeClockPalette
+        Thumbnail Icons/Recessed_Instrument_Clock.png
+        Meshes
+        [
+            { Name OfficeClockBody; Mesh Models/Recessed_Instrument_Clock.obj }
+            { Name OfficeClockGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    FrostedGlassClock
+    {
+        Material EE_OfficeClockPalette
+        Thumbnail Icons/Frosted_Glass_Clock.png
+        Meshes
+        [
+            { Name OfficeClockBody; Mesh Models/Frosted_Glass_Clock.obj }
+            { Name OfficeClockGlazing; Mesh Models/Frosted_Glass_Clock_Pane.obj }
+        ]
+    }
+}
+
+EE_SlimRailWhiteboardStyles
+{
+    SlimRailWhiteboard
+    {
+        Material EE_OfficeBoardPalette
+        Thumbnail Icons/Slim_Rail_Whiteboard.png
+        Meshes
+        [
+            { Name SlimRailWhiteboardBody; Mesh Models/Slim_Rail_Whiteboard.obj }
+            { Name WhiteboardGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    FramelessGlassBoard
+    {
+        Material EE_OfficeBoardPalette
+        Thumbnail Icons/Frameless_Glass_Board.png
+        Meshes
+        [
+            { Name SlimRailWhiteboardBody; Mesh Models/Frameless_Glass_Board.obj }
+            { Name WhiteboardGlazing; Mesh Models/Frameless_Glass_Board_Pane.obj }
+        ]
+    }
+}
+
+EE_RollingTeamBoardStyles
+{
+    RollingTeamBoard
+    {
+        Material EE_OfficeBoardPalette
+        Thumbnail Icons/Rolling_Team_Board.png
+        Meshes
+        [
+            { Name RollingTeamBoardBody; Mesh Models/Rolling_Team_Board.obj }
+        ]
+    }
+    TimberAFrameBoard
+    {
+        Material EE_OfficeBoardPalette
+        Thumbnail Icons/Timber_A_Frame_Board.png
+        Meshes
+        [
+            { Name RollingTeamBoardBody; Mesh Models/Timber_A_Frame_Board.obj }
+        ]
+    }
+}
+
+EE_SlattedFeltTileStyles
+{
+    SlattedFeltTile
+    {
+        Material EE_OfficeAcousticPalette
+        Thumbnail Icons/Slatted_Felt_Tile.png
+        Meshes
+        [
+            { Name SlattedFeltTileBody; Mesh Models/Slatted_Felt_Tile.obj }
+        ]
+    }
+    PerforatedSteelTile
+    {
+        Material EE_OfficeAcousticPalette
+        Thumbnail Icons/Perforated_Steel_Tile.png
+        Meshes
+        [
+            { Name SlattedFeltTileBody; Mesh Models/Perforated_Steel_Tile.obj }
+        ]
+    }
+}
+
+EE_SteppedCorkHexStyles
+{
+    SteppedCorkHex
+    {
+        Material EE_OfficeAcousticPalette
+        Thumbnail Icons/Stepped_Cork_Hex.png
+        Meshes
+        [
+            { Name SteppedCorkHexBody; Mesh Models/Stepped_Cork_Hex.obj }
+        ]
+    }
+}
+
+EE_SeamedFabricDiamondStyles
+{
+    SeamedFabricDiamond
+    {
+        Material EE_OfficeAcousticPalette
+        Thumbnail Icons/Seamed_Fabric_Diamond.png
+        Meshes
+        [
+            { Name SeamedFabricDiamondBody; Mesh Models/Seamed_Fabric_Diamond.obj }
+        ]
+    }
+}
+
 EE_TubularSledChairStyles
 {
     TubularSledChair
@@ -1194,6 +1332,69 @@ EE_OfficeComputer90s
             {
                 Name Desktop90sShell
                 Mesh Models/Aqua_All_In_One_90s_Shell.obj
+            }
+        ]
+    }
+}
+EE_ServerHousingAssets
+{
+    DualBayServerCabinet
+    {
+        Material EE_ServerPaint
+        Thumbnail Icons/Dual_Bay_Server_Cabinet.png
+        Meshes
+        [
+            {
+                Name Housing
+                Mesh Models/Dual_Bay_Server_Cabinet.obj
+            }
+        ]
+    }
+    DriveTrayServer
+    {
+        Material EE_ServerPaint
+        Thumbnail Icons/Drive_Tray_Server.png
+        Meshes
+        [
+            {
+                Name Housing
+                Mesh Models/Drive_Tray_Server.obj
+            }
+        ]
+    }
+    LouveredTowerServer
+    {
+        Material EE_ServerPaint
+        Thumbnail Icons/Louvered_Tower_Server.png
+        Meshes
+        [
+            {
+                Name Housing
+                Mesh Models/Louvered_Tower_Server.obj
+            }
+        ]
+    }
+    UprightTabletopServer
+    {
+        Material EE_ServerPaint
+        Thumbnail Icons/Upright_Tabletop_Server.png
+        Meshes
+        [
+            {
+                Name Housing
+                Mesh Models/Upright_Tabletop_Server.obj
+            }
+        ]
+    }
+    OpenFrameServerRack
+    {
+        Material EE_ServerPaint
+        Thumbnail Icons/Open_Frame_Server_Rack.png
+        Meshes
+        [
+            {
+                Name Housing
+                Mesh Models/Open_Frame_Server_Rack.obj
             }
         ]
     }

@@ -1,0 +1,67 @@
+Furniture
+{
+    Name EE_SideSorterCopier
+    Base Bookshelf
+    Thumbnail Icons/Side_Sorter_Copier.png
+    Models
+    [
+        {
+            File Models/Side_Sorter_Copier.obj
+            ComponentName SideSorterCopierBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName CopierStandingPoint
+            Name Use
+            Animation Idle
+            Position [ 0; 0; 0.66 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Side-Sorter Copier"
+        ButtonDescription "A floor-standing copier with a raised document feeder, two paper drawers, and five open sorter trays."
+        Type "Office Copier"
+        Category [ Office; Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 600
+        CanAssign False
+        Environment 1
+        UseEffects {}
+        Height1 0
+        Height2 1.240
+        BuildBoundary
+        [
+            [ 0.514; -0.326 ]
+            [ 0.514; 0.326 ]
+            [ -0.730; 0.326 ]
+            [ -0.730; -0.326 ]
+        ]
+        NavBoundary
+        [
+            [ 0.514; -0.326 ]
+            [ 0.514; 0.326 ]
+            [ -0.730; 0.326 ]
+            [ -0.730; -0.326 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Cabinet
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C6C0AB"
+        ColorSecondaryDefault "#666678"
+    }
+    BoxCollider
+    {
+        center [ -0.108; 0.620; 0 ]
+        size [ 1.244; 1.240; 0.652 ]
+    }
+}

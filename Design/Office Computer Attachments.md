@@ -24,6 +24,28 @@ The stacked in/out tray completes the ten starter accessories. Two molded plasti
 
 The first 1990s batch pairs the multiline LCD phone with the compact pen tablet. The phone has separate dialing and line-selection keys, and the tablet has a low-profile shell and a separate stylus. They use the vanilla Phone and Drawing Tablet effects.
 
+The second 1990s batch adds a slim scientific calculator with a side-hinged cover and a three-slot upright file sorter. They use the vanilla Calculator and Inbox effects.
+
+Wired over-ear headphones on a desktop stand complete the five 1990s add-ons. The headset and stand are independently recolorable, and the headphones use the vanilla noise cancellation and social isolation effects.
+
+The 2000s lineup opens with a call-center handset in an upright cradle and a tilted pen display with shortcut keys, a stylus, and a kickstand. The display follows the host computer’s power state. They use the vanilla Phone and Drawing Tablet effects.
+
+The second 2000s batch adds a wired programmable numeric pad with a totals LCD and an upright task display with a monochrome checklist. The task display follows the host computer’s power state. The two accessories use the vanilla Calculator and Inbox effects.
+
+Folding wired headphones complete the five 2000s add-ons. They sit folded flat in an open zippered travel case with a lid pocket and a tucked cable. The case and headphones are independently recolorable, and the accessory uses the vanilla Headphones effects.
+
+The RGB-era lineup opens with a low triangular conference speakerphone and a wide studio pen display on a short stand. The pen display sits slightly forward of the monitor and follows the tower’s power state. They use the vanilla Phone and Drawing Tablet effects.
+
+The second RGB-era batch adds a desktop calculator with round keys and a raised readout, plus a three-column magnetic Kanban board with colored task cards. They use the vanilla Calculator and Inbox effects.
+
+Wireless over-ear headphones in a low charging cradle complete the five RGB-era add-ons. The headphones and cradle can be recolored independently. The cradle’s status light follows the tower’s power state, and the accessory uses the vanilla Headphones effects.
+
+The first 2030 batch pairs a portrait communications hub on a speaker base with an ultrathin pen display on a shallow rail. Both screens follow the host computer’s power state, and the add-ons use the vanilla Phone and Drawing Tablet effects.
+
+The second 2030 batch adds a square thumbwheel calculator with flush keys and an e-paper task rail with three staggered checklist tiles. They use the vanilla Calculator and Inbox effects.
+
+Wireless earbuds in an open charging case complete the five 2030 add-ons. The buds and case can be recolored separately, and the small case light follows the host computer’s power state. The accessory uses the vanilla Headphones effects.
+
 ## Console attachments
 
 Plan **two home consoles and one handheld per console generation**. These sit alongside the five ordinary attachment families and have their own model counts. Choose two home consoles with distinct silhouettes, such as a low horizontal case and a taller case with a different media-loading shape. Consider including a visible controller with a home console so it reads clearly beside a PC.

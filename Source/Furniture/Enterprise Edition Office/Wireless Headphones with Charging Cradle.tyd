@@ -1,0 +1,49 @@
+Furniture
+{
+    Name EE_WirelessHeadphonesWithChargingCradle
+    Base Headphones
+    Thumbnail Icons/Wireless_Headphones_With_Charging_Cradle.png
+    Models
+    [
+        {
+            File Models/Wireless_Headphones_With_Charging_Cradle.obj
+            Material EE_OfficePaint
+            Position [ 0.089; 0; 0.130 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Wireless_Headphones_With_Charging_Cradle_Light.obj
+            ComponentName HeadphoneCradleLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0.089; 0; 0.130 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wireless Headphones with Charging Cradle"
+        ButtonDescription "Wireless over-ear headphones resting in a low charging dock with a front status light."
+        Unlockable ""
+        OnWithParent True
+        DisableObjs [ HeadphoneCradleLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Charging Cradle"
+        ColorPrimaryDefault "#384753"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Headphones"
+        ColorSecondaryDefault "#A5AEC4"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.089; 0.0725; 0.135 ]
+        size [ 0.201; 0.145; 0.148 ]
+    }
+}

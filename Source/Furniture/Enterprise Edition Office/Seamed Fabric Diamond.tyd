@@ -1,0 +1,40 @@
+Furniture
+{
+    Name EE_SeamedFabricDiamond
+    Base "Acoustic Diamond Panel"
+    UpgradeTo WallDeco
+    Thumbnail Icons/Seamed_Fabric_Diamond.png
+    Models
+    [
+        {
+            File Models/Seamed_Fabric_Diamond.obj
+            ComponentName SeamedFabricDiamondBody
+            Material EE_OfficeAcousticPalette
+            Replacement SeamedFabricDiamondBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Seamed Fabric Diamond"
+        ButtonDescription "Two upholstered sections with an offset seam and piped edges."
+        CustomHeight True
+        ReplacementGroups [ EE_SeamedFabricDiamondStyles ]
+        Replacements [ SeamedFabricDiamond ]
+        AltStyles
+        [
+            {
+                Color1 "#68788E"
+                Color2 "#B59E80"
+                Replacement1 SeamedFabricDiamond
+            }
+        ]
+        ColorSecondaryEnabled True
+        PrimaryColorName "Upper fabric"
+        SecondaryColorName "Lower fabric"
+        ColorPrimaryDefault "#577C79"
+        ColorSecondaryDefault "#AC9F8C"
+    }
+}

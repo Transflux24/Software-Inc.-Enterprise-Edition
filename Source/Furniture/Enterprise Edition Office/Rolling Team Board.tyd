@@ -1,0 +1,49 @@
+Furniture
+{
+    Name EE_RollingTeamBoard
+    Base Bookshelf
+    Thumbnail Icons/Rolling_Team_Board.png
+    Models
+    [
+        {
+            File Models/Rolling_Team_Board.obj
+            ComponentName RollingTeamBoardBody
+            Material EE_OfficeBoardPalette
+            Replacement RollingTeamBoardBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Rolling Team Board"
+        ButtonDescription "A freestanding planning board in steel rolling and timber A-frame styles."
+        ReplacementGroups [ EE_RollingTeamBoardStyles ]
+        Replacements [ RollingTeamBoard ]
+        AltStyles
+        [
+            {
+                Color1 "#6B858D"
+                Color2 "#3C575B"
+                Replacement1 RollingTeamBoard
+            }
+            {
+                Color1 "#AE835B"
+                Color2 "#4A575C"
+                Replacement1 TimberAFrameBoard
+            }
+            {
+                Color1 "#8C6448"
+                Color2 "#58655F"
+                Replacement1 TimberAFrameBoard
+            }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Frame"
+        SecondaryColorName "Stand and tray"
+        ColorPrimaryDefault "#ADB9BE"
+        ColorSecondaryDefault "#4A575C"
+    }
+}

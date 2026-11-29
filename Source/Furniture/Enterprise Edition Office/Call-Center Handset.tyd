@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_CallCenterHandset
+    Base Phone
+    Thumbnail Icons/Call_Center_Handset.png
+    Models
+    [
+        {
+            File Models/Call_Center_Handset.obj
+            Material EE_OfficePaint
+            Position [ 0.118; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Call-Center Handset"
+        ButtonDescription "A compact desk phone with an upright handset cradle and three dedicated line keys."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Base"
+        ColorPrimaryDefault "#8D979E"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Handset and Cradle"
+        ColorSecondaryDefault "#303743"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.118; 0.080; 0.005 ]
+        size [ 0.116; 0.160; 0.140 ]
+    }
+}

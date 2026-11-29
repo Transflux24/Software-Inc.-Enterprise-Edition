@@ -1,0 +1,49 @@
+Furniture
+{
+    Name EE_SlattedFeltTile
+    Base "Acoustic Foam"
+    UpgradeTo WallDeco
+    Thumbnail Icons/Slatted_Felt_Tile.png
+    Models
+    [
+        {
+            File Models/Slatted_Felt_Tile.obj
+            ComponentName SlattedFeltTileBody
+            Material EE_OfficeAcousticPalette
+            Replacement SlattedFeltTileBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Slatted Felt Tile"
+        ButtonDescription "An acoustic wall tile with slatted timber and perforated steel styles."
+        CustomHeight True
+        ReplacementGroups [ EE_SlattedFeltTileStyles ]
+        Replacements [ SlattedFeltTile ]
+        AltStyles
+        [
+            {
+                Color1 "#947557"
+                Color2 "#4D5752"
+                Replacement1 SlattedFeltTile
+            }
+            {
+                Color1 "#8C9CA4"
+                Color2 "#283237"
+                Replacement1 PerforatedSteelTile
+            }
+            {
+                Color1 "#686F76"
+                Color2 "#343E3D"
+                Replacement1 PerforatedSteelTile
+            }
+        ]
+        PrimaryColorName "Face"
+        SecondaryColorName "Felt"
+        ColorPrimaryDefault "#B58C5E"
+        ColorSecondaryDefault "#3A4244"
+    }
+}

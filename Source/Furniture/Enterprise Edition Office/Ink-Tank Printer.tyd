@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_InkTankPrinter
+    Base "Table Cactus"
+    Thumbnail Icons/Ink_Tank_Printer.png
+    Models
+    [
+        {
+            File Models/Ink_Tank_Printer.obj
+            ComponentName InkTankPrinterBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Ink-Tank Printer"
+        ButtonDescription "A rounded desktop printer with an offset refill compartment and four ink-level windows."
+        Type "Office Printer"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 150
+        CanAssign False
+        AirCleaning 0
+        Environment 1
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.197
+        Height1 0
+        Height2 0.169
+        BuildBoundary
+        [
+            [ 0.200; -0.164 ]
+            [ 0.200; 0.176 ]
+            [ -0.200; 0.176 ]
+            [ -0.200; -0.164 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Case
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#303840"
+        ColorSecondaryDefault "#505961"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0845; 0.006 ]
+        size [ 0.400; 0.169; 0.340 ]
+    }
+}

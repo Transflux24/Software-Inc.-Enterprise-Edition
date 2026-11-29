@@ -1,0 +1,67 @@
+Furniture
+{
+    Name EE_DepartmentCopierWithFinisher
+    Base Bookshelf
+    Thumbnail Icons/Department_Copier_With_Finisher.png
+    Models
+    [
+        {
+            File Models/Department_Copier_With_Finisher.obj
+            ComponentName DepartmentCopierWithFinisherBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName CopierStandingPoint
+            Name Use
+            Animation Idle
+            Position [ 0.15; 0; 0.73 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Department Copier with Finisher"
+        ButtonDescription "A department copier with a raised document feeder and a separate side cabinet for stacking and stapling."
+        Type "Office Copier"
+        Category [ Office; Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 600
+        CanAssign False
+        Environment 1
+        UseEffects {}
+        Height1 0
+        Height2 1.269
+        BuildBoundary
+        [
+            [ 0.422; -0.365 ]
+            [ 0.422; 0.414 ]
+            [ -1.035; 0.414 ]
+            [ -1.035; -0.365 ]
+        ]
+        NavBoundary
+        [
+            [ 0.422; -0.365 ]
+            [ 0.422; 0.414 ]
+            [ -1.035; 0.414 ]
+            [ -1.035; -0.365 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Cabinet
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C6CAC3"
+        ColorSecondaryDefault "#455B62"
+    }
+    BoxCollider
+    {
+        center [ -0.3065; 0.6345; 0.0245 ]
+        size [ 1.457; 1.269; 0.779 ]
+    }
+}

@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_DesktopKanbanBoard
+    Base Inbox
+    Thumbnail Icons/Desktop_Kanban_Board.png
+    Models
+    [
+        {
+            File Models/Desktop_Kanban_Board.obj
+            Material EE_OfficePaint
+            Position [ 0.090; 0; 0.117 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desktop Kanban Board"
+        ButtonDescription "A three-column magnetic task board on a low stand, with colored cards and a marker."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#AABBC1"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Stand and Ledge"
+        ColorSecondaryDefault "#3A4951"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.090; 0.0775; 0.108 ]
+        size [ 0.241; 0.155; 0.106 ]
+    }
+}

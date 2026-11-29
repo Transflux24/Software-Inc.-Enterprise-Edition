@@ -1,0 +1,114 @@
+Furniture
+{
+    Name EE_OfficeWallClock
+    Base Clock
+    UpgradeTo WallDeco
+    Thumbnail Icons/Square_Quartz_Clock.png
+    Models
+    [
+        {
+            File Models/Square_Quartz_Clock.obj
+            ComponentName OfficeClockBody
+            Material EE_OfficeClockPalette
+            Replacement OfficeClockBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName OfficeClockGlazing
+            TransformParent OfficeClockBody
+            Material EE_WhiteboardFrostedGlass
+            Replacement OfficeClockGlazing
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Office_Clock_Hour_Hand.obj
+            ComponentName OfficeClockHourHand
+            Material EE_OfficeClockHands
+            Shadows False
+            Position [ 0; 1.5; 0.143 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Office_Clock_Minute_Hand.obj
+            ComponentName OfficeClockMinuteHand
+            Material EE_OfficeClockHands
+            Shadows False
+            Position [ 0; 1.5; 0.149 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent OfficeClockGlazing
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Square Quartz Clock"
+        ButtonDescription "A wall clock in square quartz, turned oak, recessed steel, and frosted glass styles."
+        ReplacementGroups [ EE_OfficeWallClockStyles ]
+        Replacements [ SquareQuartzClock ]
+        AltStyles
+        [
+            {
+                Color1 "#B8C5C3"
+                Color2 "#41545A"
+                Color3 "#E6E8DD"
+                Replacement1 SquareQuartzClock
+            }
+            {
+                Color1 "#AC8055"
+                Color2 "#655240"
+                Color3 "#EEE6D3"
+                Replacement1 OakBezelClock
+            }
+            {
+                Color1 "#96704D"
+                Color2 "#51463D"
+                Color3 "#DCDDC9"
+                Replacement1 OakBezelClock
+            }
+            {
+                Color1 "#56646C"
+                Color2 "#343D42"
+                Color3 "#DBDFD6"
+                Replacement1 RecessedInstrumentClock
+            }
+            {
+                Color1 "#707C73"
+                Color2 "#424C48"
+                Color3 "#E5E5D8"
+                Replacement1 RecessedInstrumentClock
+            }
+            {
+                Color1 "#ADBFC1"
+                Color2 "#4F6869"
+                Color3 "#C8DCD1"
+                Replacement1 FrostedGlassClock
+            }
+            {
+                Color1 "#6F8185"
+                Color2 "#395B5D"
+                Color3 "#AFC9C2"
+                Replacement1 FrostedGlassClock
+            }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        ColorTertiaryEnabled True
+        PrimaryColorName "Case and fittings"
+        SecondaryColorName "Trim"
+        TertiaryColorName "Dial"
+        ColorPrimaryDefault "#E0DACB"
+        ColorSecondaryDefault "#414A50"
+        ColorTertiaryDefault "#D2DBD9"
+    }
+}

@@ -15,11 +15,75 @@ EE_OfficePaint
     ExtraMap Textures/OfficePaintExtra.png
 }
 
+EE_ServerPaint
+{
+    Type Standard
+    Texture Textures/ServerPaintPalette.png
+    ExtraMap Textures/ServerPaintExtra.png
+}
+
 EE_OfficePlantPalette
 {
     Type Standard
     Texture Textures/OfficePlantPalette.png
     ExtraMap Textures/OfficePlantExtra.png
+}
+
+EE_OfficeClockPalette
+{
+    Type Standard
+    Texture Textures/OfficeClockPalette.png
+    ExtraMap Textures/OfficeClockExtra.png
+}
+
+EE_OfficeClockHands
+{
+    Type Unity
+    Colors
+    {
+        _Color "#151819"
+    }
+    Floats
+    {
+        _Glossiness 0.20
+    }
+}
+
+EE_OfficeBoardPalette
+{
+    Type Standard
+    Texture Textures/OfficeBoardPalette.png
+    ExtraMap Textures/OfficeBoardExtra.png
+}
+
+EE_WhiteboardFrostedGlass
+{
+    Type Unity
+    Colors
+    {
+        _Color "#BCDDD19E"
+    }
+    Floats
+    {
+        _Mode 2
+        _SrcBlend 5
+        _DstBlend 10
+        _ZWrite 0
+        _Glossiness 0.58
+    }
+    Keywords
+    {
+        _ALPHATEST_ON False
+        _ALPHABLEND_ON True
+        _ALPHAPREMULTIPLY_ON False
+    }
+}
+
+EE_OfficeAcousticPalette
+{
+    Type Standard
+    Texture Textures/OfficeAcousticPalette.png
+    ExtraMap Textures/OfficeAcousticExtra.png
 }
 
 EE_OfficeLampDiffuser

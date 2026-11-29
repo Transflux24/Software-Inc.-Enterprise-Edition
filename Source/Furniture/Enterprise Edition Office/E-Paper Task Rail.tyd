@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_EPaperTaskRail
+    Base Inbox
+    Thumbnail Icons/E_Paper_Task_Rail.png
+    Models
+    [
+        {
+            File Models/E_Paper_Task_Rail.obj
+            Material EE_OfficePaint
+            Position [ 0.083; 0; 0.116 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "E-Paper Task Rail"
+        ButtonDescription "Three staggered e-paper task tiles in a low desktop holder."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Rail and Tile Frames"
+        ColorPrimaryDefault "#B0BCC2"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Tile Bays"
+        ColorSecondaryDefault "#45515A"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.083; 0.0675; 0.114 ]
+        size [ 0.232; 0.135; 0.098 ]
+    }
+}

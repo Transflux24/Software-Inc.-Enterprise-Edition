@@ -18,6 +18,19 @@ namespace EnterpriseEdition.Office
         private Furniture hiddenHolo;
         private HUD hiddenHoloHud;
         private bool holoWasDeprecated;
+        private readonly ServerHousingStyle[] serverStyles =
+        {
+            new ServerHousingStyle("Small Server", "SmallServer", "EE_SmallServerStyles", "UprightTabletopServer",
+                new Color32(207, 193, 166, 255), Color.white, Color.white),
+            new ServerHousingStyle("Medium Server", "MediumServer", "EE_MediumServerStyles", "DriveTrayServer",
+                new Color32(195, 180, 154, 255), Color.white, Color.white),
+            new ServerHousingStyle("Tower Server", "MediumServer", "EE_TowerServerStyles", "LouveredTowerServer",
+                new Color32(61, 71, 74, 255), new Color32(135, 146, 141, 255), Color.white),
+            new ServerHousingStyle("Server Rack", "LargeServer", "EE_ServerRackStyles", "OpenFrameServerRack",
+                new Color32(84, 94, 100, 255), new Color32(57, 69, 77, 255), new Color32(169, 132, 84, 255)),
+            new ServerHousingStyle("Big Server Rack", "BigServerMesh", "EE_BigServerRackStyles", "DualBayServerCabinet",
+                new Color32(172, 181, 182, 255), new Color32(70, 98, 106, 255), new Color32(179, 136, 85, 255))
+        };
 
         public override void OnActivate()
         {
@@ -27,6 +40,7 @@ namespace EnterpriseEdition.Office
             OfficeMaterials.Register();
             OfficeMaterials.UpdatePlacedScreens(true);
             LegacyOfficePaint.RegisterPrefabs();
+            RegisterServerStyles();
             foreach (Furniture piece in Object.FindObjectsOfType<Furniture>())
             {
                 LegacyOfficePaint.RestoreDefaults(piece);
@@ -38,6 +52,10 @@ namespace EnterpriseEdition.Office
             WorkstationPower.Enabled = false;
             RestoreHoloCatalog();
             OfficeMaterials.Restore();
+            foreach (ServerHousingStyle style in serverStyles)
+            {
+                style.Unregister();
+            }
         }
 
         private void Update()
@@ -48,7 +66,17 @@ namespace EnterpriseEdition.Office
                 UpdateHoloCatalog();
                 OfficeMaterials.Register();
                 LegacyOfficePaint.RegisterPrefabs();
+                RegisterServerStyles();
                 nextRegistrationTime = Time.unscaledTime + 1f;
+            }
+        }
+
+        private void RegisterServerStyles()
+        {
+            ObjectDatabase database = ObjectDatabase.Instance;
+            foreach (ServerHousingStyle style in serverStyles)
+            {
+                style.Register(database);
             }
         }
 
@@ -92,6 +120,154 @@ namespace EnterpriseEdition.Office
             }
             hiddenHolo = null;
             hiddenHoloHud = null;
+        }
+    }
+
+    internal sealed class ServerHousingStyle
+    {
+        private const string AssetGroup = "EE_ServerHousingAssets";
+        private const string Housing = "Housing";
+        private const string Stock = "Stock";
+        private readonly string furnitureName;
+        private readonly string rendererName;
+        private readonly string styleGroup;
+        private readonly string styleName;
+        private readonly FurnitureStyle preset;
+        private ObjectDatabase database;
+        private Furniture prefab;
+        private Mesh sourceMesh;
+        private Mesh housingMesh;
+        private ReplacementMesh slot;
+        private string[] originalGroups;
+        private string[] originalReplacements;
+        private ReplacementMesh[] originalSlots;
+
+        public ServerHousingStyle(string furnitureName, string rendererName, string styleGroup, string styleName,
+            Color primary, Color secondary, Color tertiary)
+        {
+            this.furnitureName = furnitureName;
+            this.rendererName = rendererName;
+            this.styleGroup = styleGroup;
+            this.styleName = styleName;
+            preset = new FurnitureStyle(primary, secondary, tertiary, styleName, null);
+        }
+
+        public void Register(ObjectDatabase current)
+        {
+            ObjectDatabase.ReplacementGroup assets;
+            ObjectDatabase.ReplacementObject authored;
+            if (current == null || !current.GetReplacementGroup(AssetGroup, out assets) ||
+                !assets.GetReplacement(styleName, out authored) || authored.Keys[0].Mesh == null)
+            {
+                Unregister();
+                return;
+            }
+
+            if (database == current && sourceMesh == authored.Keys[0].Mesh)
+            {
+                return;
+            }
+            Unregister();
+            Furniture original = current.GetFurnitureComponent(furnitureName);
+            if (original == null || (original.ReplacementGroups != null && original.ReplacementGroups.Length != 0))
+            {
+                return;
+            }
+            MeshFilter filter = System.Array.Find(original.GetComponentsInChildren<MeshFilter>(true),
+                item => item.name == rendererName && item.sharedMesh != null);
+            if (filter == null)
+            {
+                return;
+            }
+            MeshRenderer renderer = filter.GetComponent<MeshRenderer>();
+            if (renderer == null)
+            {
+                return;
+            }
+            LODFurn lod = filter.GetComponent<LODFurn>();
+            // The stock prefabs share one material and one mesh transform across their LODs.
+            // Leave the stock render path alone if a game update changes that arrangement.
+            if (lod != null && (lod.OverrideTransform || (lod.OverrideMaterial &&
+                (lod.Mat0 != renderer.sharedMaterial || lod.Mat1 != lod.Mat0 || lod.Mat2 != lod.Mat0))))
+            {
+                return;
+            }
+
+            database = current;
+            prefab = original;
+            sourceMesh = authored.Keys[0].Mesh;
+            originalGroups = prefab.ReplacementGroups;
+            originalReplacements = prefab.Replacements;
+            originalSlots = prefab.ReplacementMeshes;
+
+            // The export is in furniture coordinates. Stock child renderers have their own scale and rotation.
+            housingMesh = new Mesh { name = sourceMesh.name + " (server body)" };
+            housingMesh.CombineMeshes(new[] { new CombineInstance
+            {
+                mesh = sourceMesh,
+                transform = filter.transform.worldToLocalMatrix * prefab.transform.localToWorldMatrix
+            } });
+            authored.Keys = new List<ObjectDatabase.ReplacementKey>
+            {
+                new ObjectDatabase.ReplacementKey { Key = Housing, Mesh = housingMesh, LOD1 = housingMesh, LOD2 = housingMesh }
+            };
+            var stock = new ObjectDatabase.ReplacementObject
+            {
+                Name = Stock,
+                Material = renderer.sharedMaterial,
+                Thumbnail = prefab.Thumbnail,
+                Keys = new List<ObjectDatabase.ReplacementKey>
+                {
+                    new ObjectDatabase.ReplacementKey
+                    {
+                        Key = Housing,
+                        Mesh = lod == null ? filter.sharedMesh : lod.LOD0,
+                        LOD1 = lod == null ? null : lod.LOD1,
+                        LOD2 = lod == null ? null : lod.LOD2
+                    }
+                }
+            };
+            slot = filter.gameObject.AddComponent<ReplacementMesh>();
+            slot.MF = filter;
+            slot.MR = renderer;
+            slot.LOD = lod;
+            slot.HasLOD = lod != null;
+            slot.ReplacementName = Housing;
+            database.ModdedReplacements[styleGroup] = new ObjectDatabase.ReplacementGroup
+            {
+                Name = styleGroup,
+                Replacements = new List<ObjectDatabase.ReplacementObject> { stock, authored }
+            };
+            prefab.ReplacementMeshes = new[] { slot };
+            prefab.ReplacementGroups = new[] { styleGroup };
+            prefab.Replacements = new[] { Stock };
+            prefab.AltStyles.Add(preset);
+        }
+
+        public void Unregister()
+        {
+            if (prefab == null)
+            {
+                return;
+            }
+            foreach (Furniture piece in Object.FindObjectsOfType<Furniture>())
+            {
+                if (piece.name == furnitureName && piece.GetReplacement(0) == styleName)
+                {
+                    piece.SetReplacement(0, Stock);
+                }
+            }
+            prefab.AltStyles.Remove(preset);
+            prefab.ReplacementGroups = originalGroups;
+            prefab.Replacements = originalReplacements;
+            prefab.ReplacementMeshes = originalSlots;
+            database.ModdedReplacements.Remove(styleGroup);
+            Object.Destroy(slot);
+            Object.Destroy(housingMesh);
+            sourceMesh = null;
+            housingMesh = null;
+            prefab = null;
+            database = null;
         }
     }
 
@@ -164,11 +340,14 @@ namespace EnterpriseEdition.Office
             Bind(database, "EE_OfficeDesktop90s", "90s Computer", true);
             Bind(database, "EE_OfficeLaptop1995", "Laptop", false);
             OfficeMonitorScreen.Register(database);
+            OfficeClockHands.Register(database);
             SetTransparentShell(database.GetFurnitureComponent("EE_OfficeDesktop90s"), "Desktop90sShell", "EE_90sAquaPlastic");
             SetTransparentShell(database.GetFurnitureComponent("EE_OfficeLaptop1995"), "Laptop1995TrimShell", "EE_ClamshellClearPlastic");
             SetTransparentShell(database.GetFurnitureComponent("EE_OfficeMouse2000"), "Mouse2000Rim", "EE_OvalMousePlastic");
             SetTransparentShell(database.GetFurnitureComponent("EE_OfficeTowerRGB"), "RgbTowerGlazing", "EE_RGBShowcaseGlass");
             SetTransparentShell(database.GetFurnitureComponent("EE_CubicleWall"), "CubicleGlazing", "EE_CubicleFrostedGlass");
+            SetTransparentShell(database.GetFurnitureComponent("EE_SlimRailWhiteboard"), "WhiteboardGlazing", "EE_WhiteboardFrostedGlass");
+            SetTransparentShell(database.GetFurnitureComponent("EE_OfficeWallClock"), "OfficeClockGlazing", "EE_WhiteboardFrostedGlass");
         }
 
         private static void SetTransparentShell(Furniture prefab, string replacementName, string materialName)
@@ -322,6 +501,53 @@ namespace EnterpriseEdition.Office
                 item.OffMat = useStock ? off : originalOff;
                 item.TheScreen.sharedMaterial = item.IsOn ? item.OnMat : item.OffMat;
             }
+        }
+    }
+
+    public sealed class OfficeClockHands : MonoBehaviour
+    {
+        private const string ClockId = "EE_OfficeWallClock";
+        private static readonly int ClockHour = Shader.PropertyToID("_Rot");
+        private static readonly int ClockMinute = Shader.PropertyToID("_Rot2");
+
+        private Transform hourHand;
+        private Transform minuteHand;
+
+        internal static void Register(ObjectDatabase database)
+        {
+            Furniture prefab = database.GetFurnitureComponent(ClockId);
+            if (prefab == null || prefab.GetComponent<OfficeClockHands>() != null)
+            {
+                return;
+            }
+            prefab.gameObject.AddComponent<OfficeClockHands>();
+            foreach (Furniture item in Object.FindObjectsOfType<Furniture>())
+            {
+                if (item.name == ClockId && item.GetComponent<OfficeClockHands>() == null)
+                {
+                    item.gameObject.AddComponent<OfficeClockHands>();
+                }
+            }
+        }
+
+        private void Awake()
+        {
+            hourHand = transform.Find("OfficeClockHourHand");
+            minuteHand = transform.Find("OfficeClockMinuteHand");
+        }
+
+        private void LateUpdate()
+        {
+            TimeOfDay time = TimeOfDay.Instance;
+            if (!WorkstationPower.Enabled || time == null || time.ClockMat == null ||
+                hourHand == null || minuteHand == null)
+            {
+                return;
+            }
+
+            // Use the displayed angles from the stock dial, including when time jumps or is paused.
+            hourHand.localRotation = Quaternion.AngleAxis(360f * time.ClockMat.GetFloat(ClockHour), Vector3.forward);
+            minuteHand.localRotation = Quaternion.AngleAxis(360f * time.ClockMat.GetFloat(ClockMinute), Vector3.forward);
         }
     }
 

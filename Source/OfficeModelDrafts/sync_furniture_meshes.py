@@ -30,6 +30,17 @@ ACCESSORY_ICONS = (
     "Illuminated_Tracing_Board", "Padded_Studio_Headphones", "Graphing_Calculator", "Desktop_Digitizer",
     "Stacked_In_Out_Tray",
     "Multiline_LCD_Phone", "Compact_Pen_Tablet",
+    "Flip_Cover_Scientific_Calculator", "Upright_File_Sorter",
+    "Wired_Headphones_On_Stand",
+    "Call_Center_Handset", "Tilted_Pen_Display",
+    "Programmable_Numeric_Pad", "Desktop_Task_Display",
+    "Folding_Wired_Headphones",
+    "Conference_Speakerphone", "Studio_Pen_Display",
+    "Round_Key_Desktop_Calculator", "Desktop_Kanban_Board",
+    "Wireless_Headphones_With_Charging_Cradle",
+    "Desktop_Communications_Hub", "Ultrathin_Pen_Display",
+    "Thumbwheel_Calculator", "E_Paper_Task_Rail",
+    "Wireless_Earbuds_With_Charging_Case",
 )
 ASSETS = (
     "Early_Terminal",
@@ -89,6 +100,12 @@ ASSETS = (
     "Wire_Inbox",
     *ACCESSORY_ICONS,
     "Illuminated_Tracing_Board_Light",
+    "Tilted_Pen_Display_Light",
+    "Desktop_Task_Display_Light",
+    "Studio_Pen_Display_Light",
+    "Wireless_Headphones_With_Charging_Cradle_Light",
+    "Desktop_Communications_Hub_Light", "Ultrathin_Pen_Display_Light",
+    "Wireless_Earbuds_With_Charging_Case_Light",
 )
 
 

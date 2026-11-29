@@ -1,0 +1,67 @@
+Furniture
+{
+    Name EE_CompactWalkUpCopier
+    Base Bookshelf
+    Thumbnail Icons/Compact_Walk_Up_Copier.png
+    Models
+    [
+        {
+            File Models/Compact_Walk_Up_Copier.obj
+            ComponentName CompactWalkUpCopierBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName CopierStandingPoint
+            Name Use
+            Animation Idle
+            Position [ -0.238; 0; 0.70 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Compact Walk-Up Copier"
+        ButtonDescription "A slim copier with a rounded cabinet, recessed output tray, and arm-mounted control panel."
+        Type "Office Copier"
+        Category [ Office; Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 600
+        CanAssign False
+        Environment 1
+        UseEffects {}
+        Height1 0
+        Height2 1.157
+        BuildBoundary
+        [
+            [ 0.329; -0.291 ]
+            [ 0.329; 0.375 ]
+            [ -0.365; 0.375 ]
+            [ -0.365; -0.291 ]
+        ]
+        NavBoundary
+        [
+            [ 0.329; -0.291 ]
+            [ 0.329; 0.375 ]
+            [ -0.365; 0.375 ]
+            [ -0.365; -0.291 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Cabinet
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C8CDC8"
+        ColorSecondaryDefault "#426368"
+    }
+    BoxCollider
+    {
+        center [ -0.018; 0.5785; 0.042 ]
+        size [ 0.694; 1.157; 0.666 ]
+    }
+}

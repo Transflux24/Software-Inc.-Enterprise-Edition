@@ -1,0 +1,49 @@
+Furniture
+{
+    Name EE_WirelessEarbudsWithChargingCase
+    Base Headphones
+    Thumbnail Icons/Wireless_Earbuds_With_Charging_Case.png
+    Models
+    [
+        {
+            File Models/Wireless_Earbuds_With_Charging_Case.obj
+            Material EE_OfficePaint
+            Position [ 0.071; 0; 0.113 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Wireless_Earbuds_With_Charging_Case_Light.obj
+            ComponentName EarbudCaseLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0.071; 0; 0.113 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wireless Earbuds with Charging Case"
+        ButtonDescription "Wireless earbuds in an open charging case with two dark wells and a status light."
+        Unlockable ""
+        OnWithParent True
+        DisableObjs [ EarbudCaseLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Charging Case"
+        ColorPrimaryDefault "#7B9099"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Earbuds"
+        ColorSecondaryDefault "#DBDEDB"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.071; 0.044; 0.1125 ]
+        size [ 0.114; 0.088; 0.116 ]
+    }
+}

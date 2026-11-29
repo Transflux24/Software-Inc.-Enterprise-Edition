@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_LowProfileOfficePrinter
+    Base "Table Cactus"
+    Thumbnail Icons/Low_Profile_Office_Printer.png
+    Models
+    [
+        {
+            File Models/Low_Profile_Office_Printer.obj
+            ComponentName LowProfileOfficePrinterBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Low-Profile Office Printer"
+        ButtonDescription "A shallow matte office printer with a flush paper drawer and a recessed output slot."
+        Type "Office Printer"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 150
+        CanAssign False
+        AirCleaning 0
+        Environment 1
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.197
+        Height1 0
+        Height2 0.102
+        BuildBoundary
+        [
+            [ 0.200; -0.168 ]
+            [ 0.200; 0.173 ]
+            [ -0.200; 0.173 ]
+            [ -0.200; -0.168 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Case
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C8CCC7"
+        ColorSecondaryDefault "#445255"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.051; 0.0025 ]
+        size [ 0.400; 0.102; 0.341 ]
+    }
+}

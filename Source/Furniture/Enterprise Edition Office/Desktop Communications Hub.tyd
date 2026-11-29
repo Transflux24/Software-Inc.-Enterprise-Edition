@@ -1,0 +1,48 @@
+Furniture
+{
+    Name EE_DesktopCommunicationsHub
+    Base Phone
+    Thumbnail Icons/Desktop_Communications_Hub.png
+    Models
+    [
+        {
+            File Models/Desktop_Communications_Hub.obj
+            Material EE_OfficePaint
+            Position [ 0.087; 0; 0.116 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Desktop_Communications_Hub_Light.obj
+            ComponentName CommunicationsHubLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0.087; 0; 0.116 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desktop Communications Hub"
+        ButtonDescription "A portrait call display on a wide speaker base with a physical call bar."
+        OnWithParent True
+        DisableObjs [ CommunicationsHubLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Housing"
+        ColorPrimaryDefault "#C4C6C4"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Grille and Stand"
+        ColorSecondaryDefault "#464F54"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.087; 0.0805; 0.116 ]
+        size [ 0.196; 0.161; 0.115 ]
+    }
+}

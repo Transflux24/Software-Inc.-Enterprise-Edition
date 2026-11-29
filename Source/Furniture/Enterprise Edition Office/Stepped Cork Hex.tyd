@@ -1,0 +1,41 @@
+Furniture
+{
+    Name EE_SteppedCorkHex
+    Base "Acoustic Hex Panel"
+    UpgradeTo WallDeco
+    Thumbnail Icons/Stepped_Cork_Hex.png
+    Models
+    [
+        {
+            File Models/Stepped_Cork_Hex.obj
+            ComponentName SteppedCorkHexBody
+            Material EE_OfficeAcousticPalette
+            Replacement SteppedCorkHexBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Stepped Cork Hex"
+        ButtonDescription "A beveled cork surround frames a recessed felt hexagon."
+        CustomHeight True
+        ReplacementGroups [ EE_SteppedCorkHexStyles ]
+        Replacements [ SteppedCorkHex ]
+        AltStyles
+        [
+            {
+                Color1 "#9D704D"
+                Color2 "#394858"
+                Replacement1 SteppedCorkHex
+            }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Cork"
+        SecondaryColorName "Felt"
+        ColorPrimaryDefault "#BA8C59"
+        ColorSecondaryDefault "#485B55"
+    }
+}

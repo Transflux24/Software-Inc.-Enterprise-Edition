@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_ThumbwheelCalculator
+    Base Calculator
+    Thumbnail Icons/Thumbwheel_Calculator.png
+    Models
+    [
+        {
+            File Models/Thumbwheel_Calculator.obj
+            Material EE_OfficePaint
+            Position [ 0.067; 0; 0.106 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Thumbwheel Calculator"
+        ButtonDescription "A square calculator with flush keys, a wide totals display, and a ribbed thumbwheel."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Housing"
+        ColorPrimaryDefault "#B8C2C6"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Key Deck and Wheel Surround"
+        ColorSecondaryDefault "#414E57"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.067; 0.0165; 0.106 ]
+        size [ 0.152; 0.033; 0.146 ]
+    }
+}

@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_ConferenceSpeakerphone
+    Base Phone
+    Thumbnail Icons/Conference_Speakerphone.png
+    Models
+    [
+        {
+            File Models/Conference_Speakerphone.obj
+            Material EE_OfficePaint
+            Position [ 0.068; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Conference Speakerphone"
+        ButtonDescription "A low triangular speakerphone with a central grille and dedicated call controls."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#39424A"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#566674"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.068; 0.022; 0.010 ]
+        size [ 0.210; 0.044; 0.177 ]
+    }
+}

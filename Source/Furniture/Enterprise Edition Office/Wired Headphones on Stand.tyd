@@ -1,0 +1,38 @@
+Furniture
+{
+    Name EE_WiredHeadphonesOnStand
+    Base Headphones
+    Thumbnail Icons/Wired_Headphones_On_Stand.png
+    Models
+    [
+        {
+            File Models/Wired_Headphones_On_Stand.obj
+            Material EE_OfficePaint
+            Position [ 0.040; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wired Headphones on Stand"
+        ButtonDescription "Padded over-ear headphones on a desktop stand, with a loose cable coil."
+        Unlockable ""
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Headphones"
+        ColorPrimaryDefault "#3C4652"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Stand"
+        ColorSecondaryDefault "#8A8A83"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.040; 0.120; 0.0035 ]
+        size [ 0.181; 0.240; 0.131 ]
+    }
+}

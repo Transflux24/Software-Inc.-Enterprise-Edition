@@ -27,7 +27,14 @@ RGB_ASSEMBLY = {
     "Mouse_RGB": (0.175, -0.204, 0),
 }
 POWER_OVERLAYS = {
+    "Desktop_Communications_Hub": "Desktop_Communications_Hub_Light",
+    "Ultrathin_Pen_Display": "Ultrathin_Pen_Display_Light",
+    "Wireless_Earbuds_With_Charging_Case": "Wireless_Earbuds_With_Charging_Case_Light",
     "Illuminated_Tracing_Board": "Illuminated_Tracing_Board_Light",
+    "Tilted_Pen_Display": "Tilted_Pen_Display_Light",
+    "Desktop_Task_Display": "Desktop_Task_Display_Light",
+    "Studio_Pen_Display": "Studio_Pen_Display_Light",
+    "Wireless_Headphones_With_Charging_Cradle": "Wireless_Headphones_With_Charging_Cradle_Light",
     "Early_Terminal": "Early_Terminal_Indicator",
     "Tower_2000": "Tower_2000_Indicator",
     "Slim_Tower_2000": "Slim_Tower_2000_Indicator",
@@ -109,8 +116,26 @@ STARTER_ACCESSORY_ICONS = (
     "Illuminated_Tracing_Board", "Padded_Studio_Headphones", "Graphing_Calculator", "Desktop_Digitizer",
     "Stacked_In_Out_Tray",
 )
-NINETIES_ACCESSORY_ICONS = ("Multiline_LCD_Phone", "Compact_Pen_Tablet")
-ACCESSORY_ICONS = (*STARTER_ACCESSORY_ICONS, *NINETIES_ACCESSORY_ICONS)
+NINETIES_ACCESSORY_ICONS = (
+    "Multiline_LCD_Phone", "Compact_Pen_Tablet", "Flip_Cover_Scientific_Calculator", "Upright_File_Sorter",
+    "Wired_Headphones_On_Stand",
+)
+MODULAR_2000_ACCESSORY_ICONS = (
+    "Call_Center_Handset", "Tilted_Pen_Display", "Programmable_Numeric_Pad", "Desktop_Task_Display",
+    "Folding_Wired_Headphones",
+)
+RGB_ACCESSORY_ICONS = (
+    "Conference_Speakerphone", "Studio_Pen_Display", "Round_Key_Desktop_Calculator", "Desktop_Kanban_Board",
+    "Wireless_Headphones_With_Charging_Cradle",
+)
+ACCESSORY_2030_ICONS = (
+    "Desktop_Communications_Hub", "Ultrathin_Pen_Display", "Thumbwheel_Calculator", "E_Paper_Task_Rail",
+    "Wireless_Earbuds_With_Charging_Case",
+)
+ACCESSORY_ICONS = (
+    *STARTER_ACCESSORY_ICONS, *NINETIES_ACCESSORY_ICONS, *MODULAR_2000_ACCESSORY_ICONS, *RGB_ACCESSORY_ICONS,
+    *ACCESSORY_2030_ICONS,
+)
 STARTER_ACCESSORIES = (
     "Rotary_Phone", "Pushbutton_Phone", "Printing_Calculator", "Pocket_Calculator", "Wire_Inbox",
     *STARTER_ACCESSORY_ICONS,
@@ -3537,6 +3562,782 @@ def build_compact_pen_tablet(group):
         part.rotation_euler = axis.to_track_quat("Z", "Y").to_euler()
 
 
+def build_flip_cover_calculator(group):
+    x = 0.041
+    box(group, "Scientific calculator case", (x, 0, 0.009), (0.079, 0.156, 0.018),
+        "Silver plastic", 0.005)
+    box(group, "Recessed display rim", (x, 0.048, 0.0186), (0.065, 0.029, 0.004),
+        "Graphite detail", 0.002)
+    box(group, "Narrow olive LCD", (x, 0.048, 0.0208), (0.057, 0.022, 0.0015), "LCD olive", 0.001)
+    segments = (
+        (0, 0.0060, 0.0046, 0.0012), (0, 0, 0.0046, 0.0012), (0, -0.0060, 0.0046, 0.0012),
+        (-0.0025, 0.003, 0.0012, 0.0046), (0.0025, 0.003, 0.0012, 0.0046),
+        (-0.0025, -0.003, 0.0012, 0.0046), (0.0025, -0.003, 0.0012, 0.0046),
+    )
+    for digit_x, active in ((0.034, (0, 1, 2, 4, 5)), (0.045, (0, 4, 6)), (0.054, (4, 6)), (0.063, range(7))):
+        for index in active:
+            offset_x, offset_y, width, depth = segments[index]
+            box(group, "LCD digit segment", (digit_x + offset_x, 0.048 + offset_y, 0.0218),
+                (width, depth, 0.0005), "Olive display ink")
+    box(group, "LCD decimal point", (0.0395, 0.042, 0.0218), (0.0014, 0.0014, 0.0005), "Olive display ink")
+    for row in range(6):
+        for col in range(5):
+            material = "Graphite detail" if row < 2 or col >= 3 else "Light silver"
+            if (row, col) in ((0, 0), (5, 4)):
+                material = "Muted ochre"
+            box(group, "Scientific key", (x + (col - 2) * 0.0125, 0.024 - row * 0.0165, 0.020),
+                (0.0094, 0.0105, 0.0045), material, 0.0012)
+    hinge_x = -0.003
+    for y in (-0.050, 0.050):
+        disc(group, "Cover hinge", (hinge_x, y, 0.008), 0.0055, 0.020,
+             "Fixed silver", math.pi / 2, sides=12)
+    tilt = (0, math.radians(6), 0)
+    cover = ((hinge_x, 0, 0.006), tilt)
+    framed_box(group, "Open flip cover", cover, (-0.038, 0, 0), (0.077, 0.158, 0.008),
+               "Graphite plastic", 0.0035)
+    for y in (-0.061, 0.060):
+        framed_box(group, "Cover stop", cover, (-0.039, y, 0.005), (0.054, 0.009, 0.005),
+                   "Graphite plastic", 0.0016)
+    framed_box(group, "Quick-reference card", cover, (-0.038, -0.005, 0.005), (0.054, 0.092, 0.0017),
+               "Paper", 0.0015)
+    for y, width in ((0.028, 0.036), (0.010, 0.032), (-0.004, 0.040), (-0.018, 0.031), (-0.032, 0.039)):
+        framed_box(group, "Reference card line", cover, (-0.040, y, 0.006), (width, 0.0021, 0.0005), "Paper ink")
+
+
+def build_upright_file_sorter(group):
+    box(group, "Molded sorter base", (0, 0, 0.006), (0.184, 0.144, 0.012),
+        "Silver plastic", 0.004)
+    divider_tops = ((-0.062, 0.031), (-0.024, 0.052), (0.015, 0.075), (0.062, 0.116))
+    for y, top in divider_tops:
+        box(group, "Stepped file divider", (0, y, (0.011 + top) / 2),
+            (0.164, 0.006, top - 0.011), "Graphite plastic", 0.002)
+        box(group, "Rounded divider rail", (0, y, top), (0.173, 0.009, 0.007),
+            "Silver plastic", 0.002)
+    for x in (-0.087, 0.087):
+        box(group, "Side sill", (x, 0, 0.018), (0.010, 0.134, 0.018), "Silver plastic", 0.0025)
+        beam(group, "Raked side rail", (x, -0.062, 0.027), (x, 0.062, 0.111),
+             (0.012, 0.013), "Silver plastic")
+        beam(group, "Back upright", (x, 0.062, 0.016), (x, 0.062, 0.112),
+             (0.012, 0.013), "Silver plastic")
+    for y, height, tab_x, material in (
+        (-0.051, 0.075, -0.043, "Tan keys"), (-0.011, 0.098, -0.007, "Paper"), (0.029, 0.122, 0.037, "LCD olive"),
+    ):
+        frame = ((0, y, 0.013), math.radians(-11))
+        framed_box(group, "Upright file folder", frame, (0, 0, height / 2), (0.137, 0.008, height),
+                   material, 0.0018)
+        framed_box(group, "Stepped folder tab", frame, (tab_x, 0, height + 0.003),
+                   (0.038, 0.0075, 0.012), material, 0.0016)
+        framed_box(group, "Folder label", frame, (tab_x, -0.004, height + 0.004),
+                   (0.024, 0.0011, 0.0046), "Ivory dial", 0.0004)
+    box(group, "Front label pocket", (0, -0.067, 0.025), (0.064, 0.004, 0.014), "Graphite detail", 0.001)
+    box(group, "Front label", (0, -0.0695, 0.025), (0.050, 0.0015, 0.008), "Paper", 0.0006)
+
+
+def build_wired_headphones_on_stand(group):
+    foot = disc(group, "Weighted stand base", (0, 0, 0.006), 0.061, 0.012, "Graphite plastic", sides=20)
+    foot.scale.x = 1.13
+    collar = disc(group, "Base rim", (0, 0, 0.0105), 0.056, 0.007, "Graphite plastic", sides=20)
+    collar.scale.x = 1.12
+    box(group, "Stand upright", (0, 0.020, 0.114), (0.014, 0.019, 0.204), "Graphite plastic", 0.0035)
+    box(group, "Hanger saddle", (0, 0.006, 0.219), (0.039, 0.050, 0.013), "Graphite plastic", 0.004)
+    box(group, "Saddle padding", (0, -0.002, 0.224), (0.030, 0.028, 0.004), "Black rubber", 0.001)
+
+    band = []
+    liner = []
+    for step in range(17):
+        theta = math.pi * step / 16
+        cos, sin = math.cos(theta), math.sin(theta)
+        band.append([(rx * cos, y, 0.153 + rz * sin) for rx, rz, y in (
+            (0.086, 0.084, 0.011), (0.078, 0.078, 0.011),
+            (0.078, 0.078, -0.012), (0.086, 0.084, -0.012),
+        )])
+        if 3 <= step <= 13:
+            liner.append([(rx * cos, y, 0.153 + rz * sin) for rx, rz, y in (
+                (0.079, 0.079, 0.010), (0.070, 0.073, 0.010),
+                (0.070, 0.073, -0.011), (0.079, 0.079, -0.011),
+            )])
+    loft(group, "Arched headband", band, "Charcoal metal")
+    loft(group, "Padded headband liner", liner, "Black rubber")
+    for side in (-1, 1):
+        box(group, "Brushed slider", (side * 0.081, 0, 0.144),
+            (0.012, 0.013, 0.025), "Fixed silver", 0.0025)
+        for name, x, radius, thickness, material in (
+            ("Oval earcup housing", 0.075, 0.025, 0.022, "Charcoal metal"),
+            ("Earcup trim", 0.063, 0.026, 0.009, "Fixed silver"),
+            ("Over-ear cushion", 0.053, 0.0245, 0.015, "Black rubber"),
+            ("Outer earcup insert", 0.087, 0.018, 0.004, "Graphite detail"),
+        ):
+            cup = disc(group, name, (side * x, -0.006, 0.114), radius, thickness, material, sides=16)
+            cup.rotation_euler.y = math.pi / 2
+            cup.scale.x = 1.31
+
+    cord = [(-0.075, -0.010, 0.085), (-0.072, -0.011, 0.063), (-0.063, -0.022, 0.028),
+            (-0.053, -0.029, 0.016), (-0.035, -0.032, 0.016)]
+    for index in range(22):
+        theta = math.tau * (0.5 + index / 16)
+        radius = 0.021 - index * 0.00034
+        cord.append((-0.014 + radius * math.cos(theta), -0.032 + radius * math.sin(theta), 0.016))
+    cord.extend([(0.008, -0.046, 0.016), (0.016, -0.054, 0.016), (0.023, -0.061, 0.014),
+                 (0.025, -0.064, 0.005)])
+    tube(group, "Loose cable coil", cord, 0.0017, "Black rubber", bevel_resolution=1)
+    box(group, "Plug barrel", (0.029, -0.064, 0.005), (0.014, 0.007, 0.009), "Graphite detail", 0.0015)
+    box(group, "Plug tip", (0.039, -0.064, 0.005), (0.008, 0.003, 0.003), "Fixed silver", 0.0007)
+
+
+def build_call_center_handset(group):
+    loft(group, "Compact phone base", [
+        ring(0.097, -0.068, 0.057, 0.009, 0),
+        ring(0.109, -0.073, 0.063, 0.010, 0.009),
+        [(x, y, 0.020 + y * 0.12) for x, y, _ in ring(0.104, -0.070, 0.060, 0.009, 0)],
+    ], "Silver plastic")
+    box(group, "Raised rear cradle", (0, 0.024, 0.039), (0.064, 0.054, 0.048), "Graphite plastic", 0.008)
+    dock = ((0, 0.020, 0.096), math.radians(-13))
+    framed_box(group, "Cradle backing", dock, (0, 0.012, -0.005),
+               (0.037, 0.018, 0.104), "Graphite plastic", 0.006)
+    for z, size in ((-0.051, (0.041, 0.025, 0.038)), (0.042, (0.045, 0.026, 0.035))):
+        framed_box(group, "Handset end housing", dock, (0, -0.009, z), size, "Graphite plastic", 0.006)
+    framed_box(group, "Slim handset grip", dock, (0, -0.010, -0.002),
+               (0.028, 0.018, 0.083), "Graphite plastic", 0.004)
+    framed_box(group, "Inset earpiece", dock, (0, -0.024, 0.041),
+               (0.029, 0.004, 0.020), "Black rubber", 0.001)
+    for z in (0.036, 0.041, 0.046):
+        framed_box(group, "Earpiece grille slot", dock, (0, -0.0263, z),
+                   (0.019, 0.0008, 0.0018), "Fixed silver")
+    framed_box(group, "Mouthpiece face", dock, (0, -0.023, -0.051),
+               (0.026, 0.004, 0.015), "Black rubber", 0.002)
+    face = ((0, 0, 0.020), math.atan(0.12))
+    framed_box(group, "Number-pad recess", face, (-0.015, -0.035, 0.002), (0.052, 0.062, 0.006),
+               "Graphite detail", 0.003)
+    for row in range(4):
+        for col in range(3):
+            framed_box(group, "Number key", face, (-0.031 + col * 0.016, -0.013 - row * 0.014, 0.006),
+                       (0.012, 0.0095, 0.005), "Light silver", 0.0015)
+    for y, material in ((-0.016, "Muted red control"), (-0.034, "Muted ochre"), (-0.052, "CRT inner shield")):
+        framed_box(group, "Large line key", face, (0.029, y, 0.0025),
+                   (0.024, 0.011, 0.006), material, 0.0018)
+    tube(group, "Handset cord", [(0.018, 0.012, 0.041), (0.034, 0.014, 0.035),
+         (0.049, 0.016, 0.022), (0.055, 0.024, 0.005), (0.053, 0.039, 0.004),
+         (0.046, 0.052, 0.005), (0.035, 0.056, 0.010)], 0.002, "Black rubber", bevel_resolution=1)
+
+
+def build_tilted_pen_display(group):
+    face = ((0, -0.010, 0.064), math.radians(31))
+    framed_box(group, "Thick display shell", face, (0, 0, 0), (0.198, 0.148, 0.020),
+               "Silver plastic", 0.007)
+    framed_box(group, "Deep screen surround", face, (-0.007, 0.002, 0.010),
+               (0.163, 0.116, 0.008), "Graphite plastic", 0.004)
+    framed_box(group, "Dark LCD glass", face, (-0.007, 0.002, 0.0139),
+               (0.149, 0.101, 0.0028), "Black rubber", 0.0015)
+    display_panel(group, "Drawing workspace", face, (-0.007, 0.002, 0.0157),
+                  (0.147, 0.099, 0.0009), "Graphite detail")
+    display_panel(group, "Pale canvas", face, (-0.001, 0.002, 0.0166),
+                  (0.117, 0.076, 0.0009), "Frosted ivory")
+    for y in (-0.024, -0.010, 0.004, 0.018, 0.032):
+        display_panel(group, "Drawing tool button", face, (-0.067, y, 0.0166),
+                      (0.007, 0.007, 0.0009), "CRT inner shield")
+    origin = Vector(face[0])
+    tilt = Euler((face[1], 0, 0)).to_matrix()
+    sketch = [origin + tilt @ Vector((x, y, 0.01725)) for x, y in (
+        (-0.034, -0.018), (-0.019, 0.005), (-0.003, 0.014), (0.019, 0.010),
+        (0.036, -0.003), (0.024, -0.016), (0.003, -0.020), (-0.034, -0.018),
+    )]
+    stroke = tube(group, "Sample drawing outline", sketch, 0.00165, "Paper ink")
+    stroke["export_part"] = "powered"
+    for y, material in ((-0.035, "CRT inner shield"), (-0.017, "Graphite detail"), (0.001, "Graphite detail")):
+        framed_box(group, "Physical shortcut key", face, (0.080, y, 0.011),
+                   (0.013, 0.011, 0.005), material, 0.0016)
+    for x in (-0.061, 0.061):
+        box(group, "Front rubber desk foot", (x, -0.061, 0.010), (0.040, 0.036, 0.020),
+            "Graphite plastic", 0.004)
+        beam(group, "Angled kickstand leg", (x, 0.029, 0.075), (x, 0.076, 0.012),
+             (0.017, 0.013), "Graphite plastic")
+    box(group, "Kickstand crossbar", (0, 0.075, 0.008), (0.140, 0.027, 0.016),
+        "Graphite plastic", 0.004)
+    framed_box(group, "Raised side cradle", face, (0.112, -0.009, 0.003), (0.034, 0.105, 0.014),
+               "Graphite plastic", 0.003)
+    for name, y, radius, length, material in (
+        ("Stylus nib", -0.057, 0.0024, 0.008, "Graphite detail"),
+        ("Stylus grip", -0.043, 0.005, 0.023, "Black rubber"),
+        ("Stylus body", -0.009, 0.005, 0.048, "Light silver"),
+    ):
+        disc(group, name, origin + tilt @ Vector((0.112, y, 0.014)),
+             radius, length, material, math.pi / 2 + face[1], sides=12)
+
+
+def build_programmable_numeric_pad(group):
+    slope = 0.105
+    loft(group, "Low angled numeric-pad case", [
+        ring(0.130, -0.071, 0.059, 0.009, 0),
+        ring(0.145, -0.077, 0.065, 0.011, 0.007),
+        [(x, y, 0.021 + y * slope) for x, y, _ in ring(0.141, -0.074, 0.063, 0.010, 0)],
+    ], "Charcoal metal")
+    face = ((0, 0, 0.021), math.atan(slope))
+    framed_box(group, "Key deck", face, (0, -0.022, 0.002),
+               (0.128, 0.090, 0.007), "Graphite plastic", 0.004)
+    framed_box(group, "Recessed totals display bezel", face, (-0.007, 0.041, 0.002),
+               (0.107, 0.031, 0.006), "Graphite detail", 0.002)
+    framed_box(group, "Small totals LCD", face, (-0.005, 0.041, 0.0057),
+               (0.094, 0.021, 0.0015), "LCD olive", 0.001)
+    segments = (
+        (0, 0.006, 0.0048, 0.0012), (0, 0, 0.0048, 0.0012), (0, -0.006, 0.0048, 0.0012),
+        (-0.0026, 0.003, 0.0012, 0.0046), (0.0026, 0.003, 0.0012, 0.0046),
+        (-0.0026, -0.003, 0.0012, 0.0046), (0.0026, -0.003, 0.0012, 0.0046),
+    )
+    for x, active in ((0.010, range(7)), (0.022, (0, 1, 2, 3, 6)), (0.032, (0, 2, 3, 4, 5, 6))):
+        for index in active:
+            dx, dy, width, depth = segments[index]
+            framed_box(group, "Total LCD digit", face, (x + dx, 0.041 + dy, 0.0068),
+                       (width, depth, 0.0005), "Olive display ink")
+    framed_box(group, "LCD decimal point", face, (0.016, 0.035, 0.0068),
+               (0.0014, 0.0014, 0.0005), "Olive display ink")
+    for row in range(4):
+        y = 0.007 - row * 0.019
+        for col in range(3):
+            framed_box(group, "Numeric key", face, (-0.023 + col * 0.020, y, 0.007),
+                       (0.016, 0.014, 0.0055), "Light silver", 0.0018)
+        framed_box(group, "Programmable bank key", face, (-0.049, y, 0.007),
+                   (0.017, 0.014, 0.0055), "Muted ochre" if row == 0 else "CRT inner shield", 0.0018)
+    for y in (0.007, -0.012):
+        framed_box(group, "Arithmetic key", face, (0.043, y, 0.007),
+                   (0.023, 0.014, 0.0055), "Fixed silver", 0.0018)
+    framed_box(group, "Tall enter key", face, (0.043, -0.039, 0.007), (0.023, 0.033, 0.0055),
+               "CRT inner shield", 0.002)
+    box(group, "Cable strain relief", (0.021, 0.065, 0.008), (0.014, 0.014, 0.011), "Black rubber", 0.003)
+    tube(group, "Keypad cord", [(0.021, 0.070, 0.008), (0.021, 0.079, 0.006), (0.013, 0.086, 0.004),
+         (-0.001, 0.089, 0.003), (-0.019, 0.087, 0.003)], 0.0019, "Black rubber", bevel_resolution=1)
+
+
+def build_desktop_task_display(group):
+    box(group, "Weighted stand base", (0, 0.016, 0.006), (0.123, 0.111, 0.012), "Graphite plastic", 0.006)
+    beam(group, "Angled stand neck", (0, 0.037, 0.010), (0, 0.040, 0.094),
+         (0.035, 0.023), "Graphite plastic")
+    box(group, "Rear mounting block", (0, 0.028, 0.093), (0.056, 0.024, 0.047), "Graphite plastic", 0.004)
+    face = ((0, 0.006, 0.121), math.radians(-12))
+    framed_box(group, "Chunky portrait frame", face, (0, 0, 0), (0.130, 0.027, 0.164),
+               "Silver plastic", 0.007)
+    framed_box(group, "Dark screen surround", face, (0, -0.014, 0.011), (0.113, 0.010, 0.130),
+               "Graphite plastic", 0.003)
+    framed_box(group, "Inactive LCD", face, (0, -0.0194, 0.011), (0.099, 0.002, 0.116),
+               "Black rubber", 0.0014)
+    display_panel(group, "Pale monochrome checklist", face, (0, -0.0207, 0.011),
+                  (0.098, 0.0007, 0.115), "LCD olive")
+    display_panel(group, "Checklist title bar", face, (0, -0.0213, 0.054), (0.090, 0.0006, 0.014),
+                  "CRT inner shield")
+    display_panel(group, "Title text", face, (-0.020, -0.0218, 0.055), (0.036, 0.0005, 0.0038),
+                  "Frosted ivory")
+    for index, (z, width) in enumerate(((0.032, 0.046), (0.012, 0.056), (-0.008, 0.041), (-0.028, 0.052))):
+        display_panel(group, "Checklist box", face, (-0.035, -0.0213, z),
+                      (0.011, 0.0007, 0.011), "Olive display ink")
+        if index >= 2:
+            display_panel(group, "Unchecked box center", face, (-0.035, -0.0219, z),
+                          (0.006, 0.0006, 0.006), "LCD olive")
+        display_panel(group, "Task text line", face, (-0.023 + width / 2, -0.0213, z),
+                      (width, 0.0006, 0.0035), "Graphite detail")
+    for x in (-0.034, -0.010, 0.014):
+        framed_box(group, "Control key", face, (x, -0.0142, -0.065), (0.014, 0.004, 0.009),
+                   "Graphite detail", 0.0013)
+    framed_box(group, "Small status lens", face, (0.039, -0.0143, -0.065), (0.008, 0.003, 0.004),
+               "CRT inner shield", 0.0007)
+
+
+def build_folding_wired_headphones(group):
+    def rounded_outline(width, depth, center_y, height):
+        profile = []
+        for step in range(24):
+            angle = math.tau * step / 24
+            cos, sin = math.cos(angle), math.sin(angle)
+            x = width / 2 * math.copysign(abs(cos) ** 0.72, cos)
+            y = center_y + depth / 2 * math.copysign(abs(sin) ** 0.72, sin)
+            profile.append((x, y, height))
+        return profile
+
+    loft(group, "Recessed lower case", [
+        rounded_outline(0.166, 0.108, -0.027, 0),
+        rounded_outline(0.184, 0.125, -0.027, 0.009),
+        rounded_outline(0.183, 0.123, -0.027, 0.023),
+        rounded_outline(0.167, 0.105, -0.027, 0.023),
+        rounded_outline(0.153, 0.093, -0.027, 0.010),
+    ], "Navy plastic")
+    loft(group, "Dark felt tray", [
+        rounded_outline(0.150, 0.092, -0.027, 0.010),
+        rounded_outline(0.163, 0.102, -0.027, 0.014),
+    ], "Graphite detail")
+    lower_zip = rounded_outline(0.179, 0.121, -0.027, 0.024)
+    tube(group, "Lower zipper piping", [*lower_zip, lower_zip[0]], 0.0018, "Black rubber")
+
+    lid = ((0, 0.029, 0.022), math.radians(63))
+    lid_origin = Vector(lid[0])
+    tilt = Euler((lid[1], 0, 0)).to_matrix()
+    lid_rings = [
+        rounded_outline(0.166, 0.104, 0.056, -0.006),
+        rounded_outline(0.184, 0.117, 0.056, 0.000),
+        rounded_outline(0.182, 0.115, 0.056, 0.010),
+        rounded_outline(0.167, 0.100, 0.056, 0.010),
+        rounded_outline(0.153, 0.086, 0.056, 0.000),
+    ]
+    loft(group, "Open clamshell lid", [[lid_origin + tilt @ Vector(point) for point in layer]
+         for layer in lid_rings], "Navy plastic")
+    upper_zip = [lid_origin + tilt @ Vector(point) for point in rounded_outline(0.179, 0.113, 0.056, 0.011)]
+    tube(group, "Lid zipper piping", [*upper_zip, upper_zip[0]], 0.0018, "Black rubber")
+    box(group, "Fabric hinge", (0, 0.031, 0.020), (0.088, 0.012, 0.018),
+        "Black rubber", 0.003)
+    framed_box(group, "Elastic mesh pocket", lid, (0, 0.049, 0.004), (0.131, 0.059, 0.006),
+               "Graphite detail", 0.004)
+    for y in (0.030, 0.038, 0.046, 0.054, 0.062):
+        framed_box(group, "Pocket mesh stripe", lid, (0, y, 0.0072), (0.113, 0.0016, 0.001),
+                   "Workstation keys", 0.0003)
+    framed_box(group, "Elastic pocket rim", lid, (0, 0.078, 0.006), (0.134, 0.009, 0.005),
+               "Fixed silver", 0.0016)
+    framed_box(group, "Zipper pull", lid, (0.069, 0.082, 0.012), (0.008, 0.018, 0.003),
+               "Fixed silver", 0.0017)
+
+    band = []
+    for step in range(17):
+        angle = math.pi * step / 16
+        cos, sin = math.cos(angle), math.sin(angle)
+        band.append([(rx * cos, -0.038 + ry * sin, z) for rx, ry, z in (
+            (0.068, 0.052, 0.019), (0.058, 0.042, 0.019),
+            (0.058, 0.042, 0.034), (0.068, 0.052, 0.034),
+        )])
+    loft(group, "Nested low-profile headband", band, "Graphite plastic")
+    for side in (-1, 1):
+        box(group, "Folded swivel hinge", (side * 0.061, -0.046, 0.028), (0.013, 0.024, 0.015),
+            "Fixed silver", 0.0025)
+        for name, z, radius, thickness, material in (
+            ("Padded ear cushion", 0.020, 0.024, 0.014, "Black rubber"),
+            ("Swiveled earcup shell", 0.031, 0.025, 0.012, "Graphite plastic"),
+            ("Earcup outer disc", 0.038, 0.017, 0.004, "Fixed silver"),
+        ):
+            cup = disc(group, name, (side * 0.046, -0.043, z), radius, thickness, material, sides=16)
+            cup.scale.y = 1.11
+    cord = [(-0.044, -0.062, 0.028), (-0.035, -0.066, 0.020), (-0.022, -0.064, 0.017)]
+    for index in range(23):
+        angle = math.tau * (0.52 + index / 16)
+        radius = 0.015 - index * 0.00020
+        cord.append((-0.007 + radius * math.cos(angle), -0.060 + radius * 0.67 * math.sin(angle), 0.017))
+    cord.extend([(0.010, -0.067, 0.017), (0.019, -0.069, 0.017)])
+    tube(group, "Tucked wired lead", cord, 0.00155, "Black rubber", bevel_resolution=1)
+    box(group, "Plug grip", (0.023, -0.069, 0.017), (0.012, 0.006, 0.006), "Graphite detail", 0.0015)
+    box(group, "Plug tip", (0.031, -0.069, 0.017), (0.007, 0.003, 0.003), "Fixed silver", 0.0008)
+
+
+def build_conference_speakerphone(group):
+    corners = [Vector((0, -0.108)), Vector((0.116, 0.070)), Vector((-0.116, 0.070))]
+    outline = []
+    for index, corner in enumerate(corners):
+        entry = corner.lerp(corners[index - 1], 0.23)
+        exit = corner.lerp(corners[(index + 1) % len(corners)], 0.23)
+        for step in range(5):
+            t = step / 4
+            outline.append(entry.lerp(corner, t).lerp(corner.lerp(exit, t), t))
+    loft(group, "Rounded triangular shell", [
+        [(x * scale, y * scale, z) for x, y in outline]
+        for scale, z in ((0.91, 0.004), (1, 0.012), (0.97, 0.026), (0.87, 0.035))
+    ], "RGB case")
+    rim = [(x * 0.98, y * 0.98, 0.023) for x, y in outline]
+    tube(group, "Narrow perimeter trim", [*rim, rim[0]], 0.0017, "Graphite plastic")
+    for x, y in ((0, -0.066), (-0.068, 0.045), (0.068, 0.045)):
+        disc(group, "Rubber isolation foot", (x, y, 0.003), 0.009, 0.006, "Black rubber", sides=12)
+    disc(group, "Round inset grille surround", (0, 0.012, 0.035), 0.053, 0.005, "Graphite detail", sides=24)
+    disc(group, "Pressed speaker grille", (0, 0.012, 0.039), 0.047, 0.004, "RGB trim detail", sides=24)
+    for row in range(-3, 4):
+        for col in range(-3, 4):
+            if row * row + col * col <= 12:
+                disc(group, "Speaker perforation", (col * 0.0105, 0.012 + row * 0.0105, 0.0412),
+                     0.0026, 0.0005, "Black rubber", sides=8)
+    for x, y in ((-0.072, 0.043), (0.072, 0.043), (0, -0.080)):
+        disc(group, "Microphone port", (x, y, 0.035), 0.004, 0.001, "Black rubber", sides=12)
+    for x, material in ((-0.029, "CRT inner shield"), (0, "Muted red control"), (0.029, "Fixed silver")):
+        box(group, "Call control", (x, -0.046, 0.0364), (0.020, 0.012, 0.004),
+            material, 0.002)
+    disc(group, "Small mute lens", (0, -0.059, 0.0355), 0.0032, 0.0018, "Pointing stick red", sides=10)
+
+
+def build_studio_pen_display(group):
+    face = ((-0.007, 0.005, 0.118), math.radians(47))
+    framed_box(group, "Wide studio display housing", face, (0, 0, 0), (0.251, 0.147, 0.017),
+               "RGB case", 0.006)
+    framed_box(group, "Narrow screen bezel", face, (0.003, 0, 0.0085), (0.214, 0.126, 0.0055),
+               "Graphite plastic", 0.0025)
+    framed_box(group, "Dark unpowered glass", face, (0.003, 0, 0.0114), (0.202, 0.115, 0.0028),
+               "RGB case detail", 0.0016)
+    display_panel(group, "Drawing app background", face, (0.003, 0, 0.01325),
+                  (0.200, 0.113, 0.0007), "Graphite detail")
+    display_panel(group, "Landscape canvas", face, (0.005, -0.002, 0.0140),
+                  (0.158, 0.089, 0.0007), "Frosted ivory")
+    display_panel(group, "Canvas header", face, (0.004, 0.048, 0.0140), (0.190, 0.006, 0.0007), "Workstation keys")
+    for y, material in ((-0.035, "RGB violet"), (-0.021, "CRT inner shield"), (-0.007, "Fixed silver"),
+                        (0.007, "Fixed silver"), (0.021, "Frosted ivory"), (0.035, "CRT inner shield")):
+        display_panel(group, "Drawing toolbar tile", face, (-0.086, y, 0.0140), (0.010, 0.009, 0.0007), material)
+    for y in (-0.028, -0.012, 0.004, 0.020):
+        display_panel(group, "Layer panel entry", face, (0.094, y, 0.0140), (0.010, 0.004, 0.0007), "Workstation keys")
+    for name, points, material, depth in (
+        ("Distant mountain silhouette", ((-0.066, -0.022), (-0.023, 0.026), (0.040, -0.022)), "CRT inner shield", 0.0146),
+        ("Foreground mountain silhouette", ((-0.046, -0.025), (0.013, 0.013), (0.076, -0.025)), "Workstation keys", 0.0149),
+    ):
+        peak = mesh_object(group, name, [(x, y, depth) for x, y in points], [(2, 1, 0)], material,
+                           face[0], (face[1], 0, 0))
+        peak["export_part"] = "powered"
+    display_panel(group, "Ground band", face, (0.005, -0.031, 0.0149), (0.146, 0.013, 0.0007), "CRT inner shield")
+
+    for y in (-0.038, -0.021, -0.004, 0.013):
+        framed_box(group, "Shortcut key on left bezel", face, (-0.112, y, 0.0097),
+                   (0.010, 0.010, 0.0035), "Fixed silver", 0.0011)
+    framed_box(group, "Dial on left bezel", face, (-0.112, 0.039, 0.0105),
+               (0.014, 0.016, 0.005), "Graphite detail", 0.003)
+    box(group, "Low weighted base", (-0.007, 0.021, 0.0065), (0.151, 0.119, 0.013),
+        "Graphite plastic", 0.005)
+    for x in (-0.057, 0.042):
+        beam(group, "Short adjustable arm", (x, 0.046, 0.013), (x, 0.020, 0.112),
+             (0.022, 0.019), "Graphite plastic")
+        pivot = disc(group, "Silver arm pivot", (x, 0.023, 0.113), 0.012, 0.025, "Fixed silver", sides=12)
+        pivot.rotation_euler.y = math.pi / 2
+    box(group, "Weighted stylus cup", (0.123, 0.030, 0.013), (0.027, 0.041, 0.026),
+        "Graphite plastic", 0.004)
+    for name, z, radius, depth, material in (
+        ("Stylus grip", 0.033, 0.0057, 0.027, "Black rubber"),
+        ("Stylus body", 0.067, 0.0056, 0.046, "Light silver"),
+        ("Stylus end cap", 0.093, 0.0048, 0.006, "Graphite detail"),
+    ):
+        disc(group, name, (0.123, 0.030, z), radius, depth, material, sides=12)
+
+
+def build_round_key_desktop_calculator(group):
+    loft(group, "Broad low calculator base", [
+        ring(0.147, -0.072, 0.063, 0.009, 0.000),
+        ring(0.165, -0.079, 0.070, 0.012, 0.009),
+        ring(0.161, -0.077, 0.068, 0.011, 0.018),
+    ], "Warm ivory")
+    box(group, "Dark key surround", (0, -0.024, 0.019), (0.143, 0.098, 0.006),
+        "Graphite plastic", 0.005)
+    visor = ((0, 0.046, 0.031), math.radians(29))
+    framed_box(group, "Raised display hood", visor, (0, 0, 0), (0.143, 0.044, 0.026),
+               "Graphite plastic", 0.005)
+    framed_box(group, "Recessed dark readout", visor, (0, -0.003, 0.0135),
+               (0.124, 0.027, 0.0032), "RGB case detail", 0.0017)
+    segments = (
+        (0, 0.0077, 0.0058, 0.00135), (0, 0, 0.0058, 0.00135), (0, -0.0077, 0.0058, 0.00135),
+        (-0.0032, 0.0038, 0.0013, 0.0060), (0.0032, 0.0038, 0.0013, 0.0060),
+        (-0.0032, -0.0038, 0.0013, 0.0060), (0.0032, -0.0038, 0.0013, 0.0060),
+    )
+    for x, active in ((0.009, (1, 3, 4, 6)), (0.021, (0, 1, 2, 4, 5)),
+                      (0.036, (0, 2, 3, 4, 5, 6)), (0.048, (0, 2, 3, 4, 5, 6))):
+        for index in active:
+            dx, dy, width, depth = segments[index]
+            framed_box(group, "Pale segmented digit", visor, (x + dx, -0.003 + dy, 0.0155),
+                       (width, depth, 0.0006), "Frosted ivory")
+    framed_box(group, "Readout decimal point", visor, (0.028, -0.0107, 0.0155),
+               (0.0019, 0.0019, 0.0006), "Frosted ivory")
+    for row in range(4):
+        for col in range(5):
+            x = (col - 2) * 0.027
+            y = 0.0105 - row * 0.023
+            disc(group, "Circular key socket", (x, y, 0.0218), 0.0116, 0.003, "Graphite detail", sides=12)
+            material = "Paper" if 0 < col < 4 else "Fixed silver"
+            if (row, col) == (0, 0):
+                material = "Muted red control"
+            elif (row, col) == (3, 4):
+                material = "CRT inner shield"
+            disc(group, "Raised round key", (x, y, 0.0275), 0.0097, 0.010, material, sides=12)
+
+
+def build_desktop_kanban_board(group):
+    box(group, "Low weighted crossbar", (0, 0.009, 0.0055), (0.213, 0.096, 0.011),
+        "Graphite plastic", 0.005)
+    for x in (-0.074, 0.074):
+        beam(group, "Angled rear support", (x, 0.042, 0.009), (x, 0.008, 0.078),
+             (0.013, 0.014), "Graphite plastic")
+    face = ((0, 0.004, 0.085), math.radians(-13))
+    framed_box(group, "Wide metal frame", face, (0, 0, 0), (0.238, 0.015, 0.133),
+               "Silver plastic", 0.004)
+    framed_box(group, "Pale magnetic work surface", face, (0, -0.0079, 0), (0.223, 0.0025, 0.117),
+               "Frosted ivory", 0.002)
+    for x in (-0.037, 0.037):
+        framed_box(group, "Vertical column divider", face, (x, -0.0094, -0.004),
+                   (0.0028, 0.0012, 0.100), "Fixed silver")
+    for x, material in ((-0.074, "Muted ochre"), (0, "CRT inner shield"), (0.074, "LCD olive")):
+        framed_box(group, "Colored column header", face, (x, -0.0100, 0.044),
+                   (0.059, 0.0024, 0.018), material, 0.002)
+        framed_box(group, "Heading lettering", face, (x, -0.0115, 0.044),
+                   (0.026, 0.0006, 0.0029), "Paper ink")
+
+    for x, z, material in (
+        (-0.080, 0.017, "Paper"), (-0.070, -0.018, "Muted ochre"),
+        (-0.007, 0.015, "Frosted ivory"), (0.008, -0.021, "CRT inner shield"),
+        (0.075, 0.016, "LCD olive"),
+    ):
+        framed_box(group, "Raised magnetic task card", face, (x, -0.0104, z),
+                   (0.044, 0.0038, 0.025), material, 0.0017)
+        framed_box(group, "Task card text", face, (x - 0.004, -0.0126, z + 0.0025),
+                   (0.024, 0.0008, 0.0029), "Paper ink")
+        framed_box(group, "Task card detail", face, (x - 0.007, -0.0126, z - 0.0044),
+                   (0.018, 0.0007, 0.0022), "Paper ink")
+    framed_box(group, "Lower marker ledge", face, (0, -0.011, -0.062),
+               (0.216, 0.012, 0.008), "Graphite plastic", 0.0018)
+    ledge = Vector(face[0]) + Euler((face[1], 0, 0)).to_matrix() @ Vector((0, -0.015, -0.056))
+    marker_pen = disc(group, "Dry-erase marker", ledge + Vector((0.045, 0, 0)), 0.004,
+                      0.060, "Paper", sides=12)
+    marker_pen.rotation_euler.y = math.pi / 2
+    cap = disc(group, "Marker cap", ledge + Vector((0.078, 0, 0)), 0.0045, 0.013,
+               "Graphite detail", sides=12)
+    cap.rotation_euler.y = math.pi / 2
+
+
+def build_wireless_headphones_with_charging_cradle(group):
+    loft(group, "Low weighted charging dock", [
+        ring(0.179, -0.066, 0.058, 0.017, 0),
+        ring(0.199, -0.075, 0.067, 0.018, 0.009),
+        ring(0.196, -0.072, 0.066, 0.017, 0.019),
+        ring(0.183, -0.066, 0.061, 0.015, 0.023),
+    ], "RGB case")
+    for x in (-0.071, 0.071):
+        box(group, "Recessed charging well", (x, -0.032, 0.024), (0.049, 0.065, 0.007),
+            "Black rubber", 0.004)
+        box(group, "Cradle backrest", (x, -0.004, 0.034), (0.041, 0.019, 0.026),
+            "RGB case", 0.004)
+        box(group, "Front cradle lip", (x, -0.057, 0.026), (0.042, 0.012, 0.013),
+            "RGB case", 0.003)
+    box(group, "Inset charging light window", (0, -0.0742, 0.014), (0.055, 0.0038, 0.008),
+        "Graphite detail", 0.002)
+    display_panel(group, "Powered charging strip", ((0, 0, 0), 0), (0, -0.0763, 0.014),
+                  (0.044, 0.0013, 0.003), "RGB cyan")
+
+    resting_angle = math.radians(-38)
+    orientation = Euler((resting_angle, 0, 0))
+    rotation = orientation.to_matrix()
+    origin = Vector((0, -0.034, 0.063))
+    arc = []
+    pad = []
+    for step in range(17):
+        angle = math.pi * step / 16
+        cos, sin = math.cos(angle), math.sin(angle)
+        arc.append([origin + rotation @ Vector((rx * cos, y, rz * sin)) for rx, rz, y in (
+            (0.087, 0.091, 0.009), (0.080, 0.085, 0.009),
+            (0.080, 0.085, -0.010), (0.087, 0.091, -0.010),
+        )])
+        if 4 <= step <= 12:
+            pad.append([origin + rotation @ Vector((rx * cos, y, rz * sin)) for rx, rz, y in (
+                (0.081, 0.086, 0.008), (0.072, 0.079, 0.008),
+                (0.072, 0.079, -0.009), (0.081, 0.086, -0.009),
+            )])
+    loft(group, "Reclined wireless headband", arc, "Graphite plastic")
+    loft(group, "Dark headband cushion", pad, "Black rubber")
+    cup_rotation = (orientation.to_quaternion() @ Euler((0, math.pi / 2, 0)).to_quaternion()).to_euler()
+    for side in (-1, 1):
+        framed_box(group, "Satin pivot bracket", (origin, resting_angle), (side * 0.082, 0, -0.011),
+                   (0.011, 0.014, 0.021), "Fixed silver", 0.0025)
+        for name, x, radius, thickness, material in (
+            ("Solid rounded earcup shell", 0.075, 0.024, 0.023, "Graphite plastic"),
+            ("Outer earcup disc", 0.087, 0.020, 0.004, "Graphite plastic"),
+            ("Earcup seam", 0.063, 0.0245, 0.006, "Fixed silver"),
+            ("Soft dark cushion", 0.054, 0.0225, 0.014, "Black rubber"),
+        ):
+            position = origin + rotation @ Vector((side * x, -0.001, -0.018))
+            cup = disc(group, name, position, radius, thickness, material, sides=20)
+            cup.rotation_euler = cup_rotation
+            cup.scale.x = 1.25
+
+
+def build_desktop_communications_hub(group):
+    box(group, "Low wide speaker base", (0, 0, 0.013), (0.194, 0.111, 0.026),
+        "Silver plastic", 0.008)
+    box(group, "Wide speaker cloth", (0, -0.050, 0.014), (0.169, 0.010, 0.016),
+        "Graphite plastic", 0.003)
+    for x in (-0.075, -0.066, -0.057, -0.048, 0.048, 0.057, 0.066, 0.075):
+        box(group, "Speaker slot", (x, -0.0552, 0.013), (0.004, 0.001, 0.008), "Graphite detail")
+    box(group, "Raised physical call bar", (0, -0.031, 0.0265), (0.066, 0.016, 0.005),
+        "CRT inner shield", 0.0025)
+    for x in (-0.047, 0.047):
+        disc(group, "Auxiliary call key", (x, -0.031, 0.027), 0.0065, 0.003, "Graphite detail", sides=12)
+    box(group, "Portrait screen neck", (0, 0.020, 0.037), (0.039, 0.034, 0.032),
+        "Graphite plastic", 0.004)
+    face = ((0, 0.013, 0.096), math.radians(-13))
+    framed_box(group, "Portrait display housing", face, (0, 0, 0), (0.090, 0.017, 0.122),
+               "Silver plastic", 0.0045)
+    framed_box(group, "Inset black glass", face, (0, -0.009, -0.003), (0.079, 0.002, 0.104),
+               "RGB case detail", 0.0013)
+    framed_box(group, "Camera in the top bezel", face, (0, -0.009, 0.054), (0.006, 0.002, 0.004),
+               "Graphite detail", 0.0008)
+    display_panel(group, "Call screen background", face, (0, -0.0103, -0.003), (0.077, 0.0007, 0.102),
+                  "Graphite detail")
+    display_panel(group, "Call preview tile", face, (0, -0.0110, 0.008), (0.063, 0.0007, 0.058),
+                  "CRT inner shield")
+    for x, z, width, height, material in (
+        (0, 0.014, 0.015, 0.014, "Frosted ivory"), (0, -0.0005, 0.029, 0.010, "Frosted ivory"),
+        (0, 0.044, 0.033, 0.0034, "Fixed silver"), (-0.016, -0.041, 0.013, 0.008, "RGB cyan"),
+        (0.016, -0.041, 0.013, 0.008, "Muted red control"),
+    ):
+        display_panel(group, "Call screen detail", face, (x, -0.0117, z), (width, 0.0006, height), material)
+
+
+def build_ultrathin_pen_display(group):
+    face = ((0, -0.010, 0.029), math.radians(16))
+    framed_box(group, "Thin aluminum slate", face, (0, 0, 0), (0.236, 0.149, 0.009),
+               "Brushed aluminum", 0.003)
+    framed_box(group, "Edge-to-edge dark glass", face, (0, 0, 0.005), (0.225, 0.141, 0.0020),
+               "RGB case detail", 0.0015)
+    display_panel(group, "Drawing workspace", face, (0, 0, 0.0064), (0.222, 0.138, 0.0006),
+                  "Graphite detail")
+    display_panel(group, "Drawing paper", face, (0.005, 0.002, 0.0070), (0.180, 0.113, 0.0006),
+                  "Paper")
+    for y in (-0.047, -0.029, -0.011, 0.007, 0.025, 0.043):
+        display_panel(group, "Thin toolbar icon", face, (-0.098, y, 0.0071),
+                      (0.008, 0.007, 0.0006), "Fixed silver")
+    origin = Vector(face[0])
+    tilt = Euler((face[1], 0, 0)).to_matrix()
+    for x, y, sx, sy in ((-0.017, 0.023, -1, 1), (0.028, -0.004, 1, 1), (-0.027, -0.015, -1, -1)):
+        outline = [(0.0, 0.0), (0.005, 0.014), (0.020, 0.021), (0.037, 0.022),
+                   (0.026, 0.008), (0.013, 0.001), (0, 0)]
+        line = tube(group, "Leaf drawing outline", [origin + tilt @ Vector((x + px * sx, y + py * sy, 0.0080))
+                    for px, py in outline], 0.00145, "CRT inner shield")
+        line["export_part"] = "powered"
+    stem = tube(group, "Stem drawing", [origin + tilt @ Vector((x, y, 0.0080))
+                 for x, y in ((-0.030, -0.039), (-0.027, -0.015), (-0.006, -0.008),
+                              (0.028, -0.004), (0.006, 0.012), (-0.017, 0.023))],
+                0.00155, "Paper ink")
+    stem["export_part"] = "powered"
+    loft(group, "Shallow rear support rail", [
+        ring(0.182, 0.031, 0.077, 0.006, 0),
+        ring(0.188, 0.031, 0.078, 0.006, 0.009),
+        ring(0.177, 0.035, 0.064, 0.006, 0.041),
+    ], "Graphite plastic")
+    for x in (-0.083, 0.083):
+        box(group, "Low front desk foot", (x, -0.070, 0.007), (0.027, 0.024, 0.014),
+            "Graphite plastic", 0.002)
+    framed_box(group, "Molded side pen channel", face, (0.127, -0.002, 0.001),
+               (0.024, 0.126, 0.010), "Graphite plastic", 0.0025)
+    for name, y, radius, length, material in (
+        ("Pen nib", -0.054, 0.0021, 0.008, "Graphite detail"),
+        ("Pen grip", -0.039, 0.0046, 0.025, "Black rubber"),
+        ("Pen barrel", 0.001, 0.0046, 0.060, "Light silver"),
+        ("Pen cap", 0.034, 0.0042, 0.009, "Fixed silver"),
+    ):
+        disc(group, name, origin + tilt @ Vector((0.127, y, 0.009)), radius, length,
+             material, math.pi / 2 + face[1], sides=12)
+
+
+def build_thumbwheel_calculator(group):
+    box(group, "Square aluminum calculator shell", (0, 0, 0.010), (0.150, 0.144, 0.020),
+        "Brushed aluminum", 0.007)
+    box(group, "Matte recessed key deck", (-0.020, -0.024, 0.0195), (0.091, 0.078, 0.0045),
+        "Graphite plastic", 0.003)
+    box(group, "Wide glass totals strip", (0, 0.042, 0.0203), (0.126, 0.036, 0.004),
+        "RGB case detail", 0.003)
+    segments = (
+        (0, 0.007, 0.006, 0.0013), (0, 0, 0.006, 0.0013), (0, -0.007, 0.006, 0.0013),
+        (-0.003, 0.0035, 0.0013, 0.0056), (0.003, 0.0035, 0.0013, 0.0056),
+        (-0.003, -0.0035, 0.0013, 0.0056), (0.003, -0.0035, 0.0013, 0.0056),
+    )
+    for x, active in ((-0.025, (4, 6)), (-0.013, (0, 1, 2, 4, 5)),
+                      (-0.001, (0, 2, 3, 4, 5, 6)), (0.014, (0, 1, 2, 3, 6)),
+                      (0.026, (0, 2, 3, 4, 5, 6))):
+        for index in active:
+            dx, dy, width, depth = segments[index]
+            box(group, "Thin total digit", (x + dx, 0.042 + dy, 0.0226),
+                (width, depth, 0.0005), "Frosted ivory")
+    box(group, "Decimal indicator", (0.0065, 0.035, 0.0226), (0.0018, 0.0018, 0.0005), "Frosted ivory")
+    for row in range(4):
+        for col in range(3):
+            x = -0.047 + col * 0.025
+            y = 0.004 - row * 0.0185
+            material = "Fixed silver" if row < 3 else "CRT inner shield"
+            box(group, "Flush square keypad button", (x, y, 0.0224),
+                (0.020, 0.015, 0.0036), material, 0.0022)
+    box(group, "Elongated total key", (0.046, -0.050, 0.0209),
+        (0.032, 0.017, 0.0037), "CRT inner shield", 0.002)
+    box(group, "Thumbwheel recess", (0.047, -0.011, 0.0205), (0.042, 0.045, 0.005),
+        "Graphite plastic", 0.0025)
+    wheel_center = (0.047, -0.011, 0.0156)
+    roller = disc(group, "Transverse thumbwheel roller", wheel_center, 0.015, 0.028, "Muted ochre", sides=20)
+    roller.rotation_euler.y = math.pi / 2
+    for step in range(20):
+        angle = math.tau * step / 20
+        box(group, "Thumbwheel grip rib", (wheel_center[0], wheel_center[1] + 0.0148 * math.cos(angle),
+                                           wheel_center[2] + 0.0148 * math.sin(angle)),
+            (0.024, 0.0015, 0.0015), "Fixed tobacco", 0.0004, (angle, 0, 0))
+
+
+def build_e_paper_task_rail(group):
+    loft(group, "Low continuous dock rail", [
+        ring(0.214, -0.039, 0.042, 0.009, 0),
+        ring(0.230, -0.045, 0.049, 0.010, 0.007),
+        ring(0.226, -0.042, 0.047, 0.009, 0.015),
+    ], "Brushed aluminum")
+    for index, (x, y, height) in enumerate(((-0.072, -0.015, 0.091), (0, 0.001, 0.104), (0.072, 0.017, 0.116))):
+        box(group, "Stepped tile bay", (x, y + 0.002, 0.018), (0.064, 0.038, 0.019),
+            "Graphite plastic", 0.003)
+        box(group, "Recessed slot lip", (x, y - 0.014, 0.023), (0.064, 0.009, 0.010),
+            "Graphite detail", 0.0012)
+        face = ((x, y, 0.016 + height / 2), math.radians(-15))
+        framed_box(group, "Independent e-paper tile", face, (0, 0, 0), (0.060, 0.009, height),
+                   "Silver plastic", 0.0028)
+        framed_box(group, "Matte e-paper face", face, (0, -0.0052, 0.003), (0.051, 0.0016, height - 0.018),
+                   "Paper", 0.001)
+        framed_box(group, "Ink header block", face, (0, -0.0063, height / 2 - 0.014), (0.041, 0.0007, 0.007),
+                   "Paper ink")
+        for line in range(3):
+            z = height / 2 - 0.029 - line * 0.015
+            framed_box(group, "Task box", face, (-0.0175, -0.0063, z), (0.006, 0.0007, 0.006), "Graphite detail")
+            if line > index:
+                framed_box(group, "Empty task box center", face, (-0.0175, -0.0069, z),
+                           (0.003, 0.0007, 0.003), "Paper")
+            framed_box(group, "Ink task line", face, (0.005, -0.0063, z), (0.025 - line * 0.003, 0.0007, 0.0028),
+                       "Paper ink")
+        tab = ("Muted ochre", "CRT inner shield", "LCD olive")[index]
+        box(group, "Small bay index tab", (x, y - 0.013, 0.029), (0.017, 0.006, 0.0035), tab, 0.001)
+
+
+def build_wireless_earbuds_with_charging_case(group):
+    loft(group, "Rounded charging-case shell", [
+        ring(0.095, -0.047, 0.023, 0.013, 0),
+        ring(0.112, -0.054, 0.028, 0.016, 0.009),
+        ring(0.111, -0.053, 0.028, 0.015, 0.026),
+        ring(0.103, -0.049, 0.025, 0.014, 0.031),
+    ], "Brushed aluminum")
+    box(group, "Dark charging tray", (0, -0.012, 0.031), (0.094, 0.064, 0.0045),
+        "Graphite detail", 0.004)
+    for side in (-1, 1):
+        x = side * 0.025
+        well = disc(group, "Contrasting earbud well", (x, -0.0005, 0.0336), 0.018, 0.0026,
+                    "Black rubber", sides=18)
+        well.scale.y = 1.10
+        box(group, "Recess for the stem", (x, -0.025, 0.0336), (0.017, 0.031, 0.0028),
+            "Black rubber", 0.0012)
+        bulb = loft(group, "Rounded earbud body", [
+            [(x + rx * math.cos(math.tau * step / 16), ry * math.sin(math.tau * step / 16), z)
+             for step in range(16)]
+            for rx, ry, z in ((0.009, 0.011, 0.034), (0.013, 0.014, 0.038),
+                              (0.0125, 0.013, 0.044), (0.008, 0.009, 0.049))
+        ], "Graphite plastic")
+        bulb.location.y = 0.0005
+        box(group, "Short visible earbud stem", (x, -0.020, 0.038), (0.0105, 0.032, 0.009),
+            "Graphite plastic", 0.003, (math.radians(9), 0, side * math.radians(6)))
+        box(group, "Stem end contact", (x + side * 0.0013, -0.034, 0.037), (0.008, 0.0045, 0.0055),
+            "Fixed silver", 0.0009)
+        disc(group, "Dark microphone grille", (x - side * 0.004, -0.003, 0.0482), 0.003,
+             0.0015, "Black rubber", sides=10)
+    box(group, "Case hinge", (0, 0.027, 0.029), (0.055, 0.012, 0.011), "Graphite detail", 0.003)
+    lid = ((0, 0.027, 0.031), math.radians(68))
+    lid_origin = Vector(lid[0])
+    tilt = Euler((lid[1], 0, 0)).to_matrix()
+    loft(group, "Open rounded lid", [
+        [lid_origin + tilt @ Vector(point) for point in ring(width, front, back, corner, z)]
+        for width, front, back, corner, z in ((0.096, 0.003, 0.049, 0.010, -0.009),
+                                            (0.112, -0.001, 0.057, 0.014, -0.003),
+                                            (0.110, -0.001, 0.057, 0.014, 0.004))
+    ], "Brushed aluminum")
+    framed_box(group, "Lid inner liner", lid, (0, 0.028, 0.0047), (0.089, 0.043, 0.005),
+               "Graphite detail", 0.0024)
+    for x in (-0.024, 0.024):
+        liner = disc(group, "Shaped lid relief", lid_origin + tilt @ Vector((x, 0.030, 0.0076)),
+                     0.015, 0.0014, "Black rubber", lid[1], sides=14)
+        liner.scale.y = 1.06
+    box(group, "Front status lens", (0, -0.0536, 0.015), (0.012, 0.0025, 0.0058),
+        "Graphite detail", 0.0016)
+    display_panel(group, "Powered status dot", ((0, 0, 0), 0), (0, -0.0550, 0.015),
+                  (0.006, 0.0011, 0.0024), "Indicator mint")
+
+
 def create_asset(scene_name, asset_name, build_model):
     scene = bpy.data.scenes.new(scene_name)
     scene.unit_settings.system = "METRIC"
@@ -3755,6 +4556,26 @@ def build_all():
         ("102 Stacked In Out Tray", "Stacked_In_Out_Tray", build_stacked_in_out_tray),
         ("103 Multiline LCD Phone", "Multiline_LCD_Phone", build_multiline_lcd_phone),
         ("104 Compact Pen Tablet", "Compact_Pen_Tablet", build_compact_pen_tablet),
+        ("105 Flip-Cover Scientific Calculator", "Flip_Cover_Scientific_Calculator", build_flip_cover_calculator),
+        ("106 Upright File Sorter", "Upright_File_Sorter", build_upright_file_sorter),
+        ("107 Wired Headphones on Stand", "Wired_Headphones_On_Stand", build_wired_headphones_on_stand),
+        ("108 Call-Center Handset", "Call_Center_Handset", build_call_center_handset),
+        ("109 Tilted Pen Display", "Tilted_Pen_Display", build_tilted_pen_display),
+        ("110 Programmable Numeric Pad", "Programmable_Numeric_Pad", build_programmable_numeric_pad),
+        ("111 Desktop Task Display", "Desktop_Task_Display", build_desktop_task_display),
+        ("112 Folding Wired Headphones", "Folding_Wired_Headphones", build_folding_wired_headphones),
+        ("113 Conference Speakerphone", "Conference_Speakerphone", build_conference_speakerphone),
+        ("114 Studio Pen Display", "Studio_Pen_Display", build_studio_pen_display),
+        ("115 Round-Key Desktop Calculator", "Round_Key_Desktop_Calculator", build_round_key_desktop_calculator),
+        ("116 Desktop Kanban Board", "Desktop_Kanban_Board", build_desktop_kanban_board),
+        ("117 Wireless Headphones with Charging Cradle", "Wireless_Headphones_With_Charging_Cradle",
+         build_wireless_headphones_with_charging_cradle),
+        ("118 Desktop Communications Hub", "Desktop_Communications_Hub", build_desktop_communications_hub),
+        ("119 Ultrathin Pen Display", "Ultrathin_Pen_Display", build_ultrathin_pen_display),
+        ("120 Thumbwheel Calculator", "Thumbwheel_Calculator", build_thumbwheel_calculator),
+        ("121 E-Paper Task Rail", "E_Paper_Task_Rail", build_e_paper_task_rail),
+        ("122 Wireless Earbuds with Charging Case", "Wireless_Earbuds_With_Charging_Case",
+         build_wireless_earbuds_with_charging_case),
         ("23 Compact All-in-One", STARTER_STYLES[0], build_compact_all_in_one),
         ("24 Late-80s Upright PC", STARTER_STYLES[1], build_upright_desktop),
         ("25 Boxy Terminal", STARTER_STYLES[2], build_boxy_terminal),
@@ -3988,7 +4809,39 @@ def build_all():
         (rgb_setup, (0.012, -0.021, 0.182), (1.10, -2.7, 1.8), 1.16, (820, 525), "rgb.png"),
         (accessory_review, (0, 0, 0.035), (0.09, -2.3, 2.35), 3.02, (2400, 405), "accessories.png"),
         *((assets[name][0], (0, 0, 0.025), (0.48, -1.6, 2.4), 0.294, (128, 128), name + ".png")
-          for name in ACCESSORY_ICONS),
+          for name in (*STARTER_ACCESSORY_ICONS, *NINETIES_ACCESSORY_ICONS[:-1])),
+        (assets["Wired_Headphones_On_Stand"][0], (0, 0, 0.116), (0.78, -2.4, 1.44),
+         0.299, (128, 128), "Wired_Headphones_On_Stand.png"),
+        (assets["Call_Center_Handset"][0], (0, 0, 0.069), (0.78, -2.4, 1.75),
+         0.232, (128, 128), "Call_Center_Handset.png"),
+        (assets["Tilted_Pen_Display"][0], (0, 0, 0.054), (0.48, -2.1, 2.25),
+         0.286, (128, 128), "Tilted_Pen_Display.png"),
+        (assets["Programmable_Numeric_Pad"][0], (0, 0, 0.016), (0.39, -1.65, 2.35),
+         0.216, (128, 128), "Programmable_Numeric_Pad.png"),
+        (assets["Desktop_Task_Display"][0], (0, 0, 0.101), (0.55, -2.4, 1.35),
+         0.286, (128, 128), "Desktop_Task_Display.png"),
+        (assets["Folding_Wired_Headphones"][0], (0, -0.004, 0.048), (0.62, -2.2, 2.08),
+         0.285, (128, 128), "Folding_Wired_Headphones.png"),
+        (assets["Conference_Speakerphone"][0], (0, 0.0, 0.022), (0.54, -2.0, 2.3),
+         0.262, (128, 128), "Conference_Speakerphone.png"),
+        (assets["Studio_Pen_Display"][0], (0, 0, 0.087), (0.55, -2.4, 1.84),
+         0.332, (128, 128), "Studio_Pen_Display.png"),
+        (assets["Round_Key_Desktop_Calculator"][0], (0, 0, 0.024), (0.51, -1.8, 2.26),
+         0.236, (128, 128), "Round_Key_Desktop_Calculator.png"),
+        (assets["Desktop_Kanban_Board"][0], (0, 0, 0.075), (0.62, -2.3, 1.38),
+         0.315, (128, 128), "Desktop_Kanban_Board.png"),
+        (assets["Wireless_Headphones_With_Charging_Cradle"][0], (0, 0, 0.065), (0.68, -2.1, 1.55),
+         0.274, (128, 128), "Wireless_Headphones_With_Charging_Cradle.png"),
+        (assets["Desktop_Communications_Hub"][0], (0, 0, 0.075), (0.55, -2.3, 1.47),
+         0.278, (128, 128), "Desktop_Communications_Hub.png"),
+        (assets["Ultrathin_Pen_Display"][0], (0.007, 0, 0.025), (0.46, -1.9, 2.4),
+         0.315, (128, 128), "Ultrathin_Pen_Display.png"),
+        (assets["Thumbwheel_Calculator"][0], (0, 0, 0.015), (0.49, -1.8, 2.30),
+         0.224, (128, 128), "Thumbwheel_Calculator.png"),
+        (assets["E_Paper_Task_Rail"][0], (0, 0.009, 0.066), (0.63, -2.25, 1.40),
+         0.294, (128, 128), "E_Paper_Task_Rail.png"),
+        (assets["Wireless_Earbuds_With_Charging_Case"][0], (0, 0.0, 0.037), (0.53, -2.08, 1.71),
+         0.165, (128, 128), "Wireless_Earbuds_With_Charging_Case.png"),
         (starter_review, (0.05, -0.02, 0.16), (0.60, -4.2, 2.0), 4.83, (1800, 540), "starter-comparison.png"),
         (nineties_review, (0.03, -0.02, 0.23), (1.10, -4.2, 1.95), 3.19, (1600, 560), "90s-comparison.png"),
         (tower_review, (0.02, 0, 0.23), (0.70, -4.5, 2.1), 5.11, (1800, 550), "2000-tower-comparison.png"),
@@ -4151,6 +5004,12 @@ def build_all():
         if "--accessory-preview" in sys.argv and asset_name not in (*ACCESSORY_ICONS, "accessories"):
             continue
         if "--90s-accessory-preview" in sys.argv and asset_name not in NINETIES_ACCESSORY_ICONS:
+            continue
+        if "--2000-accessory-preview" in sys.argv and asset_name not in MODULAR_2000_ACCESSORY_ICONS:
+            continue
+        if "--rgb-accessory-preview" in sys.argv and asset_name not in RGB_ACCESSORY_ICONS:
+            continue
+        if "--2030-accessory-preview" in sys.argv and asset_name not in ACCESSORY_2030_ICONS:
             continue
         if "--starter-preview" in sys.argv and asset_name not in STARTER_STYLES and asset_name != "starter-comparison":
             continue

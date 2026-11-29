@@ -1,0 +1,48 @@
+Furniture
+{
+    Name EE_UltrathinPenDisplay
+    Base "Drawing Tablet"
+    Thumbnail Icons/Ultrathin_Pen_Display.png
+    Models
+    [
+        {
+            File Models/Ultrathin_Pen_Display.obj
+            Material EE_OfficePaint
+            Position [ 0.102; 0; 0.130 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Ultrathin_Pen_Display_Light.obj
+            ComponentName UltrathinPenDisplayLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0.102; 0; 0.130 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Ultrathin Pen Display"
+        ButtonDescription "A slim drawing slate with a low support rail and a stylus docked along its edge."
+        OnWithParent True
+        DisableObjs [ UltrathinPenDisplayLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#C7C9CD"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Support and Pen Channel"
+        ColorSecondaryDefault "#495762"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.0915; 0.028; 0.1325 ]
+        size [ 0.259; 0.056; 0.166 ]
+    }
+}

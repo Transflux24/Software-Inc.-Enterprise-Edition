@@ -1,0 +1,48 @@
+Furniture
+{
+    Name EE_TiltedPenDisplay
+    Base "Drawing Tablet"
+    Thumbnail Icons/Tilted_Pen_Display.png
+    Models
+    [
+        {
+            File Models/Tilted_Pen_Display.obj
+            Material EE_OfficePaint
+            Position [ 0.193; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Tilted_Pen_Display_Light.obj
+            ComponentName PenDisplayLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0.193; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Tilted Pen Display"
+        ButtonDescription "A tabletop drawing display with a low kickstand, shortcut keys, and a docked stylus."
+        OnWithParent True
+        DisableObjs [ PenDisplayLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Housing"
+        ColorPrimaryDefault "#A4A9AD"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Bezel and Stand"
+        ColorSecondaryDefault "#434D58"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.178; 0.0575; -0.005 ]
+        size [ 0.232; 0.115; 0.172 ]
+    }
+}

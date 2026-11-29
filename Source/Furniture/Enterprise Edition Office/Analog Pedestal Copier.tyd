@@ -1,0 +1,67 @@
+Furniture
+{
+    Name EE_AnalogPedestalCopier
+    Base Bookshelf
+    Thumbnail Icons/Analog_Pedestal_Copier.png
+    Models
+    [
+        {
+            File Models/Analog_Pedestal_Copier.obj
+            ComponentName AnalogPedestalCopierBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName CopierStandingPoint
+            Name Use
+            Animation Idle
+            Position [ 0; 0; 0.66 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Analog Pedestal Copier"
+        ButtonDescription "A walk-up flatbed copier on a recessed pedestal with a side catch tray."
+        Type "Office Copier"
+        Category [ Office; Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 600
+        CanAssign False
+        Environment 1
+        UseEffects {}
+        Height1 0
+        Height2 1.145
+        BuildBoundary
+        [
+            [ 0.533; -0.337 ]
+            [ 0.533; 0.337 ]
+            [ -0.637; 0.337 ]
+            [ -0.637; -0.337 ]
+        ]
+        NavBoundary
+        [
+            [ 0.533; -0.337 ]
+            [ 0.533; 0.337 ]
+            [ -0.637; 0.337 ]
+            [ -0.637; -0.337 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Cabinet
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C8BCA3"
+        ColorSecondaryDefault "#4E5553"
+    }
+    BoxCollider
+    {
+        center [ -0.052; 0.5725; 0 ]
+        size [ 1.170; 1.145; 0.674 ]
+    }
+}

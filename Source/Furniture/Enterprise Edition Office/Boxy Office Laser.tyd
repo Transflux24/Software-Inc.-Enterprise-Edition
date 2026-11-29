@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_BoxyOfficeLaser
+    Base "Table Cactus"
+    Thumbnail Icons/Boxy_Office_Laser.png
+    Models
+    [
+        {
+            File Models/Boxy_Office_Laser.obj
+            ComponentName BoxyOfficeLaserBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Boxy Office Laser"
+        ButtonDescription "A beige laser printer with a recessed top output well, a wide paper drawer, and side vents."
+        Type "Office Printer"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 150
+        CanAssign False
+        AirCleaning 0
+        Environment 1
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.197
+        Height1 0
+        Height2 0.295
+        BuildBoundary
+        [
+            [ 0.198; -0.180 ]
+            [ 0.198; 0.188 ]
+            [ -0.198; 0.188 ]
+            [ -0.198; -0.180 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Case
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#D0C8AE"
+        ColorSecondaryDefault "#706C5A"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.1475; 0.004 ]
+        size [ 0.396; 0.295; 0.368 ]
+    }
+}

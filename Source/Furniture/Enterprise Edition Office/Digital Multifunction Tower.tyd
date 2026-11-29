@@ -1,0 +1,67 @@
+Furniture
+{
+    Name EE_DigitalMultifunctionTower
+    Base Bookshelf
+    Thumbnail Icons/Digital_Multifunction_Tower.png
+    Models
+    [
+        {
+            File Models/Digital_Multifunction_Tower.obj
+            ComponentName DigitalMultifunctionTowerBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName CopierStandingPoint
+            Name Use
+            Animation Idle
+            Position [ 0; 0; 0.72 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Digital Multifunction Tower"
+        ButtonDescription "A floor-standing copier with a central output bay, a raised document feeder, and an angled keypad."
+        Type "Office Copier"
+        Category [ Office; Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 600
+        CanAssign False
+        Environment 1
+        UseEffects {}
+        Height1 0
+        Height2 1.234
+        BuildBoundary
+        [
+            [ 0.426; -0.357 ]
+            [ 0.426; 0.400 ]
+            [ -0.426; 0.400 ]
+            [ -0.426; -0.357 ]
+        ]
+        NavBoundary
+        [
+            [ 0.426; -0.357 ]
+            [ 0.426; 0.400 ]
+            [ -0.426; 0.400 ]
+            [ -0.426; -0.357 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Cabinet
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C8CDCA"
+        ColorSecondaryDefault "#485C67"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.617; 0.0215 ]
+        size [ 0.852; 1.234; 0.757 ]
+    }
+}

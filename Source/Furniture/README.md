@@ -1,6 +1,10 @@
 # Enterprise Edition office furniture
 
-Tested with Software Inc. Beta 1.8.42. The furniture package is `Enterprise Edition Office` in this directory. It loads from the game's `Furniture` directory. The `Enterprise Edition Office Power` companion lives under `Source/DLLMods` and goes in the game's `DLLMods` directory. Enable it for vanilla desktop images, vanilla CRT glass, the Aqua All-in-One's translucent shell, and the full modular computer power. The furniture package has its own fallback materials and desktop images.
+Tested with Software Inc. Beta 1.8.42. The furniture package is `Enterprise Edition Office` in this directory. It loads from the game's `Furniture` directory. The `Enterprise Edition Office Power` companion lives under `Source/DLLMods` and goes in the game's `DLLMods` directory. Enable it for vanilla desktop images, vanilla CRT glass, the Aqua All-in-One's translucent shell, the full modular computer power, and the vanilla server styles. The furniture package has its own fallback materials and desktop images.
+
+Small Server has an upright tabletop style with a recessed intake. Medium Server has a tabletop housing with three drive trays. Tower Server has a floor-standing case with a louvered intake. Server Rack has an open-frame style with six trays and brass-colored grips. Big Server Rack has a double-width cabinet with vented doors and recessed latches. These appear on the existing vanilla server entries and use their original placement rules, network capacity, and repair points.
+
+All six desktop printers snap to desk and shelf surfaces. All five standing copiers, including the department model with a separate finisher cabinet, have front-facing standing use points. Both lines are available from game start as decorative office furnishings.
 
 | Item | Vanilla base | Placement |
 | --- | --- | --- |

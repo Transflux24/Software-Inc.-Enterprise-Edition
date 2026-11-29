@@ -1,0 +1,48 @@
+Furniture
+{
+    Name EE_StudioPenDisplay
+    Base "Drawing Tablet"
+    Thumbnail Icons/Studio_Pen_Display.png
+    Models
+    [
+        {
+            File Models/Studio_Pen_Display.obj
+            Material EE_OfficePaint
+            Position [ 0.095; 0; 0.125 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Studio_Pen_Display_Light.obj
+            ComponentName StudioPenDisplayLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0.095; 0; 0.125 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Studio Pen Display"
+        ButtonDescription "A wide drawing display on a short adjustable stand with shortcut keys and a separate stylus holder."
+        OnWithParent True
+        DisableObjs [ StudioPenDisplayLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Housing"
+        ColorPrimaryDefault "#353A48"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Bezel and Stand"
+        ColorSecondaryDefault "#535C6D"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.093; 0.091; 0.110 ]
+        size [ 0.271; 0.182; 0.138 ]
+    }
+}

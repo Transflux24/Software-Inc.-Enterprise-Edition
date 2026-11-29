@@ -1,0 +1,67 @@
+Furniture
+{
+    Name EE_SlimRailWhiteboard
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Slim_Rail_Whiteboard.png
+    Models
+    [
+        {
+            File Models/Slim_Rail_Whiteboard.obj
+            ComponentName SlimRailWhiteboardBody
+            Material EE_OfficeBoardPalette
+            Replacement SlimRailWhiteboardBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName WhiteboardGlazing
+            TransformParent SlimRailWhiteboardBody
+            Material EE_WhiteboardFrostedGlass
+            Replacement WhiteboardGlazing
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent WhiteboardGlazing
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Slim Rail Whiteboard"
+        ButtonDescription "An adjustable wall board in slim aluminum and frameless glass styles."
+        CustomHeight True
+        ReplacementGroups [ EE_SlimRailWhiteboardStyles ]
+        Replacements [ SlimRailWhiteboard ]
+        AltStyles
+        [
+            {
+                Color1 "#64747B"
+                Color2 "#41666B"
+                Replacement1 SlimRailWhiteboard
+            }
+            {
+                Color1 "#ACBAC0"
+                Color2 "#BFD9D0"
+                Replacement1 FramelessGlassBoard
+            }
+            {
+                Color1 "#63717A"
+                Color2 "#ADC9C4"
+                Replacement1 FramelessGlassBoard
+            }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Frame and fittings"
+        SecondaryColorName "Rail and backing"
+        ColorPrimaryDefault "#ACBAC0"
+        ColorSecondaryDefault "#4A575C"
+    }
+}

@@ -1,0 +1,38 @@
+Furniture
+{
+    Name EE_FoldingWiredHeadphones
+    Base Headphones
+    Thumbnail Icons/Folding_Wired_Headphones.png
+    Models
+    [
+        {
+            File Models/Folding_Wired_Headphones.obj
+            Material EE_OfficePaint
+            Position [ 0.167; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Folding Wired Headphones"
+        ButtonDescription "Fold-flat wired headphones in an open zippered travel case."
+        Unlockable ""
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Travel Case"
+        ColorPrimaryDefault "#425A66"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Headphones"
+        ColorSecondaryDefault "#6A737F"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.167; 0.0665; 0.002 ]
+        size [ 0.187; 0.133; 0.178 ]
+    }
+}
