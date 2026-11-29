@@ -1,0 +1,50 @@
+Furniture
+{
+    Name EE_WideRollingTeamBoard
+    Base Bookshelf
+    Thumbnail Icons/Wide_Rolling_Team_Board.png
+    Models
+    [
+        {
+            File Models/Wide_Rolling_Team_Board.obj
+            Material EE_OfficeBoardPalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wide Rolling Team Board"
+        ButtonDescription "A two-tile rolling whiteboard with a full-length crossbar and a three-column planning surface."
+        BuildBoundary
+        [
+            [ 1.0; -0.3576 ]
+            [ 1.0; -0.0851 ]
+            [ -1.0; -0.0851 ]
+            [ -1.0; -0.3576 ]
+        ]
+        NavBoundary
+        [
+            [ 1.0; -0.3576 ]
+            [ 1.0; -0.0851 ]
+            [ -1.0; -0.0851 ]
+            [ -1.0; -0.3576 ]
+        ]
+        AltStyles
+        [
+            { Color1 "#6B858D"; Color2 "#3C575B" }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Frame"
+        SecondaryColorName "Stand and tray"
+        ColorPrimaryDefault "#ADB9BE"
+        ColorSecondaryDefault "#4A575C"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.750; -0.240 ]
+        size [ 2.0; 1.50; 0.30 ]
+    }
+}

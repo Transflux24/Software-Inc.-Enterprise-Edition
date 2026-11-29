@@ -1,7 +1,9 @@
 """Build the office boards, paint palette, and picker icons in Blender."""
 
+from functools import partial
 from math import pi
 from pathlib import Path
+from random import Random
 import sys
 from tempfile import TemporaryDirectory
 
@@ -37,6 +39,11 @@ PALETTE = {
     "Faint grid ink": ("617F78", .79, 0),
     "Timber face": ("AE835B", .69, 0),
     "Timber edge": ("956E4C", .72, 0),
+    "Cork surface": ("B58E5D", .96, 0),
+    "Cork dark grain": ("8C673E", .97, 0),
+    "Cork light grain": ("CAA575", .95, 0),
+    "Cream note": ("ECE5CB", .88, 0),
+    "Blue note": ("ACC7C8", .90, 0),
 }
 PAINT = {
     "Brushed frame": "FF0000",
@@ -64,33 +71,42 @@ def stroke(group, start, end, depth, ink, width=.006):
     drafts.beam(group, "Dry-erase stroke", first, second, (width, .0008), ink)
 
 
-def build_slim_rail_whiteboard(group):
+def build_slim_rail_whiteboard(group, width=.578):
+    extra = width - .578
     drafts.box(group, "Flush wall mounting back", (0, -.106, .009),
-               (.562, .012, .446), "Board backing", .005)
+               (.562 + extra, .012, .446), "Board backing", .005)
     drafts.box(group, "White dry-erase surface", (0, -.118, .009),
-               (.549, .012, .436), "White enamel", .004)
-    frame(group, -.118, -.221, .239, .578, .026, "Brushed frame")
+               (.549 + extra, .012, .436), "White enamel", .004)
+    frame(group, -.118, -.221, .239, width, .026, "Brushed frame")
     drafts.box(group, "Shallow marker ledge", (0, -.127, -.222),
-               (.457, .036, .013), "Marker rail", .002)
+               (.457 + extra, .036, .013), "Marker rail", .002)
     drafts.box(group, "Raised marker rail edge", (0, -.1405, -.215),
-               (.447, .009, .012), "Steel frame edge", .003)
-    for x, z, material in ((-.213, .163, "Teal magnet"), (.207, .161, "Ochre magnet")):
+               (.447 + extra, .009, .012), "Steel frame edge", .003)
+    for x, z, material in ((-.213 - extra / 2, .163, "Teal magnet"), (.207 + extra / 2, .161, "Ochre magnet")):
         drafts.disc(group, "Round magnet", (x, -.130, z), .014, .010, material, angle=pi / 2)
-    drafts.box(group, "Dry-erase marker", (-.127, -.132, -.2105),
+    drafts.box(group, "Dry-erase marker", (-.127 - extra / 3, -.132, -.2105),
                (.071, .010, .010), "Teal magnet", .003)
-    drafts.box(group, "Felt eraser", (.157, -.128, -.207),
+    drafts.box(group, "Felt eraser", (.157 + extra / 3, -.128, -.207),
                (.050, .015, .016), "Marker rail", .003)
     for start, end in (((-.192, .035), (-.069, .035)), ((-.192, .005), (-.087, .005)),
                        ((-.192, -.025), (-.125, -.025))):
-        stroke(group, start, end, -.1245, "Marker ink")
+        stroke(group, (start[0] - extra / 3, start[1]), (end[0] - extra / 3, end[1]), -.1245, "Marker ink")
     for start, end in (((.045, -.038), (.178, -.038)), ((.045, -.038), (.045, .055)),
                        ((.066, -.022), (.102, .010)), ((.102, .010), (.129, .002)),
                        ((.129, .002), (.169, .042))):
-        stroke(group, start, end, -.1245, "Teal ink")
+        stroke(group, (start[0] + extra / 3, start[1]), (end[0] + extra / 3, end[1]), -.1245, "Teal ink")
+    if extra > 0:
+        for x, material in ((-.14, "Teal magnet"), (.035, "Cork note"), (.21, "Cork note")):
+            drafts.box(group, "Planning card", (x, -.126, .068), (.104, .004, .066), material, .002)
+            stroke(group, (x - .026, .075), (x + .021, .075), -.129, "Marker ink", .004)
+        for x in (-.052, .123):
+            stroke(group, (x - .027, .068), (x + .027, .068), -.1245, "Teal ink")
 
 
-def build_rolling_team_board(group):
-    for x in (-.319, .319):
+def build_rolling_team_board(group, width=.750):
+    extra = width - .750
+    leg = .319 + extra / 2
+    for x in (-leg, leg):
         drafts.box(group, "Oval steel upright", (x, .222, .700),
                    (.037, .045, 1.288), "Steel frame edge", .009)
         drafts.box(group, "Short caster rail", (x, .221, .073),
@@ -102,29 +118,33 @@ def build_rolling_team_board(group):
                                 "Caster rubber", sides=16)
             wheel.rotation_euler.y = pi / 2
     drafts.box(group, "Low strengthening crossbar", (0, .228, .498),
-               (.615, .038, .034), "Steel frame edge", .006)
+               (.615 + extra, .038, .034), "Steel frame edge", .006)
     drafts.box(group, "Double-sided enamel panel", (0, .208, 1.071),
-               (.705, .027, .672), "White enamel", .008)
-    frame(group, .208, .718, 1.431, .750, .043, "Brushed frame")
+               (.705 + extra, .027, .672), "White enamel", .008)
+    frame(group, .208, .718, 1.431, width, .043, "Brushed frame")
     drafts.box(group, "Clipped marker tray", (0, .157, .734),
-               (.617, .096, .022), "Marker rail", .006)
+               (.617 + extra, .096, .022), "Marker rail", .006)
     drafts.box(group, "Marker tray lip", (0, .111, .747),
-               (.599, .013, .022), "Steel frame edge", .005)
+               (.599 + extra, .013, .022), "Steel frame edge", .005)
     drafts.box(group, "Dry-erase eraser", (.236, .142, .755),
                (.070, .041, .020), "Board backing", .007)
     drafts.box(group, "Dry-erase marker", (-.234, .132, .755),
                (.082, .014, .014), "Teal magnet", .004)
-    for x, z, material in ((-.278, 1.334, "Ochre magnet"), (.292, 1.326, "Teal magnet")):
+    for x, z, material in ((-.278 - extra / 2, 1.334, "Ochre magnet"), (.292 + extra / 2, 1.326, "Teal magnet")):
         drafts.disc(group, "Board magnet", (x, .188, z), .019, .015, material, angle=pi / 2)
-    stroke(group, (-.256, 1.244), (.249, 1.244), .194, "Marker ink", .008)
-    stroke(group, (.006, 1.222), (.006, .854), .194, "Marker ink")
-    for x, z, material in ((-.168, 1.159, "Teal magnet"), (-.163, 1.045, "Cork note"),
-                           (.158, 1.159, "Cork note")):
+    stroke(group, (-.256 - extra / 2, 1.244), (.249 + extra / 2, 1.244), .194, "Marker ink", .008)
+    dividers = (-.30, .30) if extra > 0 else (.006,)
+    for x in dividers:
+        stroke(group, (x, 1.222), (x, .854), .194, "Marker ink")
+    cards = ((-.61, 1.157, "Teal magnet"), (-.59, 1.045, "Cork note"), (-.03, 1.159, "Cork note"),
+             (-.02, 1.045, "Teal magnet"), (.57, 1.159, "Cork note")) if extra > 0 else (
+                 (-.168, 1.159, "Teal magnet"), (-.163, 1.045, "Cork note"), (.158, 1.159, "Cork note"))
+    for x, z, material in cards:
         drafts.box(group, "Magnetic planning card", (x, .1925, z),
                    (.116, .004, .066), material, .002)
         stroke(group, (x - .037, z + .012), (x + .027, z + .012), .190, "Marker ink", .005)
     drafts.box(group, "Rear writing surface", (0, .223, 1.069),
-               (.703, .003, .667), "Warm enamel", .001)
+               (.703 + extra, .003, .667), "Warm enamel", .001)
 
 
 def build_frameless_glass_board(group):
@@ -193,6 +213,46 @@ def build_timber_a_frame_board(group):
                           (width, .001, .006), ink, .001)
 
 
+def add_cork_flecks(group):
+    rng = Random(29)
+    vertices, faces = [], []
+    for _ in range(230):
+        x, z = rng.uniform(-.254, .254), rng.uniform(-.195, .206)
+        size = rng.uniform(.0014, .0046)
+        first = len(vertices)
+        vertices.extend((x + size * dx, -.125, z + size * dz)
+                        for dx, dz in ((-.9, -.37), (.75, -.65), (.37, .85)))
+        faces.append((first, first + 1, first + 2))
+    flecks = drafts.mesh_object(group, "Cork grain", vertices, faces, "Cork dark grain")
+    flecks.data.materials.append(drafts.MATERIALS["Cork light grain"])
+    for polygon in flecks.data.polygons:
+        polygon.material_index = polygon.index % 2
+
+
+def pinned_note(group, x, z, width, height, angle, paper, pin, line_lengths):
+    note = ((x, -.128, z), (0, angle, 0))
+    drafts.framed_box(group, "Pinned paper", note, (0, 0, 0), (width, .004, height), paper, .002)
+    for row, length in enumerate(line_lengths):
+        drafts.framed_box(group, "Short written line", note,
+                          (-width * .34 + length / 2, -.0027, height * .18 - row * .024),
+                          (length, .001, .004), "Marker ink", .001)
+    drafts.disc(group, "Drawing pin", (x, -.135, z + height * .32), .009, .011,
+                pin, angle=pi / 2, sides=12)
+
+
+def build_compact_corkboard(group):
+    drafts.box(group, "Recessed wall mounting back", (0, -.107, .006),
+               (.552, .014, .437), "Board backing", .006)
+    drafts.box(group, "Compressed cork inset", (0, -.118, .006),
+               (.549, .012, .430), "Cork surface", .004)
+    frame(group, -.120, -.223, .235, .575, .029, "Brushed frame")
+    frame(group, -.127, -.208, .220, .548, .012, "Marker rail")
+    add_cork_flecks(group)
+    pinned_note(group, -.138, .033, .155, .190, -.12, "Cream note", "Teal magnet", (.079, .099, .062))
+    pinned_note(group, .107, .086, .167, .125, .08, "Blue note", "Ochre magnet", (.095, .064))
+    pinned_note(group, .120, -.111, .102, .079, -.09, "Cork note", "Teal magnet", (.055,))
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
@@ -214,6 +274,12 @@ def build():
          (0, -.12, 0), (1.1, -4.2, .75), .74, -.201),
         ("Timber_A_Frame_Board", "Timber A-Frame Board", build_timber_a_frame_board,
          (0, .22, .71), (1.5, -4.0, 1.26), 1.63, 0),
+        ("Wide_Slim_Rail_Whiteboard", "Wide Slim Rail Whiteboard", partial(build_slim_rail_whiteboard, width=1.95),
+         (0, -.12, 0), (1.1, -4.2, .75), 2.15, -.229),
+        ("Wide_Rolling_Team_Board", "Wide Rolling Team Board", partial(build_rolling_team_board, width=1.96),
+         (0, .22, .71), (1.13, -4.4, 1.38), 2.22, 0),
+        ("Compact_Corkboard", "Compact Corkboard", build_compact_corkboard,
+         (0, -.12, .005), (1.15, -4.2, .60), .72, -.223),
     )
     with TemporaryDirectory(prefix="siee-office-boards-") as directory:
         drafts.EXPORTS = Path(directory)
@@ -236,7 +302,7 @@ def build():
             scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
             bpy.ops.render.render(write_still=True, scene=scene.name)
             scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
-    bpy.context.window.scene = bpy.data.scenes["Frameless Glass Board"]
+    bpy.context.window.scene = bpy.data.scenes["Compact Corkboard"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Board Drafts.blend"))
 
 

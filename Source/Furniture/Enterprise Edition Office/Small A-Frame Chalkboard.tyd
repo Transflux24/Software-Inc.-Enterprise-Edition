@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_SmallAFrameChalkboard
+    Base Bookshelf
+    Thumbnail Icons/Small_A_Frame_Chalkboard.png
+    Models
+    [
+        {
+            File Models/Small_A_Frame_Chalkboard.obj
+            Material EE_OfficeChalkboardPalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Small A-Frame Chalkboard"
+        ButtonDescription "A low slate board on a compact timber easel with a chalk tray."
+        Height2 1.18
+        AltStyles
+        [
+            { Color1 "#7B573E"; Color2 "#493A32" }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Wood frame"
+        SecondaryColorName "Chalk tray"
+        ColorPrimaryDefault "#BA8F5E"
+        ColorSecondaryDefault "#6B503A"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.59; -0.240 ]
+        size [ 0.80; 1.18; 0.30 ]
+    }
+}

@@ -1,0 +1,46 @@
+Furniture
+{
+    Name EE_WideSlimRailWhiteboard
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Wide_Slim_Rail_Whiteboard.png
+    Models
+    [
+        {
+            File Models/Wide_Slim_Rail_Whiteboard.obj
+            Material EE_OfficeBoardPalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wide Slim Rail Whiteboard"
+        ButtonDescription "A two-tile wall whiteboard with a full-length marker rail."
+        CustomHeight True
+        WallWidth 2
+        BuildBoundary
+        [
+            [ 0.980; 0.0882 ]
+            [ 0.980; 0.1450 ]
+            [ -0.980; 0.1450 ]
+            [ -0.980; 0.0882 ]
+        ]
+        AltStyles
+        [
+            { Color1 "#64747B"; Color2 "#41666B" }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Frame"
+        SecondaryColorName "Marker rail"
+        ColorPrimaryDefault "#ACBAC0"
+        ColorSecondaryDefault "#4A575C"
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.150 ]
+        size [ 2.0; 0.55; 0.10 ]
+    }
+}

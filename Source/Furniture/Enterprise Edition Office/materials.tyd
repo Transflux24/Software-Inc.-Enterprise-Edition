@@ -49,6 +49,13 @@ EE_OfficeClockHands
     }
 }
 
+EE_OfficeChalkboardPalette
+{
+    Type Standard
+    Texture Textures/OfficeChalkboardPalette.png
+    ExtraMap Textures/OfficeChalkboardExtra.png
+}
+
 EE_OfficeBoardPalette
 {
     Type Standard

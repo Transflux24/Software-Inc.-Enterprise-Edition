@@ -1,0 +1,50 @@
+Furniture
+{
+    Name EE_WideWoodFrameChalkboard
+    Base Bookshelf
+    Thumbnail Icons/Wide_Wood_Frame_Chalkboard.png
+    Models
+    [
+        {
+            File Models/Wide_Wood_Frame_Chalkboard.obj
+            Material EE_OfficeChalkboardPalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wide Wood-Frame Chalkboard"
+        ButtonDescription "A two-tile standing chalkboard with upright timber legs and a wooden crossbar."
+        BuildBoundary
+        [
+            [ 1.0; -0.3576 ]
+            [ 1.0; -0.0851 ]
+            [ -1.0; -0.0851 ]
+            [ -1.0; -0.3576 ]
+        ]
+        NavBoundary
+        [
+            [ 1.0; -0.3576 ]
+            [ 1.0; -0.0851 ]
+            [ -1.0; -0.0851 ]
+            [ -1.0; -0.3576 ]
+        ]
+        AltStyles
+        [
+            { Color1 "#7B573E"; Color2 "#493A32" }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Wood frame"
+        SecondaryColorName "Chalk tray"
+        ColorPrimaryDefault "#A87548"
+        ColorSecondaryDefault "#5F4837"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.750; -0.240 ]
+        size [ 2.0; 1.50; 0.30 ]
+    }
+}

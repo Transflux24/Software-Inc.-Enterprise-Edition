@@ -1,0 +1,33 @@
+Furniture
+{
+    Name EE_CompactWallChalkboard
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Compact_Wall_Chalkboard.png
+    Models
+    [
+        {
+            File Models/Compact_Wall_Chalkboard.obj
+            Material EE_OfficeChalkboardPalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Compact Wall Chalkboard"
+        ButtonDescription "A compact slate chalkboard with a wood frame and chalk ledge."
+        CustomHeight True
+        AltStyles
+        [
+            { Color1 "#7B573E"; Color2 "#493A32" }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Wood frame"
+        SecondaryColorName "Chalk tray"
+        ColorPrimaryDefault "#A87548"
+        ColorSecondaryDefault "#5F4837"
+    }
+}

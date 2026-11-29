@@ -1,0 +1,33 @@
+Furniture
+{
+    Name EE_CompactCorkboard
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Compact_Corkboard.png
+    Models
+    [
+        {
+            File Models/Compact_Corkboard.obj
+            Material EE_OfficeBoardPalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Compact Corkboard"
+        ButtonDescription "A small wall noticeboard with natural cork and pinned notes."
+        CustomHeight True
+        AltStyles
+        [
+            { Color1 "#B5BEC1"; Color2 "#56514A" }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Frame"
+        SecondaryColorName "Inner trim"
+        ColorPrimaryDefault "#677B80"
+        ColorSecondaryDefault "#4A575C"
+    }
+}
