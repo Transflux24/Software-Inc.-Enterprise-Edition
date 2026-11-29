@@ -1,0 +1,105 @@
+Furniture
+{
+    Name EE_DeskFan
+    Base "Ceiling Fan"
+    Thumbnail Icons/Wire_Cage_Desk_Fan.png
+    Models
+    [
+        {
+            File Models/Wire_Cage_Desk_Fan.obj
+            ComponentName DeskFanBody
+            Material EE_TemperaturePaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Wire_Cage_Desk_Fan_Rotor.obj
+            ComponentName DeskFanRotor
+            Material EE_TemperaturePaint
+            Replacement Rotor
+            Position [ 0; 0.225; 0.022 ]
+            Rotation [ 90; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name FanMotorSmoke
+            Position [ 0; 0.265; -0.054 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    TurnOnOccupants
+    {
+        spin DeskFanRotor
+    }
+    Upgradable
+    {
+        SmokePosition FanMotorSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName RepairPoint
+            Name Repair
+            Animation Idle
+            SubAnimation 1
+            Position [ 0; -0.63; 0.58 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desk Fan"
+        ButtonDescription "A compact fan that cools the room while it is occupied."
+        IsSnapping True
+        CanNotSnap False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.192
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.382
+        YOffset 0.19
+        BuildBoundary
+        [
+            [ 0.158; -0.108 ]
+            [ 0.158; 0.110 ]
+            [ -0.158; 0.110 ]
+            [ -0.158; -0.108 ]
+        ]
+        NavBoundary []
+        PrimaryColorName Housing
+        SecondaryColorName Guard
+        ColorPrimaryDefault "#72A7A0"
+        ColorSecondaryDefault "#B9C3C4"
+        ReplacementGroups [ EE_DeskFanStyles ]
+        Replacements [ WireCageDeskFan ]
+        AltStyles
+        [
+            {
+                Color1 "#DED0B3"
+                Color2 "#484E50"
+                Replacement1 WireCageDeskFan
+            }
+            {
+                Color1 "#C9B99E"
+                Color2 "#5B4A40"
+                Replacement1 CarryHandleBoxFan
+            }
+            {
+                Color1 "#667780"
+                Color2 "#363E43"
+                Replacement1 CarryHandleBoxFan
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.191; 0.001 ]
+        size [ 0.316; 0.382; 0.218 ]
+    }
+}

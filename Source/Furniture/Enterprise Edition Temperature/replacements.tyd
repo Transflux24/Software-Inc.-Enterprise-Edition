@@ -173,3 +173,90 @@ EE_TemperatureAssets
         ]
     }
 }
+
+EE_DeskFanStyles
+{
+    WireCageDeskFan
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Wire_Cage_Desk_Fan.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Wire_Cage_Desk_Fan.obj
+            }
+            {
+                Name Rotor
+                Mesh Models/Wire_Cage_Desk_Fan_Rotor.obj
+            }
+        ]
+    }
+    CarryHandleBoxFan
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Carry_Handle_Box_Fan.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Carry_Handle_Box_Fan.obj
+            }
+            {
+                Name Rotor
+                Mesh Models/Carry_Handle_Box_Fan_Rotor.obj
+            }
+        ]
+    }
+}
+EE_StandingFanStyles
+{
+    SlimTowerFan
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Slim_Tower_Fan.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Slim_Tower_Fan.obj
+            }
+            {
+                Name Rotor
+                Mesh Models/Slim_Tower_Fan_Rotor.obj
+            }
+        ]
+    }
+    TripodWorkshopFan
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Tripod_Workshop_Fan.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Tripod_Workshop_Fan.obj
+            }
+            {
+                Name Rotor
+                Mesh Models/Tripod_Workshop_Fan_Rotor.obj
+            }
+        ]
+    }
+    HomePedestalFan
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Home_Pedestal_Fan.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Home_Pedestal_Fan.obj
+            }
+            {
+                Name Rotor
+                Mesh Models/Home_Pedestal_Fan_Rotor.obj
+            }
+        ]
+    }
+}

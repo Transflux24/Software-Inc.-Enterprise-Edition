@@ -1,0 +1,117 @@
+Furniture
+{
+    Name EE_StandingFan
+    Base "Ceiling Fan"
+    Thumbnail Icons/Slim_Tower_Fan.png
+    Models
+    [
+        {
+            File Models/Slim_Tower_Fan.obj
+            ComponentName StandingFanBody
+            Material EE_TemperaturePaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Slim_Tower_Fan_Rotor.obj
+            ComponentName StandingFanRotor
+            Material EE_TemperaturePaint
+            Replacement Rotor
+            Position [ 0; 0.899; 0.022 ]
+            Rotation [ 90; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name FanMotorSmoke
+            Position [ 0; 0.62; -0.055 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    TurnOnOccupants
+    {
+        spin StandingFanRotor
+    }
+    Upgradable
+    {
+        SmokePosition FanMotorSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName RepairPoint
+            Name Repair
+            Animation Idle
+            Position [ 0; 0; 0.58 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Standing Fan"
+        ButtonDescription "A freestanding fan that cools the room while it is occupied."
+        IsSnapping False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.108
+        YOffset 0.55
+        BuildBoundary
+        [
+            [ 0.180; -0.160 ]
+            [ 0.180; 0.160 ]
+            [ -0.180; 0.160 ]
+            [ -0.180; -0.160 ]
+        ]
+        NavBoundary
+        [
+            [ 0.180; -0.160 ]
+            [ 0.180; 0.160 ]
+            [ -0.180; 0.160 ]
+            [ -0.180; -0.160 ]
+        ]
+        PrimaryColorName Housing
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#DFE3E1"
+        ColorSecondaryDefault "#42494C"
+        ReplacementGroups [ EE_StandingFanStyles ]
+        Replacements [ SlimTowerFan ]
+        AltStyles
+        [
+            {
+                Color1 "#414648"
+                Color2 "#68747A"
+                Replacement1 SlimTowerFan
+            }
+            {
+                Color1 "#A4ADB0"
+                Color2 "#41484A"
+                Replacement1 TripodWorkshopFan
+            }
+            {
+                Color1 "#627354"
+                Color2 "#282B2B"
+                Replacement1 TripodWorkshopFan
+            }
+            {
+                Color1 "#ECE7D9"
+                Color2 "#86A7B5"
+                Replacement1 HomePedestalFan
+            }
+            {
+                Color1 "#34383D"
+                Color2 "#BAC4CA"
+                Replacement1 HomePedestalFan
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.554; 0 ]
+        size [ 0.360; 1.108; 0.320 ]
+    }
+}

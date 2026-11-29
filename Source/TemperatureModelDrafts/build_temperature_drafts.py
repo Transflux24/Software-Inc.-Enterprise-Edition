@@ -55,6 +55,18 @@ PALETTE = {
     "Cast register iron": ("514E48", .72, 0),
     "Slotted register aluminum": ("B8C0C4", .42, 0),
     "Register hardware": ("8D897C", .64, 0),
+    "Desk fan enamel": ("72A7A0", .57, 0),
+    "Fan cage steel": ("B9C3C4", .39, 0),
+    "Fan blade alloy": ("8D9494", .53, 0),
+    "Tower fan shell": ("DFE3E1", .63, 0),
+    "Tower fan trim": ("42494C", .66, 0),
+    "Tower fan indicator": ("609B95", .54, 0),
+    "Box fan shell": ("C9B99E", .59, 0),
+    "Box fan grille": ("5B4A40", .66, 0),
+    "Workshop fan housing": ("A4ADB0", .55, 0),
+    "Workshop fan cage": ("41484A", .62, 0),
+    "Pedestal fan plastic": ("ECE7D9", .57, 0),
+    "Pedestal fan accent": ("86A7B5", .54, 0),
 }
 PAINT = {
     "Enamel": "FF0000",
@@ -80,6 +92,16 @@ PAINT = {
     "Beam fin": "0000FF",
     "Cast register iron": "FF0000",
     "Slotted register aluminum": "FF0000",
+    "Desk fan enamel": "FF0000",
+    "Fan cage steel": "00FF00",
+    "Tower fan shell": "FF0000",
+    "Tower fan trim": "00FF00",
+    "Box fan shell": "FF0000",
+    "Box fan grille": "00FF00",
+    "Workshop fan housing": "FF0000",
+    "Workshop fan cage": "00FF00",
+    "Pedestal fan plastic": "FF0000",
+    "Pedestal fan accent": "00FF00",
 }
 
 
@@ -651,6 +673,261 @@ def stamp_register_icon(path, heating):
     bpy.data.images.remove(texture)
 
 
+def wire_cage_desk_fan(group):
+    box = drafts.box
+    tube = drafts.tube
+    elliptical_loft(group, "Rubber sole", [(.113, .102, 0), (.123, .106, .008), (.120, .104, .017)],
+                    "Rubber")
+    elliptical_loft(group, "Flared enamel base", [(.120, .103, .014), (.114, .100, .034),
+                    (.097, .080, .047), (.077, .063, .052)], "Desk fan enamel")
+    box(group, "Control plate", (0, -.067, .046), (.079, .038, .013), "Dark intake", .005)
+    box(group, "Mechanical speed slider", (.013, -.069, .053), (.022, .018, .011), "Fan cage steel", .003)
+    elliptical_loft(group, "Tapered stem", [(.040, .038, .046), (.037, .035, .069),
+                    (.026, .032, .139)], "Desk fan enamel", location=(0, .028, 0))
+    box(group, "Head tilt hinge", (0, .036, .148), (.081, .059, .064), "Desk fan enamel", .012)
+    box(group, "Head support arm", (0, .054, .203), (.055, .039, .107), "Desk fan enamel", .010)
+
+    # The cage faces the room along Blender -Y. The coil and blades read through both wire rings.
+    z = .225
+    rim = .151
+    axis = (math.pi / 2, 0, 0)
+    elliptical_loft(group, "Barrel motor", [(.047, .047, -.096), (.058, .058, -.085),
+                    (.060, .060, -.036), (.047, .047, -.026), (.030, .030, .008)], "Desk fan enamel",
+                    location=(0, -.022, z), rotation=axis, segments=24)
+    for x in (-.037, .037):
+        for i in range(4):
+            box(group, "Motor side vent", (x, .055 + i * .010, z + .034), (.015, .0045, .009),
+                "Dark intake", .001, rotation=(0, -.47 if x > 0 else .47, 0))
+    for radius, y, gauge in ((rim, -.025, .0046), (rim, .009, .0041), (.105, .017, .0029),
+                             (.127, -.060, .003), (.089, -.074, .0025), (.052, -.081, .0025)):
+        points = [(radius * math.cos(i * math.tau / 36), y, z + radius * math.sin(i * math.tau / 36))
+                  for i in range(37)]
+        tube(group, "Rolled wire hoop", points, gauge, "Fan cage steel")
+    for i in range(12):
+        angle = math.tau * i / 12
+        for count, profile in enumerate((
+            ((.035, -.086), (.052, -.081), (.089, -.074), (.127, -.060), (rim, -.025)),
+            ((.058, .019), (.105, .017), (rim, .009), (rim, -.025)),
+        )):
+            points = [(r * math.cos(angle), y, z + r * math.sin(angle)) for r, y in profile]
+            tube(group, "Front cage guard" if count == 0 else "Rear cage guard", points, .0022, "Fan cage steel")
+    elliptical_loft(group, "Cage center button", [(.036, .036, .053), (.036, .036, .066),
+                    (.028, .028, .071)], "Desk fan enamel", location=(0, -.022, z), rotation=axis, segments=20)
+
+    # Export the blades flat around their native local spin axis before mounting them in the Blender scene.
+    silhouette = ((.017, -.015), (.060, -.024), (.099, -.020), (.129, -.003), (.128, .019),
+                  (.105, .044), (.075, .046), (.034, .025), (.017, .014))
+    for i in range(3):
+        theta = i * math.tau / 3
+        rings = [[(x * math.cos(theta) - y * math.sin(theta), x * math.sin(theta) + y * math.cos(theta),
+                   height + .13 * y) for x, y in silhouette] for height in (.002, .010)]
+        blade = drafts.loft(group, "Curved desk fan blade", rings, "Fan blade alloy")
+        blade["export_part"] = "rotor"
+        edges = blade.modifiers.new("Rounded leading edges", "BEVEL")
+        edges.width = .0035
+        edges.segments = 2
+    hub = elliptical_loft(group, "Rotor hub", circle(.026, (0, .020)), "Fan blade alloy", segments=20)
+    hub["export_part"] = "rotor"
+
+
+def slim_tower_fan(group):
+    box = drafts.box
+    elliptical_loft(group, "Weighted rubber base", [(.162, .145, 0), (.175, .154, .009),
+                    (.174, .154, .021), (.162, .144, .040)], "Tower fan trim", segments=32)
+    elliptical_loft(group, "Oval tower housing", [(.074, .063, .034), (.085, .073, .063),
+                    (.088, .072, .123), (.087, .071, .900), (.079, .066, 1.033),
+                    (.067, .056, 1.083), (.057, .049, 1.092)], "Tower fan shell", segments=32)
+    # An inset grille leaves a continuous, readable long opening at game camera scale.
+    box(group, "Vertical grille shell", (0, -.061, .560), (.125, .049, .863), "Tower fan trim", .018)
+    box(group, "Cavity behind outlet", (0, -.084, .561), (.103, .012, .806), "Dark intake", .011)
+    for x in (-.039, -.020, 0, .020, .039):
+        box(group, "Outlet vane", (x, -.094, .563), (.0085, .010, .780),
+            "Tower fan trim", .0014, rotation=(0, 0, 0))
+    for z in (.196, .565, .930):
+        box(group, "Outlet separator", (0, -.095, z), (.104, .010, .010), "Tower fan trim", .0013)
+    for i in range(14):
+        box(group, "Rear intake slot", (0, .071, .184 + i * .052), (.105, .005, .013), "Dark intake", .0029)
+    elliptical_loft(group, "Recessed control panel", [(.053, .044, 1.085), (.053, .044, 1.095),
+                    (.048, .041, 1.102)], "Tower fan trim", segments=24)
+    box(group, "Power button", (0, -.006, 1.103), (.027, .018, .004), "Tower fan shell", .003)
+    box(group, "Status indicator", (0, -.027, 1.105), (.018, .0045, .002), "Tower fan indicator", .0013)
+    for x in (-.018, .018):
+        box(group, "Speed button", (x, .023, 1.104), (.013, .010, .004), "Tower fan shell", .0023)
+
+    # This motor hub remains within the opaque tower housing when its shared pivot spins.
+    hub = elliptical_loft(group, "Enclosed tower motor hub", circle(.015, (0, .023)),
+                          "Dark intake", segments=14)
+    hub["export_part"] = "rotor"
+
+def carry_handle_box_fan(group):
+    box = drafts.box
+    center = .225
+    steps = 32
+
+    def square_profile(rx, rz, y):
+        points = []
+        for i in range(steps):
+            angle = i * math.tau / steps
+            x, z = math.cos(angle), math.sin(angle)
+            points.append((rx * math.copysign(abs(x) ** .39, x), y,
+                           center + rz * math.copysign(abs(z) ** .39, z)))
+        return points
+
+    layers = [square_profile(rx, rz, depth) for rx, rz, depth in (
+        (.142, .116, .079), (.153, .126, .063), (.154, .128, -.062), (.150, .124, -.079),
+    )]
+    for radius, depth in ((.112, -.088), (.106, -.076), (.106, .064)):
+        layers.append([(radius * math.cos(i * math.tau / steps), depth,
+                        center + radius * math.sin(i * math.tau / steps)) for i in range(steps)])
+    drafts.loft(group, "Rounded square molded housing", layers, "Box fan shell", cap_end=False)
+    elliptical_loft(group, "Recessed rear motor can", [(.038, .038, 0), (.043, .043, .015),
+                    (.041, .041, .043)], "Box fan grille", location=(0, .058, .225),
+                    rotation=(-math.pi / 2, 0, 0), segments=20)
+    for z in (.144, .171, .198, .225, .252, .279, .306):
+        span = 2 * math.sqrt(.108 ** 2 - (z - center) ** 2)
+        box(group, "Straight grille bars", (0, -.087, z), (span, .014, .008),
+            "Box fan grille", .002)
+    for x in (-.045, .045):
+        box(group, "Grille vertical web", (x, -.087, .225), (.008, .012, .189), "Box fan grille", .0018)
+    for x in (-.102, .102):
+        box(group, "Rubber foot", (x, .001, .010), (.055, .152, .020), "Rubber", .0045)
+        box(group, "Straight base riser", (x, .001, .055), (.048, .134, .090), "Box fan shell", .0057)
+    for x in (-.058, .058):
+        box(group, "Carry handle mount", (x, -.005, .351), (.022, .042, .032), "Box fan grille", .004)
+    box(group, "Molded carry handle", (0, -.005, .371), (.139, .044, .018), "Box fan grille", .005)
+    box(group, "Selector plate", (.125, -.081, .130), (.032, .012, .026), "Utility label", .002)
+    elliptical_loft(group, "Three-speed selector", circle(.011, (0, .011)), "Box fan grille",
+                    location=(.125, -.089, .130), rotation=(math.pi / 2, 0, 0), segments=16)
+
+    add_portable_fan_rotor(group, 4, .100, "Fan blade alloy")
+
+
+def tripod_workshop_fan(group):
+    box = drafts.box
+    tube = drafts.tube
+    center_height = .899
+    axis = (math.pi / 2, 0, 0)
+    for angle in (math.pi / 2, 7 * math.pi / 6, 11 * math.pi / 6):
+        x, y = math.cos(angle), math.sin(angle)
+        start = Vector((.019 * x, .019 * y, .308))
+        end = Vector((.146 * x, .139 * y, .028))
+        tube(group, "Splayed tubular tripod leg", (start, end), .0115, "Workshop fan housing",
+             bevel_resolution=1)
+        box(group, "Rolled foot cap", (end.x, end.y, .012), (.037, .026, .024), "Workshop fan cage",
+            .0042, rotation=(0, 0, angle))
+    elliptical_loft(group, "Tripod central mounting collar", circle(.038, (.270, .335)),
+                    "Workshop fan cage", segments=20)
+    elliptical_loft(group, "Lower tubular stand", circle(.021, (.258, .597)),
+                    "Workshop fan housing", segments=20)
+    elliptical_loft(group, "Telescoping stem", circle(.015, (.562, .778)),
+                    "Workshop fan housing", segments=20)
+    box(group, "Stem locking block", (.020, .011, .583), (.037, .045, .035),
+        "Workshop fan cage", .0064)
+    for x in (-.148, .148):
+        sign = -1 if x < 0 else 1
+        tube(group, "Tilt yoke side", [(0, .007, .756), (.101 * sign, .022, .752),
+             (x, .024, .799), (x, .024, center_height)], .0115, "Workshop fan housing", bevel_resolution=1)
+        elliptical_loft(group, "Tilt lock cap", circle(.021, (-.011, .011)), "Workshop fan cage",
+                        location=(x, .023, center_height), rotation=(0, math.pi / 2, 0), segments=16)
+    elliptical_loft(group, "Ribbed workshop motor", [(.043, .043, -.089), (.057, .057, -.081),
+                    (.060, .060, -.030), (.040, .040, .004)], "Workshop fan housing",
+                    location=(0, -.022, center_height), rotation=axis, segments=24)
+    for dy in (.035, .055):
+        elliptical_loft(group, "Motor cooling band", circle(.061, (.001, .006)), "Workshop fan cage",
+                        location=(0, dy, center_height), rotation=axis, segments=24)
+    for radius, y, gauge in ((.164, -.017, .0060), (.159, .017, .0045), (.116, -.053, .0033),
+                             (.074, -.065, .0027), (.051, .022, .0030)):
+        points = [(radius * math.cos(i * math.tau / 40), y, center_height + radius * math.sin(i * math.tau / 40))
+                  for i in range(41)]
+        tube(group, "Heavy rolled safety hoop", points, gauge, "Workshop fan cage")
+    for i in range(14):
+        angle = math.tau * i / 14
+        for back, profile in enumerate((
+            ((.038, -.073), (.074, -.065), (.116, -.053), (.164, -.017)),
+            ((.051, .022), (.103, .021), (.159, .017), (.164, -.017)),
+        )):
+            points = [(r * math.cos(angle), y, center_height + r * math.sin(angle)) for r, y in profile]
+            tube(group, "Rear cage strut" if back else "Front cage strut", points, .0025, "Workshop fan cage")
+    elliptical_loft(group, "Workshop cage center plate", circle(.032, (.044, .061)),
+                    "Workshop fan housing", location=(0, -.022, center_height), rotation=axis, segments=20)
+    box(group, "Motor switch", (0, .028, .830), (.031, .027, .021), "Workshop fan cage", .004)
+
+    add_portable_fan_rotor(group, 5, .140, "Fan blade alloy")
+
+
+def home_pedestal_fan(group):
+    plastic = "Pedestal fan plastic"
+    accent = "Pedestal fan accent"
+    center = (0, -.022, .899)
+    front = (math.pi / 2, 0, 0)
+    elliptical_loft(group, "Rubber ring under base", [(.149, .133, 0), (.165, .147, .004),
+                    (.166, .148, .010), (.164, .146, .014)], "Rubber", segments=40)
+    elliptical_loft(group, "Weighted molded plastic base", [(.163, .144, .009), (.173, .153, .015),
+                    (.176, .156, .023), (.175, .155, .033), (.164, .145, .044),
+                    (.123, .110, .062), (.061, .058, .076), (.045, .044, .076)], plastic, segments=40)
+    elliptical_loft(group, "Raised plastic center socket", [(.044, .044, .073), (.044, .044, .087),
+                    (.035, .035, .107)], accent, segments=28)
+    elliptical_loft(group, "Molded column sleeve", [(.032, .032, .100), (.030, .030, .129),
+                    (.025, .025, .520), (.026, .026, .541)], plastic, segments=24)
+    elliptical_loft(group, "Height adjustment collar", [(.026, .026, .521), (.033, .033, .531),
+                    (.033, .033, .563), (.025, .025, .571)], accent, segments=24)
+    elliptical_loft(group, "Telescoping inner tube", circle(.017, (.557, .726)), "Boiler hardware", segments=24)
+    drafts.box(group, "Push-button neck panel", (0, .003, .745), (.073, .081, .146), plastic, .017)
+    for x in (-.022, 0, .022):
+        drafts.box(group, "Speed push button", (x, -.038, .722), (.016, .012, .026), accent, .004)
+    elliptical_loft(group, "Tilt joint", circle(.028, (-.033, .033)), accent,
+                    location=(0, .019, .802), rotation=(0, math.pi / 2, 0), segments=24)
+    elliptical_loft(group, "Rounded motor shroud", [(.030, .030, -.110), (.052, .052, -.101),
+                    (.057, .057, -.075), (.053, .053, -.027), (.037, .037, .001)], plastic,
+                    location=center, rotation=front, segments=32)
+
+    def guard_point(radius, depth, angle):
+        return (center[0] + radius * math.cos(angle), center[1] - depth,
+                center[2] + radius * math.sin(angle))
+
+    front_profile = ((.033, .069), (.068, .065), (.108, .054), (.142, .034), (.158, .009))
+    back_profile = ((.050, -.044), (.105, -.040), (.142, -.025), (.158, .001))
+    for radius, depth, gauge in ((.158, .006, .005), (.142, .034, .0025),
+                                 (.108, .054, .0022), (.068, .065, .0022)):
+        points = [guard_point(radius, depth, i * math.tau / 48) for i in range(49)]
+        drafts.tube(group, "Round plastic safety grille rim", points, gauge, plastic)
+    for i in range(16):
+        angle = i * math.tau / 16
+        for profile in (front_profile, back_profile):
+            drafts.tube(group, "Curved grille spoke", [guard_point(r, d, angle) for r, d in profile],
+                        .0024, plastic)
+    elliptical_loft(group, "Round hub badge", [(.036, .036, .065), (.036, .036, .073),
+                    (.029, .029, .077)], accent, location=center, rotation=front, segments=24)
+    add_portable_fan_rotor(group, 3, .143, accent)
+
+
+def add_portable_fan_rotor(group, blade_count, radius, material):
+    shape = ((.10, -.13), (.38, -.18), (.72, -.13), (.99, -.02), (.96, .20),
+             (.75, .33), (.45, .30), (.16, .13))
+    for i in range(blade_count):
+        theta = i * math.tau / blade_count
+        c, s = math.cos(theta), math.sin(theta)
+        rings = [[(radius * (x * c - y * s), radius * (x * s + y * c), height + .1 * radius * y)
+                  for x, y in shape] for height in (.002, .011)]
+        blade = drafts.loft(group, "Pressed curved fan blade", rings, material)
+        blade["export_part"] = "rotor"
+        bevel = blade.modifiers.new("Soft blade leading edge", "BEVEL")
+        bevel.width = .0027
+        bevel.segments = 2
+    hub = elliptical_loft(group, "Rotor hub", circle(.023, (0, .020)), material, segments=20)
+    hub["export_part"] = "rotor"
+
+
+def mount_portable_fan_rotor(group, height):
+    pivot = bpy.data.objects.new("Desk fan rotor pivot", None)
+    group.objects.link(pivot)
+    for obj in group.objects:
+        if obj.get("export_part") == "rotor":
+            obj.parent = pivot
+    pivot.location = (0, -.022, height)
+    pivot.rotation_euler.x = math.pi / 2
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
@@ -663,7 +940,7 @@ def build():
                          (PAINT.get(name, color) for name, (color, _, _) in PALETTE.items()))
     # Native Standard extra-map channels are smoothness, emission and paint mask.
     drafts.write_palette(PACKAGE / "Textures/TemperatureExtra.png", (
-        "1EFF00" if name == "Heating coil" else
+        "1EFF00" if name in ("Heating coil", "Tower fan indicator") else
         "970000" if name == "Reflector" else
         "1E00FF" if name in PAINT else "1E0000"
         for name in PALETTE
@@ -698,22 +975,37 @@ def build():
          .012, (1.1, -2.4, 4.6), .77, (None,)),
         ("Brushed-Aluminum Slot Register", "Brushed_Aluminum_Slot_Register", brushed_aluminum_slot_register,
          .012, (1.1, -2.4, 4.6), .77, (None,)),
+        ("Wire-Cage Desk Fan", "Wire_Cage_Desk_Fan", wire_cage_desk_fan,
+         .190, (1.3, -3.6, 1.45), .49, (None, "rotor")),
+        ("Slim Tower Fan", "Slim_Tower_Fan", slim_tower_fan,
+         .550, (1.40, -4.2, 2.03), 1.28, (None, "rotor")),
+        ("Carry-Handle Box Fan", "Carry_Handle_Box_Fan", carry_handle_box_fan,
+         .190, (1.65, -4.1, 1.63), .49, (None, "rotor")),
+        ("Tripod Workshop Fan", "Tripod_Workshop_Fan", tripod_workshop_fan,
+         .546, (1.65, -4.0, 1.49), 1.27, (None, "rotor")),
+        ("Home Pedestal Fan", "Home_Pedestal_Fan", home_pedestal_fan,
+         .531, (1.55, -4.0, 1.60), 1.24, (None, "rotor")),
     )
     with TemporaryDirectory(prefix="siee-temperature-") as scratch:
         drafts.EXPORTS = Path(scratch)
         for title, name, model, height, view, width, parts in styles:
             scene, group = drafts.create_asset(title, name, model)
             for part in parts:
-                filename = name if part is None else name + "_Blades"
+                suffix = {"blades": "_Blades", "rotor": "_Rotor"}
+                filename = name if part is None else name + suffix[part]
                 bottom = {"Three_Blade_Sweep_Fan": 1.757, "Three_Blade_Sweep_Fan_Blades": 1.784,
                           "Cast_Iron_Column_Radiator": .006, "Stepped_Through_Wall_AC": 1.109,
                           "Low_Baseboard_Convector": .013, "Twin_Fan_Roof_Unit": 2.0,
                           "Round_Wall_Diffuser": 1.454, "Hooded_Server_Exhaust": -.362,
                           "Enamel_Radiant_Bar": .265, "Side_Discharge_Heat_Pump": .5,
-                          "Twin_Slot_Ceiling_Beam": 1.675}.get(filename, 0)
+                          "Twin_Slot_Ceiling_Beam": 1.675, "Wire_Cage_Desk_Fan_Rotor": -.001,
+                          "Carry_Handle_Box_Fan_Rotor": 0, "Tripod_Workshop_Fan_Rotor": -.001,
+                          "Home_Pedestal_Fan_Rotor": -.001}.get(filename, 0)
                 drafts.export_asset(scene, group, filename, part=part, bottom_height=bottom)
                 mesh = drafts.EXPORTS / (filename + ".obj")
                 (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+            if "rotor" in parts:
+                mount_portable_fan_rotor(group, .225 if model in (wire_cage_desk_fan, carry_handle_box_fan) else .899)
             floor_register = model in (cast_iron_bar_register, brushed_aluminum_slot_register)
             target_depth = .30 if floor_register else .40 if model is side_discharge_heat_pump else -.07
             drafts.studio(scene, (0, target_depth, height), view, width, (256, 256))
