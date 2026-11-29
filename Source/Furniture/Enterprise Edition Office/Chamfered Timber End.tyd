@@ -1,0 +1,53 @@
+Furniture
+{
+    Name EE_ChamferedTimberEnd
+    Base Table
+    Thumbnail Icons/Chamfered_Timber_End.png
+    Models
+    [
+        {
+            File Models/Chamfered_Timber_End.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        { Name OnTable; Position [ 0; 0.640; 0 ]; Rotation [ 0; 0; 0 ] }
+        { Name AtTable; Position [ 0; 0; 0.700 ]; Rotation [ 0; 180; 0 ] }
+        { Name AtTable; Position [ 0; 0; -0.700 ]; Rotation [ 0; 0; 0 ] }
+        { Name AtTable; Position [ -0.700; 0; 0 ]; Rotation [ 0; 90; 0 ] }
+    ]
+    Furniture
+    {
+        LocalizedName "Chamfered Timber End"
+        ButtonDescription "Caps a conference table with a beveled oak end and adds a head seat. Rotate it to use it at either end."
+        BuildBoundary
+        [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        NavBoundary
+        [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Oak"
+        SecondaryColorName "Foot Pad"
+        ColorPrimaryDefault "#B68452"
+        ColorSecondaryDefault "#5E4E3E"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.315; 0 ]
+        size [ 0.996; 0.630; 0.996 ]
+    }
+}

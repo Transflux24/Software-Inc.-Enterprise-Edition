@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_SteelFrameProjectTableMiddle
+    Base Table
+    Thumbnail Icons/Steel_Frame_Project_Table_Middle.png
+    Models
+    [
+        {
+            File Models/Steel_Frame_Project_Table_Middle.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        { Name OnTable; Position [ 0; 0.640; 0 ]; Rotation [ 0; 0; 0 ] }
+        { Name AtTable; Position [ 0; 0; 0.700 ]; Rotation [ 0; 180; 0 ] }
+        { Name AtTable; Position [ 0; 0; -0.700 ]; Rotation [ 0; 0; 0 ] }
+    ]
+    Furniture
+    {
+        LocalizedName "Steel-Frame Project Table Middle"
+        ButtonDescription "Extends a conference table by one tile and adds a chair position on each side."
+        BuildBoundary
+        [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        NavBoundary
+        [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Tabletop"
+        SecondaryColorName "Frame"
+        ColorPrimaryDefault "#A9A8A2"
+        ColorSecondaryDefault "#262C31"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.315; 0 ]
+        size [ 0.996; 0.630; 0.996 ]
+    }
+}

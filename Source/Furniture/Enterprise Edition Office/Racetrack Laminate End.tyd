@@ -1,0 +1,53 @@
+Furniture
+{
+    Name EE_RacetrackLaminateEnd
+    Base Table
+    Thumbnail Icons/Racetrack_Laminate_End.png
+    Models
+    [
+        {
+            File Models/Racetrack_Laminate_End.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        { Name OnTable; Position [ 0; 0.640; 0 ]; Rotation [ 0; 0; 0 ] }
+        { Name AtTable; Position [ 0; 0; 0.700 ]; Rotation [ 0; 180; 0 ] }
+        { Name AtTable; Position [ 0; 0; -0.700 ]; Rotation [ 0; 0; 0 ] }
+        { Name AtTable; Position [ -0.700; 0; 0 ]; Rotation [ 0; 90; 0 ] }
+    ]
+    Furniture
+    {
+        LocalizedName "Racetrack Laminate End"
+        ButtonDescription "Caps a conference table and adds a head seat. Rotate it to use it at either end."
+        BuildBoundary
+        [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        NavBoundary
+        [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Tabletop"
+        SecondaryColorName "Trim"
+        ColorPrimaryDefault "#CBB99C"
+        ColorSecondaryDefault "#393637"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.315; 0 ]
+        size [ 0.996; 0.630; 0.996 ]
+    }
+}
