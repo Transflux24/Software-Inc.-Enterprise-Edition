@@ -1,0 +1,53 @@
+Furniture
+{
+    Name EE_KitchenFridge
+    Base Fridge
+    Thumbnail Icons/Rounded_Enamel_Fridge.png
+    Transforms
+    [
+        {
+            Name KitchenFridgeDoorRig
+            Position [ 0; 0; -0.11 ]
+        }
+        {
+            Name Cube.003
+            TransformParent KitchenFridgeDoorRig
+            Position [ -0.33661; 0; 0.26230 ]
+            Rotation [ 180; 0; 0 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Rounded_Enamel_Fridge_Cabinet.obj
+            ComponentName KitchenFridgeCabinet
+            Material EE_KitchenPaint
+            Replacement KitchenFridgeCabinet
+            Position [ 0; 0; 0 ]
+        }
+        {
+            File Models/Rounded_Enamel_Fridge_Door.obj
+            ComponentName KitchenFridgeDoor
+            TransformParent Cube.003
+            Material EE_KitchenPaint
+            Replacement KitchenFridgeDoor
+            Position [ 0; 0; 0 ]
+            Rotation [ 180; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Fridge"
+        ButtonDescription "Stores ingredients for cooks. Available in rounded enamel."
+        UpgradeTo "Misc Food"
+        InteractAnimation False
+        ReplacementGroups [ EE_KitchenFridgeStyles ]
+        Replacements [ RoundedEnamel ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Enamel
+        ColorPrimaryDefault "#86BAA8"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

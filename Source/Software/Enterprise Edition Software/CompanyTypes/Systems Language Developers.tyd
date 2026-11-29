@@ -1,0 +1,17 @@
+CompanyType
+{
+    Specialization "Systems Language Developers"
+    PerYear 0.18
+    Min 1
+    Max 3
+    Frameworks False
+    Types
+    [
+        {
+            Software "Programming Language"
+            Category "Systems"
+            Chance 1
+            Force True
+        }
+    ]
+}

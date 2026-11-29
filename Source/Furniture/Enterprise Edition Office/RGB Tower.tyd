@@ -1,0 +1,134 @@
+Furniture
+{
+    Name EE_OfficeTowerRGB
+    Base "RGB Computer"
+    UpgradeTo EE_ModularOfficeTower
+    Thumbnail Icons/Tower_RGB.png
+    Models
+    [
+        {
+            File Models/Tower_RGB.obj
+            ComponentName TowerBody
+            Material EE_OfficePaint
+            Replacement RgbTowerBody
+            Position [ -0.29; 0; -0.08 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Tower_RGB_Lights.obj
+            ComponentName TowerLights
+            TransformParent TowerBody
+            Material EE_OfficeDisplay
+            Replacement RgbTowerLights
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName TowerGlazing
+            TransformParent TowerBody
+            Material EE_RGBShowcaseGlass
+            Replacement RgbTowerGlazing
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent TowerLights
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent TowerGlazing
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name EE_RGBMonitor
+            Position [ 0.135; 0; -0.092 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_RGBKeyboard
+            Position [ 0.114; 0; 0.182 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_RGBMouse
+            Position [ -0.175; 0; 0.204 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name PCAddon
+            Position [ 0.387; 0; -0.018 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "RGB Mesh Tower"
+        ButtonDescription "Choose from mesh, solid-front office, low cube, glass-sided showcase, angular full tower and perforated aluminum styles. Add any compatible monitor, keyboard and mouse for full performance. The purchase price covers all four pieces."
+        ReplacementGroups [ EE_OfficeTowerStylesRGB ]
+        Replacements [ MeshTowerRGB ]
+        AltStyles
+        [
+            {
+                Color1 "#3D4148"
+                Color2 "#505960"
+                Replacement1 SolidFrontOfficeRGB
+            }
+            {
+                Color1 "#CFD3D5"
+                Color2 "#434A52"
+                Replacement1 LowCubeRGB
+            }
+            {
+                Color1 "#393F4A"
+                Color2 "#78818F"
+                Replacement1 GlassShowcaseRGB
+            }
+            {
+                Color1 "#2B3035"
+                Color2 "#545962"
+                Replacement1 AngularFullRGB
+            }
+            {
+                Color1 "#BDC3C9"
+                Color2 "#A5AEB7"
+                Replacement1 PerforatedAluminumRGB
+            }
+        ]
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        IgnorePCRelease True
+        Wattage 650
+        ComputerTransform TowerBody
+        DisableObjs [ TowerLights ]
+        OriginalOffset [ -0.29; 0; -0.08 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ -0.29; 0; -0.08 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#292D36"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Front Panel"
+        ColorSecondaryDefault "#464B57"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.350; 0.263; -0.068 ]
+        size [ 0.328; 0.528; 0.424 ]
+    }
+}

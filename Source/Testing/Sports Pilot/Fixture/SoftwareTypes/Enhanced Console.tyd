@@ -1,0 +1,24 @@
+SoftwareType
+{
+    Name "Operating System"
+    Override True
+    Features
+    [
+        {
+            Spec Hardware
+            Ignore True
+            Features
+            [
+                {
+                    Name "Enhanced 2D graphics"
+                    Description "Provide extra sprite capacity for more detailed and animated 2D scenes."
+                    SoftwareCategories [ Console ]
+                    Level 1
+                    DevTime 1
+                    CodeArt 1
+                    Submarkets [ 2; 2; 0 ]
+                }
+            ]
+        }
+    ]
+}

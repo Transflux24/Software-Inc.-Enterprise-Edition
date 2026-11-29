@@ -1,0 +1,51 @@
+SoftwareType
+{
+    Name Game
+    Override True
+    Features
+    [
+        {
+            Spec System
+            Ignore True
+            Features
+            [
+                {
+                    Name "Local co-op"
+                    Description "Let two local players play on the same team."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 5; 0; 0 ]
+                }
+                {
+                    Name "Custom cups"
+                    Description "Customize the format, match length, and rules of a knockout cup."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 3
+                    CodeArt 0.9
+                    Submarkets [ 4; 0; 0 ]
+                }
+                {
+                    Name "Multi-season careers"
+                    Description "Carry club records and rosters into subsequent seasons."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 5; 0; 0 ]
+                }
+                {
+                    Name "Player development"
+                    Description "Let training, form, and aging change a team's players over a career."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 3
+                    CodeArt 0.9
+                    Submarkets [ 4; 0; 0 ]
+                }
+            ]
+        }
+    ]
+}

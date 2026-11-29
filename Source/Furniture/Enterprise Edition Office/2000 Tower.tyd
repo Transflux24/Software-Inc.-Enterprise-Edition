@@ -1,0 +1,113 @@
+Furniture
+{
+    Name EE_OfficeTower2000
+    Base "Modern Computer"
+    UpgradeTo EE_ModularOfficeTower
+    Thumbnail Icons/Tower_2000.png
+    Models
+    [
+        {
+            File Models/Tower_2000.obj
+            ComponentName TowerBody
+            Material EE_OfficePaint
+            Replacement Tower2000Body
+            Position [ -0.265; 0; -0.072 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Tower_2000_Indicator.obj
+            ComponentName TowerIndicator
+            TransformParent TowerBody
+            Material EE_OfficeDisplay
+            Replacement Tower2000Indicator
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent TowerIndicator
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name EE_OfficeMonitor
+            Position [ 0.144; 0; -0.088 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_OfficeKeyboard
+            Position [ 0.114; 0; 0.181 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_OfficeMouse
+            Position [ -0.175; 0; 0.204 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name PCAddon
+            Position [ 0.38; 0; -0.018 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2000 Office Tower"
+        ButtonDescription "The core of a modular office computer. Add its monitor, keyboard and mouse for full performance. The purchase price covers all four pieces."
+        ReplacementGroups [ EE_OfficeTowerStyles2000 ]
+        Replacements [ OfficeTower2000 ]
+        AltStyles
+        [
+            {
+                Color1 "#9C9EA0"
+                Color2 "#323942"
+                Replacement1 SlimTower2000
+            }
+            {
+                Color1 "#292D36"
+                Color2 "#464B57"
+                Replacement1 BlackWorkstation2000
+            }
+            {
+                Color1 "#CBBFA5"
+                Color2 "#D8CCB2"
+                Replacement1 BeigeBayTower2000
+            }
+            {
+                Color1 "#BDC3C9"
+                Color2 "#869299"
+                Replacement1 AluminumTower2000
+            }
+        ]
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        IgnorePCRelease True
+        Wattage 650
+        ComputerTransform TowerBody
+        DisableObjs [ TowerIndicator ]
+        OriginalOffset [ -0.265; 0; -0.072 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ -0.265; 0; -0.072 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#444D58"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Front Panel"
+        ColorSecondaryDefault "#323942"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.306; 0.223; -0.0685 ]
+        size [ 0.280; 0.450; 0.425 ]
+    }
+}

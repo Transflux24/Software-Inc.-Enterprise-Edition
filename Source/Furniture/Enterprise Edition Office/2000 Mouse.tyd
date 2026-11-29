@@ -1,0 +1,74 @@
+Furniture
+{
+    Name EE_OfficeMouse2000
+    Base Calculator
+    Thumbnail Icons/Mouse_2000.png
+    Models
+    [
+        {
+            File Models/Mouse_2000.obj
+            Material EE_OfficePaint
+            ComponentName MouseHousing
+            Replacement Mouse2000Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName MouseTintRim
+            Material EE_OvalMousePlastic
+            Replacement Mouse2000Rim
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent MouseTintRim
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "2000 Office Mouse"
+        ButtonDescription "Wired pointing device with office mouse, desktop trackball, vertical ergonomic and frosted oval styles. Adds 5 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeMouseStyles2000 ]
+        Replacements [ OfficeMouse2000 ]
+        AltStyles
+        [
+            {
+                Color1 "#34383E"
+                Replacement1 DesktopTrackball2000
+            }
+            {
+                Color1 "#65707A"
+                Replacement1 VerticalMouse2000
+            }
+            {
+                Color1 "#30343A"
+                Replacement1 FrostedOval2000
+            }
+        ]
+        SnapsTo [ EE_OfficeMouse; EE_RGBMouse ]
+        UnlockYear 2000
+        Cost 0
+        Wattage 2
+        OnWithParent True
+        ComputerPowerModifier 0.05
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#9C9EA0"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0; 0.037; 0.021 ]
+        size [ 0.106; 0.076; 0.166 ]
+    }
+}

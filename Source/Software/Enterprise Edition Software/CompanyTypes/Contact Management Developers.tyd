@@ -1,0 +1,17 @@
+CompanyType
+{
+    Specialization "Contact Management Developers"
+    PerYear 0.2
+    Min 1
+    Max 3
+    Frameworks False
+    Types
+    [
+        {
+            Software "Contact Management Software"
+            Category "Contact Management"
+            Chance 1
+            Force True
+        }
+    ]
+}

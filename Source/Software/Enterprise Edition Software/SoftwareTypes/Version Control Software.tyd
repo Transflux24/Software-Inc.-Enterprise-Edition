@@ -1,0 +1,147 @@
+SoftwareType
+{
+    Name "Version Control Software"
+    Description "Track file revisions locally or coordinate changes in a central team repository."
+    Category "Development Tools"
+    Random 0.08
+    OptimalDevTime 26
+    InHouse True
+    OSSupport Computer
+    SubmarketNames [ Workflow; Reliability; Collaboration ]
+    NameGenerator EE_VersionControl
+
+    Categories
+    [
+        {
+            Name "Local Revision Control"
+            Description "Track project history on one workstation."
+            Popularity 0.15
+            Retention 36
+            TimeScale 0.8
+            Iterative 0.8
+            IdealPrice 65
+            Submarkets [ 5; 4; 1 ]
+        }
+        {
+            Name "Team Repository"
+            Description "Coordinate named contributors through a central repository."
+            Unlock 1990
+            Popularity 0.14
+            Retention 45
+            TimeScale 1
+            Iterative 0.85
+            IdealPrice 145
+            Submarkets [ 2; 3; 5 ]
+        }
+    ]
+
+    Features
+    [
+        {
+            Name "Revision store"
+            Description "Record file revisions, browse history, and restore an earlier version."
+            Spec System
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 3; 2; 1 ]
+            Features
+            [
+                {
+                    Name "Revision comparison"
+                    Description "Compare two revisions side by side to find changed lines."
+                    Level 1
+                    DevTime 4
+                    CodeArt 0.9
+                    Submarkets [ 5; 1; 1 ]
+                }
+                {
+                    Name "Release labels"
+                    Description "Mark the revisions that belong to a published release."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 3; 3; 2 ]
+                }
+                {
+                    Name "Change annotations"
+                    Description "Record the reason for a change alongside its revision."
+                    Level 1
+                    DevTime 3
+                    CodeArt 0.95
+                    Submarkets [ 2; 1; 4 ]
+                }
+                {
+                    Name "Archive verification"
+                    Description "Check the integrity of revision records before restoring them."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 0; 5; 1 ]
+                }
+                {
+                    Name "Folder snapshots"
+                    Description "Save and restore a directory's state as a group."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 4; 3; 0 ]
+                    SoftwareCategories [ "Local Revision Control" ]
+                }
+                {
+                    Name "Generated-file exclusions"
+                    Description "Omit build outputs and other regenerated files from revision tracking."
+                    Level 1
+                    DevTime 3
+                    CodeArt 1
+                    Submarkets [ 5; 2; 0 ]
+                    SoftwareCategories [ "Local Revision Control" ]
+                }
+                {
+                    Name "Portable repository archives"
+                    Description "Export a local repository and its history for backup or offline transfer."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 2; 5; 1 ]
+                    SoftwareCategories [ "Local Revision Control" ]
+                }
+            ]
+        }
+        {
+            Name "Central repository"
+            Description "Keep a shared revision history for named contributors over the network."
+            Spec Network
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 1; 2; 4 ]
+            SoftwareCategories [ "Team Repository" ]
+            Features
+            [
+                {
+                    Name "Branch and merge"
+                    Description "Develop changes in parallel and merge them back into shared history."
+                    Level 2
+                    DevTime 6
+                    CodeArt 1
+                    Submarkets [ 2; 1; 5 ]
+                }
+                {
+                    Name "Checkout locks"
+                    Description "Reserve a file for one contributor when parallel edits are hard to merge."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 1; 4; 3 ]
+                }
+                {
+                    Name "Repository permissions"
+                    Description "Control who can read and submit changes to a repository."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 0; 5; 3 ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,74 @@
+Furniture
+{
+    Name EE_OfficeMouseRGB
+    Base Calculator
+    Thumbnail Icons/Mouse_RGB.png
+    Models
+    [
+        {
+            File Models/Mouse_RGB.obj
+            ComponentName MouseHousing
+            Material EE_OfficePaint
+            Replacement MouseRGBBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Mouse_RGB_Light.obj
+            ComponentName MouseLights
+            Material EE_OfficeDisplay
+            Replacement MouseRGBLight
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent MouseLights
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "RGB Mouse"
+        ButtonDescription "Choose from angular gaming mouse, honeycomb mouse, aluminum trackpad and MMO mouse styles. Adds 5 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeMouseStylesRGB ]
+        Replacements [ AngularMouseRGB ]
+        AltStyles
+        [
+            {
+                Color1 "#D8DDE0"
+                Replacement1 HoneycombMouseRGB
+            }
+            {
+                Color1 "#ADB6BF"
+                Replacement1 AluminumTrackpadRGB
+            }
+            {
+                Color1 "#526071"
+                Replacement1 MmoMouseRGB
+            }
+        ]
+        SnapsTo [ EE_OfficeMouse; EE_RGBMouse ]
+        UnlockYear 2015
+        Cost 0
+        Wattage 2
+        OnWithParent True
+        DisableObjs [ MouseLights ]
+        ComputerPowerModifier 0.05
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#292D36"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ -0.010; 0.019; 0 ]
+        size [ 0.126; 0.040; 0.115 ]
+    }
+}

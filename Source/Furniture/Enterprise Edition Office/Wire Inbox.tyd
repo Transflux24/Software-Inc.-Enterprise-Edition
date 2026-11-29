@@ -1,0 +1,33 @@
+Furniture
+{
+    Name EE_WireInbox
+    Base Inbox
+    Thumbnail Icons/Wire_Inbox.png
+    Models
+    [
+        {
+            File Models/Wire_Inbox.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wire Inbox"
+        ButtonDescription "A steel wire tray with a manila folder and incoming papers."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Tray"
+        ColorPrimaryDefault "#454B4B"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.000000; 0.029400; 0.000000 ]
+        size [ 0.209000; 0.058800; 0.227600 ]
+    }
+}

@@ -1,0 +1,111 @@
+Furniture
+{
+    Name EE_OfficeMonitor2000
+    Base Calculator
+    Thumbnail Icons/Monitor_2000.png
+    Models
+    [
+        {
+            File Models/Monitor_2000.obj
+            ComponentName MonitorHousing
+            Material EE_OfficePaint
+            Replacement Monitor2000Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Monitor_2000_Panel.obj
+            ComponentName LCDPanel
+            Material EE_LcdGlass
+            Replacement Monitor2000Panel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Monitor_2000_Display.obj
+            ComponentName MonitorDisplay
+            Material EE_OfficeDisplay
+            Replacement Monitor2000Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName PortraitDesktop
+            Material EE_DesktopPortrait2000
+            Replacement Monitor2000Portrait
+            Position [ 0; 0; 0.0008 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LCDPanel
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent MonitorDisplay
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent PortraitDesktop
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "2000 Office Monitor"
+        ButtonDescription "Office monitor with 4:3 LCD, flat CRT, aluminum widescreen and portrait LCD styles. Adds 15 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeMonitorStyles2000 ]
+        Replacements [ OfficeLCD2000 ]
+        AltStyles
+        [
+            {
+                Color1 "#CBBFA5"
+                Color2 "#A2977E"
+                Replacement1 FlatCRT2000
+            }
+            {
+                Color1 "#BDC3C9"
+                Color2 "#869299"
+                Replacement1 AluminumLCD2000
+            }
+            {
+                Color1 "#363C43"
+                Color2 "#A5ADB4"
+                Replacement1 PortraitLCD2000
+            }
+        ]
+        SnapsTo [ EE_OfficeMonitor; EE_RGBMonitor ]
+        UnlockYear 2000
+        Cost 0
+        Wattage 145
+        OnWithParent True
+        TheScreen LCDPanel
+        OnMat EE_Desktop2000
+        OffMat EE_LcdGlass
+        DisableObjs [ MonitorDisplay; PortraitDesktop ]
+        ComputerPowerModifier 0.15
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Bezel"
+        ColorPrimaryDefault "#9C9EA0"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Stand"
+        ColorSecondaryDefault "#323942"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0.012; 0.285; -0.081 ]
+        size [ 0.550; 0.572; 0.338 ]
+    }
+}

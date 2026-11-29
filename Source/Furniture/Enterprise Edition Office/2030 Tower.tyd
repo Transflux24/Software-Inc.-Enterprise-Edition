@@ -1,0 +1,106 @@
+Furniture
+{
+    Name EE_OfficeTower2030
+    Base HoloComputer
+    UpgradeTo EE_ModularOfficeTower
+    Thumbnail Icons/Low_Aluminum_Desktop_2030.png
+    Models
+    [
+        {
+            File Models/Low_Aluminum_Desktop_2030.obj
+            ComponentName TowerBody
+            Material EE_OfficePaint
+            Replacement Tower2030Body
+            Position [ -0.29; 0; -0.08 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Low_Aluminum_Desktop_2030_Light.obj
+            ComponentName TowerIndicator
+            TransformParent TowerBody
+            Material EE_OfficeDisplay
+            Replacement Tower2030Indicator
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent TowerIndicator
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name EE_RGBMonitor
+            Position [ 0.135; 0; -0.092 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_RGBKeyboard
+            Position [ 0.114; 0; 0.182 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_RGBMouse
+            Position [ -0.175; 0; 0.204 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name PCAddon
+            Position [ 0.387; 0; -0.018 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2030 Office Computer"
+        ButtonDescription "Choose from low aluminum desktop, slim upright and sculpted workstation cases. Add a compatible monitor, keyboard and mouse for full performance. The purchase price covers all four pieces."
+        ReplacementGroups [ EE_OfficeTowerStyles2030 ]
+        Replacements [ LowAluminumDesktop2030 ]
+        AltStyles
+        [
+            {
+                Color1 "#30363D"
+                Color2 "#68737C"
+                Replacement1 SlimUpright2030
+            }
+            {
+                Color1 "#56636B"
+                Color2 "#76828C"
+                Replacement1 SculptedWorkstation2030
+            }
+        ]
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        IgnorePCRelease True
+        Wattage 650
+        ComputerTransform TowerBody
+        RunningAnimation ""
+        InteractAnimation False
+        InteractOnAnimation False
+        DisableObjs [ TowerIndicator ]
+        OriginalOffset [ -0.29; 0; -0.08 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ -0.29; 0; -0.08 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#C8CED2"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#59616A"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.343; 0.224; -0.091 ]
+        size [ 0.294; 0.452; 0.366 ]
+    }
+}

@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_RestroomToilet
+    Base Toilet
+    Thumbnail Icons/Two_Piece_Toilet.png
+    Models
+    [
+        {
+            File Models/Two_Piece_Toilet.obj
+            ComponentName RestroomToiletBody
+            Material EE_RestroomPaint
+            Replacement RestroomToiletBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Two-Piece Toilet"
+        ButtonDescription "A floor-standing porcelain toilet in two-piece, commercial tankless, and skirted one-piece styles."
+        ReplacementGroups [ EE_RestroomToiletStyles ]
+        Replacements [ TwoPieceCistern ]
+        AltStyles
+        [
+            {
+                Color1 "#E8E9E5"
+                Color2 "#384043"
+                Replacement1 CommercialTankless
+            }
+            {
+                Color1 "#E5E5DB"
+                Color2 "#C5CCC6"
+                Replacement1 SkirtedOnePiece
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Porcelain
+        ColorPrimaryDefault "#ECE7DD"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName Seat
+        ColorSecondaryDefault "#D9D1C2"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.423; -0.065 ]
+        size [ 0.370; 0.846; 0.600 ]
+    }
+}

@@ -1,0 +1,6 @@
+EE_RestroomPaint
+{
+    Type Standard
+    Texture Textures/RestroomPaint.png
+    ExtraMap Textures/RestroomPaintExtra.png
+}

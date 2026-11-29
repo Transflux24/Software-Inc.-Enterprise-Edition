@@ -1,0 +1,74 @@
+Furniture
+{
+    Name EE_OfficeKeyboardRGB
+    Base Calculator
+    Thumbnail Icons/Keyboard_RGB.png
+    Models
+    [
+        {
+            File Models/Keyboard_RGB.obj
+            ComponentName KeyboardHousing
+            Material EE_OfficePaint
+            Replacement KeyboardRGBBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Keyboard_RGB_Light.obj
+            ComponentName KeyboardLights
+            Material EE_OfficeDisplay
+            Replacement KeyboardRGBLight
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent KeyboardLights
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "RGB Compact Keyboard"
+        ButtonDescription "Choose from tenkeyless, full-size mechanical, two-piece split and compact 65% mechanical keyboard styles. Adds 10 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeKeyboardStylesRGB ]
+        Replacements [ TenkeylessRGB ]
+        AltStyles
+        [
+            {
+                Color1 "#3F4751"
+                Replacement1 FullSizeMechanicalRGB
+            }
+            {
+                Color1 "#333A45"
+                Replacement1 TwoPieceSplitRGB
+            }
+            {
+                Color1 "#66747F"
+                Replacement1 Compact65MechanicalRGB
+            }
+        ]
+        SnapsTo [ EE_OfficeKeyboard; EE_RGBKeyboard ]
+        UnlockYear 2015
+        Cost 0
+        Wattage 3
+        OnWithParent True
+        DisableObjs [ KeyboardLights ]
+        ComputerPowerModifier 0.10
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#292D36"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0; 0.015; 0 ]
+        size [ 0.440; 0.032; 0.168 ]
+    }
+}

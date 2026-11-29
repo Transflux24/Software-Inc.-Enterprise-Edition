@@ -1,0 +1,6 @@
+EE_KitchenPaint
+{
+    Type Standard
+    Texture Textures/KitchenPaint.png
+    ExtraMap Textures/KitchenPaintExtra.png
+}

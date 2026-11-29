@@ -1,0 +1,3 @@
+Name "Enterprise Edition Software Pilot Fixture"
+Description "A local test package for exercising the software loader and tool selection."
+Author "Enterprise Edition"

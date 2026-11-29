@@ -1,0 +1,39 @@
+EE_KitchenFridgeStyles
+{
+    RoundedEnamel
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Rounded_Enamel_Fridge.png
+        Meshes
+        [
+            {
+                Name KitchenFridgeCabinet
+                Mesh Models/Rounded_Enamel_Fridge_Cabinet.obj
+            }
+            {
+                Name KitchenFridgeDoor
+                Mesh Models/Rounded_Enamel_Fridge_Door.obj
+            }
+        ]
+    }
+}
+
+EE_KitchenRangeStyles
+{
+    StainlessCommercialElectric
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Stainless_Commercial_Electric_Range.png
+        Meshes
+        [
+            {
+                Name KitchenRangeBody
+                Mesh Models/Stainless_Range_Body.obj
+            }
+            {
+                Name KitchenRangeBurners
+                Mesh Models/Stainless_Range_Burners.obj
+            }
+        ]
+    }
+}

@@ -1,0 +1,34 @@
+Furniture
+{
+    Name EE_PedestalDesk
+    Base Desk
+    Thumbnail Icons/Pedestal_Desk.png
+    Models
+    [
+        {
+            File Models/Pedestal_Desk.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pedestal Desk"
+        ButtonDescription "An oak-look work desk with a three-drawer pedestal and an open metal frame."
+        Unlockable ""
+        ColorPrimaryEnabled True
+        PrimaryColorName "Worktop"
+        ColorPrimaryDefault "#AE8255"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#554D41"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.315; 0 ]
+        size [ 1.598; 0.63; 0.798 ]
+    }
+}

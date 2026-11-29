@@ -1,0 +1,31 @@
+Furniture
+{
+    Name EE_RotaryPhone
+    Base Phone
+    Thumbnail Icons/Rotary_Phone.png
+    Models
+    [
+        {
+            File Models/Rotary_Phone.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Rotary Desk Phone"
+        ButtonDescription "An oxblood rotary desk phone with an ivory dial."
+        ColorPrimaryEnabled True
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#904434"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0.003112; 0.047250; 0.002000 ]
+        size [ 0.202224; 0.094500; 0.184000 ]
+    }
+}

@@ -1,0 +1,46 @@
+# Office Computer Lineup
+
+The initial lineup targets **24 desktop designs and 10 laptop designs**. Apple-inspired designs count toward each era’s total. The 2030 tier has room for one optional desktop and one optional laptop if each brings a distinct silhouette.
+
+Keep the vanilla 1990, 2000, 2015, and 2030 desktop generation dates as anchors. Designs can debut later within an era when their styling calls for it. The 2030 tier replaces the HoloComputer with grounded office hardware built around physical displays, keyboards, and cases.
+
+## Desktops
+
+| Tier | Target | Model lineup |
+| --- | ---: | --- |
+| Old Computer, game start–1989 | 6 complete units | Sloped terminal with integrated keyboard, boxy terminal with separate keyboard, Apple II–inspired keyboard wedge, horizontal office PC with a CRT on top, compact Macintosh-inspired all-in-one, and late-1980s upright case with separate monitor. [Apple II](https://www.computerhistory.org/timeline/1977/) · [1984 Macintosh](https://computerhistory.org/exhibits/hello-the-mac-at-40/) |
+| ’90s Computer, 1990–1999 | 4 complete units | Beige horizontal desktop, narrow beige minitower, wide graphite workstation, and a late-decade translucent iMac-inspired CRT all-in-one. [1998 iMac](https://www.computerhistory.org/timeline/1998/) |
+| Modern, 2000–2014 | 5 towers | Deep beige tower with exposed drive bays, charcoal office tower with a curved front, narrow small-form-factor tower, broad black workstation, and an aluminum tower with top handles inspired by the Power Mac G5. [Power Mac G5](https://www.apple.com/newsroom/2003/06/23Apple-Unleashes-the-Worlds-Fastest-Personal-Computer-the-Power-Mac-G5/) |
+| RGB, 2015–2029 | 6 towers | Plain office mid-tower, upright mesh-front compact, squat cube, glass-sided showcase case, angular full tower, and a silver perforated workstation inspired by the 2019 Mac Pro. [2019 Mac Pro](https://www.apple.com/newsroom/2019/06/apple-unveils-powerful-all-new-mac-pro-and-groundbreaking-pro-display-xdr/) |
+| 2030 replacement | 3 cases | Low aluminum desktop inspired by the Mac Studio, slim upright case that sits beside the display, and a deeper professional tower with a sculpted shell. [Mac Studio](https://www.apple.com/newsroom/2022/03/apple-unveils-all-new-mac-studio-and-studio-display/) |
+
+The early desktops are complete desk setups, including their era-appropriate peripherals. Starting with Modern, the case, monitor, keyboard, and mouse are separate parts. Decide the peripheral counts after reviewing shapes for each era. The Modern monitor offers a thick-bezel silver 4:3 LCD, a beige flat-face 4:3 CRT on a low swivel base, an aluminum 16:10 widescreen LCD on an angled stand, and a graphite 3:4 portrait LCD with a pivot stand. Group copy and paste and blueprints can reproduce assembled setups across an office.
+
+The Modern keyboard offers a full-size silver office board, a graphite split ergonomic board with a wrist rest, a thin aluminum board with pale keys, and a compact black board with a red pointing stick.
+
+The Modern mouse offers a silver wired mouse, a graphite desktop trackball with a burgundy ball, a vertical ergonomic mouse with a thumb shelf, and a frosted oval mouse with a continuous graphite click surface.
+
+The RGB monitor offers a slim flat widescreen with an angular stand, a curved 21:9 ultrawide on a wide pedestal, a silver reference display with a hinged stand and rear vents, and a graphite studio monitor with a tapered glare hood.
+
+The RGB keyboard offers a tenkeyless board with a front light strip, a full-size mechanical board with a numpad and volume knob, a two-piece ergonomic split with angled halves and thumb keys, and a compact 65% mechanical board with pale keycaps, a red Esc key, and integrated arrows.
+
+The RGB mouse offers an angular two-tone gaming mouse, a pale honeycomb mouse with a dark interior, a flat aluminum trackpad with a frosted touch surface, and an asymmetrical MMO mouse with a thumb rest and a bank of side buttons.
+
+Modular peripherals unlock with their design era and keep the same contribution throughout the game. Towers alone set the workstation's performance tier and obsolescence. The Low Aluminum Desktop, Slim Upright, and Sculpted Workstation share the 2030 Office Computer's style picker. The 2030 tower joins the modular replacement group and keeps the monitor, keyboard, mouse, and PC accessory slots in the same order so players can keep their peripherals when upgrading.
+
+## Laptops
+
+Laptops stay as complete units, with a successor in each later desktop generation. The 1995, Modern, and RGB eras each get two Windows-inspired designs and one Mac-inspired design. The 2030 tier starts with one ultrathin, with a convertible as the optional second model.
+
+| Era | Target | Model lineup |
+| --- | ---: | --- |
+| 1995–1999 | 3 | Compact black business laptop with a thick lid, wider gray portable with a deep keyboard deck, and a late-decade iBook-inspired clamshell with a rounded shell and colorful rim. [1999 iBook](https://www.apple.com/newsroom/2000/01/25PC-Data-Ranks-iBook-Number-One-Portable-in-U-S/) |
+| 2000–2014 | 3 | Chunky widescreen desktop replacement, small late-2000s netbook, and silver MacBook Air–inspired wedge. [2008 MacBook Air](https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/) |
+| 2015–2029 | 3 | Compact matte-black business laptop, wide mobile workstation with a deep rear vent, and flat aluminum MacBook Pro–inspired laptop with a broad trackpad and dark keyboard well. [2021 MacBook Pro](https://www.apple.com/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/) |
+| 2030 onward | 1 | Shallow aluminum ultrathin with a tall, nearly edge-to-edge display. The optional convertible would use a visible hinge and kickstand to distinguish it. |
+
+## Model review and balance handoff
+
+Compare the designs from the normal office camera in the same color before choosing the final models. On desktops, prioritize case proportions and front-panel shape. On laptops, prioritize screen proportions, base thickness, and footprint. Group visual alternatives under one native furniture entry per era when they can share the stats, snap points, interaction points, and collider. Each entry's styles share its unlock.
+
+Use the vanilla Furnish catalog under `Resources/Research/furniture-catalog/` as the balance reference. The design target is for a complete standard modular set to match its vanilla tier. Record any statistical sidegrade as a separate item for gameplay review. Exact part bonuses, pricing, and laptop progression belong in the gameplay design discussion.

@@ -1,0 +1,55 @@
+Furniture
+{
+    Name EE_RestroomShower
+    Base Shower
+    Thumbnail Icons/Exposed_Riser_Shower.png
+    Models
+    [
+        {
+            File Models/Exposed_Riser_Shower.obj
+            ComponentName RestroomShowerBody
+            Material EE_RestroomPaint
+            Replacement RestroomShowerBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Shower_Spray.obj
+            ComponentName RestroomShowerSpray
+            Material EE_RestroomPaint
+            Tag IgnoreMesh
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Restroom Shower"
+        ButtonDescription "A wall-mounted shower with exposed riser and slim panel styles."
+        ActiveWithOn RestroomShowerSpray
+        DisableObjs [ RestroomShowerSpray ]
+        ReplacementGroups [ EE_RestroomShowerStyles ]
+        Replacements [ ExposedRiser ]
+        AltStyles
+        [
+            {
+                Color1 "#405158"
+                Replacement1 SlimPanel
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#74878D"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 1.33; 0.24 ]
+        size [ 0.29; 1.10; 0.37 ]
+    }
+}

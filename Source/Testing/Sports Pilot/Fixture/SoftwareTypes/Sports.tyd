@@ -1,0 +1,105 @@
+SoftwareType
+{
+    Name Game
+    Override True
+    Features
+    [
+        {
+            Spec System
+            Ignore True
+            Features
+            [
+                {
+                    Name "Smarter CPU opponents"
+                    Description "Give solo players opponents with varied play styles."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 3
+                    CodeArt 1
+                    Submarkets [ 4; 0; 0 ]
+                }
+                {
+                    Name "Practice mode"
+                    Description "Let players rehearse controls or plays in short drills."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 2
+                    CodeArt 0.8
+                    Submarkets [ 3; 0; 0 ]
+                }
+                {
+                    Name "Expanded teams and venues"
+                    Description "Offer more sides and places to play."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 3
+                    CodeArt 0.35
+                    Submarkets [ 3; 1; 0 ]
+                }
+                {
+                    Name "Match statistics"
+                    Description "Summarize performance after each match."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 2
+                    CodeArt 0.9
+                    Submarkets [ 3; 0; 0 ]
+                }
+                {
+                    Name "Simplified controls"
+                    Description "Make basic moves easier to learn and more forgiving."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 2.5
+                    CodeArt 1
+                    Submarkets [ 4; 0; 0 ]
+                }
+                {
+                    Name "Local two-player"
+                    Description "Support simultaneous play for two people. Requires a second controller port on a home console."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 3.5
+                    CodeArt 1
+                    Submarkets [ 5; 0; 0 ]
+                }
+                {
+                    Name "Knockout cups"
+                    Description "Run a short bracket that can be finished in one sitting."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 3
+                    CodeArt 0.8
+                    Submarkets [ 4; 0; 0 ]
+                }
+                {
+                    Name "Detailed rules"
+                    Description "Include more sport-specific rules, penalties, and edge cases."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 2
+                    CodeArt 1
+                    Submarkets [ 3; 0; 0 ]
+                }
+                {
+                    Name "Rosters and tactics"
+                    Description "Let lineups, substitutions, and formations change the match."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 3
+                    CodeArt 0.9
+                    Submarkets [ 5; 0; 0 ]
+                }
+                {
+                    Name "Season mode"
+                    Description "Keep a schedule, standings, and results across sessions. Requires persistent saves on a home console."
+                    SoftwareCategories [ Sports ]
+                    Level 1
+                    DevTime 4
+                    CodeArt 0.9
+                    Submarkets [ 5; 0; 0 ]
+                }
+            ]
+        }
+    ]
+}

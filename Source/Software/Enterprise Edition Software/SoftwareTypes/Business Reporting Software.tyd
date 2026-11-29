@@ -1,0 +1,134 @@
+SoftwareType
+{
+    Name "Business Reporting Software"
+    Description "Build reports from business data files or from a shared database."
+    Category "Business Software"
+    Random 0.08
+    OptimalDevTime 24
+    OSSupport Computer
+    SubmarketNames [ Finance; Operations; "Customer Activity" ]
+    NameGenerator EE_Reporting
+
+    Categories
+    [
+        {
+            Name "Business Reporting"
+            Description "Reporting for finance staff, operations teams, and customer-facing departments."
+            Popularity 0.15
+            Retention 30
+            TimeScale 1
+            Iterative 0.8
+            IdealPrice 85
+            Submarkets [ 1; 1; 1 ]
+        }
+    ]
+
+    Features
+    [
+        {
+            Name "Report builder"
+            Description "Open delimited files, map and filter columns, and save tabular reports."
+            Spec System
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 1; 1; 1 ]
+            Features
+            [
+                {
+                    Name "Period comparisons"
+                    Description "Compare figures from two periods side by side."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 5; 1; 1 ]
+                }
+                {
+                    Name "Variance columns"
+                    Description "Calculate amount and percentage differences against a prior period or an imported budget."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 5; 1; 0 ]
+                }
+                {
+                    Name "Stock movement summaries"
+                    Description "Group dated receipts, issues, and adjustments by item or location."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 1; 5; 0 ]
+                }
+                {
+                    Name "Stock aging"
+                    Description "Group quantities by stock age when the source includes receipt dates."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 1; 5; 0 ]
+                }
+                {
+                    Name "Interaction summaries"
+                    Description "Count calls, letters, and meetings by period or contact group."
+                    Level 1
+                    DevTime 4
+                    CodeArt 0.95
+                    Submarkets [ 0; 1; 5 ]
+                }
+                {
+                    Name "Follow-up coverage"
+                    Description "Report which contact groups are getting follow-up and where actions are overdue."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 0; 0; 5 ]
+                }
+                {
+                    Name "Cross-file lookups"
+                    Description "Match records across imported files using stable identifiers such as item codes or customer numbers."
+                    Level 2
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 2; 2; 2 ]
+                }
+            ]
+        }
+        {
+            Name "Desktop interface"
+            Description "Arrange columns, preview report tables, and print reports from one workstation."
+            Spec 2D
+            DevTime 4
+            CodeArt 0.7
+            Submarkets [ 1; 1; 1 ]
+        }
+        {
+            Name "Shared Reporting"
+            Description "Read reports from database views without changing the source records."
+            Spec Network
+            Optional True
+            Unlock 1990
+            Dependencies "Database Software"
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 2; 2; 2 ]
+            Features
+            [
+                {
+                    Name "Scheduled snapshots"
+                    Description "Capture report results at set times for review and comparison."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 4; 3; 1 ]
+                }
+                {
+                    Name "Shared report templates"
+                    Description "Let staff reuse saved report layouts, column mappings, and filters."
+                    Level 2
+                    DevTime 6
+                    CodeArt 0.85
+                    Submarkets [ 2; 3; 4 ]
+                }
+            ]
+        }
+    ]
+}

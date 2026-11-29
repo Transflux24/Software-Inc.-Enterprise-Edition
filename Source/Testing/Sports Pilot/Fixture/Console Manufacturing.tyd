@@ -1,0 +1,26 @@
+Manufacturing
+{
+    Components
+    [
+        { Name "Board and cartridge interface"; Price 35; Time 14 }
+        { Name "Enclosure"; Price 11; Time 7 }
+        { Name "First controller socket"; Price 4; Time 2 }
+        { Name "Second controller socket"; Price 4; Time 2; DependsOn "Second controller port" }
+        { Name "Nonvolatile storage"; Price 8; Time 4; DependsOn "Persistent save storage" }
+        { Name "Enhanced 2D chipset"; Price 12; Time 5; DependsOn "Enhanced 2D graphics" }
+        { Name "Console electronics"; Price 0; Time 7 }
+    ]
+    Processes
+    [
+        {
+            Inputs [ "Board and cartridge interface"; "First controller socket"; "Second controller socket"; "Nonvolatile storage"; "Enhanced 2D chipset" ]
+            Output "Console electronics"
+        }
+        {
+            Inputs [ "Console electronics"; "Enclosure" ]
+            Output Final
+        }
+    ]
+    FinalTime 4
+    Design OldConsole
+}

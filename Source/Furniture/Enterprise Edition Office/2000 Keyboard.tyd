@@ -1,0 +1,59 @@
+Furniture
+{
+    Name EE_OfficeKeyboard2000
+    Base Calculator
+    Thumbnail Icons/Keyboard_2000.png
+    Models
+    [
+        {
+            File Models/Keyboard_2000.obj
+            Material EE_OfficePaint
+            ComponentName KeyboardHousing
+            Replacement Keyboard2000Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2000 Office Keyboard"
+        ButtonDescription "Wired keyboard with full-size office, split ergonomic, thin aluminum and compact office styles. Adds 10 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeKeyboardStyles2000 ]
+        Replacements [ OfficeKeyboard2000 ]
+        AltStyles
+        [
+            {
+                Color1 "#30353B"
+                Replacement1 SplitErgonomic2000
+            }
+            {
+                Color1 "#BDC3C9"
+                Replacement1 ThinAluminum2000
+            }
+            {
+                Color1 "#2A2D31"
+                Replacement1 CompactOffice2000
+            }
+        ]
+        SnapsTo [ EE_OfficeKeyboard; EE_RGBKeyboard ]
+        UnlockYear 2000
+        Cost 0
+        Wattage 3
+        OnWithParent True
+        ComputerPowerModifier 0.10
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#9C9EA0"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0.002; 0.014; -0.012 ]
+        size [ 0.446; 0.029; 0.260 ]
+    }
+}

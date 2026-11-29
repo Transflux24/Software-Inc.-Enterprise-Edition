@@ -1,0 +1,253 @@
+EE_OfficePalette
+{
+    Type Unity
+    Texture Textures/OfficeDraftPalette.png
+    Floats
+    {
+        _Glossiness 0.12
+    }
+}
+
+EE_OfficePaint
+{
+    Type Standard
+    Texture Textures/OfficePaintPalette.png
+    ExtraMap Textures/OfficePaintExtra.png
+}
+
+EE_90sAquaPlastic
+{
+    Type Unity
+    Colors
+    {
+        _Color "#429EAA78"
+    }
+    Floats
+    {
+        _Mode 2
+        _SrcBlend 5
+        _DstBlend 10
+        _ZWrite 0
+        _Glossiness 0.46
+    }
+    Keywords
+    {
+        _ALPHATEST_ON False
+        _ALPHABLEND_ON True
+        _ALPHAPREMULTIPLY_ON False
+    }
+}
+
+EE_OvalMousePlastic
+{
+    Type Unity
+    Colors
+    {
+        _Color "#CDDCE799"
+    }
+    Floats
+    {
+        _Mode 2
+        _SrcBlend 5
+        _DstBlend 10
+        _ZWrite 0
+        _Glossiness 0.57
+    }
+    Keywords
+    {
+        _ALPHATEST_ON False
+        _ALPHABLEND_ON True
+        _ALPHAPREMULTIPLY_ON False
+    }
+}
+
+EE_RGBShowcaseGlass
+{
+    Type Unity
+    Colors
+    {
+        _Color "#8291A647"
+    }
+    Floats
+    {
+        _Mode 2
+        _SrcBlend 5
+        _DstBlend 10
+        _ZWrite 0
+        _Glossiness 0.73
+    }
+    Keywords
+    {
+        _ALPHATEST_ON False
+        _ALPHABLEND_ON True
+        _ALPHAPREMULTIPLY_ON False
+    }
+}
+
+EE_OfficeDisplay
+{
+    Type Unity
+    Texture Textures/OfficeDraftPalette.png
+    Textures
+    {
+        _EmissionMap Textures/OfficeDraftPalette.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Floats
+    {
+        _Glossiness 0.18
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_TerminalGlass
+{
+    Type Unity
+    Colors
+    {
+        _Color "#121619"
+    }
+    Floats
+    {
+        _Glossiness 0.72
+    }
+    Keywords
+    {
+        _EMISSION False
+    }
+}
+
+EE_TerminalPhosphor
+{
+    Type Unity
+    Texture Textures/TerminalPhosphor.png
+    Textures
+    {
+        _EmissionMap Textures/TerminalPhosphor.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Floats
+    {
+        _Glossiness 0.72
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_Desktop90sPhosphor
+{
+    Type Unity
+    Texture Textures/Desktop90s.png
+    Textures
+    {
+        _EmissionMap Textures/Desktop90s.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Floats
+    {
+        _Glossiness 0.72
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_LcdGlass
+{
+    Type Unity
+    Colors
+    {
+        _Color "#121619"
+    }
+    Floats
+    {
+        _Glossiness 0.18
+    }
+}
+
+EE_Desktop2000
+{
+    Type Unity
+    Texture Textures/Desktop2000.png
+    Textures
+    {
+        _EmissionMap Textures/Desktop2000.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_DesktopPortrait2000
+{
+    Type Unity
+    Texture Textures/DesktopPortrait2000.png
+    Textures
+    {
+        _EmissionMap Textures/DesktopPortrait2000.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_DesktopStacked2030
+{
+    Type Unity
+    Texture Textures/DesktopStacked2030.png
+    Textures
+    {
+        _EmissionMap Textures/DesktopStacked2030.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_DesktopRGB
+{
+    Type Unity
+    Texture Textures/DesktopRGB.png
+    Textures
+    {
+        _EmissionMap Textures/DesktopRGB.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}

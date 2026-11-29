@@ -1,0 +1,631 @@
+EE_StarterComputer
+{
+    EarlyTerminal
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Early_Terminal.png
+        Meshes
+        [
+            {
+                Name StarterHousing
+                Mesh Models/Early_Terminal.obj
+            }
+        ]
+    }
+    CompactAllInOne
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Compact_All_In_One.png
+        Meshes
+        [
+            {
+                Name StarterHousing
+                Mesh Models/Compact_All_In_One.obj
+            }
+        ]
+    }
+    Late80sUprightPC
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Upright_Desktop.png
+        Meshes
+        [
+            {
+                Name StarterHousing
+                Mesh Models/Upright_Desktop.obj
+            }
+        ]
+    }
+    BoxyTerminal
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Boxy_Terminal.png
+        Meshes
+        [
+            {
+                Name StarterHousing
+                Mesh Models/Boxy_Terminal.obj
+            }
+        ]
+    }
+    HorizontalOfficePC
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Horizontal_Office_PC.png
+        Meshes
+        [
+            {
+                Name StarterHousing
+                Mesh Models/Horizontal_Office_PC.obj
+            }
+        ]
+    }
+    KeyboardWedge
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Keyboard_Wedge.png
+        Meshes
+        [
+            {
+                Name StarterHousing
+                Mesh Models/Keyboard_Wedge.obj
+            }
+        ]
+    }
+}
+
+EE_OfficeTowerStyles2000
+{
+    OfficeTower2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Tower_2000.png
+        Meshes
+        [
+            {
+                Name Tower2000Body
+                Mesh Models/Tower_2000.obj
+            }
+            {
+                Name Tower2000Indicator
+                Mesh Models/Tower_2000_Indicator.obj
+            }
+        ]
+    }
+    SlimTower2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Slim_Tower_2000.png
+        Meshes
+        [
+            {
+                Name Tower2000Body
+                Mesh Models/Slim_Tower_2000.obj
+            }
+            {
+                Name Tower2000Indicator
+                Mesh Models/Slim_Tower_2000_Indicator.obj
+            }
+        ]
+    }
+    BlackWorkstation2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Black_Workstation_2000.png
+        Meshes
+        [
+            {
+                Name Tower2000Body
+                Mesh Models/Black_Workstation_2000.obj
+            }
+            {
+                Name Tower2000Indicator
+                Mesh Models/Black_Workstation_2000_Indicator.obj
+            }
+        ]
+    }
+    BeigeBayTower2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Beige_Bay_Tower_2000.png
+        Meshes
+        [
+            {
+                Name Tower2000Body
+                Mesh Models/Beige_Bay_Tower_2000.obj
+            }
+            {
+                Name Tower2000Indicator
+                Mesh Models/Beige_Bay_Tower_2000_Indicator.obj
+            }
+        ]
+    }
+    AluminumTower2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Aluminum_Tower_2000.png
+        Meshes
+        [
+            {
+                Name Tower2000Body
+                Mesh Models/Aluminum_Tower_2000.obj
+            }
+            {
+                Name Tower2000Indicator
+                Mesh Models/Aluminum_Tower_2000_Indicator.obj
+            }
+        ]
+    }
+}
+
+EE_OfficeTowerStylesRGB
+{
+    MeshTowerRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Tower_RGB.png
+        Meshes
+        [
+            { Name RgbTowerBody; Mesh Models/Tower_RGB.obj }
+            { Name RgbTowerLights; Mesh Models/Tower_RGB_Lights.obj }
+            { Name RgbTowerGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    SolidFrontOfficeRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Solid_Front_Tower_RGB.png
+        Meshes
+        [
+            { Name RgbTowerBody; Mesh Models/Solid_Front_Tower_RGB.obj }
+            { Name RgbTowerLights; Mesh Models/Solid_Front_Tower_RGB_Lights.obj }
+            { Name RgbTowerGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    LowCubeRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Low_Cube_Tower_RGB.png
+        Meshes
+        [
+            { Name RgbTowerBody; Mesh Models/Low_Cube_Tower_RGB.obj }
+            { Name RgbTowerLights; Mesh Models/Low_Cube_Tower_RGB_Lights.obj }
+            { Name RgbTowerGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    GlassShowcaseRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Showcase_Tower_RGB.png
+        Meshes
+        [
+            { Name RgbTowerBody; Mesh Models/Showcase_Tower_RGB.obj }
+            { Name RgbTowerLights; Mesh Models/Showcase_Tower_RGB_Lights.obj }
+            { Name RgbTowerGlazing; Mesh Models/Showcase_Tower_RGB_Glass.obj }
+        ]
+    }
+    AngularFullRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Angular_Tower_RGB.png
+        Meshes
+        [
+            { Name RgbTowerBody; Mesh Models/Angular_Tower_RGB.obj }
+            { Name RgbTowerLights; Mesh Models/Angular_Tower_RGB_Lights.obj }
+            { Name RgbTowerGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    PerforatedAluminumRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Perforated_Tower_RGB.png
+        Meshes
+        [
+            { Name RgbTowerBody; Mesh Models/Perforated_Tower_RGB.obj }
+            { Name RgbTowerLights; Mesh Models/Perforated_Tower_RGB_Lights.obj }
+            { Name RgbTowerGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+}
+
+EE_OfficeTowerStyles2030
+{
+    LowAluminumDesktop2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Low_Aluminum_Desktop_2030.png
+        Meshes
+        [
+            { Name Tower2030Body; Mesh Models/Low_Aluminum_Desktop_2030.obj }
+            { Name Tower2030Indicator; Mesh Models/Low_Aluminum_Desktop_2030_Light.obj }
+        ]
+    }
+    SlimUpright2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Slim_Upright_2030.png
+        Meshes
+        [
+            { Name Tower2030Body; Mesh Models/Slim_Upright_2030.obj }
+            { Name Tower2030Indicator; Mesh Models/Slim_Upright_2030_Light.obj }
+        ]
+    }
+    SculptedWorkstation2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Sculpted_Workstation_2030.png
+        Meshes
+        [
+            { Name Tower2030Body; Mesh Models/Sculpted_Workstation_2030.obj }
+            { Name Tower2030Indicator; Mesh Models/Sculpted_Workstation_2030_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeMonitorStyles2000
+{
+    OfficeLCD2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Monitor_2000.png
+        Meshes
+        [
+            { Name Monitor2000Body; Mesh Models/Monitor_2000.obj }
+            { Name Monitor2000Panel; Mesh Models/Monitor_2000_Panel.obj }
+            { Name Monitor2000Light; Mesh Models/Monitor_2000_Display.obj }
+            { Name Monitor2000Portrait; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    FlatCRT2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Flat_CRT_2000.png
+        Meshes
+        [
+            { Name Monitor2000Body; Mesh Models/Flat_CRT_2000.obj }
+            { Name Monitor2000Panel; Mesh Models/Flat_CRT_2000_Panel.obj }
+            { Name Monitor2000Light; Mesh Models/Flat_CRT_2000_Display.obj }
+            { Name Monitor2000Portrait; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    AluminumLCD2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Aluminum_LCD_2000.png
+        Meshes
+        [
+            { Name Monitor2000Body; Mesh Models/Aluminum_LCD_2000.obj }
+            { Name Monitor2000Panel; Mesh Models/Aluminum_LCD_2000_Panel.obj }
+            { Name Monitor2000Light; Mesh Models/Aluminum_LCD_2000_Display.obj }
+            { Name Monitor2000Portrait; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    PortraitLCD2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Portrait_LCD_2000.png
+        Meshes
+        [
+            { Name Monitor2000Body; Mesh Models/Portrait_LCD_2000.obj }
+            { Name Monitor2000Panel; Mesh Models/Portrait_LCD_2000_Panel.obj }
+            { Name Monitor2000Light; Mesh Models/Portrait_LCD_2000_Display.obj }
+            { Name Monitor2000Portrait; Mesh Models/Portrait_LCD_2000_Panel.obj }
+        ]
+    }
+}
+
+EE_OfficeMonitorStylesRGB
+{
+    WidescreenRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Monitor_RGB.png
+        Meshes
+        [
+            { Name MonitorRGBBody; Mesh Models/Monitor_RGB.obj }
+            { Name MonitorRGBPanel; Mesh Models/Monitor_RGB_Panel.obj }
+            { Name MonitorRGBLight; Mesh Models/Monitor_RGB_Display.obj }
+        ]
+    }
+    CurvedUltrawideRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Curved_Ultrawide_RGB.png
+        Meshes
+        [
+            { Name MonitorRGBBody; Mesh Models/Curved_Ultrawide_RGB.obj }
+            { Name MonitorRGBPanel; Mesh Models/Curved_Ultrawide_RGB_Panel.obj }
+            { Name MonitorRGBLight; Mesh Models/Curved_Ultrawide_RGB_Display.obj }
+        ]
+    }
+    SilverReferenceRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Silver_Reference_RGB.png
+        Meshes
+        [
+            { Name MonitorRGBBody; Mesh Models/Silver_Reference_RGB.obj }
+            { Name MonitorRGBPanel; Mesh Models/Silver_Reference_RGB_Panel.obj }
+            { Name MonitorRGBLight; Mesh Models/Silver_Reference_RGB_Display.obj }
+        ]
+    }
+    HoodedStudioRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Hooded_Studio_RGB.png
+        Meshes
+        [
+            { Name MonitorRGBBody; Mesh Models/Hooded_Studio_RGB.obj }
+            { Name MonitorRGBPanel; Mesh Models/Hooded_Studio_RGB_Panel.obj }
+            { Name MonitorRGBLight; Mesh Models/Hooded_Studio_RGB_Display.obj }
+        ]
+    }
+}
+
+EE_OfficeMonitorStyles2030
+{
+    StackedDualDisplay2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Stacked_Display_2030.png
+        Meshes
+        [
+            { Name Monitor2030Body; Mesh Models/Stacked_Display_2030.obj }
+            { Name Monitor2030Panel; Mesh Models/Stacked_Display_2030_Panel.obj }
+            { Name Monitor2030Light; Mesh Models/Stacked_Display_2030_Display.obj }
+            { Name Monitor2030Upper; Mesh Models/Stacked_Display_2030_Upper.obj }
+        ]
+    }
+    ArmWidescreen2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Arm_Widescreen_2030.png
+        Meshes
+        [
+            { Name Monitor2030Body; Mesh Models/Arm_Widescreen_2030.obj }
+            { Name Monitor2030Panel; Mesh Models/Arm_Widescreen_2030_Panel.obj }
+            { Name Monitor2030Light; Mesh Models/Arm_Widescreen_2030_Display.obj }
+            { Name Monitor2030Upper; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+}
+
+EE_OfficeKeyboardStyles2000
+{
+    OfficeKeyboard2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Keyboard_2000.png
+        Meshes
+        [
+            { Name Keyboard2000Body; Mesh Models/Keyboard_2000.obj }
+        ]
+    }
+    SplitErgonomic2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Ergonomic_Keyboard_2000.png
+        Meshes
+        [
+            { Name Keyboard2000Body; Mesh Models/Ergonomic_Keyboard_2000.obj }
+        ]
+    }
+    ThinAluminum2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Aluminum_Keyboard_2000.png
+        Meshes
+        [
+            { Name Keyboard2000Body; Mesh Models/Aluminum_Keyboard_2000.obj }
+        ]
+    }
+    CompactOffice2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Compact_Keyboard_2000.png
+        Meshes
+        [
+            { Name Keyboard2000Body; Mesh Models/Compact_Keyboard_2000.obj }
+        ]
+    }
+}
+
+EE_OfficeKeyboardStylesRGB
+{
+    TenkeylessRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Keyboard_RGB.png
+        Meshes
+        [
+            { Name KeyboardRGBBody; Mesh Models/Keyboard_RGB.obj }
+            { Name KeyboardRGBLight; Mesh Models/Keyboard_RGB_Light.obj }
+        ]
+    }
+    FullSizeMechanicalRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Full_Size_Mechanical_RGB.png
+        Meshes
+        [
+            { Name KeyboardRGBBody; Mesh Models/Full_Size_Mechanical_RGB.obj }
+            { Name KeyboardRGBLight; Mesh Models/Full_Size_Mechanical_RGB_Light.obj }
+        ]
+    }
+    TwoPieceSplitRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Two_Piece_Split_RGB.png
+        Meshes
+        [
+            { Name KeyboardRGBBody; Mesh Models/Two_Piece_Split_RGB.obj }
+            { Name KeyboardRGBLight; Mesh Models/Two_Piece_Split_RGB_Light.obj }
+        ]
+    }
+    Compact65MechanicalRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Compact_65_Mechanical_RGB.png
+        Meshes
+        [
+            { Name KeyboardRGBBody; Mesh Models/Compact_65_Mechanical_RGB.obj }
+            { Name KeyboardRGBLight; Mesh Models/Compact_65_Mechanical_RGB_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeMouseStylesRGB
+{
+    AngularMouseRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Mouse_RGB.png
+        Meshes
+        [
+            { Name MouseRGBBody; Mesh Models/Mouse_RGB.obj }
+            { Name MouseRGBLight; Mesh Models/Mouse_RGB_Light.obj }
+        ]
+    }
+    HoneycombMouseRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Honeycomb_Mouse_RGB.png
+        Meshes
+        [
+            { Name MouseRGBBody; Mesh Models/Honeycomb_Mouse_RGB.obj }
+            { Name MouseRGBLight; Mesh Models/Honeycomb_Mouse_RGB_Light.obj }
+        ]
+    }
+    AluminumTrackpadRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Aluminum_Trackpad_RGB.png
+        Meshes
+        [
+            { Name MouseRGBBody; Mesh Models/Aluminum_Trackpad_RGB.obj }
+            { Name MouseRGBLight; Mesh Models/Aluminum_Trackpad_RGB_Light.obj }
+        ]
+    }
+    MmoMouseRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/MMO_Mouse_RGB.png
+        Meshes
+        [
+            { Name MouseRGBBody; Mesh Models/MMO_Mouse_RGB.obj }
+            { Name MouseRGBLight; Mesh Models/MMO_Mouse_RGB_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeMouseStyles2000
+{
+    OfficeMouse2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Mouse_2000.png
+        Meshes
+        [
+            { Name Mouse2000Body; Mesh Models/Mouse_2000.obj }
+            { Name Mouse2000Rim; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    DesktopTrackball2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Trackball_2000.png
+        Meshes
+        [
+            { Name Mouse2000Body; Mesh Models/Trackball_2000.obj }
+            { Name Mouse2000Rim; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    VerticalMouse2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Vertical_Mouse_2000.png
+        Meshes
+        [
+            { Name Mouse2000Body; Mesh Models/Vertical_Mouse_2000.obj }
+            { Name Mouse2000Rim; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    FrostedOval2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Oval_Mouse_2000.png
+        Meshes
+        [
+            { Name Mouse2000Body; Mesh Models/Oval_Mouse_2000.obj }
+            { Name Mouse2000Rim; Mesh Models/Oval_Mouse_2000_Rim.obj }
+        ]
+    }
+}
+
+EE_OfficeComputer90s
+{
+    BeigeDesktop90s
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Computer_90s.png
+        Meshes
+        [
+            {
+                Name Desktop90sHousing
+                Mesh Models/Computer_90s.obj
+            }
+            {
+                Name Desktop90sShell
+                Mesh Models/Computer_90s_Empty_Shell.obj
+            }
+        ]
+    }
+    BeigeMinitower90s
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Beige_Minitower_90s.png
+        Meshes
+        [
+            {
+                Name Desktop90sHousing
+                Mesh Models/Beige_Minitower_90s.obj
+            }
+            {
+                Name Desktop90sShell
+                Mesh Models/Computer_90s_Empty_Shell.obj
+            }
+        ]
+    }
+    GraphiteWorkstation90s
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Graphite_Workstation_90s.png
+        Meshes
+        [
+            {
+                Name Desktop90sHousing
+                Mesh Models/Graphite_Workstation_90s.obj
+            }
+            {
+                Name Desktop90sShell
+                Mesh Models/Computer_90s_Empty_Shell.obj
+            }
+        ]
+    }
+    AquaAllInOne90s
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Aqua_All_In_One_90s.png
+        Meshes
+        [
+            {
+                Name Desktop90sHousing
+                Mesh Models/Aqua_All_In_One_90s.obj
+            }
+            {
+                Name Desktop90sShell
+                Mesh Models/Aqua_All_In_One_90s_Shell.obj
+            }
+        ]
+    }
+}

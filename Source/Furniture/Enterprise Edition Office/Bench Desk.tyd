@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_BenchDesk
+    Base MordernDesk
+    Thumbnail Icons/Bench_Desk.png
+    Models
+    [
+        {
+            File Models/Bench_Desk.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Bench Desk"
+        ButtonDescription "A wide work desk with a cable tray and splayed steel legs."
+        Unlockable ""
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Worktop"
+        ColorPrimaryDefault "#DBDDDA"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.31625; 0 ]
+        size [ 1.98; 0.6325; 0.998 ]
+    }
+}

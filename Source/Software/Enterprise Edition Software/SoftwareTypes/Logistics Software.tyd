@@ -1,0 +1,134 @@
+SoftwareType
+{
+    Name "Logistics Software"
+    Description "Plan dispatches, organize delivery routes, and track handoffs."
+    Category "Business Software"
+    Random 0.08
+    OptimalDevTime 25
+    OSSupport Computer
+    SubmarketNames [ Dispatch; "Route Planning"; "Delivery Control" ]
+    NameGenerator EE_Logistics
+
+    Categories
+    [
+        {
+            Name "Dispatch Management"
+            Description "Dispatch and delivery planning for carriers and businesses running their own fleets."
+            Popularity 0.15
+            Retention 32
+            TimeScale 1
+            Iterative 0.8
+            IdealPrice 85
+            Submarkets [ 1; 1; 1 ]
+        }
+    ]
+
+    Features
+    [
+        {
+            Name "Shipment register"
+            Description "Enter shipments, destinations, quantities, and stops or import a delimited dispatch manifest."
+            Spec System
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 2; 1; 1 ]
+            Features
+            [
+                {
+                    Name "Vehicle and driver scheduling"
+                    Description "Assign vehicles and drivers to trips and flag conflicting assignments."
+                    Level 1
+                    DevTime 5
+                    CodeArt 0.95
+                    Submarkets [ 5; 1; 1 ]
+                }
+                {
+                    Name "Load planning"
+                    Description "Group shipments into loads and check each load against its vehicle's capacity."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 5; 1; 0 ]
+                }
+                {
+                    Name "Multi-stop route planning"
+                    Description "Arrange and revise the order of stops for a delivery trip."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 1; 5; 0 ]
+                }
+                {
+                    Name "Delivery windows"
+                    Description "Compare planned arrival times with delivery windows and flag conflicts."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 1; 5; 1 ]
+                }
+                {
+                    Name "Mileage estimates"
+                    Description "Use entered distances to estimate total mileage and compare routes."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 0; 5; 0 ]
+                }
+                {
+                    Name "Proof of delivery register"
+                    Description "Record which deliveries were accepted and enter references to signed receipts."
+                    Level 1
+                    DevTime 4
+                    CodeArt 0.9
+                    Submarkets [ 0; 0; 5 ]
+                }
+                {
+                    Name "Failed delivery queue"
+                    Description "Track delivery exceptions and queue shipments for another attempt."
+                    Level 1
+                    DevTime 4
+                    CodeArt 0.95
+                    Submarkets [ 1; 0; 5 ]
+                }
+            ]
+        }
+        {
+            Name "Desktop interface"
+            Description "Review trip sheets and print dispatch manifests for drivers."
+            Spec 2D
+            DevTime 4
+            CodeArt 0.7
+            Submarkets [ 1; 1; 1 ]
+        }
+        {
+            Name "Shared Dispatch"
+            Description "Let dispatchers work from the same trip records through a server database."
+            Spec Network
+            Optional True
+            Unlock 1990
+            Dependencies "Database Software"
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 3; 1; 2 ]
+            Features
+            [
+                {
+                    Name "Shared dispatch board"
+                    Description "Show trip assignments, departures, and delivery status across dispatch workstations."
+                    Level 1
+                    DevTime 5
+                    CodeArt 0.85
+                    Submarkets [ 5; 1; 3 ]
+                }
+                {
+                    Name "Warehouse handoff queue"
+                    Description "Read packed shipment readiness from warehouse records and queue shipments for dispatch."
+                    Level 2
+                    DevTime 6
+                    CodeArt 1
+                    Submarkets [ 4; 0; 4 ]
+                }
+            ]
+        }
+    ]
+}

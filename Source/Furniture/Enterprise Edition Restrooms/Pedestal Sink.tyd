@@ -1,0 +1,47 @@
+Furniture
+{
+    Name EE_RestroomSink
+    Base Sink
+    Thumbnail Icons/Pedestal_Sink.png
+    Models
+    [
+        {
+            File Models/Pedestal_Sink.obj
+            ComponentName RestroomSinkBody
+            Material EE_RestroomPaint
+            Replacement RestroomSinkBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pedestal Sink"
+        ButtonDescription "A wall-mounted washbasin in porcelain pedestal, stainless wall basin, and compact vanity styles."
+        ReplacementGroups [ EE_RestroomSinkStyles ]
+        Replacements [ PorcelainPedestal ]
+        AltStyles
+        [
+            {
+                Color1 "#586267"
+                Replacement1 StainlessWallBasin
+            }
+            {
+                Color1 "#66847C"
+                Replacement1 CompactVanity
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#ECE7DD"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.507; 0.350 ]
+        size [ 0.550; 1.014; 0.510 ]
+    }
+}

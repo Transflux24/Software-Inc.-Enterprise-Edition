@@ -1,0 +1,135 @@
+EE_RestroomToiletStyles
+{
+    TwoPieceCistern
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Two_Piece_Toilet.png
+        Meshes
+        [
+            {
+                Name RestroomToiletBody
+                Mesh Models/Two_Piece_Toilet.obj
+            }
+        ]
+    }
+    CommercialTankless
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Commercial_Tankless_Toilet.png
+        Meshes
+        [
+            {
+                Name RestroomToiletBody
+                Mesh Models/Commercial_Tankless_Toilet.obj
+            }
+        ]
+    }
+    SkirtedOnePiece
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Skirted_One_Piece_Toilet.png
+        Meshes
+        [
+            {
+                Name RestroomToiletBody
+                Mesh Models/Skirted_One_Piece_Toilet.obj
+            }
+        ]
+    }
+}
+
+EE_RestroomSinkStyles
+{
+    PorcelainPedestal
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Pedestal_Sink.png
+        Meshes
+        [
+            {
+                Name RestroomSinkBody
+                Mesh Models/Pedestal_Sink.obj
+            }
+        ]
+    }
+    StainlessWallBasin
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Stainless_Wall_Basin.png
+        Meshes
+        [
+            {
+                Name RestroomSinkBody
+                Mesh Models/Stainless_Wall_Basin.obj
+            }
+        ]
+    }
+    CompactVanity
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Compact_Vanity_Sink.png
+        Meshes
+        [
+            {
+                Name RestroomSinkBody
+                Mesh Models/Compact_Vanity_Sink.obj
+            }
+        ]
+    }
+}
+
+EE_RestroomShowerStyles
+{
+    ExposedRiser
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Exposed_Riser_Shower.png
+        Meshes
+        [
+            {
+                Name RestroomShowerBody
+                Mesh Models/Exposed_Riser_Shower.obj
+            }
+        ]
+    }
+    SlimPanel
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Slim_Shower_Panel.png
+        Meshes
+        [
+            {
+                Name RestroomShowerBody
+                Mesh Models/Slim_Shower_Panel.obj
+            }
+        ]
+    }
+}
+
+EE_OpenTopTrashCanStyles
+{
+    BrushedSteel
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Brushed_Steel_Trash_Can.png
+        Meshes
+        [
+            {
+                Name OpenTopTrashCanBody
+                Mesh Models/Brushed_Steel_Trash_Can.obj
+            }
+        ]
+    }
+    MoldedPlastic
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Molded_Plastic_Trash_Can.png
+        Meshes
+        [
+            {
+                Name OpenTopTrashCanBody
+                Mesh Models/Molded_Plastic_Trash_Can.obj
+            }
+        ]
+    }
+}

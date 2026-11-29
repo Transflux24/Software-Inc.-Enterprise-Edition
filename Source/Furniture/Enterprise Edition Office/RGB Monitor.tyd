@@ -1,0 +1,97 @@
+Furniture
+{
+    Name EE_OfficeMonitorRGB
+    Base Calculator
+    Thumbnail Icons/Monitor_RGB.png
+    Models
+    [
+        {
+            File Models/Monitor_RGB.obj
+            ComponentName MonitorHousing
+            Material EE_OfficePaint
+            Replacement MonitorRGBBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Monitor_RGB_Panel.obj
+            ComponentName LCDPanel
+            Material EE_LcdGlass
+            Replacement MonitorRGBPanel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Monitor_RGB_Display.obj
+            ComponentName MonitorDisplay
+            Material EE_OfficeDisplay
+            Replacement MonitorRGBLight
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LCDPanel
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent MonitorDisplay
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "RGB Widescreen Monitor"
+        ButtonDescription "Choose from flat widescreen, curved ultrawide, silver reference display and hooded studio monitor styles. Adds 15 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeMonitorStylesRGB ]
+        Replacements [ WidescreenRGB ]
+        AltStyles
+        [
+            {
+                Color1 "#303741"
+                Color2 "#5A626A"
+                Replacement1 CurvedUltrawideRGB
+            }
+            {
+                Color1 "#BDC3C9"
+                Color2 "#A5AEB7"
+                Replacement1 SilverReferenceRGB
+            }
+            {
+                Color1 "#363C43"
+                Color2 "#252A30"
+                Replacement1 HoodedStudioRGB
+            }
+        ]
+        SnapsTo [ EE_OfficeMonitor; EE_RGBMonitor ]
+        UnlockYear 2015
+        Cost 0
+        Wattage 145
+        OnWithParent True
+        TheScreen LCDPanel
+        OnMat EE_DesktopRGB
+        OffMat EE_LcdGlass
+        DisableObjs [ MonitorDisplay ]
+        ComputerPowerModifier 0.15
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Bezel"
+        ColorPrimaryDefault "#292D36"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Stand"
+        ColorSecondaryDefault "#464B57"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0.060; 0.279; -0.008 ]
+        size [ 0.728; 0.560; 0.224 ]
+    }
+}

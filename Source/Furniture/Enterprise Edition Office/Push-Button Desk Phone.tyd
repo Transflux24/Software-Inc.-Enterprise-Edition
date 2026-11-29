@@ -1,0 +1,31 @@
+Furniture
+{
+    Name EE_PushbuttonPhone
+    Base Phone
+    Thumbnail Icons/Pushbutton_Phone.png
+    Models
+    [
+        {
+            File Models/Pushbutton_Phone.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Push-Button Desk Phone"
+        ButtonDescription "A sage desk phone with a twelve-button keypad."
+        ColorPrimaryEnabled True
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#9EA88A"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0.003122; 0.043750; 0.001500 ]
+        size [ 0.202244; 0.087500; 0.183000 ]
+    }
+}

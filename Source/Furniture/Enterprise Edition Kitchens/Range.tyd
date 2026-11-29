@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_KitchenRange
+    Base Stove
+    Thumbnail Icons/Stainless_Commercial_Electric_Range.png
+    Transforms
+    [
+        {
+            Name RangeFrontLeftPot
+            Position [ -0.2; 0.959; 0.1 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name RangeFrontRightPot
+            Position [ 0.2; 0.959; 0.1 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name RangeRearLeftPot
+            Position [ -0.2; 0.959; -0.3 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name RangeRearRightPot
+            Position [ 0.2; 0.959; -0.3 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Stainless_Range_Body.obj
+            ComponentName KitchenRangeBody
+            Material EE_KitchenPaint
+            Replacement KitchenRangeBody
+            Position [ 0; 0; 0 ]
+        }
+        {
+            File Models/Stainless_Range_Burners.obj
+            ComponentName KitchenRangeBurners
+            Material EE_KitchenPaint
+            Replacement KitchenRangeBurners
+            Position [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Range"
+        ButtonDescription "Cooks meals on four commercial electric burners."
+        UpgradeTo "Misc Food"
+        HoldablePoints [ RangeFrontLeftPot; RangeFrontRightPot; RangeRearLeftPot; RangeRearRightPot ]
+        ReplacementGroups [ EE_KitchenRangeStyles ]
+        Replacements [ StainlessCommercialElectric ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Controls
+        ColorPrimaryDefault "#414D52"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

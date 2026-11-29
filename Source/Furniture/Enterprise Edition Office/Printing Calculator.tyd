@@ -1,0 +1,33 @@
+Furniture
+{
+    Name EE_PrintingCalculator
+    Base Calculator
+    Thumbnail Icons/Printing_Calculator.png
+    Models
+    [
+        {
+            File Models/Printing_Calculator.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Printing Calculator"
+        ButtonDescription "A desktop adding machine with a paper roll and printed receipt."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#D2C4A3"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.000000; 0.052000; 0.003000 ]
+        size [ 0.172000; 0.104000; 0.202000 ]
+    }
+}

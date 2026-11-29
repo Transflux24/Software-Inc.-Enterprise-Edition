@@ -1,0 +1,110 @@
+Furniture
+{
+    Name EE_OfficeDesktop90s
+    Base "90s Computer"
+    Thumbnail Icons/Computer_90s.png
+    Models
+    [
+        {
+            File Models/Computer_90s.obj
+            ComponentName DesktopBody
+            Material EE_OfficePaint
+            Replacement Desktop90sHousing
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName DesktopTintShell
+            TransformParent DesktopBody
+            Material EE_90sAquaPlastic
+            Replacement Desktop90sShell
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_CRT.obj
+            ComponentName DesktopGlass
+            TransformParent DesktopBody
+            Material EE_TerminalGlass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Indicator.obj
+            ComponentName DesktopIndicator
+            TransformParent DesktopBody
+            Material EE_OfficeDisplay
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent DesktopTintShell
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name PCAddon
+            Position [ 0.365; 0; -0.214 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "90s Office Computer"
+        ButtonDescription "A 1990s office computer with a curved CRT, keyboard and wired mouse."
+        ReplacementGroups [ EE_OfficeComputer90s ]
+        Replacements [ BeigeDesktop90s ]
+        AltStyles
+        [
+            {
+                Color1 "#CBBFA5"
+                Color2 "#A2977E"
+                Replacement1 BeigeMinitower90s
+            }
+            {
+                Color1 "#CBBFA5"
+                Color2 "#A2977E"
+                Replacement1 GraphiteWorkstation90s
+            }
+            {
+                Color1 "#CBBFA5"
+                Color2 "#A2977E"
+                Replacement1 AquaAllInOne90s
+            }
+        ]
+        ComputerTransform DesktopBody
+        TheScreen DesktopGlass
+        OnMat EE_Desktop90sPhosphor
+        OffMat EE_TerminalGlass
+        DisableObjs [ DesktopIndicator ]
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ 0; 0; 0 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#CBBFA5"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#A2977E"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.053; 0.252; 0.038 ]
+        size [ 0.674; 0.508; 0.568 ]
+    }
+}

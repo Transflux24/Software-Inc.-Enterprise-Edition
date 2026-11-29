@@ -1,0 +1,134 @@
+SoftwareType
+{
+    Name "Inventory Software"
+    Description "Track stock, buy from suppliers, and fulfill orders from a desktop or a shared warehouse system."
+    Category "Business Software"
+    Random 0.08
+    OptimalDevTime 26
+    OSSupport Computer
+    SubmarketNames [ Purchasing; "Stock Control"; Fulfillment ]
+    NameGenerator EE_Inventory
+
+    Categories
+    [
+        {
+            Name "Inventory Management"
+            Description "Retail stock control for small businesses and warehouse teams."
+            Popularity 0.16
+            Retention 33
+            TimeScale 1
+            Iterative 0.8
+            IdealPrice 85
+            Submarkets [ 1; 1; 1 ]
+        }
+    ]
+
+    Features
+    [
+        {
+            Name "Stock records"
+            Description "Catalog items and record stock receipts, issues, and manual adjustments. Export dated movements by item and location to a delimited file."
+            Spec System
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 1; 3; 1 ]
+            Features
+            [
+                {
+                    Name "Purchase orders"
+                    Description "Enter orders for suppliers and track quantities still due."
+                    Level 1
+                    DevTime 5
+                    CodeArt 0.9
+                    Submarkets [ 5; 1; 0 ]
+                }
+                {
+                    Name "Reorder alerts"
+                    Description "Flag items below their reorder thresholds."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 5; 2; 0 ]
+                }
+                {
+                    Name "Bin locations"
+                    Description "Record where stock sits and show staff where to retrieve it."
+                    Level 1
+                    DevTime 4
+                    CodeArt 0.9
+                    Submarkets [ 0; 4; 2 ]
+                }
+                {
+                    Name "Stocktake reconciliation"
+                    Description "Compare physical counts with recorded quantities and review discrepancies before posting adjustments."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 1; 5; 0 ]
+                }
+                {
+                    Name "Lot tracking"
+                    Description "Record batch numbers on receipts and trace which orders received each lot."
+                    Level 2
+                    DevTime 6
+                    CodeArt 1
+                    Submarkets [ 0; 5; 1 ]
+                }
+                {
+                    Name "Pick lists"
+                    Description "Prepare a list of items and quantities to pull for each order. Export a dispatch manifest with order references, item codes, and packed quantities."
+                    Level 1
+                    DevTime 5
+                    CodeArt 0.85
+                    Submarkets [ 0; 1; 5 ]
+                }
+                {
+                    Name "Backorder queue"
+                    Description "Track orders waiting for stock and flag them when new stock arrives."
+                    Level 1
+                    DevTime 5
+                    CodeArt 0.95
+                    Submarkets [ 1; 0; 5 ]
+                }
+            ]
+        }
+        {
+            Name "Desktop interface"
+            Description "Enter stock movements and review current quantities at one workstation."
+            Spec 2D
+            DevTime 4
+            CodeArt 0.7
+            Submarkets [ 1; 1; 1 ]
+        }
+        {
+            Name "Shared Warehouse"
+            Description "Let warehouse staff work from the same stock records and commit transactions through a server database."
+            Spec Network
+            Optional True
+            Unlock 1990
+            Dependencies "Database Software"
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 1; 4; 3 ]
+            Features
+            [
+                {
+                    Name "Stock reservations"
+                    Description "Hold units for open orders so multiple staff members cannot allocate the same stock."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 0; 2; 5 ]
+                }
+                {
+                    Name "Warehouse transfers"
+                    Description "Track stock sent, in transit, and received between warehouse locations."
+                    Level 2
+                    DevTime 6
+                    CodeArt 1
+                    Submarkets [ 0; 5; 2 ]
+                }
+            ]
+        }
+    ]
+}

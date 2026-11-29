@@ -1,0 +1,33 @@
+Furniture
+{
+    Name EE_PocketCalculator
+    Base Calculator
+    Thumbnail Icons/Pocket_Calculator.png
+    Models
+    [
+        {
+            File Models/Pocket_Calculator.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pocket Calculator"
+        ButtonDescription "A pocket calculator with a dark blue shell and an olive LCD."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#374850"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.000000; 0.013000; 0.000000 ]
+        size [ 0.118000; 0.026000; 0.172000 ]
+    }
+}

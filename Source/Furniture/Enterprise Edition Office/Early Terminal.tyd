@@ -1,0 +1,96 @@
+Furniture
+{
+    Name EE_EarlyTerminal
+    Base "Old Computer"
+    Thumbnail Icons/Early_Terminal.png
+    Models
+    [
+        {
+            File Models/Early_Terminal.obj
+            ComponentName TerminalBody
+            Material EE_OfficePaint
+            Replacement StarterHousing
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Early_Terminal_CRT.obj
+            ComponentName TerminalGlass
+            TransformParent TerminalBody
+            Material EE_TerminalGlass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Early_Terminal_Indicator.obj
+            ComponentName TerminalIndicator
+            TransformParent TerminalBody
+            Material EE_OfficeDisplay
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Starter Computer"
+        ButtonDescription "A starter-era CRT office computer with several case and keyboard styles."
+        ReplacementGroups [ EE_StarterComputer ]
+        Replacements [ EarlyTerminal ]
+        AltStyles
+        [
+            {
+                Color1 "#D2C4A3"
+                Color2 "#67563D"
+                Replacement1 CompactAllInOne
+            }
+            {
+                Color1 "#D2C4A3"
+                Color2 "#67563D"
+                Replacement1 Late80sUprightPC
+            }
+            {
+                Color1 "#D2C4A3"
+                Color2 "#67563D"
+                Replacement1 BoxyTerminal
+            }
+            {
+                Color1 "#D2C4A3"
+                Color2 "#67563D"
+                Replacement1 HorizontalOfficePC
+            }
+            {
+                Color1 "#D2C4A3"
+                Color2 "#67563D"
+                Replacement1 KeyboardWedge
+            }
+        ]
+        ComputerTransform TerminalBody
+        TheScreen TerminalGlass
+        OnMat EE_TerminalPhosphor
+        OffMat EE_TerminalGlass
+        DisableObjs [ TerminalIndicator ]
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ -0.04; 0; 0 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#D2C4A3"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#67563D"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.095; 0.205; 0.035 ]
+        size [ 0.640; 0.410; 0.560 ]
+    }
+}

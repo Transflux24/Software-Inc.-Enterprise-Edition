@@ -1,0 +1,27 @@
+SoftwareType
+{
+    Name "EE Software Pilot Fixture"
+    Description "A local test product with a 2D Editor dependency."
+    Category "Testing"
+    Unlock 2000
+    Random 0
+    Popularity 0.05
+    Retention 12
+    Iterative 0
+    IdealPrice 20
+    OptimalDevTime 6
+    NameGenerator Office
+    OSSupport Computer
+    SubmarketNames [ Simplicity; Precision; Presentation ]
+    Features
+    [
+        {
+            Name "Interface"
+            Spec 2D
+            Dependencies "2D Editor"
+            DevTime 6
+            CodeArt 0.5
+            Submarkets [ 1; 1; 1 ]
+        }
+    ]
+}
