@@ -35,6 +35,15 @@ SWATCHES = {
     "Molded plastic rim": ("536F68", "D90000", 58),
     "Discarded paper": ("E0D9C6", None, 27),
     "Discarded wrapper": ("9D7956", None, 47),
+    "Tissue paper": ("EFE9DD", None, 26),
+    "Paper edge": ("DAD3C6", None, 29),
+    "Roll core": ("A0917D", None, 32),
+    "Holder chrome": ("B3BBB9", "FF0000", 124),
+    "Holder brushed rim": ("BAC4C8", "FF0000", 117),
+    "Towel cabinet enamel": ("DBDFD7", "FF0000", 96),
+    "Roll dispenser enamel": ("537B79", "FF0000", 109),
+    "Dispenser recess": ("39484B", None, 41),
+    "Supply window": ("627D81", None, 106),
 }
 MATERIALS = {}
 
@@ -52,7 +61,7 @@ def make_materials():
         shader = material.node_tree.nodes["Principled BSDF"]
         shader.inputs["Base Color"].default_value = material.diffuse_color
         shader.inputs["Roughness"].default_value = 1 - smoothness / 255
-        metal = name in ("Chrome", "Stainless steel", "Steel underside") or name.startswith("Brushed steel")
+        metal = name in ("Chrome", "Stainless steel", "Steel underside") or name.startswith(("Brushed steel", "Holder "))
         shader.inputs["Metallic"].default_value = 0.55 if metal else 0
         MATERIALS[name] = material
 
@@ -467,6 +476,85 @@ def trash_can_contents():
         scrap.rotation_euler = rotation
 
 
+def tissue_roll(depth, height, radius, half_width, loose_end):
+    sides = 20
+    sections = [(-half_width, radius), (half_width, radius),
+                (half_width, .014), (-half_width, .014)]
+    vertices = [
+        (x, -depth + size * math.cos(math.tau * i / sides), height + size * math.sin(math.tau * i / sides))
+        for x, size in sections for i in range(sides)
+    ]
+    faces = []
+    for band in range(len(sections)):
+        for i in range(sides):
+            a, b = band * sides, (band + 1) % len(sections) * sides
+            j = (i + 1) % sides
+            faces.append((a + i, a + j, b + j, b + i))
+    roll = make_mesh("Paper roll with hollow core", vertices, faces, "Tissue paper")
+    for name in ("Paper edge", "Roll core"):
+        roll.data.materials.append(MATERIALS[name])
+    for face in roll.data.polygons:
+        band = face.index // sides
+        face.material_index = (0, 1, 2, 1)[band]
+        face.use_smooth = band in (0, 2)
+    box("Loose sheet", (0, depth + radius - .003, height - loose_end / 2),
+        (half_width * 1.89, .003, loose_end), .001, "Tissue paper")
+
+
+def exposed_spindle_holder():
+    for x in (-.095, .095):
+        box("Chrome wall plate", (x, .087, .010), (.043, .018, .065), .005, "Holder chrome")
+        box("Spindle bracket", (x, .120, .010), (.018, .068, .024), .004, "Holder chrome")
+        box("Spindle end", (x, .151, .010), (.021, .022, .029), .004, "Stainless steel")
+    box("Spindle", (0, .149, .010), (.196, .016, .016), .004, "Steel underside")
+    tissue_roll(.149, .010, .048, .061, .064)
+
+
+def recessed_insert_holder():
+    box("Inset back", (0, .085, 0), (.211, .015, .159), .004, "Crevice")
+    for x in (-.111, .111):
+        box("Brushed bezel side", (x, .100, 0), (.023, .044, .176), .004, "Holder brushed rim")
+        box("Core socket", (x * .68, .133, .009), (.038, .026, .023), .004, "Steel underside")
+    for height in (-.079, .079):
+        box("Brushed bezel lip", (0, .112, height), (.220, .059, .021), .005, "Holder brushed rim")
+    tissue_roll(.132, .009, .040, .059, .057)
+
+
+def folded_towel_cabinet():
+    box("Mounting plate", (0, .087, .008), (.272, .023, .342), .008, "Steel underside")
+    box("Squared cabinet", (0, .146, .019), (.308, .138, .350), .015, "Towel cabinet enamel")
+    box("Service door seam", (0, .214, .029), (.285, .010, .310), .010, "Dispenser recess")
+    box("Folded towel access door", (0, .222, .031), (.274, .024, .301), .011, "Towel cabinet enamel")
+    box("Key latch", (.103, .236, .142), (.020, .006, .014), .003, "Brushed steel")
+    box("Key slot", (.103, .240, .142), (.003, .002, .008), .001, "Dispenser recess")
+    box("Supply inspection slit", (0, .236, .022), (.016, .007, .086), .003, "Dispenser recess")
+    box("Visible towel level", (0, .241, .004), (.008, .004, .039), .001, "Paper edge")
+    box("Recessed pull mouth", (0, .198, -.148), (.222, .065, .039), .004, "Dispenser recess")
+    box("Folded towel", (0, .221, -.179), (.163, .005, .075), .002, "Tissue paper").rotation_euler.x = .10
+    box("Folded lower edge", (0, .225, -.213), (.161, .004, .006), .001, "Paper edge")
+
+
+def rounded_roll_dispenser():
+    box("Back mount", (0, .086, .005), (.272, .022, .304), .008, "Steel underside")
+    rings("Rounded roll cover", [
+        (-.154, .128, .055, .141),
+        (-.126, .156, .073, .150),
+        (.036, .158, .086, .163),
+        (.111, .149, .078, .156),
+        (.154, .132, .064, .145),
+        (.181, .098, .047, .132),
+        (.193, .059, .029, .122),
+    ], "Roll dispenser enamel", segments=28, exponent=.72)
+    box("Window frame", (0, .247, .025), (.094, .009, .049), .007, "Dispenser recess")
+    box("Tinted supply window", (0, .252, .025), (.081, .006, .036), .006, "Supply window")
+    box("Roll level stripe", (0, .256, .022), (.065, .003, .006), .001, "Paper edge")
+    box("Tear slot", (0, .194, -.144), (.235, .062, .032), .004, "Dispenser recess")
+    box("Paper tail", (0, .214, -.177), (.165, .004, .073), .002, "Tissue paper").rotation_euler.x = -.09
+    box("Tear lip", (0, .226, -.149), (.215, .008, .011), .002, "Brushed steel")
+    for x in (-.076, -.038, 0, .038, .076):
+        box("Tear lip notch", (x, .231, -.155), (.006, .003, .005), .001, "Dispenser recess")
+
+
 def png(path, swatches):
     """Write an 8 by 8 atlas of solid RGBA swatches matching the mesh UVs."""
     size = 64
@@ -574,6 +662,10 @@ def build():
         ("Slim Shower Panel", "Slim_Shower_Panel", slim_shower_panel, (0, -.29, .92), 2.08),
         ("Brushed Steel Trash Can", "Brushed_Steel_Trash_Can", brushed_steel_trash_can, (0, 0, .17), .44),
         ("Molded Plastic Trash Can", "Molded_Plastic_Trash_Can", molded_plastic_trash_can, (0, 0, .17), .44),
+        ("Exposed Spindle Toilet Paper Holder", "Exposed_Spindle_Holder", exposed_spindle_holder, (0, -.137, .002), .276),
+        ("Recessed Toilet Paper Holder", "Recessed_Insert_Holder", recessed_insert_holder, (0, -.122, 0), .298),
+        ("Folded-Towel Cabinet", "Folded_Towel_Cabinet", folded_towel_cabinet, (0, -.150, -.005), .486),
+        ("Rounded Roll Dispenser", "Rounded_Roll_Dispenser", rounded_roll_dispenser, (0, -.161, -.009), .475),
     ]
     for index, (name, asset, model, target, size) in enumerate(scenes):
         scene = bpy.context.scene if index == 0 else bpy.data.scenes.new(name)

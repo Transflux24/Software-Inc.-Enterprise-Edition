@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_RestroomPaperTowelDispenser
+    Base Painting
+    Thumbnail Icons/Folded_Towel_Cabinet.png
+    Models
+    [
+        {
+            File Models/Folded_Towel_Cabinet.obj
+            ComponentName PaperTowelDispenserBody
+            Material EE_RestroomPaint
+            Replacement PaperTowelDispenserBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Paper Towel Dispenser"
+        ButtonDescription "A wall-mounted dispenser with folded-towel and rounded roll styles."
+        Type "Paper Towel Dispenser"
+        Category [ Bathroom ]
+        FunctionCategory Decoration
+        Cost 35
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        CustomHeight True
+        WallHeight 1.25
+        ValidHeights [ 1.55; 1.4; 1.25; 1.1 ]
+        WallWidth 0.33
+        Height1 -0.223
+        Height2 0.2
+        PokesThroughWall False
+        BlocksFloor False
+        BuildBoundary
+        [
+            [ -0.165; 0.075 ]
+            [ 0.165; 0.075 ]
+            [ 0.165; 0.263 ]
+            [ -0.165; 0.263 ]
+        ]
+        ReplacementGroups [ EE_PaperTowelDispenserStyles ]
+        Replacements [ FoldedTowelCabinet ]
+        AltStyles
+        [
+            {
+                Color1 "#537B79"
+                Replacement1 RoundedRollDispenser
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Housing
+        ColorPrimaryDefault "#DBDFD7"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; -0.0115; 0.169 ]
+        size [ 0.33; 0.423; 0.188 ]
+    }
+}

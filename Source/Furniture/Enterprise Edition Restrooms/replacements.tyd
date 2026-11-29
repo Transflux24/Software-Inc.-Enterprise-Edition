@@ -106,6 +106,62 @@ EE_RestroomShowerStyles
     }
 }
 
+EE_ToiletPaperHolderStyles
+{
+    ExposedSpindle
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Exposed_Spindle_Holder.png
+        Meshes
+        [
+            {
+                Name ToiletPaperHolderBody
+                Mesh Models/Exposed_Spindle_Holder.obj
+            }
+        ]
+    }
+    RecessedInsert
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Recessed_Insert_Holder.png
+        Meshes
+        [
+            {
+                Name ToiletPaperHolderBody
+                Mesh Models/Recessed_Insert_Holder.obj
+            }
+        ]
+    }
+}
+
+EE_PaperTowelDispenserStyles
+{
+    FoldedTowelCabinet
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Folded_Towel_Cabinet.png
+        Meshes
+        [
+            {
+                Name PaperTowelDispenserBody
+                Mesh Models/Folded_Towel_Cabinet.obj
+            }
+        ]
+    }
+    RoundedRollDispenser
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Rounded_Roll_Dispenser.png
+        Meshes
+        [
+            {
+                Name PaperTowelDispenserBody
+                Mesh Models/Rounded_Roll_Dispenser.obj
+            }
+        ]
+    }
+}
+
 EE_OpenTopTrashCanStyles
 {
     BrushedSteel

@@ -1,0 +1,58 @@
+Furniture
+{
+    Name EE_RestroomToiletPaperHolder
+    Base Painting
+    Thumbnail Icons/Exposed_Spindle_Holder.png
+    Models
+    [
+        {
+            File Models/Exposed_Spindle_Holder.obj
+            ComponentName ToiletPaperHolderBody
+            Material EE_RestroomPaint
+            Replacement ToiletPaperHolderBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Toilet Paper Holder"
+        ButtonDescription "A wall-mounted roll holder with exposed spindle and recessed insert styles."
+        Type "Toilet Paper Holder"
+        Category [ Bathroom ]
+        FunctionCategory Decoration
+        Cost 20
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        CustomHeight True
+        WallHeight 0.7
+        ValidHeights [ 1.0; 0.85; 0.7; 0.55 ]
+        WallWidth 0.252
+        Height1 -0.092
+        Height2 0.092
+        PokesThroughWall False
+        BlocksFloor False
+        ReplacementGroups [ EE_ToiletPaperHolderStyles ]
+        Replacements [ ExposedSpindle ]
+        AltStyles
+        [
+            {
+                Color1 "#BAC4C8"
+                Replacement1 RecessedInsert
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Hardware
+        ColorPrimaryDefault "#B3BBB9"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.137 ]
+        size [ 0.252; 0.184; 0.124 ]
+    }
+}
