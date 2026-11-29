@@ -1,3 +1,123 @@
+EE_PedestalDeskStyles
+{
+    PedestalDesk
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Pedestal_Desk.png
+        Meshes
+        [
+            {
+                Name OfficeDeskBody
+                Mesh Models/Pedestal_Desk.obj
+            }
+        ]
+    }
+    CubiclePanelDesk
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Cubicle_Panel_Desk.png
+        Meshes
+        [
+            {
+                Name OfficeDeskBody
+                Mesh Models/Cubicle_Panel_Desk.obj
+            }
+        ]
+    }
+    WritingDesk
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Writing_Desk.png
+        Meshes
+        [
+            {
+                Name OfficeDeskBody
+                Mesh Models/Writing_Desk.obj
+            }
+        ]
+    }
+    CrankFrameDesk
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Crank_Frame_Desk.png
+        Meshes
+        [
+            {
+                Name OfficeDeskBody
+                Mesh Models/Crank_Frame_Desk.obj
+            }
+        ]
+    }
+}
+
+EE_TubularSledChairStyles
+{
+    TubularSledChair
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Tubular_Sled_Chair.png
+        Meshes
+        [
+            {
+                Name OfficeChairBody
+                Mesh Models/Tubular_Sled_Chair.obj
+            }
+        ]
+    }
+    MoldedShellChair
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Molded_Shell_Chair.png
+        Meshes
+        [
+            {
+                Name OfficeChairBody
+                Mesh Models/Molded_Shell_Chair.obj
+            }
+        ]
+    }
+    SplitBackMeshChair
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Split_Back_Mesh_Chair.png
+        Meshes
+        [
+            {
+                Name OfficeChairBody
+                Mesh Models/Split_Back_Mesh_Chair.obj
+            }
+        ]
+    }
+}
+
+EE_BenchDeskStyles
+{
+    BenchDesk
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Bench_Desk.png
+        Meshes
+        [
+            {
+                Name OfficeBenchBody
+                Mesh Models/Bench_Desk.obj
+            }
+        ]
+    }
+    SteelLoopBench
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Steel_Loop_Bench.png
+        Meshes
+        [
+            {
+                Name OfficeBenchBody
+                Mesh Models/Steel_Loop_Bench.obj
+            }
+        ]
+    }
+}
+
 EE_StarterComputer
 {
     EarlyTerminal
@@ -388,6 +508,18 @@ EE_OfficeMonitorStyles2030
             { Name Monitor2030Upper; Mesh Models/Computer_90s_Empty_Shell.obj }
         ]
     }
+    LowTwinFootDisplay2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Low_Twin_Foot_Display_2030.png
+        Meshes
+        [
+            { Name Monitor2030Body; Mesh Models/Low_Twin_Foot_Display_2030.obj }
+            { Name Monitor2030Panel; Mesh Models/Low_Twin_Foot_Display_2030_Panel.obj }
+            { Name Monitor2030Light; Mesh Models/Low_Twin_Foot_Display_2030_Display.obj }
+            { Name Monitor2030Upper; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
 }
 
 EE_OfficeKeyboardStyles2000
@@ -470,6 +602,74 @@ EE_OfficeKeyboardStylesRGB
         [
             { Name KeyboardRGBBody; Mesh Models/Compact_65_Mechanical_RGB.obj }
             { Name KeyboardRGBLight; Mesh Models/Compact_65_Mechanical_RGB_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeKeyboardStyles2030
+{
+    ShortcutStrip2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Shortcut_Strip_Keyboard_2030.png
+        Meshes
+        [
+            { Name Keyboard2030Body; Mesh Models/Shortcut_Strip_Keyboard_2030.obj }
+            { Name Keyboard2030Light; Mesh Models/Shortcut_Strip_Keyboard_2030_Light.obj }
+        ]
+    }
+    LeftControlDeck2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Left_Control_Deck_2030.png
+        Meshes
+        [
+            { Name Keyboard2030Body; Mesh Models/Left_Control_Deck_2030.obj }
+            { Name Keyboard2030Light; Mesh Models/Left_Control_Deck_2030_Light.obj }
+        ]
+    }
+    ErgonomicKeyboard2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Ergonomic_Keyboard_2030.png
+        Meshes
+        [
+            { Name Keyboard2030Body; Mesh Models/Ergonomic_Keyboard_2030.obj }
+            { Name Keyboard2030Light; Mesh Models/Ergonomic_Keyboard_2030_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeMouseStyles2030
+{
+    LowWedgeMouse2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Low_Wedge_Mouse_2030.png
+        Meshes
+        [
+            { Name Mouse2030Body; Mesh Models/Low_Wedge_Mouse_2030.obj }
+            { Name Mouse2030Light; Mesh Models/Low_Wedge_Mouse_2030_Light.obj }
+        ]
+    }
+    ThumbTrackball2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Thumb_Trackball_2030.png
+        Meshes
+        [
+            { Name Mouse2030Body; Mesh Models/Thumb_Trackball_2030.obj }
+            { Name Mouse2030Light; Mesh Models/Thumb_Trackball_2030_Light.obj }
+        ]
+    }
+    RoundPuckMouse2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Round_Puck_Mouse_2030.png
+        Meshes
+        [
+            { Name Mouse2030Body; Mesh Models/Round_Puck_Mouse_2030.obj }
+            { Name Mouse2030Light; Mesh Models/Round_Puck_Mouse_2030_Light.obj }
         ]
     }
 }

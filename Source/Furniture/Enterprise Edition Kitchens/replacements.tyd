@@ -16,6 +16,38 @@ EE_KitchenFridgeStyles
             }
         ]
     }
+    StainlessReachIn
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Stainless_Reach_In_Fridge.png
+        Meshes
+        [
+            {
+                Name KitchenFridgeCabinet
+                Mesh Models/Stainless_Reach_In_Fridge_Cabinet.obj
+            }
+            {
+                Name KitchenFridgeDoor
+                Mesh Models/Stainless_Reach_In_Fridge_Door.obj
+            }
+        ]
+    }
+    ModernBottomFreezer
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Modern_Bottom_Freezer_Fridge.png
+        Meshes
+        [
+            {
+                Name KitchenFridgeCabinet
+                Mesh Models/Modern_Bottom_Freezer_Fridge_Cabinet.obj
+            }
+            {
+                Name KitchenFridgeDoor
+                Mesh Models/Modern_Bottom_Freezer_Fridge_Door.obj
+            }
+        ]
+    }
 }
 
 EE_KitchenRangeStyles
@@ -33,6 +65,74 @@ EE_KitchenRangeStyles
             {
                 Name KitchenRangeBurners
                 Mesh Models/Stainless_Range_Burners.obj
+            }
+        ]
+    }
+    EnamelCoil
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Enamel_Coil_Range.png
+        Meshes
+        [
+            {
+                Name KitchenRangeBody
+                Mesh Models/Enamel_Coil_Range_Body.obj
+            }
+            {
+                Name KitchenRangeBurners
+                Mesh Models/Enamel_Coil_Range_Burners.obj
+            }
+        ]
+    }
+    FlushGlassTop
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Flush_Glass_Top_Range.png
+        Meshes
+        [
+            {
+                Name KitchenRangeBody
+                Mesh Models/Flush_Glass_Top_Range_Body.obj
+            }
+            {
+                Name KitchenRangeBurners
+                Mesh Models/Flush_Glass_Top_Range_Burners.obj
+            }
+        ]
+    }
+}
+
+EE_KitchenMiniFridgeStyles
+{
+    RoundedHotel
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Rounded_Hotel_Mini_Fridge.png
+        Meshes
+        [
+            {
+                Name KitchenFridgeCabinet
+                Mesh Models/Rounded_Hotel_Mini_Fridge_Cabinet.obj
+            }
+            {
+                Name KitchenFridgeDoor
+                Mesh Models/Rounded_Hotel_Mini_Fridge_Door.obj
+            }
+        ]
+    }
+    VentedSteelBar
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Vented_Steel_Bar_Fridge.png
+        Meshes
+        [
+            {
+                Name KitchenFridgeCabinet
+                Mesh Models/Vented_Steel_Bar_Fridge_Cabinet.obj
+            }
+            {
+                Name KitchenFridgeDoor
+                Mesh Models/Vented_Steel_Bar_Fridge_Door.obj
             }
         ]
     }

@@ -6,7 +6,11 @@ Shared Warehouse, Shared Contacts, Shared Reporting, and Shared Dispatch unlock 
 
 Team Repository specialists also target Network-capable Computer OS releases. IDE specialists can make that choice for their first Repository integration project once a Team Repository is available. Repository integration and its options use the 1990 calendar unlock and retain their separate repository license and Network technology cap.
 
-Team Build Server specialists target Network-capable Computer OS releases as well. The design window keeps its required repository picker available after an incompatible choice and blocks development until the selected tool is a Team Repository.
+Team Build Server and Team Test Server specialists target Network-capable Computer OS releases as well. The design window keeps each required tool picker available after an incompatible choice. Development requires a Team Repository for a Team Build Server or a Team Build Server for a Team Test Server.
+
+The design window also keeps the required Programming Language picker available for Systems SDK and Desktop Application SDK. Both categories require a licensed language with System support, including when reusing a native framework.
+
+Rival SDK releases record their selected language even when the game charged no license fees. Automatic System technology updates stay within that license's cap and still apply bug fixes. Loading an older save applies the cap to existing rival SDKs with a recorded language. If the record is missing, bug fixes continue and automatic System technology upgrades are blocked.
 
 If no public Computer OS has shipped with Network after Server Database unlocks, the first eligible rival stock Computer OS already scheduled to release can include the stock Network feature. Its publisher must have access to the required technology. The regular simulation still schedules, releases, and sells the product.
 

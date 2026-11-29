@@ -1,0 +1,63 @@
+Furniture
+{
+    Name EE_KitchenMiniFridge
+    Base "Mini Fridge"
+    Thumbnail Icons/Rounded_Hotel_Mini_Fridge.png
+    Transforms
+    [
+        {
+            Name KitchenFridgeDoorRig
+            Position [ 0; 0; 0.029 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name Cube.003
+            TransformParent KitchenFridgeDoorRig
+            Position [ -0.210384; 0; 0.163938 ]
+            Rotation [ 180; 0; 0 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Rounded_Hotel_Mini_Fridge_Cabinet.obj
+            ComponentName KitchenFridgeCabinet
+            Material EE_KitchenPaint
+            Replacement KitchenFridgeCabinet
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Rounded_Hotel_Mini_Fridge_Door.obj
+            ComponentName KitchenFridgeDoor
+            TransformParent Cube.003
+            Material EE_KitchenPaint
+            Replacement KitchenFridgeDoor
+            Position [ 0; 0; 0 ]
+            Rotation [ 180; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Mini Fridge"
+        ButtonDescription "Stores packed lunches for employees."
+        InteractAnimation False
+        ReplacementGroups [ EE_KitchenMiniFridgeStyles ]
+        Replacements [ RoundedHotel ]
+        AltStyles
+        [
+            {
+                Color1 "#414D52"
+                Replacement1 VentedSteelBar
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#E8DFCC"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

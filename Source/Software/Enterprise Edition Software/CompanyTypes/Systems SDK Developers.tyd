@@ -1,0 +1,17 @@
+CompanyType
+{
+    Specialization "Systems SDK Developers"
+    PerYear 0.18
+    Min 1
+    Max 3
+    Frameworks True
+    Types
+    [
+        {
+            Software "Framework SDK"
+            Category "Systems SDK"
+            Chance 1
+            Force True
+        }
+    ]
+}

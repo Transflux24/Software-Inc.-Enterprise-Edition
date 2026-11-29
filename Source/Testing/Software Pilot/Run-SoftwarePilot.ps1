@@ -16,16 +16,20 @@ param(
     [switch]$Reporting,
     [switch]$Logistics,
     [switch]$VersionControl,
-    [switch]$BuildAutomation
+    [switch]$BuildAutomation,
+    [switch]$SoftwareTesting,
+    [switch]$FrameworkSdk
 )
 
 $ErrorActionPreference = 'Stop'
-if (@($Lifecycle, $Office, $Accounting, $Database, $Inventory, $Contacts, $Reporting, $Logistics, $VersionControl, $BuildAutomation).Where({ $_ }).Count -gt 1) { throw 'Choose one software lifecycle scenario per run.' }
-$useDatabaseMarket = $Database -or $Inventory -or $Contacts -or $Reporting -or $Logistics -or $VersionControl -or $BuildAutomation
+if (@($Lifecycle, $Office, $Accounting, $Database, $Inventory, $Contacts, $Reporting, $Logistics, $VersionControl, $BuildAutomation, $SoftwareTesting, $FrameworkSdk).Where({ $_ }).Count -gt 1) { throw 'Choose one software lifecycle scenario per run.' }
+$useDatabaseMarket = $Database -or $Inventory -or $Contacts -or $Reporting -or $Logistics -or $VersionControl -or $BuildAutomation -or $SoftwareTesting -or $FrameworkSdk
 if (!$DataModPath) {
     if ($Accounting -or $useDatabaseMarket) {
         $DataModPath = Join-Path $PSScriptRoot '../../Software/Enterprise Edition Software'
-        $ExpectedSoftwareType = if ($BuildAutomation) { @('Build Automation', 'Version Control Software', 'IDE', 'Programming Language') }
+        $ExpectedSoftwareType = if ($FrameworkSdk) { @('Framework SDK', 'Programming Language', 'IDE') }
+            elseif ($SoftwareTesting) { @('Software Testing', 'Build Automation', 'Version Control Software', 'IDE', 'Programming Language') }
+            elseif ($BuildAutomation) { @('Build Automation', 'Version Control Software', 'IDE', 'Programming Language') }
             elseif ($VersionControl) { @('Version Control Software', 'IDE', 'Programming Language') }
             elseif ($Logistics) { @('Logistics Software', 'Inventory Software', 'Database Software') }
             elseif ($Reporting) { @('Business Reporting Software', 'Inventory Software', 'Database Software') }
@@ -69,6 +73,8 @@ function Start-Scenario($Phase) {
     if ($Logistics) { $start.ArgumentList.Add('-ee-pilot-logistics') }
     if ($VersionControl) { $start.ArgumentList.Add('-ee-pilot-version-control') }
     if ($BuildAutomation) { $start.ArgumentList.Add('-ee-pilot-build-automation') }
+    if ($SoftwareTesting) { $start.ArgumentList.Add('-ee-pilot-software-testing') }
+    if ($FrameworkSdk) { $start.ArgumentList.Add('-ee-pilot-framework-sdk') }
     if ($Office) {
         $start.ArgumentList.Add('-ee-pilot-office')
         $start.ArgumentList.Add($officeSource)
@@ -164,7 +170,9 @@ try {
             (Join-Path $PSScriptRoot 'ReportingPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'LogisticsPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'VersionControlPilotScenario.cs'),
-            (Join-Path $PSScriptRoot 'BuildAutomationPilotScenario.cs')
+            (Join-Path $PSScriptRoot 'BuildAutomationPilotScenario.cs'),
+            (Join-Path $PSScriptRoot 'SoftwareTestingPilotScenario.cs'),
+            (Join-Path $PSScriptRoot 'FrameworkSdkPilotScenario.cs')
         )
         $probeOptions = @()
         if ($useDatabaseMarket) {

@@ -326,10 +326,13 @@ namespace EnterpriseEdition.Office
     {
         private const string CrtStyle = "FlatCRT2000";
         private const string PortraitStyle = "PortraitLCD2000";
+        private const string StackedStyle = "StackedDualDisplay2030";
+        private const string UpperPanelKey = "Monitor2030Upper";
         private static readonly Dictionary<string, MonitorBinding> Bindings = new Dictionary<string, MonitorBinding>();
 
         private Furniture monitor;
         private MeshFilter panel;
+        private MeshRenderer upperPanel;
 
         public static void Register(ObjectDatabase database)
         {
@@ -338,7 +341,7 @@ namespace EnterpriseEdition.Office
             RegisterFamily(database, "EE_OfficeMonitorRGB", "EE_OfficeMonitorStylesRGB", "MonitorRGBPanel",
                            "WidescreenRGB", "RGB Computer");
             RegisterFamily(database, "EE_OfficeMonitor2030", "EE_OfficeMonitorStyles2030", "Monitor2030Panel",
-                           "StackedDualDisplay2030", "RGB Computer");
+                           StackedStyle, "RGB Computer");
         }
 
         private static void RegisterFamily(ObjectDatabase database, string id, string groupName, string panelKey,
@@ -366,7 +369,11 @@ namespace EnterpriseEdition.Office
 
             Furniture crt = database.GetFurnitureComponent("90s Computer");
             Material crtOff = crt == null ? prefab.OffMat : crt.OffMat;
-            var binding = new MonitorBinding(prefab, defaultStyle, stock.OnMat, crtOff);
+            MeshRenderer upper = FindUpperPanel(prefab);
+            Furniture tv = upper != null ? database.GetFurnitureComponent("TV") : null;
+            // The TV presentation occupies the full texture, which matches the upper panel's authored UVs.
+            var binding = new MonitorBinding(prefab, defaultStyle, stock.OnMat, crtOff,
+                tv != null ? tv.OnMat : null, upper != null ? upper.sharedMaterial : null);
             foreach (var style in group.Replacements)
             {
                 foreach (var part in style.Keys)
@@ -400,14 +407,25 @@ namespace EnterpriseEdition.Office
             MonitorBinding binding;
             if (Bindings.TryGetValue(item.name, out binding) && item.TheScreen != null)
             {
-                binding.Apply(item, item.TheScreen.GetComponent<MeshFilter>(), useStock);
+                binding.Apply(item, item.TheScreen.GetComponent<MeshFilter>(), FindUpperPanel(item), useStock);
             }
+        }
+
+        private static MeshRenderer FindUpperPanel(Furniture item)
+        {
+            foreach (ReplacementMesh part in item.ReplacementMeshes)
+            {
+                if (part.ReplacementName == UpperPanelKey)
+                    return part.MR;
+            }
+            return null;
         }
 
         private void Awake()
         {
             monitor = GetComponent<Furniture>();
             panel = monitor.TheScreen.GetComponent<MeshFilter>();
+            upperPanel = FindUpperPanel(monitor);
         }
 
         private void LateUpdate()
@@ -415,7 +433,7 @@ namespace EnterpriseEdition.Office
             MonitorBinding binding;
             if (Bindings.TryGetValue(monitor.name, out binding))
             {
-                binding.Apply(monitor, panel, true);
+                binding.Apply(monitor, panel, upperPanel, true);
             }
         }
 
@@ -437,8 +455,11 @@ namespace EnterpriseEdition.Office
             private readonly Material lcdOff;
             private readonly Material desktopOn;
             private readonly Material crtOff;
+            private readonly Material upperOn;
+            private readonly Material upperFallback;
 
-            public MonitorBinding(Furniture prefab, string defaultStyle, Material desktopOn, Material crtOff)
+            public MonitorBinding(Furniture prefab, string defaultStyle, Material desktopOn, Material crtOff,
+                                  Material upperOn, Material upperFallback)
             {
                 Prefab = prefab;
                 this.defaultStyle = defaultStyle;
@@ -446,9 +467,11 @@ namespace EnterpriseEdition.Office
                 lcdOff = prefab.OffMat;
                 this.desktopOn = desktopOn;
                 this.crtOff = crtOff;
+                this.upperOn = upperOn;
+                this.upperFallback = upperFallback;
             }
 
-            public void Apply(Furniture item, MeshFilter filter, bool useStock)
+            public void Apply(Furniture item, MeshFilter filter, MeshRenderer upper, bool useStock)
             {
                 string key = item.GetReplacement(0) ?? defaultStyle;
                 PanelStyle style;
@@ -467,13 +490,21 @@ namespace EnterpriseEdition.Office
                     item.OffMat = off;
                     item.TheScreen.sharedMaterial = item.IsOn ? on : off;
                 }
+                if (upper != null)
+                {
+                    Material upperMaterial = useStock && key == StackedStyle && upperOn != null ? upperOn : upperFallback;
+                    if (upperMaterial != null && upper.sharedMaterial != upperMaterial)
+                    {
+                        upper.sharedMaterial = upperMaterial;
+                    }
+                }
             }
 
             public void Restore()
             {
                 if (Prefab != null)
                 {
-                    Apply(Prefab, Prefab.TheScreen.GetComponent<MeshFilter>(), false);
+                    Apply(Prefab, Prefab.TheScreen.GetComponent<MeshFilter>(), FindUpperPanel(Prefab), false);
                 }
                 foreach (PanelStyle style in Styles.Values)
                 {

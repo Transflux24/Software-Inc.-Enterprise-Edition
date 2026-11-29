@@ -7,7 +7,9 @@ Furniture
     [
         {
             File Models/Bench_Desk.obj
+            ComponentName OfficeBenchBody
             Material EE_OfficePaint
+            Replacement OfficeBenchBody
             Position [ 0; 0; 0 ]
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
@@ -16,7 +18,17 @@ Furniture
     Furniture
     {
         LocalizedName "Bench Desk"
-        ButtonDescription "A wide work desk with a cable tray and splayed steel legs."
+        ButtonDescription "A wide work desk in splayed-leg and steel-loop styles."
+        ReplacementGroups [ EE_BenchDeskStyles ]
+        Replacements [ BenchDesk ]
+        AltStyles
+        [
+            {
+                Color1 "#C1C7C8"
+                Color2 "#333D43"
+                Replacement1 SteelLoopBench
+            }
+        ]
         Unlockable ""
         ColorPrimaryEnabled True
         ForceColorPrimary False

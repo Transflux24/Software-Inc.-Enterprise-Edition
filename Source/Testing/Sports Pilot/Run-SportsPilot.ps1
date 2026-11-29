@@ -1,12 +1,13 @@
 #Requires -Version 7.0
 [CmdletBinding()]
 param(
-    [ValidateSet('Compatibility', 'Market', 'CompareMarket', 'SequelMarket', 'PortMarket')]
+    [ValidateSet('Compatibility', 'Market', 'CompareMarket', 'SequelMarket', 'PortMarket', 'EnhancedReleaseMarket')]
     [string]$Scenario,
     [switch]$SharedConsole,
     [switch]$MatchedConsoles,
     [switch]$CompareStandalone,
     [switch]$EstablishedRivals,
+    [switch]$MatchArcadeAwareness,
     [string]$BaselineSave,
     [string]$GamePath = 'E:\SteamLibrary\steamapps\common\Software Inc',
     [string]$CecilPath = 'D:\Mod Tools\ILSpy\11.0.0.9375\ILSpy_windows_11.0.0.9375-x64\Mono.Cecil.dll'
@@ -17,12 +18,16 @@ if ($SharedConsole -and $Scenario -ne 'Market') { throw '-SharedConsole requires
 if ($MatchedConsoles -and $Scenario -ne 'CompareMarket') { throw '-MatchedConsoles requires -Scenario CompareMarket.' }
 if ($CompareStandalone -and $Scenario -ne 'SequelMarket') { throw '-CompareStandalone requires -Scenario SequelMarket.' }
 if ($EstablishedRivals -and $Scenario -ne 'PortMarket') { throw '-EstablishedRivals requires -Scenario PortMarket.' }
-if ($Scenario -in @('SequelMarket', 'PortMarket') -and !$BaselineSave) {
-    throw "$Scenario requires the archived shared-console save as -BaselineSave."
+if ($MatchArcadeAwareness -and $Scenario -ne 'EnhancedReleaseMarket') {
+    throw '-MatchArcadeAwareness requires -Scenario EnhancedReleaseMarket.'
+}
+$baselineScenarios = @('SequelMarket', 'PortMarket', 'EnhancedReleaseMarket')
+if ($Scenario -in $baselineScenarios -and !$BaselineSave) {
+    throw "$Scenario requires a Sports pilot save as -BaselineSave."
 }
 if ($BaselineSave) {
-    if ($Scenario -notin @('CompareMarket', 'SequelMarket', 'PortMarket')) {
-        throw '-BaselineSave requires CompareMarket, SequelMarket, or PortMarket.'
+    if ($Scenario -ne 'CompareMarket' -and $Scenario -notin $baselineScenarios) {
+        throw '-BaselineSave requires CompareMarket, SequelMarket, PortMarket, or EnhancedReleaseMarket.'
     }
     if (!(Test-Path -LiteralPath $BaselineSave -PathType Leaf) -or [IO.Path]::GetExtension($BaselineSave) -ne '.sav') {
         throw '-BaselineSave must point to an archived Sports pilot baseline save.'
@@ -131,6 +136,7 @@ function Start-SportsTest {
     if ($Standalone) { $start.ArgumentList.Add('-ee-sports-standalone') }
     if ($PortGames) { $start.ArgumentList.Add('-ee-sports-run-ports') }
     if ($EstablishedRivals) { $start.ArgumentList.Add('-ee-sports-established-rivals') }
+    if ($MatchArcadeAwareness) { $start.ArgumentList.Add('-ee-sports-match-arcade-awareness') }
     if ($BaselineName) {
         $start.ArgumentList.Add('-ee-sports-baseline')
         $start.ArgumentList.Add($BaselineName)
@@ -206,6 +212,7 @@ $sources = @(
     (Join-Path $PSScriptRoot 'SportsPilotScenario.cs')
     (Join-Path $PSScriptRoot 'SportsSequelScenario.cs')
     (Join-Path $PSScriptRoot 'SportsPortScenario.cs')
+    (Join-Path $PSScriptRoot 'SportsEnhancedReleaseScenario.cs')
 ) +
     @(Get-ChildItem -LiteralPath $sharedSources -Filter '*.cs' -File | Sort-Object Name | ForEach-Object FullName)
 $references = @('mscorlib', 'System', 'System.Core', 'UnityEngine', 'UnityEngine.CoreModule',
@@ -249,6 +256,8 @@ try {
         @("$saveStem $controlPhase", "$saveStem Sequels")
     } elseif ($Scenario -eq 'PortMarket') {
         @("$saveStem Port Baseline", "$saveStem Early Only", "$saveStem Ported")
+    } elseif ($Scenario -eq 'EnhancedReleaseMarket') {
+        @("$saveStem Arcade Port", "$saveStem Enhanced Arcade")
     } else {
         @($saveStem)
     }
@@ -305,6 +314,26 @@ try {
                 (Get-FileHash -LiteralPath $baselinePath -Algorithm SHA256).Hash -ne $baselineHash -or
                 (Get-FileHash -LiteralPath $BaselineSave -Algorithm SHA256).Hash -ne $sourceHash) {
                 throw "The port market branches did not preserve the same starting save. Logs $runDirectory"
+            }
+        } elseif ($Scenario -eq 'EnhancedReleaseMarket') {
+            $sourceHash = (Get-FileHash -LiteralPath $BaselineSave -Algorithm SHA256).Hash
+            Write-Host "Running both arcade options from archived save SHA256 $sourceHash"
+            Invoke-SportsMarket -Phase 'arcade-port' -ReloadPhase 'arcade-port-reload' -OutputSave $saveNames[0] -PortGames
+            Invoke-SportsMarket -Phase 'enhanced-arcade' -ReloadPhase 'enhanced-arcade-reload' -OutputSave $saveNames[1]
+
+            $starts = foreach ($phase in @('arcade-port', 'enhanced-arcade')) {
+                $log = Get-Content -LiteralPath (Join-Path $runDirectory "$phase.log")
+                $state = @($log | Where-Object { $_ -like 'EE SPORTS PILOT PORT-BASELINE year=*' })
+                $setting = @($log | Select-String '^EE SPORTS PILOT ARCADE-OPTION .* (price=[\d.]+ stock=\d+) (awareness=\S+) ')
+                if ($state.Count -ne 1 -or $setting.Count -ne 1) { throw "Incomplete starting data in the $phase log." }
+                $settings = $setting[0].Matches[0].Groups
+                $matchKey = "$($state[0]) $($settings[1].Value)"
+                if ($MatchArcadeAwareness) { $matchKey += " $($settings[2].Value)" }
+                $matchKey
+            }
+            if ($starts[0] -cne $starts[1] -or
+                (Get-FileHash -LiteralPath $BaselineSave -Algorithm SHA256).Hash -ne $sourceHash) {
+                throw "The arcade branches did not preserve the same starting save and matched launch settings. Logs $runDirectory"
             }
         } elseif ($Scenario -eq 'SequelMarket') {
             $sourceHash = (Get-FileHash -LiteralPath $BaselineSave -Algorithm SHA256).Hash

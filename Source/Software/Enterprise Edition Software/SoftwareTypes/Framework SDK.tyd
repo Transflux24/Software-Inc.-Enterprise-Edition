@@ -1,0 +1,138 @@
+SoftwareType
+{
+    Name "Framework SDK"
+    Description "Develop reusable libraries, project scaffolds, and interfaces for systems or desktop applications."
+    Category "Development Tools"
+    Random 0.08
+    OptimalDevTime 25
+    InHouse True
+    OSSupport Computer
+    SubmarketNames [ "Setup and Workflow"; Reliability; "Application Features" ]
+    NameGenerator EE_FrameworkSdk
+
+    Categories
+    [
+        {
+            Name "Systems SDK"
+            Description "Reusable code for background services and utilities."
+            Popularity 0.14
+            Retention 40
+            TimeScale 0.9
+            Iterative 0.85
+            IdealPrice 95
+            Submarkets [ 3; 5; 2 ]
+        }
+        {
+            Name "Desktop Application SDK"
+            Description "Reusable code for desktop forms and business applications."
+            Popularity 0.15
+            Retention 40
+            TimeScale 1
+            Iterative 0.85
+            IdealPrice 110
+            Submarkets [ 3; 2; 5 ]
+        }
+    ]
+
+    Features
+    [
+        {
+            Name "SDK libraries"
+            Description "Package reusable libraries and documented interfaces for a licensed programming language."
+            Spec System
+            Dependencies "Programming Language"
+            DevTime 7
+            CodeArt 1
+            Submarkets [ 3; 2; 2 ]
+            Features
+            [
+                {
+                    Name "Project scaffolds"
+                    Description "Generate starter project files and example code that an IDE can open."
+                    Level 1
+                    DevTime 4
+                    CodeArt 0.95
+                    Submarkets [ 5; 1; 2 ]
+                }
+                {
+                    Name "Configuration loading"
+                    Description "Read settings files and apply defaults through a reusable interface."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 4; 3; 1 ]
+                }
+                {
+                    Name "Diagnostic logging"
+                    Description "Give applications a consistent way to record warnings, errors, and useful context."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 1; 5; 1 ]
+                }
+                {
+                    Name "API version checks"
+                    Description "Check the installed library version before calling an interface that may have changed."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 2; 5; 0 ]
+                }
+                {
+                    Name "Service lifecycle"
+                    Description "Provide standard startup and shutdown hooks for background services."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 3; 5; 1 ]
+                    SoftwareCategories [ "Systems SDK" ]
+                }
+                {
+                    Name "Resource pools"
+                    Description "Manage pools of reusable handles and buffers."
+                    Level 2
+                    DevTime 6
+                    CodeArt 1
+                    Submarkets [ 1; 5; 2 ]
+                    SoftwareCategories [ "Systems SDK" ]
+                }
+                {
+                    Name "Local process messaging"
+                    Description "Pass data between programs running on the same computer."
+                    Level 1
+                    DevTime 5
+                    CodeArt 1
+                    Submarkets [ 2; 4; 3 ]
+                    SoftwareCategories [ "Systems SDK" ]
+                }
+                {
+                    Name "Reusable form controls"
+                    Description "Assemble desktop forms from shared controls for entry and navigation."
+                    Level 1
+                    DevTime 5
+                    CodeArt 0.9
+                    Submarkets [ 3; 1; 5 ]
+                    SoftwareCategories [ "Desktop Application SDK" ]
+                }
+                {
+                    Name "Data binding"
+                    Description "Keep fields and underlying application records in sync."
+                    Level 2
+                    DevTime 6
+                    CodeArt 1
+                    Submarkets [ 2; 3; 5 ]
+                    SoftwareCategories [ "Desktop Application SDK" ]
+                }
+                {
+                    Name "Input validation"
+                    Description "Check edited values against field rules before committing them."
+                    Level 1
+                    DevTime 4
+                    CodeArt 1
+                    Submarkets [ 1; 4; 5 ]
+                    SoftwareCategories [ "Desktop Application SDK" ]
+                }
+            ]
+        }
+    ]
+}

@@ -50,14 +50,21 @@ POWER_OVERLAYS = {
     "Hooded_Studio_RGB": "Hooded_Studio_RGB_Display",
     "Stacked_Display_2030": "Stacked_Display_2030_Display",
     "Arm_Widescreen_2030": "Arm_Widescreen_2030_Display",
+    "Low_Twin_Foot_Display_2030": "Low_Twin_Foot_Display_2030_Display",
     "Keyboard_RGB": "Keyboard_RGB_Light",
     "Full_Size_Mechanical_RGB": "Full_Size_Mechanical_RGB_Light",
     "Two_Piece_Split_RGB": "Two_Piece_Split_RGB_Light",
     "Compact_65_Mechanical_RGB": "Compact_65_Mechanical_RGB_Light",
+    "Shortcut_Strip_Keyboard_2030": "Shortcut_Strip_Keyboard_2030_Light",
+    "Left_Control_Deck_2030": "Left_Control_Deck_2030_Light",
+    "Ergonomic_Keyboard_2030": "Ergonomic_Keyboard_2030_Light",
     "Mouse_RGB": "Mouse_RGB_Light",
     "Honeycomb_Mouse_RGB": "Honeycomb_Mouse_RGB_Light",
     "Aluminum_Trackpad_RGB": "Aluminum_Trackpad_RGB_Light",
     "MMO_Mouse_RGB": "MMO_Mouse_RGB_Light",
+    "Low_Wedge_Mouse_2030": "Low_Wedge_Mouse_2030_Light",
+    "Thumb_Trackball_2030": "Thumb_Trackball_2030_Light",
+    "Round_Puck_Mouse_2030": "Round_Puck_Mouse_2030_Light",
     "Low_Aluminum_Desktop_2030": "Low_Aluminum_Desktop_2030_Light",
     "Slim_Upright_2030": "Slim_Upright_2030_Light",
     "Sculpted_Workstation_2030": "Sculpted_Workstation_2030_Light",
@@ -75,6 +82,7 @@ SCREEN_EXPORTS = {
     "Hooded_Studio_RGB": "Hooded_Studio_RGB_Panel",
     "Stacked_Display_2030": "Stacked_Display_2030_Panel",
     "Arm_Widescreen_2030": "Arm_Widescreen_2030_Panel",
+    "Low_Twin_Foot_Display_2030": "Low_Twin_Foot_Display_2030_Panel",
 }
 ACCESSORIES = (
     "Rotary_Phone", "Pushbutton_Phone", "Printing_Calculator", "Pocket_Calculator", "Wire_Inbox",
@@ -87,11 +95,13 @@ TOWER_RGB_STYLES = (
 )
 MONITOR_2000_STYLES = ("Flat_CRT_2000", "Aluminum_LCD_2000", "Portrait_LCD_2000")
 MONITOR_RGB_STYLES = ("Curved_Ultrawide_RGB", "Silver_Reference_RGB", "Hooded_Studio_RGB")
-MONITOR_2030_STYLES = ("Stacked_Display_2030", "Arm_Widescreen_2030")
+MONITOR_2030_STYLES = ("Stacked_Display_2030", "Arm_Widescreen_2030", "Low_Twin_Foot_Display_2030")
 KEYBOARD_2000_STYLES = ("Ergonomic_Keyboard_2000", "Aluminum_Keyboard_2000", "Compact_Keyboard_2000")
 KEYBOARD_RGB_STYLES = ("Full_Size_Mechanical_RGB", "Two_Piece_Split_RGB", "Compact_65_Mechanical_RGB")
+KEYBOARD_2030_STYLES = ("Shortcut_Strip_Keyboard_2030", "Left_Control_Deck_2030", "Ergonomic_Keyboard_2030")
 MOUSE_2000_STYLES = ("Trackball_2000", "Vertical_Mouse_2000", "Oval_Mouse_2000")
 MOUSE_RGB_STYLES = ("Honeycomb_Mouse_RGB", "Aluminum_Trackpad_RGB", "MMO_Mouse_RGB")
+MOUSE_2030_STYLES = ("Low_Wedge_Mouse_2030", "Thumb_Trackball_2030", "Round_Puck_Mouse_2030")
 TOWER_2030_STYLES = ("Low_Aluminum_Desktop_2030", "Slim_Upright_2030", "Sculpted_Workstation_2030")
 NINETIES_CRT_FACE = ((-0.021, -0.065, 0.332), math.radians(-6))
 NINETIES_KEYBOARD_FRAME = ((-0.021, -0.226, 0.014), math.radians(3))
@@ -2030,6 +2040,36 @@ def build_arm_widescreen_2030(group):
                   (0.006, 0.0018, 0.004), "Light silver")
 
 
+def build_low_twin_foot_display_2030(group):
+    x = -0.025
+    face = ((x, 0.022, 0.230), math.radians(-6))
+    framed_box(group, "Low widescreen housing", face, (0, 0.015, 0),
+               (0.612, 0.042, 0.364), "RGB case", 0.006)
+    framed_box(group, "Thin inset bezel gasket", face, (0, -0.007, 0.002),
+               (0.596, 0.006, 0.345), "Black rubber", 0.002)
+    flat_screen(group, face, -0.0108, 0.582, 0.327375, "RGB desktop image", center_z=0.002)
+    framed_box(group, "Recessed back electronics cover", face, (0, 0.039, -0.031),
+               (0.431, 0.022, 0.205), "RGB case", 0.007)
+    framed_box(group, "Rear cooling seam", face, (0, 0.051, 0.025),
+               (0.355, 0.004, 0.008), "RGB trim detail", 0.002)
+
+    for side in (-1, 1):
+        foot_x = x + side * 0.232
+        box(group, "Low foot rubber sole", (foot_x, 0.002, 0.0035), (0.079, 0.141, 0.007),
+            "Black rubber", 0.006)
+        plinth = loft(group, "Broad low display foot", [
+            ring(0.078, -0.069, 0.073, 0.012, 0.004),
+            ring(0.082, -0.071, 0.075, 0.014, 0.010),
+            ring(0.070, -0.057, 0.069, 0.011, 0.017),
+        ], "Perforated aluminum")
+        plinth.location.x = foot_x
+        beam(group, "Short sloped foot bracket", (foot_x, 0.032, 0.014),
+             (x + side * 0.218, 0.023, 0.066), (0.042, 0.032), "Perforated aluminum")
+
+    display_panel(group, "Twin-foot display status pin", face, (0.278, -0.008, -0.174),
+                  (0.006, 0.0022, 0.003), "Indicator mint")
+
+
 def build_rgb_keyboard(group):
     frame = ((0, 0, 0.009), math.radians(1.4))
     framed_box(group, "Compact keyboard case", frame, (0, 0, 0), (0.342, 0.137, 0.013), "RGB case", 0.004)
@@ -2124,6 +2164,107 @@ def build_rgb_compact_mechanical_keyboard(group):
 
     display_panel(group, "Compact cyan front light", frame, (0, -0.0538, 0),
                   (0.164, 0.003, 0.0024), "RGB cyan")
+
+
+def keyboard_2030_typing_keys(group, frame, center, pitch, height, thickness, material):
+    rows = (
+        (1,) * 13 + (2, 1),
+        (1.5,) + (1,) * 12 + (1.5, 1),
+        (1.75,) + (1,) * 11 + (2.25, 1),
+        (2.25,) + (1,) * 10 + (1.75, 1, 1),
+        (1.25, 1.25, 1.25, 6.25, 1, 1, 1, 1, 1, 1),
+    )
+    for index, widths in enumerate(rows):
+        edge = center[0] - sum(widths) * pitch[0] / 2
+        for width in widths:
+            framed_box(group, "Shallow typing key", frame,
+                       (edge + width * pitch[0] / 2, center[1] - index * pitch[1], height),
+                       (width * pitch[0] - 0.0018, pitch[1] - 0.0018, thickness), material)
+            edge += width * pitch[0]
+
+
+def build_shortcut_strip_keyboard_2030(group):
+    frame = ((0, 0, 0.0078), math.radians(1.3))
+    framed_box(group, "Shallow aluminum shell", frame, (0, 0, 0),
+               (0.378, 0.128, 0.0125), "Brushed aluminum", 0.004)
+    framed_box(group, "Recessed keyboard deck", frame, (0, -0.012, 0.0068),
+               (0.356, 0.094, 0.0018), "Fixed silver", 0.0015)
+    keyboard_2030_typing_keys(group, frame, (0, 0.022), (0.0214, 0.0182), 0.0090, 0.0026, "Frosted ivory")
+    framed_box(group, "Full-width glass shortcut strip", frame, (0, 0.046, 0.007),
+               (0.354, 0.019, 0.003), "RGB trim", 0.0025)
+    for index in range(10):
+        x = (index - 4.5) * 0.031
+        display_panel(group, "Shortcut strip icon", frame, (x, 0.046, 0.0088),
+                      (0.011, 0.004, 0.0008), "Indicator mint" if index in (0, 9) else "Light silver")
+    for x in (-0.154, 0.154):
+        box(group, "Thin rubber rail", (x, -0.021, 0.002),
+            (0.033, 0.067, 0.004), "Black rubber", 0.0018)
+
+
+def build_left_control_deck_2030(group):
+    frame = ((0, 0, 0.0105), math.radians(1.2))
+    framed_box(group, "Left control deck keyboard shell", frame, (0, 0, 0),
+               (0.430, 0.146, 0.017), "RGB case", 0.005)
+    framed_box(group, "Offset typing well", frame, (0.059, 0, 0.0088),
+               (0.297, 0.108, 0.0026), "Charcoal key well", 0.002)
+    keyboard_2030_typing_keys(group, frame, (0.059, 0.041), (0.0175, 0.0205), 0.0120, 0.0040, "Workstation keys")
+    framed_box(group, "Inset panel for left controls", frame, (-0.150, 0, 0.009),
+               (0.102, 0.125, 0.0048), "RGB trim", 0.004)
+    for x in (-0.177, -0.124):
+        disc(group, "Metal control dial", (x, 0.035, 0.028),
+             0.015, 0.013, "Fixed silver", sides=12)
+        framed_box(group, "Dark dial index", frame, (x, 0.043, 0.023),
+                   (0.003, 0.005, 0.0018), "Graphite detail", 0.0005)
+    for row in range(3):
+        for column in range(3):
+            x = -0.177 + column * 0.027
+            y = 0.005 - row * 0.021
+            framed_box(group, "Square left macro button", frame, (x, y, 0.0135),
+                       (0.018, 0.016, 0.005), "Graphite detail", 0.0017)
+            if row == 0 or column == 1:
+                display_panel(group, "Macro key status mark", frame, (x, y, 0.0162),
+                              (0.007, 0.003, 0.0007), "RGB violet" if column == 1 else "Indicator mint")
+    for x in (-0.161, 0.159):
+        box(group, "Control deck rubber foot", (x, 0.043, 0.0025),
+            (0.042, 0.026, 0.005), "Black rubber", 0.001)
+
+
+def build_ergonomic_keyboard_2030(group):
+    outline = [(-0.192, -0.071), (-0.112, -0.074), (-0.055, -0.066), (0, -0.044),
+               (0.055, -0.066), (0.112, -0.074), (0.192, -0.071), (0.208, -0.055),
+               (0.196, 0.045), (0.179, 0.065), (0.108, 0.073), (0, 0.061),
+               (-0.108, 0.073), (-0.179, 0.065), (-0.196, 0.045), (-0.208, -0.055)]
+    loft(group, "Continuous sculpted shell", [
+        [(x * scale, y * scale, height) for x, y in outline]
+        for scale, height in ((0.94, 0), (1, 0.006), (0.98, 0.012))
+    ], "Sage plastic")
+
+    seven_keys = [(column, 1) for column in range(7)]
+    for side in (-1, 1):
+        frame = ((side * 0.098, 0.016, 0.018),
+                 (0, math.radians(side * 7), math.radians(side * 9)))
+        framed_box(group, "Tented key well", frame, (0, 0.004, -0.004),
+                   (0.153, 0.088, 0.012), "Sage plastic", 0.004)
+        if side < 0:
+            thumb_row = [(0, 1), (1, 1), (2, 1), (4.5, 3)]
+        else:
+            thumb_row = [(1.5, 3), (4, 1), (5, 1), (6, 1)]
+        key_grid(group, frame, "Low split keys", [seven_keys] * 4 + [thumb_row],
+                 -0.057, 0.034, 0.019, 0.015, "Frosted ivory", 0.004, 0.0046)
+
+        palm_outline = [(0.045, -0.045), (0.072, -0.065), (0.113, -0.071), (0.181, -0.066),
+                        (0.195, -0.055), (0.189, -0.027), (0.173, -0.022), (0.073, -0.032)]
+        if side < 0:
+            palm_outline.reverse()
+        loft(group, "Integrated palm pad", [
+            [(side * (0.119 + (x - 0.119) * scale), -0.048 + (y + 0.048) * scale, height)
+             for x, y in palm_outline]
+            for scale, height in ((1, 0.011), (0.93, 0.016), (0.87, 0.018))
+        ], "RGB trim")
+
+    box(group, "Center status recess", (0, 0.035, 0.0125), (0.019, 0.018, 0.004), "Graphite detail", 0.002)
+    display_panel(group, "Center power status", ((0, 0.035, 0.015), 0), (0, 0, 0),
+                  (0.008, 0.003, 0.0007), "Indicator mint")
 
 
 def build_rgb_mouse(group):
@@ -2274,6 +2415,115 @@ def build_rgb_mmo_mouse(group):
         "Fixed silver", 0.001)
     display_panel(group, "MMO mouse rear status light", ((0, 0, 0), 0),
                   (0.004, -0.0545, 0.011), (0.019, 0.002, 0.003), "RGB violet")
+
+
+def build_low_wedge_mouse_2030(group):
+    outline = [(-0.027, -0.062), (0.027, -0.062), (0.037, -0.050), (0.037, -0.026),
+               (0.030, 0.029), (0.023, 0.050), (0.015, 0.057), (-0.015, 0.057),
+               (-0.023, 0.050), (-0.030, 0.029), (-0.037, -0.026), (-0.037, -0.050)]
+
+    def top(y):
+        return 0.021 - y * 0.15
+
+    loft(group, "Low wedge glide base", [
+        [(x * scale, y * scale, z) for x, y in outline]
+        for scale, z in ((0.92, 0), (1, 0.006))
+    ], "Black rubber")
+    loft(group, "Tapered solid top", [
+        [(x, y, 0.0055) for x, y in outline],
+        [(x, y, top(y) - 0.004) for x, y in outline],
+        [(x * 0.93, y * 0.955, top(y * 0.955)) for x, y in outline],
+    ], "Charcoal metal")
+    face = ((0, 0, 0.021), -math.atan(0.15))
+    framed_box(group, "Transverse click seam", face, (0, 0.028, 0),
+               (0.056, 0.0023, 0.0013), "Black rubber")
+    framed_box(group, "Front button divider", face, (0, 0.040, 0),
+               (0.0022, 0.026, 0.0014), "Black rubber")
+    frame = ((0, 0.035, top(0.035)), -math.atan(0.15))
+    framed_box(group, "Scroll wheel recess", frame, (0, 0, 0.0007),
+               (0.013, 0.024, 0.0018), "Black rubber", 0.0008)
+    wheel = disc(group, "Exposed silver scroll wheel", (0, 0.035, top(0.035) + 0.0015),
+                 0.0077, 0.008, "Fixed silver", sides=12)
+    wheel.rotation_euler.y = math.pi / 2
+    display_panel(group, "Recessed heel status light", face, (0, -0.043, 0.0005),
+                  (0.010, 0.0025, 0.001), "Indicator mint")
+
+
+def build_thumb_trackball_2030(group):
+    outline = [(-0.006, -0.062), (0.018, -0.061), (0.034, -0.052), (0.042, -0.033),
+               (0.044, -0.005), (0.039, 0.026), (0.030, 0.049), (0.018, 0.058),
+               (-0.007, 0.058), (-0.023, 0.045), (-0.042, 0.030), (-0.052, 0.012),
+               (-0.051, -0.007), (-0.041, -0.023), (-0.020, -0.040)]
+    crown = [(x * 0.88 + 0.002, y * 0.90, 0.025 - abs(y) * 0.16 + x * 0.13) for x, y in outline]
+    loft(group, "Trackball rubber footing", [
+        [(x * scale, y * scale, z) for x, y in outline]
+        for scale, z in ((0.92, 0), (0.99, 0.006))
+    ], "Black rubber")
+    loft(group, "Swept thumb trackball housing", [
+        [(x * 0.99, y * 0.99, 0.005) for x, y in outline],
+        [(x, y, 0.013) for x, y in outline], crown,
+    ], "Sage plastic", cap_end=False)
+    center = len(crown)
+    mesh_object(group, "Raised trackball palm grip", crown + [(0.016, -0.012, 0.031)],
+                [(index, (index + 1) % center, center) for index in range(center)], "Sage plastic")
+
+    ball_center = Vector((-0.026, 0.008, 0.025))
+    tilt = math.radians(-22)
+    rotation = Euler((0, tilt, 0)).to_matrix()
+    for material, radius, span in (("Graphite detail", 0.024, 0.009), ("Fixed silver", 0.0226, 0.0032)):
+        position = ball_center + rotation @ Vector((0, 0, -span / 2))
+        socket = disc(group, "Tilted thumb socket", position, radius, span, material, sides=16)
+        socket.rotation_euler.y = tilt
+    radius, sides = 0.021, 16
+    rings = []
+    for latitude in (0, 24, 46, 68, 86):
+        angle = math.radians(latitude)
+        ring_radius = radius * math.cos(angle)
+        rings.append([ball_center + rotation @ Vector((ring_radius * math.cos(2 * math.pi * index / sides),
+                      ring_radius * math.sin(2 * math.pi * index / sides), radius * math.sin(angle)))
+                      for index in range(sides)])
+    ball = loft(group, "Offset amber thumb ball", rings, "Muted ochre")
+    for face in ball.data.polygons:
+        face.use_smooth = True
+
+    buttons = ((0.010, 0.0295, 0.0224), (math.radians(-11.5), math.radians(-8.5), 0))
+    for x in (-0.0115, 0.0115):
+        framed_box(group, "Trackball click paddle", buttons, (x, 0, 0),
+                   (0.0146, 0.021, 0.004), "Graphite detail", 0.0017)
+    framed_box(group, "Trackball scroll roller", buttons, (0, -0.003, 0.0014),
+               (0.007, 0.014, 0.005), "Fixed silver", 0.002)
+    indicator = ((0.019, -0.036, 0.0238), (math.radians(17), math.radians(-5), 0))
+    display_panel(group, "Trackball status light", indicator, (0, 0, 0), (0.008, 0.003, 0.001), "Indicator mint")
+
+
+def build_round_puck_mouse_2030(group):
+    sides = 16
+    outline = [(math.cos(math.tau * index / sides), math.sin(math.tau * index / sides)) for index in range(sides)]
+    loft(group, "Recessed rubber base", [
+        [(x * radius, y * radius, height) for x, y in outline]
+        for radius, height in ((0.0385, 0), (0.042, 0.003), (0.042, 0.005))
+    ], "Black rubber")
+    loft(group, "Beveled aluminum puck shell", [
+        [(x * radius, y * radius, height) for x, y in outline]
+        for radius, height in ((0.0415, 0.0047), (0.0435, 0.007), (0.0435, 0.012), (0.0405, 0.015))
+    ], "Brushed aluminum")
+
+    click_band = outline[1:8]
+    loft(group, "Dark front click band", [
+        [(x * radius, y * radius, height) for x, y in click_band]
+        for radius, height in ((0.040, 0.0148), (0.0392, 0.0158))
+    ], "RGB trim detail")
+    box(group, "Fine button separation", (0, 0.031, 0.0159),
+        (0.0018, 0.015, 0.0009), "Black rubber")
+    box(group, "Inset scroll wheel surround", (0, 0.022, 0.0156),
+        (0.011, 0.017, 0.002), "Black rubber", 0.0016)
+    roller = disc(group, "Short metal scroll wheel", (0, 0.022, 0.0164),
+                  0.0061, 0.007, "Fixed silver", sides=12)
+    roller.rotation_euler.y = math.pi / 2
+    box(group, "Rear indicator recess", (0, -0.024, 0.0150),
+        (0.011, 0.004, 0.0011), "Graphite detail", 0.0004)
+    display_panel(group, "Rear status indicator", ((0, 0, 0), 0), (0, -0.024, 0.0157),
+                  (0.007, 0.0023, 0.0007), "Indicator mint")
 
 
 def build_pedestal(group):
@@ -2708,6 +2958,13 @@ def build_all():
         ("70 2030 Sculpted Workstation", TOWER_2030_STYLES[2], build_sculpted_workstation_2030),
         ("72 2030 Stacked Dual Display", MONITOR_2030_STYLES[0], build_stacked_display_2030),
         ("73 2030 Arm-Mounted Widescreen", MONITOR_2030_STYLES[1], build_arm_widescreen_2030),
+        ("74 2030 Low Twin-Foot Display", MONITOR_2030_STYLES[2], build_low_twin_foot_display_2030),
+        ("76 2030 Shortcut-Strip Keyboard", KEYBOARD_2030_STYLES[0], build_shortcut_strip_keyboard_2030),
+        ("77 2030 Left-Side Control Deck", KEYBOARD_2030_STYLES[1], build_left_control_deck_2030),
+        ("78 2030 Ergonomic Keyboard", KEYBOARD_2030_STYLES[2], build_ergonomic_keyboard_2030),
+        ("80 2030 Low Wedge Mouse", MOUSE_2030_STYLES[0], build_low_wedge_mouse_2030),
+        ("81 2030 Thumb Trackball", MOUSE_2030_STYLES[1], build_thumb_trackball_2030),
+        ("82 2030 Round Puck Mouse", MOUSE_2030_STYLES[2], build_round_puck_mouse_2030),
     )
     for scene_name, name, model in specs:
         assets[name] = create_asset(scene_name, name, model)
@@ -2759,6 +3016,12 @@ def build_all():
         instance(rgb_keyboard_review, assets[name][1], f"RGB keyboard comparison {index + 1}",
                  ((index - len(KEYBOARD_RGB_STYLES) / 2) * 0.49, 0, 0))
 
+    keyboard_2030_review = bpy.data.scenes.new("75 2030 Keyboard Comparison")
+    keyboard_2030_review.unit_settings.system = "METRIC"
+    for index, name in enumerate(KEYBOARD_2030_STYLES):
+        instance(keyboard_2030_review, assets[name][1], f"2030 keyboard comparison {index + 1}",
+                 ((index - (len(KEYBOARD_2030_STYLES) - 1) / 2) * 0.52, 0, 0))
+
     mouse_review = bpy.data.scenes.new("45 2000 Mouse Comparison")
     mouse_review.unit_settings.system = "METRIC"
     for index, name in enumerate(("Mouse_2000", *MOUSE_2000_STYLES)):
@@ -2769,6 +3032,12 @@ def build_all():
     for index, name in enumerate(("Mouse_RGB", *MOUSE_RGB_STYLES)):
         instance(rgb_mouse_review, assets[name][1], f"RGB mouse comparison {index + 1}",
                  ((index - len(MOUSE_RGB_STYLES) / 2) * 0.155, 0, 0))
+
+    mouse_2030_review = bpy.data.scenes.new("79 2030 Mouse Comparison")
+    mouse_2030_review.unit_settings.system = "METRIC"
+    for index, name in enumerate(MOUSE_2030_STYLES):
+        instance(mouse_2030_review, assets[name][1], f"2030 mouse comparison {index + 1}",
+                 ((index - (len(MOUSE_2030_STYLES) - 1) / 2) * 0.155, 0, 0))
 
     overview = bpy.context.window.scene
     overview.name = "00 Office Overview"
@@ -2823,11 +3092,12 @@ def build_all():
 
     monitor_2030_review = bpy.data.scenes.new("71 2030 Monitor Comparison")
     monitor_2030_review.unit_settings.system = "METRIC"
-    for index, (tower, monitor) in enumerate(zip(reversed(TOWER_2030_STYLES[::2]), MONITOR_2030_STYLES)):
+    for index, (tower, monitor) in enumerate(zip(
+            ("Sculpted_Workstation_2030", "Low_Aluminum_Desktop_2030", "Slim_Upright_2030"), MONITOR_2030_STYLES)):
         for part, (x, y, z) in RGB_ASSEMBLY.items():
             asset = {"Tower_RGB": tower, "Monitor_RGB": monitor}.get(part, part)
             instance(monitor_2030_review, assets[asset][1], f"2030 monitor setup {index + 1} {part}",
-                     ((index - 0.5) * 1.10 + x, y, z))
+                     ((index - (len(MONITOR_2030_STYLES) - 1) / 2) * 1.10 + x, y, z))
 
     accessory_review = bpy.data.scenes.new("16 Desk Accessory Review")
     accessory_review.unit_settings.system = "METRIC"
@@ -2856,11 +3126,13 @@ def build_all():
         (assets[TOWER_2030_STYLES[2]][0], (0.045, 0.01, 0.20), (1.03, -2.56, 1.67),
          0.58, (128, 128), TOWER_2030_STYLES[2] + ".png"),
         (rgb_monitor_review, (0.01, 0, 0.27), (0.54, -4.5, 2.7), 4.56, (1740, 580), "rgb-monitor-comparison.png"),
-        (monitor_2030_review, (0.01, 0, 0.32), (0.56, -4.5, 2.65), 2.30, (1520, 690), "2030-monitor-comparison.png"),
+        (monitor_2030_review, (0.01, 0, 0.32), (0.56, -4.5, 2.65), 3.46, (1690, 650), "2030-monitor-comparison.png"),
         (assets[MONITOR_2030_STYLES[0]][0], (-0.019, 0.025, 0.345), (0.77, -2.7, 1.7),
          0.79, (128, 128), MONITOR_2030_STYLES[0] + ".png"),
         (assets[MONITOR_2030_STYLES[1]][0], (-0.075, 0.0, 0.28), (-1.45, -2.6, 1.75),
          0.77, (128, 128), MONITOR_2030_STYLES[1] + ".png"),
+        (assets[MONITOR_2030_STYLES[2]][0], (-0.025, 0.01, 0.20), (1.05, -2.64, 1.65),
+         0.74, (128, 128), MONITOR_2030_STYLES[2] + ".png"),
         (assets[MONITOR_RGB_STYLES[0]][0], (-0.065, -0.01, 0.25), (0.80, -2.66, 2.08),
          0.81, (128, 128), MONITOR_RGB_STYLES[0] + ".png"),
         (assets[MONITOR_RGB_STYLES[1]][0], (-0.034, 0.02, 0.27), (1.20, -2.72, 1.68),
@@ -2880,6 +3152,13 @@ def build_all():
         (monitor_review, (0.02, 0.02, 0.25), (1.1, -4.5, 2.2), 4.10, (1620, 560), "2000-monitor-comparison.png"),
         (keyboard_review, (0.0, 0.005, 0.02), (0.17, -2.0, 3.4), 2.03, (1640, 435), "2000-keyboard-comparison.png"),
         (rgb_keyboard_review, (0, 0.006, 0.02), (0.18, -2.0, 3.4), 1.96, (1790, 450), "rgb-keyboard-comparison.png"),
+        (keyboard_2030_review, (0, 0.008, 0.017), (0.18, -2.0, 3.4), 1.55, (1650, 535), "2030-keyboard-comparison.png"),
+        (assets[KEYBOARD_2030_STYLES[0]][0], (0, 0.006, 0.014), (0.29, -1.52, 2.5),
+         0.42, (128, 128), KEYBOARD_2030_STYLES[0] + ".png"),
+        (assets[KEYBOARD_2030_STYLES[1]][0], (0, 0.005, 0.018), (0.28, -1.50, 2.65),
+         0.48, (128, 128), KEYBOARD_2030_STYLES[1] + ".png"),
+        (assets[KEYBOARD_2030_STYLES[2]][0], (0, 0.005, 0.015), (0.28, -1.65, 2.6),
+         0.47, (128, 128), KEYBOARD_2030_STYLES[2] + ".png"),
         (assets[KEYBOARD_RGB_STYLES[0]][0], (0, 0.005, 0.015), (0.30, -1.55, 2.5),
          0.49, (128, 128), KEYBOARD_RGB_STYLES[0] + ".png"),
         (assets[KEYBOARD_RGB_STYLES[1]][0], (0, 0.005, 0.015), (0.27, -1.45, 2.6),
@@ -2888,6 +3167,13 @@ def build_all():
          0.34, (128, 128), KEYBOARD_RGB_STYLES[2] + ".png"),
         (mouse_review, (0, -0.014, 0.026), (0.10, -1.32, 2.05), 0.62, (1460, 535), "2000-mouse-comparison.png"),
         (rgb_mouse_review, (0.01, 0, 0.018), (0.12, -1.35, 2.3), 0.66, (1660, 500), "rgb-mouse-comparison.png"),
+        (mouse_2030_review, (0, 0, 0.017), (0.10, -1.35, 2.4), 0.46, (1380, 530), "2030-mouse-comparison.png"),
+        (assets[MOUSE_2030_STYLES[0]][0], (0, 0, 0.012), (0.39, -1.35, 2.2),
+         0.150, (128, 128), MOUSE_2030_STYLES[0] + ".png"),
+        (assets[MOUSE_2030_STYLES[1]][0], (-0.004, 0, 0.020), (-0.8, -1.36, 2.1),
+         0.151, (128, 128), MOUSE_2030_STYLES[1] + ".png"),
+        (assets[MOUSE_2030_STYLES[2]][0], (0, 0, 0.009), (0.41, -1.35, 2.2),
+         0.111, (128, 128), MOUSE_2030_STYLES[2] + ".png"),
         (assets[MOUSE_RGB_STYLES[0]][0], (0, 0, 0.017), (0.38, -1.35, 2.15),
          0.135, (128, 128), MOUSE_RGB_STYLES[0] + ".png"),
         (assets[MOUSE_RGB_STYLES[1]][0], (0.010, -0.005, 0.007), (0.39, -1.35, 2.15),
@@ -2983,15 +3269,19 @@ def build_all():
             continue
         if "--rgb-keyboard-preview" in sys.argv and asset_name not in (*KEYBOARD_RGB_STYLES, "rgb-keyboard-comparison"):
             continue
+        if "--2030-keyboard-preview" in sys.argv and asset_name not in (*KEYBOARD_2030_STYLES, "2030-keyboard-comparison"):
+            continue
         if "--mouse-preview" in sys.argv and asset_name not in (*MOUSE_2000_STYLES, "2000-mouse-comparison"):
             continue
         if "--rgb-mouse-preview" in sys.argv and asset_name not in (*MOUSE_RGB_STYLES, "rgb-mouse-comparison"):
+            continue
+        if "--2030-mouse-preview" in sys.argv and asset_name not in (*MOUSE_2030_STYLES, "2030-mouse-comparison"):
             continue
         current = bpy.data.scenes[name]
         bpy.context.window.scene = current
         if asset_name in (*STARTER_STYLES, *NINETIES_STYLES, *TOWER_2000_STYLES, *TOWER_RGB_STYLES, *TOWER_2030_STYLES,
                           *MONITOR_2000_STYLES, *MONITOR_RGB_STYLES, *MONITOR_2030_STYLES, *KEYBOARD_2000_STYLES, *KEYBOARD_RGB_STYLES,
-                          *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES):
+                          *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES):
             current.render.film_transparent = True
             current.render.image_settings.color_mode = "RGBA"
             stage = next(obj for obj in current.objects if obj.name.startswith("Studio ground"))

@@ -113,6 +113,25 @@ The 1980 run ships Local Revision Control and a basic IDE developed using a stoc
 
 The 1980 run ships Local Build Runner and checks that local builds need no licensed tools. The 1990 run waits for a native Team Repository supplier and exercises the Team Build Server's required license through the player design window and rival design logic. The player also ships an IDE with both existing licenses. After reload, the pilot checks the licenses and follows the market through rival Team Build Server and dual-license IDE releases.
 
+## Software Testing pilot
+
+```powershell
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1980 -SoftwareTesting
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1990 -SoftwareTesting
+```
+
+The 1980 run ships a license-free Local Test Runner. The 1990 start gives rivals up to twelve simulated months to supply Team Build Server, then checks the player and rival tool selections with both build categories. If the test market has no active Local Build Runner, the isolated pilot uses the game's release code to supply one as the incompatible candidate. It ships Team Test Server and a dual-license IDE, verifies their licenses after reload, and follows the market through a rival release of each.
+
+## Framework SDK pilot
+
+```powershell
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1980 -FrameworkSdk
+```
+
+The pilot checks the required language picker, ships Systems SDK with a Systems language, and creates a native framework with a Desktop Application SDK licensed to an Application language. It compares two further Desktop Application SDK releases with the same license, features, OS targets, and System technology. One reuses the framework. The run records the game's development estimates and checks both releases and the framework link after reload.
+
+Both rival categories are checked at the 1980 start, after six months of sales, and after reloading. The pilot also sends an above-cap proposal through the game's update method in each category and tests the load fixup for an older above-cap release.
+
 ## Run files
 
 The runner uses its own game copy under `Resources/Research/software-pilot/.game`. Each invocation keeps its inputs, `save.log`, `reload.log`, and the test save under `Resources/Research/software-pilot/runs/`. The launcher returns a failure if a phase times out, exits with an error, or omits its pass marker. The original installed game is a read-only input. The launcher restores the assembly in the test copy after the run.

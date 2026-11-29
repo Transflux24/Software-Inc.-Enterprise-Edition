@@ -76,6 +76,9 @@ namespace EnterpriseEdition.Testing
             bool logisticsScenario = args.Contains("-ee-pilot-logistics");
             bool versionControlScenario = args.Contains("-ee-pilot-version-control");
             bool buildAutomationScenario = args.Contains("-ee-pilot-build-automation");
+            bool softwareTestingScenario = args.Contains("-ee-pilot-software-testing");
+            bool frameworkSdkScenario = args.Contains("-ee-pilot-framework-sdk");
+            int playableYear = year;
             string savePath = Path.Combine(SaveGameManager.SaveFolder, saveName + ".sav");
 
             foreach (ModPackage other in GameData.ModPackages)
@@ -86,7 +89,7 @@ namespace EnterpriseEdition.Testing
             SoftwareType originalOffice = officeScenario ? ActivateOfficeFeatures(RequiredArgument(args, "-ee-pilot-office")) : null;
 #if EE_DATABASE_MARKET
             if (databaseScenario || inventoryScenario || contactsScenario || reportingScenario || logisticsScenario || versionControlScenario ||
-                buildAutomationScenario)
+                buildAutomationScenario || softwareTestingScenario || frameworkSdkScenario)
                 gameObject.AddComponent<DatabaseMarket.DatabaseMarketBehaviour>().OnActivate();
 #endif
 
@@ -94,6 +97,11 @@ namespace EnterpriseEdition.Testing
             {
                 Require(File.Exists(savePath), "the test save exists before reload");
                 var save = SaveGame.LoadGame(savePath, build: false, canWrite: false);
+                if (softwareTestingScenario && year >= 1990)
+                {
+                    playableYear = save.InGameTime.RealYear;
+                    Require(playableYear >= year && playableYear <= year + 1, "the testing save is within the supplier and sales window");
+                }
                 Require(SaveGameManager.LoadGame(save, null, default(SDateTime), backup: false,
                     company: true, building: true, editMode: false), "the normal loader accepted the test save");
             }
@@ -127,7 +135,7 @@ namespace EnterpriseEdition.Testing
                 yield return null;
             }
             GameSettings.GameSpeed = 0;
-            Require(SDateTime.Now().RealYear == year, "the playable company has the requested year");
+            Require(SDateTime.Now().RealYear == playableYear, "the playable company has the expected year");
             Require(GameSettings.Instance.MyCompany.Name == saveName, "the playable company has the test identity");
 
             MarketSimulation market = MarketSimulation.Active;
@@ -160,6 +168,10 @@ namespace EnterpriseEdition.Testing
                 VerifyVersionControl(market, reload);
             else if (buildAutomationScenario)
                 VerifyBuildAutomation(market, reload);
+            else if (softwareTestingScenario)
+                VerifySoftwareTesting(market, reload);
+            else if (frameworkSdkScenario)
+                VerifyFrameworkSdk(market, reload);
             else if (enterpriseTools)
                 VerifyDevelopmentTools(market, reload, lifecycle);
             VerifyEditorDependency(market.SoftwareTypes["Office Software"], market);
@@ -183,6 +195,11 @@ namespace EnterpriseEdition.Testing
                 if (buildAutomationScenario && year >= 1990)
                 {
                     VerifyNaturalRivalTeamBuild(market);
+                    VerifyNaturalRivalIde(market);
+                }
+                if (softwareTestingScenario && year >= 1990)
+                {
+                    VerifyNaturalRivalTeamTest(market);
                     VerifyNaturalRivalIde(market);
                 }
                 Debug.Log(Prefix + "RELOAD PASS year=" + year);
@@ -338,6 +355,12 @@ namespace EnterpriseEdition.Testing
             uint physicalCopies = 20000, ContractWork contract = null, InteractionPoint workstation = null)
         {
             var designs = names.Select(name => projects.Single(project => project.SoftwareName == name)).ToArray();
+            DevelopPilotProjects(designs, contract, workstation);
+            SellPilotReleases(market, names, physicalCopies);
+        }
+
+        private static void DevelopPilotProjects(DesignDocument[] designs, ContractWork contract = null, InteractionPoint workstation = null)
+        {
             var specializations = designs.SelectMany(project => project.GetFeatures())
                 .Concat(contract?.Features ?? Array.Empty<FeatureBase>())
                 .GroupBy(feature => feature.Spec)
@@ -368,7 +391,10 @@ namespace EnterpriseEdition.Testing
                 GameSettings.GameSpeed = 0;
                 founder.UsingPoint = null;
             }
+        }
 
+        private static void SellPilotReleases(MarketSimulation market, string[] names, uint physicalCopies)
+        {
             Company company = GameSettings.Instance.MyCompany;
             var released = names.Select(name => company.Products.Single(product => product.Name == name)).ToArray();
             foreach (SoftwareProduct product in released)

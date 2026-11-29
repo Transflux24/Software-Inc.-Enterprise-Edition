@@ -1,0 +1,70 @@
+Furniture
+{
+    Name EE_OfficeMouse2030
+    Base Calculator
+    Thumbnail Icons/Low_Wedge_Mouse_2030.png
+    Models
+    [
+        {
+            File Models/Low_Wedge_Mouse_2030.obj
+            ComponentName MouseHousing
+            Material EE_OfficePaint
+            Replacement Mouse2030Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Low_Wedge_Mouse_2030_Light.obj
+            ComponentName MouseLights
+            Material EE_OfficeDisplay
+            Replacement Mouse2030Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent MouseLights
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "2030 Office Mouse"
+        ButtonDescription "Choose a low wedge mouse, thumb trackball, or round puck mouse. Adds 5 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeMouseStyles2030 ]
+        Replacements [ LowWedgeMouse2030 ]
+        AltStyles
+        [
+            {
+                Color1 "#526B6A"
+                Replacement1 ThumbTrackball2030
+            }
+            {
+                Color1 "#BCC5CC"
+                Replacement1 RoundPuckMouse2030
+            }
+        ]
+        SnapsTo [ EE_OfficeMouse; EE_RGBMouse ]
+        UnlockYear 2030
+        Cost 0
+        Wattage 2
+        OnWithParent True
+        DisableObjs [ MouseLights ]
+        ComputerPowerModifier 0.05
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#485460"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0; 0.024; 0 ]
+        size [ 0.112; 0.050; 0.130 ]
+    }
+}

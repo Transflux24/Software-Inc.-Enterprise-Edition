@@ -2,6 +2,7 @@ Furniture
 {
     Name EE_KitchenRange
     Base Stove
+    UpgradeTo "Misc Food"
     Thumbnail Icons/Stainless_Commercial_Electric_Range.png
     Transforms
     [
@@ -38,6 +39,8 @@ Furniture
             Material EE_KitchenPaint
             Replacement KitchenRangeBody
             Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
         }
         {
             File Models/Stainless_Range_Burners.obj
@@ -45,19 +48,31 @@ Furniture
             Material EE_KitchenPaint
             Replacement KitchenRangeBurners
             Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
         }
     ]
     Furniture
     {
         LocalizedName "Kitchen Range"
-        ButtonDescription "Cooks meals on four commercial electric burners."
-        UpgradeTo "Misc Food"
+        ButtonDescription "Cooks meals on four electric burners."
         HoldablePoints [ RangeFrontLeftPot; RangeFrontRightPot; RangeRearLeftPot; RangeRearRightPot ]
         ReplacementGroups [ EE_KitchenRangeStyles ]
         Replacements [ StainlessCommercialElectric ]
+        AltStyles
+        [
+            {
+                Color1 "#E8DFCC"
+                Replacement1 EnamelCoil
+            }
+            {
+                Color1 "#505C69"
+                Replacement1 FlushGlassTop
+            }
+        ]
         ColorPrimaryEnabled True
         ForceColorPrimary False
-        PrimaryColorName Controls
+        PrimaryColorName Finish
         ColorPrimaryDefault "#414D52"
         ColorSecondaryEnabled False
         ColorTertiaryEnabled False

@@ -15,11 +15,13 @@ TOWER_RGB_STYLES = (
 TOWER_2030_STYLES = ("Low_Aluminum_Desktop_2030", "Slim_Upright_2030", "Sculpted_Workstation_2030")
 MONITOR_2000_STYLES = ("Flat_CRT_2000", "Aluminum_LCD_2000", "Portrait_LCD_2000")
 MONITOR_RGB_STYLES = ("Curved_Ultrawide_RGB", "Silver_Reference_RGB", "Hooded_Studio_RGB")
-MONITOR_2030_STYLES = ("Stacked_Display_2030", "Arm_Widescreen_2030")
+MONITOR_2030_STYLES = ("Stacked_Display_2030", "Arm_Widescreen_2030", "Low_Twin_Foot_Display_2030")
 KEYBOARD_2000_STYLES = ("Ergonomic_Keyboard_2000", "Aluminum_Keyboard_2000", "Compact_Keyboard_2000")
 KEYBOARD_RGB_STYLES = ("Full_Size_Mechanical_RGB", "Two_Piece_Split_RGB", "Compact_65_Mechanical_RGB")
+KEYBOARD_2030_STYLES = ("Shortcut_Strip_Keyboard_2030", "Left_Control_Deck_2030", "Ergonomic_Keyboard_2030")
 MOUSE_2000_STYLES = ("Trackball_2000", "Vertical_Mouse_2000", "Oval_Mouse_2000")
 MOUSE_RGB_STYLES = ("Honeycomb_Mouse_RGB", "Aluminum_Trackpad_RGB", "MMO_Mouse_RGB")
+MOUSE_2030_STYLES = ("Low_Wedge_Mouse_2030", "Thumb_Trackball_2030", "Round_Puck_Mouse_2030")
 ASSETS = (
     "Early_Terminal",
     "Early_Terminal_CRT",
@@ -60,9 +62,11 @@ ASSETS = (
     "Keyboard_RGB",
     "Keyboard_RGB_Light",
     *(style + suffix for style in KEYBOARD_RGB_STYLES for suffix in ("", "_Light")),
+    *(style + suffix for style in KEYBOARD_2030_STYLES for suffix in ("", "_Light")),
     "Mouse_RGB",
     "Mouse_RGB_Light",
     *(style + suffix for style in MOUSE_RGB_STYLES for suffix in ("", "_Light")),
+    *(style + suffix for style in MOUSE_2030_STYLES for suffix in ("", "_Light")),
     "Rotary_Phone",
     "Pushbutton_Phone",
     "Printing_Calculator",
@@ -113,6 +117,6 @@ if __name__ == "__main__":
         copyfile(DRAFTS / "Exports" / texture, PACKAGE / "Textures" / texture)
     for style in (*STARTER_STYLES, *NINETIES_STYLES, *TOWER_2000_STYLES, *TOWER_RGB_STYLES, *TOWER_2030_STYLES,
                   *MONITOR_2000_STYLES, *MONITOR_RGB_STYLES, *MONITOR_2030_STYLES, *KEYBOARD_2000_STYLES, *KEYBOARD_RGB_STYLES,
-                  *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES):
+                  *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES):
         icon = style + ".png"
         copyfile(DRAFTS / "Exports" / icon, PACKAGE / "Icons" / icon)

@@ -1,0 +1,106 @@
+Furniture
+{
+    Name EE_OfficeMonitor2030
+    Base Calculator
+    Thumbnail Icons/Stacked_Display_2030.png
+    Models
+    [
+        {
+            File Models/Stacked_Display_2030.obj
+            ComponentName MonitorHousing
+            Material EE_OfficePaint
+            Replacement Monitor2030Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Stacked_Display_2030_Panel.obj
+            ComponentName LCDPanel
+            Material EE_LcdGlass
+            Replacement Monitor2030Panel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Stacked_Display_2030_Display.obj
+            ComponentName MonitorDisplay
+            Material EE_OfficeDisplay
+            Replacement Monitor2030Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Stacked_Display_2030_Upper.obj
+            ComponentName UpperDesktop
+            Material EE_DesktopStacked2030
+            Replacement Monitor2030Upper
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LCDPanel
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent MonitorDisplay
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent UpperDesktop
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "2030 Office Monitor"
+        ButtonDescription "Choose from stacked dual display, arm-mounted widescreen and low twin-foot display styles. Adds 15 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeMonitorStyles2030 ]
+        Replacements [ StackedDualDisplay2030 ]
+        AltStyles
+        [
+            {
+                Color1 "#BAC2C7"
+                Color2 "#677680"
+                Replacement1 ArmWidescreen2030
+            }
+            {
+                Color1 "#353D44"
+                Color2 "#818A90"
+                Replacement1 LowTwinFootDisplay2030
+            }
+        ]
+        SnapsTo [ EE_OfficeMonitor; EE_RGBMonitor ]
+        UnlockYear 2030
+        Cost 0
+        Wattage 145
+        OnWithParent True
+        TheScreen LCDPanel
+        OnMat EE_DesktopRGB
+        OffMat EE_LcdGlass
+        DisableObjs [ MonitorDisplay; UpperDesktop ]
+        ComputerPowerModifier 0.15
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Bezel"
+        ColorPrimaryDefault "#353C46"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Stand"
+        ColorSecondaryDefault "#555F69"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0.024; 0.345; -0.034 ]
+        size [ 0.642; 0.694; 0.308 ]
+    }
+}

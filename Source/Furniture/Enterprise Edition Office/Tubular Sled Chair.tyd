@@ -1,0 +1,49 @@
+Furniture
+{
+    Name EE_TubularSledChair
+    Base "Office Chair"
+    UpgradeTo Chair
+    Thumbnail Icons/Tubular_Sled_Chair.png
+    Models
+    [
+        {
+            File Models/Tubular_Sled_Chair.obj
+            ComponentName OfficeChairBody
+            Material EE_OfficePaint
+            Replacement OfficeChairBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Tubular Sled Chair"
+        ButtonDescription "A compact office chair in tubular-sled, molded-shell, and split-back mesh styles."
+        ReplacementGroups [ EE_TubularSledChairStyles ]
+        Replacements [ TubularSledChair ]
+        AltStyles
+        [
+            {
+                Color1 "#904434"
+                Color2 "#323942"
+                Replacement1 MoldedShellChair
+            }
+            {
+                Color1 "#587588"
+                Color2 "#303840"
+                Replacement1 SplitBackMeshChair
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Upholstery
+        ColorPrimaryDefault "#9EA88A"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName Frame
+        ColorSecondaryDefault "#869299"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+}

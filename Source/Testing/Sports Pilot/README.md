@@ -78,6 +78,16 @@ The pilot loads the archived 1980 shared-console save and adds a distinct consol
 
 Add `-EstablishedRivals` and point `-BaselineSave` at the archived Port Baseline save to give two existing paid AI Sports games support for the enhanced console. The runner selects compatible games by active users and carries over their sales histories and existing platform support. It creates one new baseline containing both rivals, then compares the early-only and ported branches at the same prices and stock levels.
 
+## Compare the arcade port with a new enhanced game
+
+```powershell
+& './Source/Testing/Sports Pilot/Run-SportsPilot.ps1' -Scenario EnhancedReleaseMarket -BaselineSave $archivedRivalsSave
+```
+
+Use the Port Baseline save with the two established rivals. Both branches preserve the early arcade and season sim releases. One ports arcade and the other ships a new standalone arcade game with the same options plus Animated players and crowds. The native launch picker requires the enhanced hardware for the new feature. The port retains the old title's awareness. The new game gets the pilot's standard 0.20 starting awareness. Both options match the original arcade price. Every tracked title starts with 250,000 physical copies, and the simulation verifies stock after each monthly pass. Compare the whole arcade line, including both titles in the new-release branch, over six months. Development work is accelerated and its wages, marketing, and stocking expenses are outside the test.
+
+Add `-MatchArcadeAwareness` to start the enhanced game at the original arcade title's saved awareness. The runner then verifies that both arcade options match on starting awareness as well as price and stock.
+
 ## Isolation
 
 The scenario commands use a dedicated game copy under `Resources/Research/sports-pilot/.game` and the installed game as a read-only reference. The test hooks are temporary and only run in that copy. Inputs, logs, and the Market save stay in `Resources/Research/sports-pilot/runs/`. The pilot lives under `Source/Testing` for use with this runner.

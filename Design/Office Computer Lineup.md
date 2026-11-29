@@ -22,9 +22,15 @@ The Modern mouse offers a silver wired mouse, a graphite desktop trackball with 
 
 The RGB monitor offers a slim flat widescreen with an angular stand, a curved 21:9 ultrawide on a wide pedestal, a silver reference display with a hinged stand and rear vents, and a graphite studio monitor with a tapered glare hood.
 
+The 2030 monitor offers a stacked pair of landscape displays on a shared column, a thin widescreen on an offset articulated arm, and a low widescreen with feet at both ends. Each style occupies one monitor slot across the modular tower generations.
+
 The RGB keyboard offers a tenkeyless board with a front light strip, a full-size mechanical board with a numpad and volume knob, a two-piece ergonomic split with angled halves and thumb keys, and a compact 65% mechanical board with pale keycaps, a red Esc key, and integrated arrows.
 
+The 2030 keyboard offers a low-profile board with a full-width shortcut strip, a board with square shortcut buttons and two dials on a left-side control deck, and a one-piece ergonomic board with tented key fields, split thumb keys, and integrated palm pads.
+
 The RGB mouse offers an angular two-tone gaming mouse, a pale honeycomb mouse with a dark interior, a flat aluminum trackpad with a frosted touch surface, and an asymmetrical MMO mouse with a thumb rest and a bank of side buttons.
+
+The 2030 mouse offers a low wedge with a tapered nose, a thumb trackball with an offset amber ball, and a round aluminum puck with a dark front click band and short scroll wheel.
 
 Modular peripherals unlock with their design era and keep the same contribution throughout the game. Towers alone set the workstation's performance tier and obsolescence. The Low Aluminum Desktop, Slim Upright, and Sculpted Workstation share the 2030 Office Computer's style picker. The 2030 tower joins the modular replacement group and keeps the monitor, keyboard, mouse, and PC accessory slots in the same order so players can keep their peripherals when upgrading.
 

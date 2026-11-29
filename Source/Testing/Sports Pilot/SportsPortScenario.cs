@@ -69,8 +69,7 @@ namespace EnterpriseEdition.Testing
             }
         }
 
-        private static void RunSportsPortMarket(MarketSimulation market, SoftwareProduct early, SoftwareProduct next,
-            bool portGames, bool establishedRivals, bool createBaseline, bool reload)
+        private static void VerifySportsPortConsoles(SoftwareProduct early, SoftwareProduct next)
         {
             Require(next.Category == early.Category && next.ID != early.ID && next.SequelTo == null &&
                 HasFeature(next, EnhancedGraphics) && HasFeature(next, SecondController) && HasFeature(next, SaveStorage) &&
@@ -85,6 +84,12 @@ namespace EnterpriseEdition.Testing
                 "the new console adds the enhanced graphics part to the native bill of materials");
             Debug.Log(SportsLog + string.Format(CultureInfo.InvariantCulture,
                 "BOM {0} printedCost={1:F2} chipset={2:F2}", next.Name, nextCost, chipset.Price));
+        }
+
+        private static void RunSportsPortMarket(MarketSimulation market, SoftwareProduct early, SoftwareProduct next,
+            bool portGames, bool establishedRivals, bool createBaseline, bool reload)
+        {
+            VerifySportsPortConsoles(early, next);
 
             Company company = GameSettings.Instance.MyCompany;
             var games = ConsoleOriginals.Select(name => company.Products.Single(product => product.Name == name)).ToArray();
@@ -110,17 +115,7 @@ namespace EnterpriseEdition.Testing
                     game.ChangePhysicalCopiesDirectly(PortTestStock);
                 if (portGames) CompleteSportsPorts(market, company, games, next);
 
-                SeedSportsRandom(market, 1981);
-                SDateTime date = SDateTime.Now();
-                for (int month = 0; month < 6; month++)
-                {
-                    date += new SDateTime(0, 1, 0);
-                    SimulateMarketMonth(market, date);
-                    Require(games.All(game => game.PhysicalCopies > 0 && game.MissedPhysicalSales == 0),
-                        "both games stayed in stock throughout the port sales test");
-                }
-                Require(games.Select(game => game.Price).SequenceEqual(prices),
-                    "both Sports releases kept their starting prices");
+                SimulateSportsPortMonths(market, games, prices);
                 foreach (SoftwareProduct rival in rivals)
                     Debug.Log(SportsLog + "RIVAL END id=" + rival.ID + " units=" + rival.UnitSum +
                         " active=" + rival.Userbase + " stillOnConsole=" + rival.HasOS(next));
@@ -129,11 +124,31 @@ namespace EnterpriseEdition.Testing
             foreach (SoftwareProduct game in games)
             {
                 VerifyPortMarketGame(game, early, next, portGames);
-                Debug.Log(SportsLog + string.Format(CultureInfo.InvariantCulture,
-                    "RESULT {0} productId={1} price={2:F2} units={3} cash={4:F2} active={5} stock={6} reach={7} earlyUsers={8} nextUsers={9} consoleIds={10}",
-                    game.Name, game.ID, game.Price, game.UnitSum, SportsProductCash(game), game.Userbase, game.PhysicalCopies,
-                    game.GetReach(), early.Userbase, next.Userbase, string.Join(",", game.GetOSs().Select(target => target.ID))));
+                LogSportsPortResult(game, early, next);
             }
+        }
+
+        private static void SimulateSportsPortMonths(MarketSimulation market, SoftwareProduct[] games, float[] prices)
+        {
+            SeedSportsRandom(market, 1981);
+            SDateTime date = SDateTime.Now();
+            for (int month = 0; month < 6; month++)
+            {
+                date += new SDateTime(0, 1, 0);
+                SimulateMarketMonth(market, date);
+                Require(games.All(game => game.PhysicalCopies > 0 && game.MissedPhysicalSales == 0),
+                    "all tracked games stayed in stock throughout the six-month sales test");
+            }
+            Require(games.Select(game => game.Price).SequenceEqual(prices),
+                "all tracked Sports releases kept their starting prices");
+        }
+
+        private static void LogSportsPortResult(SoftwareProduct game, SoftwareProduct early, SoftwareProduct next)
+        {
+            Debug.Log(SportsLog + string.Format(CultureInfo.InvariantCulture,
+                "RESULT {0} productId={1} price={2:F2} units={3} cash={4:F2} active={5} stock={6} reach={7} earlyUsers={8} nextUsers={9} consoleIds={10}",
+                game.Name, game.ID, game.Price, game.UnitSum, SportsProductCash(game), game.Userbase, game.PhysicalCopies,
+                game.GetReach(), early.Userbase, next.Userbase, string.Join(",", game.GetOSs().Select(target => target.ID))));
         }
 
         private static void CompleteSportsPorts(MarketSimulation market, Company company, SoftwareProduct[] games, SoftwareProduct next)

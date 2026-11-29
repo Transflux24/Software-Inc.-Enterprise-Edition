@@ -85,6 +85,18 @@ Local Build Runner opens in 1980 for retail and in-house development. It runs sa
 
 Team Build Server opens in 1990 and queues jobs against named revisions on a Network-capable Computer OS. It requires one Team Repository license. Revision-triggered builds, Parallel workers, and Artifact retention are team options. Recipes call external compilers and can be launched from an IDE's existing Repeatable build commands. The IDE keeps its independent compiler and repository licenses. Review test gates and deployment pipelines in later releases.
 
+## Software Testing
+
+Local Test Runner opens in 1980 for retail and in-house development. It runs local checks and returns a pass or fail status that a build recipe or an IDE's Repeatable build commands can use. Both categories offer Test fixtures, Parameterized tests, Regression suites, and Failure reports. Local options add Expected output comparisons, Failed-test reruns, and Portable test packs.
+
+Team Test Server opens in 1990 on a Network-capable Computer OS. It queues tests against specific builds from a licensed Team Build Server. Run on build completion, Parallel test jobs, and Result history are team options. The toolchain runs from Team Repository to Team Build Server to Team Test Server. Review coverage instrumentation, release gates, and changes to stock beta bug fixing in a later release.
+
+## Framework SDK
+
+Systems SDK and Desktop Application SDK are available from a 1980 start for retail and in-house development. Each requires one Programming Language license that caps System technology at design time and during automatic rival updates. The shared options are Project scaffolds, Configuration loading, Diagnostic logging, and API version checks. Systems SDK adds Service lifecycle, Resource pools, and Local process messaging. Desktop Application SDK adds Reusable form controls, Data binding, and Input validation.
+
+Scaffolds produce starter projects for the IDE's Project files and Repeatable build commands. The IDE's existing compiler and repository licenses are independent. Each SDK category can create and reuse the game's native frameworks within its own category, with the stock effort, technology caps, and royalties. An SDK's Programming Language license is still required when it reuses a native framework.
+
 ## Implementation and playtesting
 
 - **Implement in dependency order.** Add the data for the core products, AI suppliers, and first consumers together. Implement code where a confirmed gameplay choice needs it. Keep product and feature identifiers stable once they appear in supported saves. Make changes to existing products with explicit checks for their dependent tools, add-ons, contracts, and sequels.

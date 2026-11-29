@@ -7,7 +7,9 @@ Furniture
     [
         {
             File Models/Pedestal_Desk.obj
+            ComponentName OfficeDeskBody
             Material EE_OfficePaint
+            Replacement OfficeDeskBody
             Position [ 0; 0; 0 ]
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
@@ -16,7 +18,27 @@ Furniture
     Furniture
     {
         LocalizedName "Pedestal Desk"
-        ButtonDescription "An oak-look work desk with a three-drawer pedestal and an open metal frame."
+        ButtonDescription "A single workstation in pedestal, cubicle-panel, writing-desk, and crank-frame styles."
+        ReplacementGroups [ EE_PedestalDeskStyles ]
+        Replacements [ PedestalDesk ]
+        AltStyles
+        [
+            {
+                Color1 "#DBDDDA"
+                Color2 "#52626A"
+                Replacement1 CubiclePanelDesk
+            }
+            {
+                Color1 "#976943"
+                Color2 "#493832"
+                Replacement1 WritingDesk
+            }
+            {
+                Color1 "#BCC8CC"
+                Color2 "#3C484C"
+                Replacement1 CrankFrameDesk
+            }
+        ]
         Unlockable ""
         ColorPrimaryEnabled True
         PrimaryColorName "Worktop"

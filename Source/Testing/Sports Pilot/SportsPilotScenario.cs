@@ -59,6 +59,7 @@ namespace EnterpriseEdition.Testing
                 if ((feature.Name == CouchPlay || feature.Name == LocalCoop) && !HasFeature(target, SecondController)) return false;
                 if ((feature.Name == Season || feature.Name == Careers || feature.Name == PlayerDevelopment) &&
                     !HasFeature(target, SaveStorage)) return false;
+                if (feature.Name == AnimatedMatch && !HasFeature(target, EnhancedGraphics)) return false;
             }
             return true;
         }
@@ -92,7 +93,8 @@ namespace EnterpriseEdition.Testing
             const int year = 1980;
             string scenario = RequiredArgument(args, "-ee-sports-scenario");
             bool sequelScenario = scenario == "SequelMarket";
-            bool portScenario = scenario == "PortMarket";
+            bool enhancedReleaseScenario = scenario == "EnhancedReleaseMarket";
+            bool portScenario = scenario == "PortMarket" || enhancedReleaseScenario;
             bool reload = args.Contains("-ee-sports-reload");
             bool sharedConsole = args.Contains("-ee-sports-shared-console");
             bool matchedConsoles = args.Contains("-ee-sports-matched-consoles");
@@ -102,7 +104,7 @@ namespace EnterpriseEdition.Testing
             string baselineName = args.Contains("-ee-sports-baseline") ? RequiredArgument(args, "-ee-sports-baseline") : null;
             bool fromBaseline = !reload && baselineName != null;
             string sourceSave = args.Contains("-ee-sports-source-save") ? RequiredArgument(args, "-ee-sports-source-save") : null;
-            bool fromSource = sourceSave != null && (createBaseline || (sequelScenario && !reload));
+            bool fromSource = sourceSave != null && (createBaseline || ((sequelScenario || enhancedReleaseScenario) && !reload));
             string companyName = sourceSave == null ? (baselineName ?? saveName) : Path.GetFileNameWithoutExtension(sourceSave);
             string packagePath = RequiredArgument(args, "-ee-sports-data");
 
@@ -119,6 +121,7 @@ namespace EnterpriseEdition.Testing
             AddPilotFeatures(packagePath, "Console", osType);
             if (sequelScenario) AddPilotFeatures(packagePath, "Sports Sequels", gameType);
             if (portScenario) AddPilotFeatures(packagePath, "Enhanced Console", osType);
+            if (enhancedReleaseScenario) AddPilotFeatures(packagePath, "Enhanced Sports", gameType);
 
             if (reload || fromBaseline || fromSource)
             {
@@ -186,7 +189,16 @@ namespace EnterpriseEdition.Testing
                 bool establishedRivals = args.Contains("-ee-sports-established-rivals");
                 if (createBaseline && establishedRivals) StageSportsRivals(market, nextConsole);
                 bool portGames = args.Contains("-ee-sports-run-ports");
-                RunSportsPortMarket(market, fullConsole, nextConsole, portGames, establishedRivals, createBaseline, reload);
+                if (enhancedReleaseScenario)
+                {
+                    SoftwareType liveSports = market.SoftwareTypes[GameType];
+                    if (!liveSports.Features.ContainsKey(AnimatedMatch))
+                        AddPilotFeatures(packagePath, "Enhanced Sports", liveSports, appendToSave: true);
+                    bool matchAwareness = args.Contains("-ee-sports-match-arcade-awareness");
+                    RunEnhancedSportsMarket(market, fullConsole, nextConsole, portGames, matchAwareness, reload);
+                }
+                else
+                    RunSportsPortMarket(market, fullConsole, nextConsole, portGames, establishedRivals, createBaseline, reload);
                 if (!reload)
                     foreach (object step in WriteSportsSave(saveName, savePath)) yield return step;
                 Debug.Log(SportsLog + (createBaseline ? "BASELINE PASS" : (reload ? "RELOAD PASS" : "SAVE PASS")));
@@ -515,10 +527,12 @@ namespace EnterpriseEdition.Testing
             design.RemoveOS();
         }
 
-        private static void SelectSportsTarget(DesignDocumentWindow design, SoftwareProduct target)
+        private static void SelectSportsTarget(DesignDocumentWindow design, SoftwareProduct target, SoftwareProduct excludedTarget = null)
         {
             ProductWindow picker = OpenSportsPicker(design);
             Require(picker.ProductList.ActualItems.Contains(target), target.Name + " is available in the launch picker");
+            if (excludedTarget != null)
+                Require(!picker.ProductList.ActualItems.Contains(excludedTarget), excludedTarget.Name + " is incompatible with the selected features");
             picker.ProductList.Select(target, keepInView: false);
             Require(picker.ProductList.GetSelected<SoftwareProduct>().Contains(target), target.Name + " was selected");
             picker.PressOK();

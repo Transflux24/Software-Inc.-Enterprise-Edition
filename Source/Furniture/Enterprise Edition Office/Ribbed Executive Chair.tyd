@@ -1,0 +1,32 @@
+Furniture
+{
+    Name EE_RibbedExecutiveChair
+    Base "Executive Chair"
+    UpgradeTo Chair
+    Thumbnail Icons/Ribbed_Executive_Chair.png
+    Models
+    [
+        {
+            File Models/Ribbed_Executive_Chair.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Ribbed Executive Chair"
+        ButtonDescription "A high-back executive chair with ribbed upholstery and slim steel loop arms."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Upholstery
+        ColorPrimaryDefault "#7D423B"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName Frame
+        ColorSecondaryDefault "#727C86"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+}

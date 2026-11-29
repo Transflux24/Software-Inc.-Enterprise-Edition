@@ -26,6 +26,12 @@ Open `Office Model Drafts.blend` in Blender 4.2 or later. `00 Office Overview` s
 
 `67 2030 Tower Comparison` shows the Low Aluminum Desktop, Slim Upright, and Sculpted Workstation on assembled workstations. Edit the three cases in scenes `68`–`70`.
 
+`71 2030 Monitor Comparison` shows the Stacked Dual Display, Arm-Mounted Widescreen, and Low Twin-Foot Display on assembled workstations. Edit the displays in scenes `72`–`74`.
+
+`75 2030 Keyboard Comparison` shows the Shortcut-Strip Keyboard, Left-Side Control Deck, and Ergonomic Keyboard. Edit the keyboards in scenes `76`–`78`.
+
+`79 2030 Mouse Comparison` shows the Low Wedge Mouse, Thumb Trackball, and Round Puck Mouse. Edit them in scenes `80`–`82`.
+
 | Draft | Visual details | Vanilla size reference |
 | --- | --- | --- |
 | Early terminal | Warm ivory CRT housing, green display and built-in keyboard | Fits the regular Desk |

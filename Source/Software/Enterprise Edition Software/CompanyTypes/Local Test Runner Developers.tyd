@@ -1,0 +1,17 @@
+CompanyType
+{
+    Specialization "Local Test Runner Developers"
+    PerYear 0.18
+    Min 1
+    Max 3
+    Frameworks False
+    Types
+    [
+        {
+            Software "Software Testing"
+            Category "Local Test Runner"
+            Chance 1
+            Force True
+        }
+    ]
+}

@@ -1,0 +1,75 @@
+Furniture
+{
+    Name EE_OfficeKeyboard2030
+    Base Calculator
+    Thumbnail Icons/Shortcut_Strip_Keyboard_2030.png
+    Models
+    [
+        {
+            File Models/Shortcut_Strip_Keyboard_2030.obj
+            ComponentName KeyboardHousing
+            Material EE_OfficePaint
+            Replacement Keyboard2030Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Shortcut_Strip_Keyboard_2030_Light.obj
+            ComponentName KeyboardLights
+            Material EE_OfficeDisplay
+            Replacement Keyboard2030Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent KeyboardLights
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "2030 Office Keyboard"
+        ButtonDescription "Choose a shortcut strip, left-side control deck, or sculpted ergonomic layout. Adds 10 percentage points of workstation power to a modular office tower."
+        ReplacementGroups [ EE_OfficeKeyboardStyles2030 ]
+        Replacements [ ShortcutStrip2030 ]
+        AltStyles
+        [
+            {
+                Color1 "#373F48"
+                Color2 "#596A7D"
+                Replacement1 LeftControlDeck2030
+            }
+            {
+                Color1 "#536B63"
+                Color2 "#354842"
+                Replacement1 ErgonomicKeyboard2030
+            }
+        ]
+        SnapsTo [ EE_OfficeKeyboard; EE_RGBKeyboard ]
+        UnlockYear 2030
+        Cost 0
+        Wattage 3
+        OnWithParent True
+        DisableObjs [ KeyboardLights ]
+        ComputerPowerModifier 0.10
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#AAB4BD"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Controls"
+        ColorSecondaryDefault "#303843"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+        UseEffects {}
+    }
+    BoxCollider
+    {
+        center [ 0; 0.018; 0 ]
+        size [ 0.438; 0.038; 0.152 ]
+    }
+}

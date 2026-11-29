@@ -6,16 +6,25 @@ Tested with Software Inc. Beta 1.8.42. The furniture package is `Enterprise Edit
 | --- | --- | --- |
 | Starter Computer | Old Computer | Six styles share one desk snap and one normal PC accessory slot |
 | 90s Office Computer | 90s Computer | Beige Desktop, Beige Minitower, Graphite Workstation, and Aqua All-in-One each have a CRT, keyboard, mouse, and one normal PC accessory slot |
-| Pedestal Desk | Desk | One chair and the standard Desk's surface and snap layout |
-| Bench Desk | Modern Desk | Two workstation positions with the Modern Desk's chair and surface anchors |
+| Pedestal Desk | Desk | Pedestal Desk, Cubicle Panel Desk, Writing Desk, and Crank-Frame Desk styles share one chair and the standard Desk's surface and snap layout |
+| Bench Desk | Modern Desk | Bench Desk and Steel Loop Bench styles share the Modern Desk's two side workstations and center anchor |
+| Tubular Sled Chair | Office Chair | Tubular Sled Chair, Molded Shell Chair, and Split-Back Mesh Chair styles share the standard chair anchor and the Office Chair's seating and repair points |
+| Ribbed Executive Chair | Executive Chair | Keeps the Executive Chair's seating, repair, comfort, posture, and wear settings |
 | 2000 Office Tower | Modern Computer | Snaps to a desk and provides individual monitor, keyboard, mouse, and PC accessory slots |
 | RGB Mesh Tower | RGB Computer | Snaps to a desk and provides slots for a modular monitor, keyboard, mouse, and one normal PC accessory |
 | 2030 Office Computer | HoloComputer | Three case styles share four modular attachment slots |
+| 2030 Office Monitor | Calculator | Three display styles share one modular monitor slot |
+| 2030 Office Keyboard | Calculator | Shortcut-Strip Keyboard, Left-Side Control Deck, and Ergonomic Keyboard share one modular keyboard slot |
+| 2030 Office Mouse | Calculator | Low Wedge Mouse, Thumb Trackball, and Round Puck Mouse share one modular mouse slot |
 | Rotary Desk Phone, Push-Button Desk Phone | Phone | Fit the standard PC accessory slot |
 | Printing Calculator, Pocket Calculator | Calculator | Fit the standard PC accessory slot |
 | Wire Inbox | Inbox | Fits the standard PC accessory slot |
 
 Both desks are available from the start. They keep their vanilla purchase prices, environmental values, and snap layouts.
+
+The Pedestal Desk styles cost $300 and use the same stock workstation anchors. The Tubular Sled Chair styles cost $150 and keep the stock Office Chair's comfort, posture setting, and wear. Choose a style in the placement picker or switch it after furnishing the workstation.
+
+Both Bench Desk styles cost $150 and keep the Modern Desk's two side workstation positions and its separate center anchor. The Ribbed Executive Chair costs $400 and keeps the Executive Chair's stock comfort, neutral posture setting, and 120-month wear setting.
 
 Starter Computer offers the Early Terminal, Compact All-in-One, Late-’80s Upright PC, Boxy Terminal, Horizontal Office PC, and Keyboard Wedge. All six styles are available from 1980 and retain the Old Computer's price, age curve, wattage, and wear. Existing Early Terminal placements use the original housing by default.
 
@@ -23,16 +32,18 @@ The four ’90s styles share the 1990 unlock and the vanilla ’90s Computer's s
 
 The left-hand pane offers the computer case and peripheral styles during placement. The default style comes from `Replacements`. Each `AltStyles` preset provides paint colors and a `Replacement1` key from `replacements.tyd`.
 
-All 18 office items use the native color picker. Their default colors follow the authored finishes. The paint atlas keeps drawer hardware, keycaps, controls, cords, rubber feet, and paper in their authored colors.
+The office items use the native color picker. Their default colors follow the authored finishes. The paint atlas keeps drawer hardware, keycaps, controls, cords, rubber feet, and paper in their authored colors.
 
 | Furniture | Paint controls |
 | --- | --- |
-| Pedestal Desk and Bench Desk | Worktop, Frame |
+| Pedestal Desk styles and Bench Desk | Worktop, Frame |
+| Tubular Sled Chair and Ribbed Executive Chair | Upholstery, Frame |
 | Starter Computer and 90s Office Computer styles | Case, Trim |
 | 2000 and RGB towers | Case, Front Panel |
 | 2030 Office Computer | Case, Trim |
-| 2000 and RGB monitors | Bezel, Stand |
+| Modular monitors | Bezel, Stand |
 | 2000 and RGB keyboards and mice | Shell |
+| 2030 Office Keyboard | Shell, Controls |
 | Phones and calculators | Shell |
 | Wire Inbox | Tray |
 
@@ -56,9 +67,15 @@ The 2000 Office Monitor offers the silver 4:3 LCD, beige flat-face 4:3 CRT, alum
 
 The RGB Widescreen Monitor offers the original flat panel with an angular stand, a curved 21:9 ultrawide with a broad base, a silver reference display with a hinged stand and vented back, and a graphite studio monitor with a wraparound glare hood. All four use the same 2015 unlock and fit every modular tower generation. The Office Power companion applies the installed RGB desktop to each panel.
 
+The 2030 Office Monitor offers a stacked pair of screens on a shared column, a thin widescreen on an offset articulated arm, and a low widescreen on two short feet. All three fit every tower generation and have the same stats. The Office Power companion shows the installed vanilla TV presentation on the stacked display's upper panel and the vanilla code editor below. The original activity dashboard is available as a fallback.
+
 The RGB Compact Keyboard offers the original tenkeyless layout, a full-size mechanical board with a numpad and volume knob, a two-piece ergonomic split with angled halves and thumb keys, and a compact 65% mechanical board with a red Esc key and integrated arrows. All four use the same keyboard slot and stats across the modular tower generations. Both halves of the split keyboard place together.
 
+The 2030 Office Keyboard offers a shallow silver board with a full-width shortcut strip, an asymmetrical board with nine macro keys and two dials on the left, and a one-piece ergonomic board with tented key fields and integrated palm pads. All three fit every modular tower generation and contribute the standard keyboard stats.
+
 The RGB Mouse offers the original angular mouse, a pale rounded mouse with open hexagonal vents, a low aluminum trackpad with a frosted surface, and a wide MMO mouse with a thumb shelf and button bank. All four use the same mouse slot and stats across the modular tower generations.
+
+The 2030 Office Mouse offers a low wedge with a tapered shell, a thumb trackball with an offset amber ball, and a round aluminum puck mouse with a dark front click band. All three use the standard mouse slot and stats across the modular tower generations.
 
 The 2000 Office Keyboard offers the original full-size office keyboard, a graphite split ergonomic board with a wrist rest, a thin aluminum board with pale keycaps, and a black compact office board with a red pointing stick and three buttons below the spacebar. All four use the same slot and stats.
 
@@ -77,5 +94,7 @@ Each complete set matches its tower's vanilla tier for productivity and power at
 The 2035 workspace playtest used Replace Furniture in both directions between the 2000 and RGB towers. The same peripherals stayed snapped, including the painted 2000 trackball on the RGB tower. The mixed workstations survived a rotated blueprint copy and a save reload. Both matched their tower's vanilla power, price, and productivity at that date.
 
 ## Model edits
+
+The workstation desk and chair models have editable scenes in `Source/OfficeModelDrafts/Workstation Furniture.blend`. The `build_workstation_furniture.py` script rebuilds their game meshes and icons in Blender 4.2.
 
 The editable scenes are under `Source/OfficeModelDrafts`. After exporting updated meshes from Blender, run `sync_furniture_meshes.py` in that folder to refresh the game meshes and textures. The sync converts Blender's OBJ handedness to the game's coordinates and preserves the palette swatches and screen texture mapping.

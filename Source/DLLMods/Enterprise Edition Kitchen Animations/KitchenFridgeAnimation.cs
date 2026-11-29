@@ -13,12 +13,12 @@ namespace EnterpriseEdition.Kitchens
 
     public sealed class KitchenAnimationBehaviour : ModBehaviour
     {
-        private const string FridgeId = "EE_KitchenFridge";
-        private Furniture boundPrefab;
+        private Furniture boundFridge;
+        private Furniture boundMiniFridge;
 
         public override void OnActivate()
         {
-            BindFridgePrefab();
+            BindFridgePrefabs();
         }
 
         public override void OnDeactivate()
@@ -29,29 +29,35 @@ namespace EnterpriseEdition.Kitchens
         private void Update()
         {
             // The stock furniture loader can register or replace the prefab after activation.
-            BindFridgePrefab();
+            BindFridgePrefabs();
         }
 
-        private void BindFridgePrefab()
+        private void BindFridgePrefabs()
         {
             var database = ObjectDatabase.Instance;
             if (database == null)
                 return;
 
-            Furniture fridge = database.GetFurnitureComponent(FridgeId);
+            BindFridgePrefab(database, "EE_KitchenFridge", "Fridge", ref boundFridge);
+            BindFridgePrefab(database, "EE_KitchenMiniFridge", "Mini Fridge", ref boundMiniFridge);
+        }
+
+        private static void BindFridgePrefab(ObjectDatabase database, string id, string baseId, ref Furniture boundPrefab)
+        {
+            Furniture fridge = database.GetFurnitureComponent(id);
             if (fridge == null || fridge == boundPrefab)
                 return;
 
             var rig = fridge.transform.Find("KitchenFridgeDoorRig");
             var hinge = rig == null ? null : rig.Find("Cube.003");
             var door = hinge == null ? null : hinge.Find("KitchenFridgeDoor");
-            var stock = database.GetFurnitureComponent("Fridge");
+            var stock = database.GetFurnitureComponent(baseId);
             var source = stock == null ? null : stock.GetComponentInChildren<Animation>(true);
             var stockHinge = source == null ? null : source.transform.Find("Cube.003");
             if (door == null || stockHinge == null || source.GetClip("InteractStart") == null ||
                 source.GetClip("InteractEnd") == null)
             {
-                Debug.LogWarning("Enterprise Edition could not bind the kitchen fridge to the stock door animation.");
+                Debug.LogWarning("Enterprise Edition could not bind " + id + " to the stock door animation.");
                 boundPrefab = fridge;
                 return;
             }
