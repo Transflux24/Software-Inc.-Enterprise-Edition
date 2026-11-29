@@ -1,0 +1,51 @@
+Furniture
+{
+    Name EE_OneDrawerFilingCabinet
+    Base Bookshelf
+    Thumbnail Icons/One_Drawer_Filing_Cabinet.png
+    Models
+    [
+        {
+            File Models/One_Drawer_Filing_Cabinet.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "One-Drawer Filing Cabinet"
+        ButtonDescription "A low one-drawer steel cabinet with the same floor footprint as the other narrow filing cabinets."
+        Height2 0.40
+        BuildBoundary
+        [
+            [ 0.2475; -0.535 ]
+            [ 0.2475; -0.085 ]
+            [ -0.2475; -0.085 ]
+            [ -0.2475; -0.535 ]
+        ]
+        NavBoundary
+        [
+            [ 0.2475; -0.535 ]
+            [ 0.2475; -0.085 ]
+            [ -0.2475; -0.085 ]
+            [ -0.2475; -0.535 ]
+        ]
+        AltStyles
+        [
+            { Color1 "#889383"; Color2 "#455155" }
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName "Cabinet"
+        SecondaryColorName "Recesses"
+        ColorPrimaryDefault "#E4DDD0"
+        ColorSecondaryDefault "#565D5F"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.20; -0.310 ]
+        size [ 0.50; 0.40; 0.450 ]
+    }
+}

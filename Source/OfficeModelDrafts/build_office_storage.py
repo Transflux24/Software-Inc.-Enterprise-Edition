@@ -1,5 +1,6 @@
 """Build the office storage styles with Blender 4.2."""
 
+from functools import partial
 from math import pi
 from pathlib import Path
 import sys
@@ -100,6 +101,53 @@ def build_steel_filing_cabinet(group):
 
     drafts.box(group, "Lock escutcheon", (-.247, .094, 1.304), (.039, .012, .035), "Fixed silver", .007)
     drafts.box(group, "Lock slot", (-.247, .087, 1.304), (.005, .003, .015), "Graphite detail", .001)
+
+
+def build_modular_filing_cabinet(group, drawers):
+    enamel, lining, hardware = "Off-white laminate", "Bench frame", "Fixed silver"
+    drawer_pitch = .320
+    plinth_height, top_height = .042, .038
+    drawer_stack = drawers * drawer_pitch
+    height = plinth_height + drawer_stack + top_height
+    center_z = plinth_height + drawer_stack / 2
+
+    # All three heights use the same cabinet depth and front datum.
+    drafts.box(group, "Folded steel top", (0, .321, height - top_height / 2),
+               (.492, .414, top_height), enamel, .005)
+    drafts.box(group, "Recessed toe kick", (0, .332, plinth_height / 2),
+               (.476, .392, plinth_height), enamel, .004)
+    for x in (-.232, .232):
+        drafts.box(group, "Welded steel side", (x, .321, center_z),
+                   (.027, .414, drawer_stack), enamel, .004)
+    drafts.box(group, "Folded rear panel", (0, .516, center_z),
+               (.449, .023, drawer_stack), enamel, .004)
+    drafts.box(group, "Shadow behind seams", (0, .159, center_z),
+               (.456, .036, drawer_stack), lining, .003)
+
+    for row in range(drawers):
+        bottom = plinth_height + row * drawer_pitch
+        drafts.box(group, "Flush drawer face", (0, .130, bottom + drawer_pitch / 2),
+                   (.444, .026, .311), enamel, .004)
+        label = bottom + .218
+        drafts.box(group, "Stamped label frame", (0, .111, label),
+                   (.089, .011, .046), hardware, .004)
+        drafts.box(group, "Paper index card", (0, .1047, label),
+                   (.072, .002, .031), "Paper", .001)
+        drafts.box(group, "Index rule", (-.006, .1033, label - .004),
+                   (.045, .001, .003), "Paper ink")
+
+        pull = bottom + .113
+        drafts.tube(group, "Curved brushed steel pull",
+                    [(-.076, .118, pull), (-.075, .106, pull), (-.061, .095, pull),
+                     (.061, .095, pull), (.075, .106, pull), (.076, .118, pull)],
+                    .0065, hardware, bevel_resolution=2)
+        drafts.box(group, "Square drawer catch", (-.115, .112, pull),
+                   (.021, .012, .016), hardware, .004)
+
+    drafts.disc(group, "Flush cabinet lock", (.195, .111, height - .019),
+                .009, .008, hardware, angle=pi / 2, sides=16)
+    drafts.box(group, "Key slot", (.195, .1061, height - .019),
+               (.0024, .0014, .009), "Graphite detail", .0006)
 
 
 def build_tambour_cabinet(group):
@@ -213,6 +261,14 @@ def build():
          (0, .21, .72), (1.25, -3.8, 1.65), 1.68, 0),
         ("Binder_Bookcase", "Binder Bookcase", build_binder_bookcase,
          (0, .21, .72), (1.25, -3.8, 1.45), 1.68, 0),
+        ("One_Drawer_Filing_Cabinet", "One-Drawer Filing Cabinet", partial(build_modular_filing_cabinet, drawers=1),
+         (0, .31, .20), (1.48, -3.8, 1.62), .72, 0),
+        ("Two_Drawer_Filing_Cabinet", "Two-Drawer Filing Cabinet", partial(build_modular_filing_cabinet, drawers=2),
+         (0, .31, .36), (1.48, -3.8, 1.62), .98, 0),
+        ("Three_Drawer_Filing_Cabinet", "Three-Drawer Filing Cabinet", partial(build_modular_filing_cabinet, drawers=3),
+         (0, .31, .52), (1.48, -3.8, 1.62), 1.27, 0),
+        ("Four_Drawer_Filing_Cabinet", "Four-Drawer Filing Cabinet", partial(build_modular_filing_cabinet, drawers=4),
+         (0, .31, .68), (1.48, -3.8, 1.62), 1.60, 0),
     )
 
     with TemporaryDirectory(prefix="siee-storage-") as directory:
@@ -238,7 +294,7 @@ def build():
             bpy.ops.render.render(write_still=True, scene=scene.name)
             scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
 
-        bpy.context.window.scene = bpy.data.scenes["Binder Bookcase"]
+        bpy.context.window.scene = bpy.data.scenes["Four-Drawer Filing Cabinet"]
         bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Storage Drafts.blend"))
 
 
