@@ -1,0 +1,76 @@
+Furniture
+{
+    Name EE_RibbedOpalDrum
+    Base "Lamp"
+    UpgradeTo "Misc Ceiling"
+    Thumbnail Icons/Ribbed_Opal_Drum.png
+    Models
+    [
+        {
+            File Models/Ribbed_Opal_Drum.obj
+            ComponentName RibbedOpalDrumBody
+            Material EE_OfficePaint
+            Replacement RibbedOpalDrumBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Ribbed_Opal_Drum_Diffuser.obj
+            ComponentName RibbedOpalDrumDiffuser
+            Material EE_OfficeLampDiffuser
+            Replacement RibbedOpalDrumDiffuser
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent RibbedOpalDrumDiffuser
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 1.700; 0 ]
+            Rotation [ 90; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#A7A7A7"
+        intensity 0.7
+        range 8
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+    }
+    Furniture
+    {
+        LocalizedName "Ribbed Opal Drum"
+        ButtonDescription "A compact ceiling lamp with an opal glass drum, molded ribs, and a stepped canopy."
+        ColorableLights [ LampEmitter ]
+        ReplacementGroups [ EE_RibbedOpalDrumStyles ]
+        Replacements [ RibbedOpalDrum ]
+        AltStyles
+        [
+            {
+                Color1 "#89949A"
+                Color2 "#404A50"
+                Color3 "#FFFFFF"
+                Replacement1 RibbedOpalDrum
+            }
+        ]
+        PrimaryColorName "Rim"
+        ColorPrimaryDefault "#DBDDDA"
+        SecondaryColorName "Canopy"
+        ColorSecondaryDefault "#52626A"
+        TertiaryColorName "Light"
+    }
+}

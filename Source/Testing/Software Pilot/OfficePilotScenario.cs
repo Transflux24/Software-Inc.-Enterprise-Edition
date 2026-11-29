@@ -20,23 +20,30 @@ namespace EnterpriseEdition.Testing
 
         private SoftwareType ActivateOfficeFeatures(string sourcePath)
         {
-            SoftwareType baseline = GameData.GetSoftwareType(OfficeType).Clone();
+            return ActivateStockSoftwareExtension(sourcePath, "Enterprise Edition Office Software",
+                "EnterpriseEdition.OfficeSoftware.OfficeSoftwareFeatures", OfficeType, 9);
+        }
+
+        private SoftwareType ActivateStockSoftwareExtension(string sourcePath, string modName, string behaviourName,
+            string softwareType, int addedFeatures)
+        {
+            SoftwareType baseline = GameData.GetSoftwareType(softwareType).Clone();
             var domainField = typeof(ModController).GetField("_modDomain", BindingFlags.NonPublic | BindingFlags.Instance);
             var domain = (ScriptDomain)domainField.GetValue(ModController.Instance);
-            string source = ModController.InjectTryBlocks(File.ReadAllText(sourcePath), "Enterprise Edition Office Software");
-            var compiled = domain.CompileAndLoadScriptSources("EnterpriseEditionOfficeSoftware",
+            string source = ModController.InjectTryBlocks(File.ReadAllText(sourcePath), modName);
+            var compiled = domain.CompileAndLoadScriptSources(modName.Replace(" ", ""),
                 new[] { Path.GetFileName(sourcePath) }, new[] { source }, ScriptDomain.HackLevel.DENY);
-            Require(compiled != null, "the game's code-mod compiler accepted the Office extension: " +
+            Require(compiled != null, "the game's code-mod compiler accepted " + modName + ": " +
                 string.Join(" | ", domain.CompilerService.Errors.ToArray()));
-            Type behaviour = compiled.RawAssembly.GetType("EnterpriseEdition.OfficeSoftware.OfficeSoftwareFeatures", throwOnError: true);
+            Type behaviour = compiled.RawAssembly.GetType(behaviourName, throwOnError: true);
             var extension = (ModBehaviour)gameObject.AddComponent(behaviour);
             extension.OnActivate();
             extension.OnActivate();
-            Require(GameData.GetSoftwareType(OfficeType).Features.Count == baseline.Features.Count + 9,
-                "the Office extension added nine features once");
+            Require(GameData.GetSoftwareType(softwareType).Features.Count == baseline.Features.Count + addedFeatures,
+                modName + " added its features once");
             extension.OnDeactivate();
-            Require(GameData.GetSoftwareType(OfficeType).Features.Keys.SequenceEqual(baseline.Features.Keys),
-                "deactivating the extension restores the base Office definition");
+            Require(GameData.GetSoftwareType(softwareType).Features.Keys.SequenceEqual(baseline.Features.Keys),
+                "deactivating the extension restores the base " + softwareType + " definition");
             extension.OnActivate();
             return baseline;
         }

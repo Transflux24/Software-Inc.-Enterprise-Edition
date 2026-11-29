@@ -1,0 +1,39 @@
+Furniture
+{
+    Name EE_OfficeShelf
+    Base Shelf
+    Thumbnail Icons/Folded_Steel_Shelf.png
+    Models
+    [
+        {
+            File Models/Folded_Steel_Shelf.obj
+            ComponentName OfficeShelfBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+            Replacement OfficeShelfBody
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Folded Steel Shelf"
+        ButtonDescription "A height-adjustable wall shelf in folded steel and timber bracket styles."
+        CustomHeight True
+        ReplacementGroups [ EE_OfficeShelfStyles ]
+        Replacements [ FoldedSteelShelf ]
+        AltStyles
+        [
+            {
+                Color1 "#52626A"
+                Replacement1 FoldedSteelShelf
+            }
+            {
+                Color1 "#AE8255"
+                Replacement1 TimberBracketShelf
+            }
+        ]
+        PrimaryColorName "Finish"
+        ColorPrimaryDefault "#9C9EA0"
+    }
+}

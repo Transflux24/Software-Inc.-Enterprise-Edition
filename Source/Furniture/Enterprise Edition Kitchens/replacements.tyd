@@ -118,6 +118,10 @@ EE_KitchenMiniFridgeStyles
                 Name KitchenFridgeDoor
                 Mesh Models/Rounded_Hotel_Mini_Fridge_Door.obj
             }
+            {
+                Name KitchenFridgeGlazing
+                Mesh Models/Mini_Fridge_No_Glass.obj
+            }
         ]
     }
     VentedSteelBar
@@ -133,6 +137,202 @@ EE_KitchenMiniFridgeStyles
             {
                 Name KitchenFridgeDoor
                 Mesh Models/Vented_Steel_Bar_Fridge_Door.obj
+            }
+            {
+                Name KitchenFridgeGlazing
+                Mesh Models/Mini_Fridge_No_Glass.obj
+            }
+        ]
+    }
+    GlassFrontLunchCooler
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Glass_Front_Lunch_Cooler.png
+        Meshes
+        [
+            {
+                Name KitchenFridgeCabinet
+                Mesh Models/Glass_Front_Lunch_Cooler_Cabinet.obj
+            }
+            {
+                Name KitchenFridgeDoor
+                Mesh Models/Glass_Front_Lunch_Cooler_Door.obj
+            }
+            {
+                Name KitchenFridgeGlazing
+                Mesh Models/Glass_Front_Lunch_Cooler_Glass.obj
+            }
+        ]
+    }
+}
+
+EE_KitchenServingTrayStyles
+{
+    PressedStainlessPan
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Pressed_Stainless_Serving_Pan.png
+        Meshes
+        [
+            {
+                Name KitchenServingTray
+                Mesh Models/Pressed_Stainless_Serving_Pan.obj
+            }
+        ]
+    }
+    ShallowCeramicPlatter
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Shallow_Ceramic_Platter.png
+        Meshes
+        [
+            {
+                Name KitchenServingTray
+                Mesh Models/Shallow_Ceramic_Platter.obj
+            }
+        ]
+    }
+    MoldedCafeteriaTray
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Molded_Cafeteria_Tray.png
+        Meshes
+        [
+            {
+                Name KitchenServingTray
+                Mesh Models/Molded_Cafeteria_Tray.obj
+            }
+        ]
+    }
+}
+
+EE_KitchenServingTableStyles
+{
+    OpenLegStainlessStation
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Open_Leg_Stainless_Serving_Station.png
+        Meshes
+        [
+            {
+                Name KitchenServingTable
+                Mesh Models/Open_Leg_Stainless_Serving_Station.obj
+            }
+        ]
+    }
+    LaminateBuffetTable
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Laminate_Buffet_Table.png
+        Meshes
+        [
+            {
+                Name KitchenServingTable
+                Mesh Models/Laminate_Buffet_Table.obj
+            }
+        ]
+    }
+    WoodFrontCafeteriaCounter
+    {
+        Material EE_KitchenWoodCounter
+        Thumbnail Icons/Wood_Front_Cafeteria_Counter.png
+        Meshes
+        [
+            {
+                Name KitchenServingTable
+                Mesh Models/Wood_Front_Cafeteria_Counter.obj
+            }
+        ]
+    }
+}
+
+EE_KitchenInstantCoffeeStyles
+{
+    EnamelKettleCoffeeTin
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Enamel_Kettle_Coffee_Tin.png
+        Meshes
+        [
+            {
+                Name KitchenInstantCoffee
+                Mesh Models/Enamel_Kettle_Coffee_Tin.obj
+            }
+        ]
+    }
+    CompactElectricJugPacketCaddy
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Compact_Electric_Jug_Packet_Caddy.png
+        Meshes
+        [
+            {
+                Name KitchenInstantCoffee
+                Mesh Models/Compact_Electric_Jug_Packet_Caddy.obj
+            }
+        ]
+    }
+}
+
+EE_KitchenCoffeeStyles
+{
+    DinerGlassCarafe
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Diner_Glass_Carafe_Brewer.png
+        Meshes
+        [
+            {
+                Name KitchenCoffeeBody
+                Mesh Models/Diner_Glass_Carafe_Brewer.obj
+            }
+            {
+                Name KitchenCoffeeGlazing
+                Mesh Models/Diner_Carafe_Glazing.obj
+            }
+        ]
+    }
+    ThermalOfficeCarafe
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Thermal_Carafe_Office_Brewer.png
+        Meshes
+        [
+            {
+                Name KitchenCoffeeBody
+                Mesh Models/Thermal_Carafe_Office_Brewer.obj
+            }
+            {
+                Name KitchenCoffeeGlazing
+                Mesh Models/Coffee_No_Glass.obj
+            }
+        ]
+    }
+}
+
+EE_KitchenEspressoMachineStyles
+{
+    ChromeLeverEspresso
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Chrome_Lever_Espresso_Machine.png
+        Meshes
+        [
+            {
+                Name KitchenEspressoMachine
+                Mesh Models/Chrome_Lever_Espresso_Machine.obj
+            }
+        ]
+    }
+    CompactPushButtonAutomatic
+    {
+        Material EE_KitchenPaint
+        Thumbnail Icons/Compact_Push_Button_Automatic.png
+        Meshes
+        [
+            {
+                Name KitchenEspressoMachine
+                Mesh Models/Compact_Push_Button_Automatic.obj
             }
         ]
     }

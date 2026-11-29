@@ -30,6 +30,16 @@ PALETTE = {
     "Slate enamel": ("637381", "FF0000", 89),
     "Ceramic glass": ("222930", None, 173),
 }
+COUNTER_PALETTE = {
+    "Counter worktop": ("677C73", "FF0000", 54),
+    "Counter edge": ("49554E", None, 44),
+    "Counter toe kick": ("373C38", None, 31),
+    "Recessed oak": ("795537", None, 37),
+    "Honey oak": ("AF7D4F", None, 45),
+    "Natural oak": ("A4754B", None, 43),
+    "Shaded oak": ("996B47", None, 40),
+    "Golden oak": ("B78A5C", None, 44),
+}
 MATERIALS = {}
 # Blender scene coordinates for the game's (-.33661, 0, .15230) hinge.
 HINGE = Vector((.33661, -.15230, 0))
@@ -41,7 +51,7 @@ def make_materials():
         value = channel / 255
         return value / 12.92 if value <= .04045 else ((value + .055) / 1.055) ** 2.4
 
-    for name, (color, _, smoothness) in PALETTE.items():
+    for name, (color, _, smoothness) in {**PALETTE, **COUNTER_PALETTE}.items():
         material = bpy.data.materials.new(name)
         material.diffuse_color = tuple(map(linear, bytes.fromhex(color))) + (1,)
         material.use_nodes = True
@@ -51,6 +61,22 @@ def make_materials():
         if name in {"Chrome", "Stainless steel", "Steel in shadow"}:
             shader.inputs["Metallic"].default_value = .55
         MATERIALS[name] = material
+
+    # The thumbnail uses faint reflections. The game uses the stock Glass material.
+    glass = bpy.data.materials.new("Cooler glazing")
+    glass.use_nodes = True
+    nodes = glass.node_tree.nodes
+    links = glass.node_tree.links
+    clear = nodes.new("ShaderNodeBsdfTransparent")
+    clear.inputs["Color"].default_value = (.90, .96, .99, 1)
+    reflection = nodes.new("ShaderNodeBsdfGlossy")
+    reflection.inputs["Roughness"].default_value = .12
+    blend = nodes.new("ShaderNodeMixShader")
+    blend.inputs[0].default_value = .16
+    links.new(clear.outputs[0], blend.inputs[1])
+    links.new(reflection.outputs[0], blend.inputs[2])
+    links.new(blend.outputs[0], nodes["Material Output"].inputs["Surface"])
+    MATERIALS["Cooler glazing"] = glass
 
 
 def box(name, x, depth, height, width, length, tall, radius, finish, segments=1):
@@ -393,6 +419,403 @@ def bar_mini_door():
     box("Brushed vertical pull", -.135, .234, .276, .025, .021, .139, .005, "Chrome", 2)
 
 
+def lunch_cooler_cabinet():
+    profiles = [
+        (.411, .395, .016, .220, -.153),
+        (.429, .415, .018, .216, -.144),
+        (.429, .415, .018, .216, .146),
+        (.415, .400, .016, .216, .169),
+        (.365, .353, .012, .222, .169),
+        (.346, .336, .010, .222, .148),
+        (.330, .322, .009, .222, -.117),
+    ]
+    lined_cabinet(profiles, "Slate enamel")
+    box("Recessed base", 0, .005, .017, .361, .303, .034, .008, "Rubber")
+    for height in (.141, .248):
+        for depth in (-.073, -.010, .053, .114):
+            box("Cooler shelf wire", 0, depth, height, .321, .009, .008, .002, "Porcelain liner")
+        box("Shelf edge", 0, .132, height, .324, .016, .012, .003, "Chrome")
+    box("Recessed upper liner", 0, .057, .373, .290, .168, .018, .005, "Porcelain liner")
+
+
+def lunch_cooler_door():
+    for x in (-.190, .190):
+        box("Paintable door stile", x, .185, .219, .036, .065, .367, .006, "Slate enamel", 2)
+    for height in (.052, .388):
+        box("Paintable cross rail", 0, .185, height, .388, .065, .039, .007, "Slate enamel", 2)
+    for x in (-.171, .171):
+        box("Dark glass seal", x, .196, .222, .014, .023, .307, .003, "Rubber")
+    for height in (.070, .369):
+        box("Horizontal glass seal", 0, .196, height, .348, .023, .014, .003, "Rubber")
+    for height in (.175, .284):
+        box("Pull mount", -.187, .219, height, .027, .025, .024, .004, "Steel in shadow")
+    box("Slim chrome pull", -.187, .236, .230, .022, .021, .141, .006, "Chrome", 2)
+    box("Cooler nameplate", .096, .218, .388, .106, .006, .011, .002, "Steel in shadow")
+
+
+def lunch_cooler_glazing():
+    corners = [(-.171, -.208, .069), (.171, -.208, .069), (.171, -.208, .372), (-.171, -.208, .372)]
+    mesh = bpy.data.meshes.new("Cooler glass pane")
+    mesh.from_pydata(corners * 2, [], [(0, 1, 2, 3), (7, 6, 5, 4)])
+    mesh.update()
+    obj = bpy.data.objects.new(mesh.name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.data.materials.append(MATERIALS["Cooler glazing"])
+    return obj
+
+
+def tray_surface(name, outline, profile):
+    # A continuous section from the underside, around the lip, and back across the serving surface.
+    count = len(outline)
+    vertices = [(x * radius, y * radius, height)
+                for radius, height, _ in profile for x, y in outline]
+    faces = [tuple(reversed(range(count)))]
+    finishes = [profile[0][2]]
+    for ring, (_, _, finish) in enumerate(profile[1:]):
+        start = ring * count
+        for index in range(count):
+            a = start + index
+            b = start + (index + 1) % count
+            faces.append((a, b, b + count, a + count))
+            finishes.append(finish)
+    faces.append(tuple(range(len(vertices) - count, len(vertices))))
+    finishes.append(profile[-1][2])
+
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices, [], faces)
+    mesh.update()
+    tray = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(tray)
+    slots = {finish: index for index, finish in enumerate(dict.fromkeys(finishes))}
+    for finish in slots:
+        mesh.materials.append(MATERIALS[finish])
+    for face, finish in zip(mesh.polygons, finishes):
+        face.material_index = slots[finish]
+        face.use_smooth = len(face.vertices) == 4
+    tray.modifiers.new("Weighted normals", "WEIGHTED_NORMAL")
+    return tray
+
+
+def stainless_serving_pan():
+    outline = [(x, y) for x, _, y in rounded_ring(2, 2, .250, 0, 0)]
+    tray_surface("Pressed one-piece steel pan", outline, [
+        (.407, .0008, "Steel in shadow"),
+        (.430, .004, "Steel in shadow"),
+        (.455, .021, "Stainless steel"),
+        (.486, .023, "Stainless steel"),
+        (.494, .029, "Stainless steel"),
+        (.487, .035, "Chrome"),
+        (.448, .035, "Stainless steel"),
+        (.438, .028, "Stainless steel"),
+        (.415, .006, "Steel in shadow"),
+        (.391, .004, "Stainless steel"),
+    ])
+    for x in (-.469, .469):
+        box("Flush grip insert", x, 0, .035, .025, .231, .004, .001, "Graphite controls")
+
+
+def ceramic_serving_platter():
+    outline = [(math.cos(math.tau * step / 40), .960 * math.sin(math.tau * step / 40))
+               for step in range(40)]
+    tray_surface("Shallow glazed ceramic platter", outline, [
+        (.405, .0006, "Porcelain liner"),
+        (.425, .002, "Porcelain liner"),
+        (.461, .010, "Porcelain liner"),
+        (.488, .024, "Ivory enamel"),
+        (.495, .032, "Ivory enamel"),
+        (.483, .035, "Ivory enamel"),
+        (.461, .032, "Ivory enamel"),
+        (.443, .025, "Interior shadow"),
+        (.433, .020, "Ivory enamel"),
+        (.405, .008, "Porcelain liner"),
+        (.383, .004, "Porcelain liner"),
+    ])
+
+
+def molded_cafeteria_tray():
+    outline = [(x, y) for x, _, y in rounded_ring(2, 1.94, .385, 0, 0)]
+    molded = "Graphite controls"
+    tray_surface("Molded cafeteria tray", outline, [
+        (.407, .001, molded),
+        (.430, .004, molded),
+        (.454, .018, molded),
+        (.486, .027, molded),
+        (.496, .033, molded),
+        (.483, .039, molded),
+        (.443, .039, molded),
+        (.430, .032, molded),
+        (.413, .009, molded),
+        (.391, .004, molded),
+    ])
+    for x in (-.462, .462):
+        for depth in (-.089, -.045, 0, .045, .089):
+            box("Molded grip rib", x, depth, .0395, .028, .009, .004, .0015, molded)
+
+
+def open_leg_serving_station():
+    box("Stainless serving surface", 0, 0, .708, 1.980, .984, .040, .015, "Stainless steel", 2)
+    box("Shallow steel apron", 0, 0, .657, 1.909, .911, .071, .007, "Steel in shadow")
+    for x in (-.859, .859):
+        for depth in (-.373, .373):
+            box("Square stainless tube leg", x, depth, .327, .060, .060, .605, .008, "Stainless steel")
+            box("Leveling foot", x, depth, .022, .072, .072, .044, .007, "Graphite controls")
+        box("End stretcher", x, 0, .197, .049, .692, .044, .006, "Steel in shadow")
+    box("Clearance stretcher", 0, -.373, .197, 1.697, .044, .044, .006, "Steel in shadow")
+
+
+def laminate_buffet_table():
+    box("Laminate worktop", 0, 0, .716, 1.970, .974, .024, .009, "Ivory enamel", 2)
+    box("Dark edge band", 0, 0, .693, 1.982, .986, .028, .012, "Hotplate", 2)
+    box("Recessed top reinforcement", 0, 0, .663, 1.892, .880, .035, .006, "Steel in shadow")
+    for x in (-.800, .800):
+        box("Slab end support", x, 0, .339, .090, .746, .638, .012, "Hotplate", 2)
+        box("Recessed toe rail", x, 0, .019, .104, .720, .038, .005, "Rubber")
+        for depth in (-.335, .335):
+            box("Satin edge insert", x, depth, .339, .095, .021, .612, .004, "Steel in shadow")
+    box("Central modesty panel", 0, 0, .454, 1.524, .051, .392, .009, "Hotplate")
+    box("Modesty panel lower edge", 0, 0, .259, 1.526, .056, .018, .004, "Steel in shadow")
+
+
+def wood_front_cafeteria_counter():
+    box("Paintable worktop", 0, 0, .705, 1.983, .984, .046, .010, "Counter worktop", 2)
+    box("Shadow line below top", 0, 0, .670, 1.894, .885, .035, .006, "Counter edge")
+    box("Recessed toe kick", 0, 0, .047, 1.680, .708, .094, .009, "Counter toe kick")
+    box("Wood cabinet", 0, 0, .372, 1.731, .790, .573, .012, "Recessed oak")
+    oak = ("Natural oak", "Honey oak", "Shaded oak", "Golden oak", "Natural oak",
+           "Honey oak", "Natural oak", "Golden oak", "Shaded oak")
+    for side in (-1, 1):
+        box("Solid oak end", side * .876, 0, .372, .059, .836, .572, .009, "Natural oak", 2)
+        box("Oak bottom rail", 0, side * .409, .108, 1.695, .027, .032, .004, "Shaded oak")
+        box("Oak upper rail", 0, side * .409, .632, 1.695, .027, .041, .004, "Natural oak")
+        for index, finish in enumerate(oak):
+            box("Vertical oak stave", (index - 4) * .184, side * .408, .368,
+                .180, .039, .487, .004, finish)
+
+
+def appliance_outline(segments, width=1, depth=1):
+    return [(width * math.cos(math.tau * step / segments), depth * math.sin(math.tau * step / segments))
+            for step in range(segments)]
+
+
+def shaped_tube(name, path, radius, finish):
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions = "3D"
+    curve.resolution_u = 5
+    curve.bevel_depth = radius
+    curve.bevel_resolution = 1
+    curve.use_fill_caps = True
+    spline = curve.splines.new("BEZIER")
+    spline.bezier_points.add(len(path) - 1)
+    for point, (x, depth, height, taper) in zip(spline.bezier_points, path):
+        point.co = (x, -depth, height)
+        point.radius = taper
+        point.handle_left_type = point.handle_right_type = "AUTO"
+    part = bpy.data.objects.new(name, curve)
+    bpy.context.scene.collection.objects.link(part)
+    part.data.materials.append(MATERIALS[finish])
+
+
+def enamel_kettle_and_tin():
+    kettle = tray_surface("Rounded enamel kettle", appliance_outline(18), [
+        (.091, .004, "Steel in shadow"),
+        (.109, .012, "Chrome"),
+        (.119, .024, "Ivory enamel"),
+        (.133, .066, "Ivory enamel"),
+        (.133, .120, "Ivory enamel"),
+        (.124, .170, "Ivory enamel"),
+        (.100, .218, "Ivory enamel"),
+        (.086, .228, "Chrome"),
+        (.082, .246, "Ivory enamel"),
+        (.048, .256, "Ivory enamel"),
+    ])
+    kettle.location.x = .086
+    shaped_tube("Tapered enamel spout", [
+        (.174, .038, .082, 1.3), (.236, .062, .118, .94),
+        (.285, .080, .213, .69), (.320, .085, .232, .60),
+    ], .027, "Ivory enamel")
+    shaped_tube("Arched kettle handle", [
+        (-.014, -.007, .181, .80), (-.020, -.007, .268, .94), (.033, -.007, .319, 1.20),
+        (.111, -.007, .326, 1.20), (.179, -.007, .285, .94), (.179, -.007, .204, .80),
+    ], .014, "Coil iron")
+    cylinder("Lid knob", .086, 0, .267, .022, .021, "Coil iron", sides=12)
+
+    tin = tray_surface("Seamed instant coffee tin", appliance_outline(16), [
+        (.054, .001, "Steel in shadow"),
+        (.061, .009, "Chrome"),
+        (.059, .021, "Pilot jewel"),
+        (.059, .156, "Pilot jewel"),
+        (.061, .164, "Chrome"),
+        (.062, .178, "Steel in shadow"),
+        (.055, .182, "Chrome"),
+    ])
+    tin.location = (-.334, .063, 0)
+    box("Cream tin label", -.334, -.002, .096, .071, .018, .071, .006, "Porcelain liner")
+    box("Coffee label stripe", -.334, .008, .099, .050, .003, .015, .002, "Pilot jewel")
+
+
+def compact_jug_and_caddy():
+    jug = tray_surface("Compact electric jug", appliance_outline(14, .98, .94), [
+        (.109, .003, "Rubber"),
+        (.125, .012, "Coil iron"),
+        (.125, .028, "Coil iron"),
+        (.112, .037, "Steel in shadow"),
+        (.105, .044, "Slate enamel"),
+        (.111, .098, "Slate enamel"),
+        (.106, .237, "Slate enamel"),
+        (.093, .280, "Slate enamel"),
+        (.078, .304, "Coil iron"),
+        (.074, .313, "Coil iron"),
+    ])
+    jug.location.x = .089
+    shaped_tube("Jug pour lip", [
+        (.149, .008, .256, 1.30), (.193, .020, .277, 1.10), (.238, .030, .301, .70),
+    ], .024, "Slate enamel")
+    shaped_tube("Easy-grip jug handle", [
+        (.019, .009, .270, .85), (-.064, .009, .258, 1.06), (-.084, .009, .191, 1.11),
+        (-.073, .009, .124, 1.00), (-.010, .009, .095, .84),
+    ], .015, "Coil iron")
+    box("Water level window", .098, .105, .164, .032, .012, .126, .005, "Dark oven glass")
+    for height in (.135, .191):
+        box("Water level marking", .098, .112, height, .016, .003, .004, .001, "Dial marks")
+    box("Power switch", .059, .111, .060, .037, .010, .020, .003, "Pilot jewel")
+
+    box("Packet caddy base", -.320, -.058, .015, .168, .149, .030, .006, "Coil iron")
+    box("Caddy front rail", -.320, .011, .048, .163, .016, .056, .004, "Hotplate")
+    box("Caddy back rail", -.320, -.120, .060, .163, .016, .082, .004, "Hotplate")
+    for x in (-.395, -.245):
+        box("Caddy side rail", x, -.055, .049, .015, .118, .055, .003, "Coil iron")
+    for index, (depth, height, label) in enumerate((
+            (-.091, .131, "Pilot jewel"), (-.057, .114, "Steel in shadow"), (-.020, .098, "Pilot jewel"))):
+        x = -.326 + (.009 if index == 1 else 0)
+        box("Paper coffee packet", x, depth, height, .109, .010, .128, .004, "Porcelain liner")
+        box("Packet label", x, depth + .006, height + .030, .080, .003, .020, .002, label)
+
+
+def diner_carafe_brewer():
+    box("Stainless brew base", 0, 0, .025, .393, .219, .049, .008, "Stainless steel", 2)
+    box("Dark base junction", 0, 0, .010, .368, .208, .019, .005, "Coil iron")
+    box("Enamel reservoir tower", -.111, -.008, .198, .157, .200, .309, .013, "Ivory enamel", 2)
+    box("Square stainless canopy", 0, .002, .371, .383, .213, .081, .009, "Stainless steel", 2)
+    box("Brewing head", .075, .017, .306, .192, .171, .058, .008, "Hotplate")
+    box("Diner switch panel", -.110, .100, .365, .127, .011, .050, .004, "Coil iron")
+    box("Red rocker switch", -.133, .108, .365, .026, .009, .020, .003, "Pilot jewel")
+    box("Switch panel mark", -.091, .108, .365, .038, .004, .005, .001, "Dial marks")
+    cylinder("Carafe warming plate", .073, .019, .053, .091, .012, "Coil iron", sides=16)
+    liquid = tray_surface("Coffee visible through the carafe", appliance_outline(16), [
+        (.058, .062, "Coil iron"),
+        (.078, .080, "Coil iron"),
+        (.079, .122, "Coil iron"),
+        (.075, .151, "Coil iron"),
+    ])
+    liquid.location = (.073, -.019, 0)
+    cylinder("Carafe lid", .073, .019, .239, .056, .021, "Coil iron", sides=16)
+    shaped_tube("Diner carafe handle", [
+        (.115, .023, .225, .85), (.158, .024, .219, .94), (.174, .024, .157, 1.08),
+        (.162, .025, .125, .94), (.141, .025, .116, .76),
+    ], .0115, "Coil iron")
+
+
+def diner_carafe_glazing():
+    glass = tray_surface("Clear glass coffee carafe", appliance_outline(20), [
+        (.063, .060, "Cooler glazing"),
+        (.081, .072, "Cooler glazing"),
+        (.086, .092, "Cooler glazing"),
+        (.085, .138, "Cooler glazing"),
+        (.072, .175, "Cooler glazing"),
+        (.054, .209, "Cooler glazing"),
+        (.054, .236, "Cooler glazing"),
+        (.058, .240, "Cooler glazing"),
+    ])
+    glass.location = (.073, -.019, 0)
+    return glass
+
+
+def thermal_carafe_brewer():
+    box("Low office brew base", 0, 0, .023, .394, .219, .045, .009, "Coil iron", 2)
+    box("Rear appliance spine", .012, -.075, .179, .330, .059, .320, .010, "Hotplate")
+    box("Paintable control tower", -.125, .012, .191, .106, .181, .337, .010, "Slate enamel", 2)
+    box("Paintable low top cover", 0, .001, .363, .389, .214, .075, .014, "Slate enamel", 2)
+    box("Top access seam", .004, -.015, .401, .270, .139, .004, .002, "Hotplate")
+    box("Upper brewing collar", .052, .021, .307, .181, .155, .048, .007, "Coil iron")
+    box("Recessed control strip", -.125, .106, .274, .064, .013, .099, .006, "Dark oven glass", 2)
+    box("Timer display inset", -.125, .114, .299, .045, .004, .026, .003, "Steel in shadow")
+    cylinder("Brew button", -.125, .115, .251, .012, .009, "Chrome", forward=True, sides=12)
+    carafe = tray_surface("Brushed insulated carafe", appliance_outline(18), [
+        (.067, .045, "Coil iron"),
+        (.078, .055, "Steel in shadow"),
+        (.083, .070, "Stainless steel"),
+        (.082, .164, "Stainless steel"),
+        (.073, .210, "Stainless steel"),
+        (.057, .242, "Steel in shadow"),
+        (.059, .251, "Coil iron"),
+        (.053, .265, "Coil iron"),
+    ])
+    carafe.location = (.052, -.022, 0)
+    box("Insulated pour lip", .029, .091, .248, .036, .042, .018, .005, "Hotplate")
+    shaped_tube("Thermal carafe handle", [
+        (.092, .029, .241, .81), (.148, .029, .220, 1.0), (.160, .029, .162, 1.1),
+        (.151, .029, .121, .94), (.119, .029, .118, .78),
+    ], .013, "Coil iron")
+
+
+def chrome_lever_espresso_machine():
+    box("Chrome plinth", 0, .059, .027, .299, .404, .049, .008, "Chrome", 2)
+    box("Recessed foot", 0, .033, .011, .277, .345, .022, .006, "Coil iron")
+    box("Drip tray recess", 0, .151, .051, .242, .176, .011, .005, "Coil iron")
+    for depth in (.089, .119, .149, .179, .209):
+        box("Chrome drip tray bar", 0, depth, .058, .220, .009, .007, 0, "Steel in shadow")
+
+    boiler = tray_surface("Chrome pressure boiler", appliance_outline(16), [
+        (.081, .047, "Steel in shadow"),
+        (.105, .081, "Chrome"),
+        (.105, .156, "Ivory enamel"),
+        (.104, .184, "Ivory enamel"),
+        (.105, .202, "Chrome"),
+        (.103, .292, "Chrome"),
+        (.092, .330, "Chrome"),
+        (.074, .347, "Chrome"),
+    ])
+    boiler.location.y = .039
+    cylinder("Boiler cap", 0, -.039, .360, .032, .026, "Coil iron", sides=14)
+    box("Boiler to group bridge", 0, .055, .236, .104, .139, .052, .007, "Stainless steel")
+    cylinder("Chrome lever group", 0, .116, .257, .045, .115, "Chrome", sides=12)
+    cylinder("Filter collar", 0, .116, .186, .052, .024, "Steel in shadow", sides=12)
+    cylinder("Espresso outlet", 0, .117, .169, .021, .017, "Chrome", sides=12)
+    shaped_tube("Group-head lever", [
+        (0, .113, .304, 1.17), (0, .155, .345, 1), (0, .210, .381, .91), (0, .257, .405, .85),
+    ], .009, "Chrome")
+    box("Lever grip", 0, .273, .409, .036, .062, .030, .009, "Coil iron")
+
+    cylinder("Pressure gauge bezel", -.070, .061, .289, .027, .027, "Chrome", forward=True, sides=12)
+    cylinder("Ivory pressure dial", -.070, .077, .289, .020, .006, "Porcelain liner", forward=True, sides=12)
+    pointer = box("Gauge needle", -.070, .081, .290, .005, .003, .026, .001, "Pilot jewel")
+    pointer.rotation_euler.y = math.radians(-36)
+    shaped_tube("Bent chrome steam wand", [
+        (.086, .006, .225, 1.42), (.126, .030, .207, 1),
+        (.128, .065, .124, .94), (.107, .111, .099, 1.04),
+    ], .007, "Chrome")
+
+
+def compact_automatic_espresso_machine():
+    box("Graphite plinth", 0, .059, .022, .299, .408, .044, .009, "Coil iron", 2)
+    box("Paintable rear case", 0, -.045, .185, .285, .203, .310, .016, "Slate enamel", 2)
+    for x in (-.111, .111):
+        box("Cup bay side", x, .065, .151, .065, .191, .247, .010, "Slate enamel", 2)
+    box("Paintable upper shell", 0, .025, .343, .295, .349, .117, .014, "Slate enamel", 2)
+    box("Dark bean hopper lid", 0, -.030, .402, .230, .197, .012, .004, "Coil iron", 2)
+    box("Recessed cup bay back", 0, .061, .168, .159, .026, .219, .005, "Hotplate")
+    box("Control face", 0, .199, .345, .245, .022, .081, .007, "Dark oven glass", 2)
+    box("Cool display bar", 0, .212, .364, .114, .005, .014, .003, "Interior shadow")
+    for x in (-.066, 0, .066):
+        cylinder("Round brew key", x, .214, .331, .017, .011, "Chrome", forward=True, sides=12)
+    box("Silver spout mount", 0, .145, .252, .120, .096, .042, .008, "Stainless steel", 2)
+    for x in (-.029, .029):
+        cylinder("Automatic espresso nozzle", x, .179, .223, .010, .024, "Coil iron", sides=12)
+    box("Removable drip plate", 0, .160, .051, .240, .188, .014, .006, "Stainless steel", 2)
+    for depth in (.109, .137, .165, .193, .221):
+        box("Recessed drip plate slot", 0, depth, .059, .177, .007, .003, 0, "Hotplate")
+
+
 def write_png(path, swatches):
     size = 32
     pixels = swatches + [bytes((0, 0, 0, 255))] * (16 - len(swatches))
@@ -410,9 +833,16 @@ def write_png(path, swatches):
                      chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
 
 
-def export(parts, asset, origin=Vector((0, 0, 0))):
+def write_paint_maps(name, palette):
+    write_png(PACKAGE / "Textures" / (name + ".png"),
+              [bytes.fromhex(paint or color) + b"\xff" for color, paint, _ in palette.values()])
+    write_png(PACKAGE / "Textures" / (name + "Extra.png"),
+              [bytes((smoothness, 0, 255 if paint else 0, 255)) for _, paint, smoothness in palette.values()])
+
+
+def export(parts, asset, origin=Vector((0, 0, 0)), *, swatches=PALETTE):
     vertices, normals, faces = [], [], []
-    colors = list(PALETTE)
+    colors = list(swatches)
     uv = [f"vt {(index % 4 + .5) / 4:.6f} {(index // 4 + .5) / 4:.6f}" for index in range(len(colors))]
     depsgraph = bpy.context.evaluated_depsgraph_get()
     for part in parts:
@@ -440,13 +870,13 @@ def export(parts, asset, origin=Vector((0, 0, 0))):
     (PACKAGE / "Models" / (asset + ".obj")).write_text(data, encoding="utf-8")
 
 
-def render_icon(scene, asset, target, size):
+def render_icon(scene, asset, target, size, *, angle=(1.7, -3.4, 1.58)):
     def look_at(obj, aim):
         obj.rotation_euler = (Vector(aim) - obj.location).to_track_quat("-Z", "Y").to_euler()
 
     camera = bpy.data.objects.new("Icon camera", bpy.data.cameras.new("Icon camera"))
     scene.collection.objects.link(camera)
-    camera.location = Vector(target) + Vector((1.7, -3.4, 1.58))
+    camera.location = Vector(target) + Vector(angle)
     look_at(camera, target)
     camera.data.type = "ORTHO"
     camera.data.ortho_scale = size
@@ -475,10 +905,8 @@ def build():
     make_materials()
     for name in ("Models", "Textures", "Icons"):
         (PACKAGE / name).mkdir(parents=True, exist_ok=True)
-    write_png(PACKAGE / "Textures" / "KitchenPaint.png",
-              [bytes.fromhex(paint or color) + b"\xff" for color, paint, _ in PALETTE.values()])
-    write_png(PACKAGE / "Textures" / "KitchenPaintExtra.png",
-              [bytes((smoothness, 0, 255 if paint else 0, 255)) for _, paint, smoothness in PALETTE.values()])
+    write_paint_maps("KitchenPaint", PALETTE)
+    write_paint_maps("WoodCounterPaint", COUNTER_PALETTE)
     fridge_styles = (
         ("Rounded Enamel Fridge", "Rounded_Enamel_Fridge", fridge_cabinet, fridge_door, HINGE, (0, .095, .76), 1.77),
         ("Stainless Commercial Reach-In Fridge", "Stainless_Reach_In_Fridge",
@@ -501,6 +929,22 @@ def build():
         export([obj for obj in scene.objects if obj not in body_parts], asset + "_Door", hinge)
         render_icon(scene, asset, target, size)
 
+    cooler = bpy.data.scenes.new("Glass-Front Lunch Cooler")
+    bpy.context.window.scene = cooler
+    lunch_cooler_cabinet()
+    shell = list(cooler.objects)
+    export(shell, "Glass_Front_Lunch_Cooler_Cabinet")
+    lunch_cooler_door()
+    export([obj for obj in cooler.objects if obj not in shell], "Glass_Front_Lunch_Cooler_Door", MINI_HINGE)
+    window = lunch_cooler_glazing()
+    export([window], "Glass_Front_Lunch_Cooler_Glass", MINI_HINGE, swatches=("Cooler glazing",))
+    render_icon(cooler, "Glass_Front_Lunch_Cooler", (0, -.02, .21), .68)
+
+    # The opaque styles bury a tiny mesh inside their door for the unused glazing slot.
+    blank = box("Hidden glazing slot", 0, .183, .22, .0002, .0002, .0002, .00001, "Rubber")
+    export([blank], "Mini_Fridge_No_Glass", MINI_HINGE)
+    bpy.data.objects.remove(blank, do_unlink=True)
+
     range_styles = (
         ("Stainless Commercial Electric Range", "Stainless_Commercial_Electric_Range",
          "Stainless_Range", commercial_range, ("Burner bezel", "Cast electric hotplate")),
@@ -517,6 +961,71 @@ def build():
         export(burners, asset + "_Burners")
         export([obj for obj in scene.objects if obj not in burners], asset + "_Body")
         render_icon(scene, icon, (0, .1, .49), 1.38)
+
+    tray_styles = (
+        ("Pressed Stainless Serving Pan", "Pressed_Stainless_Serving_Pan", stainless_serving_pan),
+        ("Shallow Ceramic Platter", "Shallow_Ceramic_Platter", ceramic_serving_platter),
+        ("Molded Cafeteria Tray", "Molded_Cafeteria_Tray", molded_cafeteria_tray),
+    )
+    for name, asset, model in tray_styles:
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        model()
+        export(list(scene.objects), asset)
+        render_icon(scene, asset, (0, 0, .015), 1.47, angle=(1.1, -2.3, 3.4))
+
+    table_styles = (
+        ("Open-Leg Stainless Serving Station", "Open_Leg_Stainless_Serving_Station", open_leg_serving_station, PALETTE),
+        ("Laminate Buffet Table", "Laminate_Buffet_Table", laminate_buffet_table, PALETTE),
+        ("Wood-Front Cafeteria Counter", "Wood_Front_Cafeteria_Counter", wood_front_cafeteria_counter, COUNTER_PALETTE),
+    )
+    for name, asset, model, palette in table_styles:
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        model()
+        export(list(scene.objects), asset, swatches=palette)
+        render_icon(scene, asset, (0, 0, .35), 2.46, angle=(1.4, -3.4, 2.2))
+
+    coffee_styles = (
+        ("Enamel Kettle with Coffee Tin", "Enamel_Kettle_Coffee_Tin", enamel_kettle_and_tin),
+        ("Compact Electric Jug with Packet Caddy", "Compact_Electric_Jug_Packet_Caddy", compact_jug_and_caddy),
+    )
+    for name, asset, model in coffee_styles:
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        model()
+        export(list(scene.objects), asset)
+        render_icon(scene, asset, (-.035, .018, .155), .92, angle=(-1.7, -3.4, 2.0))
+
+    diner = bpy.data.scenes.new("Diner Glass-Carafe Brewer")
+    bpy.context.window.scene = diner
+    diner_carafe_brewer()
+    export(list(diner.objects), "Diner_Glass_Carafe_Brewer")
+    carafe = diner_carafe_glazing()
+    export([carafe], "Diner_Carafe_Glazing", swatches=("Cooler glazing",))
+    render_icon(diner, "Diner_Glass_Carafe_Brewer", (0, 0, .205), .68, angle=(1.35, -3.4, 1.75))
+
+    office = bpy.data.scenes.new("Thermal-Carafe Office Brewer")
+    bpy.context.window.scene = office
+    thermal_carafe_brewer()
+    export(list(office.objects), "Thermal_Carafe_Office_Brewer")
+    render_icon(office, "Thermal_Carafe_Office_Brewer", (0, 0, .205), .68, angle=(1.35, -3.4, 1.75))
+
+    # The opaque carafe hides a tiny mesh in the unused glass slot.
+    blank = box("Hidden carafe glass slot", .052, .022, .13, .0002, .0002, .0002, .00001, "Rubber")
+    export([blank], "Coffee_No_Glass")
+    bpy.data.objects.remove(blank, do_unlink=True)
+
+    espresso_styles = (
+        ("Chrome Lever Espresso Machine", "Chrome_Lever_Espresso_Machine", chrome_lever_espresso_machine),
+        ("Compact Push-Button Automatic", "Compact_Push_Button_Automatic", compact_automatic_espresso_machine),
+    )
+    for name, asset, model in espresso_styles:
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        model()
+        export(list(scene.objects), asset)
+        render_icon(scene, asset, (0, -.06, .205), .695, angle=(1.5, -3.4, 2.15))
 
     bpy.context.window.scene = bpy.data.scenes[fridge_styles[0][0]]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Kitchen Model Drafts.blend"))

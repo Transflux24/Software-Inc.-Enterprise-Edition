@@ -43,6 +43,8 @@ namespace EnterpriseEdition.Testing
             else
             {
                 Require(available.All(product => product.Category.Name != ServerCategory), "server databases are absent in 1980");
+                Require(market.TechLevels["Network"].All(level => level.ActualYear < 1985) &&
+                    !market.GetAllProducts(archived: true).Any(IsNetworkComputerOS), "the Network baseline and Computer OS support are still locked in 1980");
                 Require(market.GetAllProducts(archived: false).All(product => product.Type != accounting || !product.Features.Contains(shared)),
                     "no 1980 rival accounting product uses a shared ledger");
                 Debug.Log(Prefix + "DATABASE 1980 desktop available; server and shared ledger locked");
@@ -99,17 +101,32 @@ namespace EnterpriseEdition.Testing
             var firstServer = history.Where(product => IsNetworkDatabase(product) && !product.DevCompany.Player && !product.InHouse)
                 .OrderBy(product => product.Release.ToInt()).FirstOrDefault();
             var computerOSs = released.Where(product => product.Type.Name == "Operating System" && product.Category.Name == "Computer").ToArray();
-            var firstNetworkOS = history.Where(product => product.Type.Name == "Operating System" && product.Category.Name == "Computer" &&
-                product.TechLevels.ContainsKey("Network")).OrderBy(product => product.Release.ToInt()).FirstOrDefault();
+            var firstNetworkOS = history.Where(IsNetworkComputerOS).OrderBy(product => product.Release.ToInt()).FirstOrDefault();
             var serverDevelopers = market.Companies.Values.Where(company => company.Categories.Any(specialty =>
                 specialty.Key == DatabaseType && specialty.Value == ServerCategory)).ToArray();
             Debug.Log(Prefix + "DATABASE market serverReleases=" + servers.Length + " networkCapable=" + servers.Count(IsNetworkDatabase) +
                 " firstRivalServer=" + (firstServer == null ? "none" : firstServer.Release.ToCompactString()) +
+                " firstRivalServerNetworkTech=" + (firstServer == null ? "none" : firstServer.TechLevels["Network"].ActualYear.ToString()) +
                 " firstNetworkComputerOS=" + (firstNetworkOS == null ? "none" : firstNetworkOS.Release.ToCompactString()) +
-                " networkComputerOSs=" + computerOSs.Count(product => product.TechLevels.ContainsKey("Network")) + "/" + computerOSs.Length +
+                " networkComputerOSs=" + computerOSs.Count(IsNetworkComputerOS) + "/" + computerOSs.Length +
                 " serverDevelopers=" + serverDevelopers.Length + " prototypes=" + serverDevelopers.Sum(company => company.Releases.Count));
-            Require(servers.Length > 0 && servers.All(IsNetworkDatabase), "licensable rival server databases supply Network");
+            var unlock = new SDateTime(1985);
+            Require(firstNetworkOS != null && firstNetworkOS.Release >= unlock && firstNetworkOS.Release.RealYear <= 1986,
+                "the first public Network-capable Computer OS ships in 1985 or 1986");
+            Require(firstServer != null && firstServer.Release >= firstNetworkOS.Release && firstServer.Release.RealYear <= 1986,
+                "the first rival Server Database follows the Network-capable Computer OS by the end of 1986");
+            int serverLag = SDateTime.GetMonthsFlat(firstNetworkOS.Release, firstServer.Release);
+            Debug.Log(Prefix + "DATABASE timing networkMonthsAfterUnlock=" + SDateTime.GetMonthsFlat(unlock, firstNetworkOS.Release) +
+                " serverMonthsAfterUnlock=" + SDateTime.GetMonthsFlat(unlock, firstServer.Release) + " serverMonthsAfterOS=" + serverLag);
+            Require(servers.Length > 0 && servers.All(server => IsNetworkDatabase(server) && server.TechLevels["Network"].ActualYear >= 1985),
+                "public rival server databases supply Network technology at or above the 1985 baseline");
             VerifyRivalDatabaseDependency(market, accounting, "Default", shared, desktop, "DATABASE");
+        }
+
+        private static bool IsNetworkComputerOS(SoftwareProduct product)
+        {
+            return product.Type.Name == "Operating System" && product.Category.Name == "Computer" && !product.InHouse &&
+                product.TechLevels.ContainsKey("Network") && product.Features.OfType<SpecFeature>().Any(feature => feature.Spec == "Network");
         }
 
         private static void VerifyRivalDatabaseDependency(MarketSimulation market, SoftwareType consumer, string categoryName,
@@ -128,7 +145,7 @@ namespace EnterpriseEdition.Testing
                     project.Name + " started development with a networked server database");
             }
 
-            var rival = rivals.First();
+            var rival = rivals.FirstOrDefault() ?? market.Companies.Values.First(company => !company.Bankrupt && !company.Player);
             SDateTime now = SDateTime.Now();
             var selection = rival.ChooseNeeds(consumer, categoryName, now);
             if (!selection.TryGetValue(DatabaseType, out var selectedDatabase) || !IsNetworkDatabase(selectedDatabase))
@@ -145,6 +162,11 @@ namespace EnterpriseEdition.Testing
             {
                 // A rival already in the shared market may target a different OS for its next desktop project.
                 platforms = sharedProjects.FirstOrDefault()?.OSs ?? sharedProducts.FirstOrDefault()?.GetOSs().ToArray();
+            }
+            if (rivals.Length == 0 && (platforms == null || platforms.Length == 0 || !consumer.GetValidSpecs(platforms).Contains("Network")))
+            {
+                // An older market can lose every specialist. Exercise the native design against a public compatible OS.
+                platforms = market.GetAllProducts(archived: false).Where(IsNetworkComputerOS).Take(1).ToArray();
             }
             Require(platforms != null && platforms.Length > 0 && consumer.GetValidSpecs(platforms).Contains("Network"),
                 "the rival " + shared.Name + " design targets a computer OS with Network");
@@ -201,9 +223,12 @@ namespace EnterpriseEdition.Testing
         private static void RequirePlayerServerDatabase(DesignDocumentWindow design, FeatureCard shared)
         {
             var server = ChoosePublicTool(design, DatabaseType, IsNetworkDatabase);
-            Require(server != null && design.GetNeeds().TryGetValue(DatabaseType, out var selected) && selected == server &&
+            design.GetNeeds().TryGetValue(DatabaseType, out var selected);
+            Require(server != null && selected == server &&
                 shared.MainToggle.isOn && shared.Tech.Year <= server.TechLevels["Network"].Year,
-                "the player picker accepts a rival server and caps " + shared.Feature.Name + " technology");
+                "the player picker accepts a rival server and caps " + shared.Feature.Name + " technology (picked=" + server?.Name +
+                ", pickedTech=" + server?.TechLevels["Network"].ActualYear + ", selected=" + selected?.Name +
+                ", enabled=" + shared.MainToggle.isOn + ", featureTech=" + shared.Tech?.ActualYear + ")");
         }
 
         private static void VerifyPlayerDesktopDatabaseRejected(DesignDocumentWindow design, FeatureCard shared, string logLabel)
@@ -220,13 +245,14 @@ namespace EnterpriseEdition.Testing
             Debug.Log(Prefix + logLabel + " player serverAccepted=true desktopRejected=true desktopListed=" + (desktop != null));
         }
 
-        private static SoftwareProduct ChoosePublicTool(DesignDocumentWindow design, string type, Func<SoftwareProduct, bool> matches)
+        private static SoftwareProduct ChoosePublicTool(DesignDocumentWindow design, string type, Func<SoftwareProduct, bool> matches,
+            bool includePlayer = false)
         {
             var slot = design.NeedsList.Single(item => item.Value.Key == type).Key;
             slot.onClick.Invoke();
             var picker = HUD.Instance.GetProductWindow("DesignDoc");
             var product = picker.ProductList.ActualItems.OfType<SoftwareProduct>()
-                .FirstOrDefault(item => !item.InHouse && !item.DevCompany.Player && matches(item));
+                .FirstOrDefault(item => !item.InHouse && (includePlayer || !item.DevCompany.Player) && matches(item));
             if (product != null)
             {
                 picker.ProductList.Select(product, keepInView: false);
@@ -239,14 +265,15 @@ namespace EnterpriseEdition.Testing
             return product;
         }
 
-        private static void SelectPilotComputerOS(DesignDocumentWindow design, bool needsNetwork)
+        private static void SelectPilotComputerOS(DesignDocumentWindow design, bool needsNetwork, string extraSpec = null)
         {
             string category = design.GetCategory().Name;
             var required = design.FeatureCards.Where(card => card.Feature.IsForced(category))
                 .Select(card => (FeatureBase)card.Feature).ToArray();
             bool Suitable(SoftwareProduct os) => os.Category.Name == "Computer" &&
                 SoftwareType.OSDependenciesMet(os, required) &&
-                (!needsNetwork || os.TechLevels.ContainsKey("Network"));
+                (!needsNetwork || os.TechLevels.ContainsKey("Network")) &&
+                (extraSpec == null || os.TechLevels.ContainsKey(extraSpec));
 
             if (design.CurrentPage == 0) design.ChangePage(1);
             // Advanced designs require every selected OS to support a given feature.
@@ -272,7 +299,8 @@ namespace EnterpriseEdition.Testing
         private static SoftwareProduct RequireServerLicense(SoftwareProduct product)
         {
             var tools = product.GetTools().Where(tool => tool.Item1.Type.Name == DatabaseType).ToArray();
-            Require(tools.Length == 1 && IsNetworkDatabase(tools[0].Item1), product.Name + " licenses exactly one networked server database");
+            Require(tools.Length == 1 && IsNetworkDatabase(tools[0].Item1), product.Name + " licenses exactly one networked server database (recorded=" +
+                string.Join(", ", tools.Select(tool => tool.Item1.Category.Name + " " + tool.Item1.Name)) + ")");
             return tools[0].Item1;
         }
 

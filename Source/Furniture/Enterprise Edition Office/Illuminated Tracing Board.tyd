@@ -1,0 +1,48 @@
+Furniture
+{
+    Name EE_IlluminatedTracingBoard
+    Base "Drawing Tablet"
+    Thumbnail Icons/Illuminated_Tracing_Board.png
+    Models
+    [
+        {
+            File Models/Illuminated_Tracing_Board.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Illuminated_Tracing_Board_Light.obj
+            ComponentName TracingLight
+            Material EE_OfficeDisplay
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Illuminated Tracing Board"
+        ButtonDescription "A sloped drafting lightbox with a paper clip and pencil rest."
+        OnWithParent True
+        DisableObjs [ TracingLight ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Housing"
+        ColorPrimaryDefault "#D2C4A3"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#63513C"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.022; -0.0025 ]
+        size [ 0.221; 0.044; 0.197 ]
+    }
+}

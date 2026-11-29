@@ -1,6 +1,6 @@
 # Office Computer Lineup
 
-The initial lineup targets **24 desktop designs and 10 laptop designs**. Apple-inspired designs count toward each era’s total. The 2030 tier has room for one optional desktop and one optional laptop if each brings a distinct silhouette.
+The initial lineup targets **24 desktop designs and 11 laptop designs**. Apple-inspired designs count toward each era’s total. The 2030 tier has room for one optional desktop if it brings a distinct silhouette.
 
 Keep the vanilla 1990, 2000, 2015, and 2030 desktop generation dates as anchors. Designs can debut later within an era when their styling calls for it. The 2030 tier replaces the HoloComputer with grounded office hardware built around physical displays, keyboards, and cases.
 
@@ -36,14 +36,14 @@ Modular peripherals unlock with their design era and keep the same contribution 
 
 ## Laptops
 
-Laptops stay as complete units, with a successor in each later desktop generation. The 1995, Modern, and RGB eras each get two Windows-inspired designs and one Mac-inspired design. The 2030 tier starts with one ultrathin, with a convertible as the optional second model.
+Laptops stay as complete units, with a successor in each later desktop generation. The 1995, Modern, and RGB eras each get two Windows-inspired designs and one Mac-inspired design. The 2030 tier has an ultrathin and a kickstand convertible.
 
 | Era | Target | Model lineup |
 | --- | ---: | --- |
-| 1995–1999 | 3 | Compact black business laptop with a thick lid, wider gray portable with a deep keyboard deck, and a late-decade iBook-inspired clamshell with a rounded shell and colorful rim. [1999 iBook](https://www.apple.com/newsroom/2000/01/25PC-Data-Ranks-iBook-Number-One-Portable-in-U-S/) |
-| 2000–2014 | 3 | Chunky widescreen desktop replacement, small late-2000s netbook, and silver MacBook Air–inspired wedge. [2008 MacBook Air](https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/) |
-| 2015–2029 | 3 | Compact matte-black business laptop, wide mobile workstation with a deep rear vent, and flat aluminum MacBook Pro–inspired laptop with a broad trackpad and dark keyboard well. [2021 MacBook Pro](https://www.apple.com/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/) |
-| 2030 onward | 1 | Shallow aluminum ultrathin with a tall, nearly edge-to-edge display. The optional convertible would use a visible hinge and kickstand to distinguish it. |
+| 1995–1999 | 3 | Black Business Notebook with a wider keyboard and red pointing stick, Beige Trackball Portable with a stepped base and bezel-mounted trackball, and a Color Clamshell Laptop with a rounded ivory case, translucent trim, and rear carry handle. All three share the 1995 unlock. [1999 iBook](https://www.apple.com/newsroom/2000/01/25PC-Data-Ranks-iBook-Number-One-Portable-in-U-S/) |
+| 2000–2014 | 3 | Widescreen Desktop Replacement with a deep graphite base and silver deck, Compact Netbook with a small LCD flanked by speakers, and Silver Wedge Laptop with a tapered aluminum base, dark keyboard, and broad trackpad. All three share the 2000 unlock and keep the vanilla laptop's 80% base power, with decline starting in 2015 to follow the Modern generation. [2008 MacBook Air](https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/) |
+| 2015–2029 | 3 | Business Ultrabook with a matte-black shell and red pointing stick, Rear-Vent Mobile Workstation with a projecting exhaust shelf and powered rear accent, and Flat Aluminum Pro Laptop with straight sidewalls, a broad trackpad, and a taller notched display. All three share a 2015 unlock, 80% base power, and a 2030 decline start. [2021 MacBook Pro](https://www.apple.com/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/) |
+| 2030 onward | 2 | Tall-Screen Ultrathin with a shallow aluminum deck and nearly edge-to-edge 3:2 display, and Kickstand Convertible with a slate tablet housing, broad rear stand, and thin charcoal keyboard cover. Both share the 2030 unlock and keep 80% base power with no scheduled decline. |
 
 ## Model review and balance handoff
 

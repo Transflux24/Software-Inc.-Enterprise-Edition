@@ -118,6 +118,177 @@ EE_BenchDeskStyles
     }
 }
 
+EE_CubicleWallStyles
+{
+    RoundedFabricTackboard
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Rounded_Fabric_Tackboard.png
+        Meshes
+        [
+            { Name CubicleBody; Mesh Models/Rounded_Fabric_Tackboard.obj }
+            { Name CubicleGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    FrostedGlassTransom
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Frosted_Glass_Transom.png
+        Meshes
+        [
+            { Name CubicleBody; Mesh Models/Frosted_Glass_Transom.obj }
+            { Name CubicleGlazing; Mesh Models/Frosted_Glass_Transom_Pane.obj }
+        ]
+    }
+    RecessedRailPanel
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Recessed_Rail_Panel.png
+        Meshes
+        [
+            { Name CubicleBody; Mesh Models/Recessed_Rail_Panel.obj }
+            { Name CubicleGlazing; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+}
+
+EE_OfficeShelfStyles
+{
+    FoldedSteelShelf
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Folded_Steel_Shelf.png
+        Meshes
+        [
+            { Name OfficeShelfBody; Mesh Models/Folded_Steel_Shelf.obj }
+        ]
+    }
+    TimberBracketShelf
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Timber_Bracket_Shelf.png
+        Meshes
+        [
+            { Name OfficeShelfBody; Mesh Models/Timber_Bracket_Shelf.obj }
+        ]
+    }
+}
+
+EE_OfficeFilingCabinetStyles
+{
+    SteelFilingCabinet
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Steel_Filing_Cabinet.png
+        Meshes
+        [
+            { Name FilingCabinetBody; Mesh Models/Steel_Filing_Cabinet.obj }
+        ]
+    }
+    TambourCabinet
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Tambour_Cabinet.png
+        Meshes
+        [
+            { Name FilingCabinetBody; Mesh Models/Tambour_Cabinet.obj }
+        ]
+    }
+    BinderBookcase
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Binder_Bookcase.png
+        Meshes
+        [
+            { Name FilingCabinetBody; Mesh Models/Binder_Bookcase.obj }
+        ]
+    }
+}
+
+EE_BankersDeskLampStyles
+{
+    BankersDeskLamp
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Bankers_Desk_Lamp.png
+        Meshes
+        [
+            { Name BankersDeskLampBody; Mesh Models/Bankers_Desk_Lamp.obj }
+            { Name BankersDeskLampDiffuser; Mesh Models/Bankers_Desk_Lamp_Diffuser.obj }
+        ]
+    }
+}
+
+EE_SuspendedLouverStripStyles
+{
+    SuspendedLouverStrip
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Suspended_Louver_Strip.png
+        Meshes
+        [
+            { Name SuspendedLouverStripBody; Mesh Models/Suspended_Louver_Strip.obj }
+            { Name SuspendedLouverStripDiffuser; Mesh Models/Suspended_Louver_Strip_Diffuser.obj }
+        ]
+    }
+}
+
+EE_RibbedOpalDrumStyles
+{
+    RibbedOpalDrum
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Ribbed_Opal_Drum.png
+        Meshes
+        [
+            { Name RibbedOpalDrumBody; Mesh Models/Ribbed_Opal_Drum.obj }
+            { Name RibbedOpalDrumDiffuser; Mesh Models/Ribbed_Opal_Drum_Diffuser.obj }
+        ]
+    }
+}
+
+EE_CapsuleWallSconceStyles
+{
+    CapsuleWallSconce
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Capsule_Wall_Sconce.png
+        Meshes
+        [
+            { Name CapsuleWallSconceBody; Mesh Models/Capsule_Wall_Sconce.obj }
+            { Name CapsuleWallSconceDiffuser; Mesh Models/Capsule_Wall_Sconce_Diffuser.obj }
+        ]
+    }
+}
+
+EE_TwinPostFloorLampStyles
+{
+    TwinPostFloorLamp
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Twin_Post_Floor_Lamp.png
+        Meshes
+        [
+            { Name TwinPostFloorLampBody; Mesh Models/Twin_Post_Floor_Lamp.obj }
+            { Name TwinPostFloorLampDiffuser; Mesh Models/Twin_Post_Floor_Lamp_Diffuser.obj }
+        ]
+    }
+}
+
+EE_BrassRingFloorPuckStyles
+{
+    BrassRingFloorPuck
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Brass_Ring_Floor_Puck.png
+        Meshes
+        [
+            { Name BrassRingFloorPuckBody; Mesh Models/Brass_Ring_Floor_Puck.obj }
+            { Name BrassRingFloorPuckDiffuser; Mesh Models/Brass_Ring_Floor_Puck_Diffuser.obj }
+        ]
+    }
+}
+
 EE_StarterComputer
 {
     EarlyTerminal
@@ -758,6 +929,143 @@ EE_OfficeMouseStyles2000
         [
             { Name Mouse2000Body; Mesh Models/Oval_Mouse_2000.obj }
             { Name Mouse2000Rim; Mesh Models/Oval_Mouse_2000_Rim.obj }
+        ]
+    }
+}
+
+EE_OfficeLaptopStyles2030
+{
+    TallScreenUltrathin2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Tall_Screen_Ultrathin_2030.png
+        Meshes
+        [
+            { Name Laptop2030Housing; Mesh Models/Tall_Screen_Ultrathin_2030.obj }
+            { Name Laptop2030Panel; Mesh Models/Tall_Screen_Ultrathin_2030_Panel.obj }
+            { Name Laptop2030Light; Mesh Models/Tall_Screen_Ultrathin_2030_Light.obj }
+        ]
+    }
+    KickstandConvertible2030
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Kickstand_Convertible_2030.png
+        Meshes
+        [
+            { Name Laptop2030Housing; Mesh Models/Kickstand_Convertible_2030.obj }
+            { Name Laptop2030Panel; Mesh Models/Kickstand_Convertible_2030_Panel.obj }
+            { Name Laptop2030Light; Mesh Models/Kickstand_Convertible_2030_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeLaptopStyles2015
+{
+    BusinessUltrabookRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Business_Ultrabook_RGB.png
+        Meshes
+        [
+            { Name Laptop2015Housing; Mesh Models/Business_Ultrabook_RGB.obj }
+            { Name Laptop2015Panel; Mesh Models/Business_Ultrabook_RGB_Panel.obj }
+            { Name Laptop2015Light; Mesh Models/Business_Ultrabook_RGB_Light.obj }
+        ]
+    }
+    RearVentWorkstationRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Rear_Vent_Workstation_RGB.png
+        Meshes
+        [
+            { Name Laptop2015Housing; Mesh Models/Rear_Vent_Workstation_RGB.obj }
+            { Name Laptop2015Panel; Mesh Models/Rear_Vent_Workstation_RGB_Panel.obj }
+            { Name Laptop2015Light; Mesh Models/Rear_Vent_Workstation_RGB_Light.obj }
+        ]
+    }
+    FlatAluminumProRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Flat_Aluminum_Pro_RGB.png
+        Meshes
+        [
+            { Name Laptop2015Housing; Mesh Models/Flat_Aluminum_Pro_RGB.obj }
+            { Name Laptop2015Panel; Mesh Models/Flat_Aluminum_Pro_RGB_Panel.obj }
+            { Name Laptop2015Light; Mesh Models/Flat_Aluminum_Pro_RGB_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeLaptopStyles2000
+{
+    WidescreenLaptop2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Widescreen_Laptop_2000.png
+        Meshes
+        [
+            { Name Laptop2000Housing; Mesh Models/Widescreen_Laptop_2000.obj }
+            { Name Laptop2000Panel; Mesh Models/Widescreen_Laptop_2000_Panel.obj }
+            { Name Laptop2000Light; Mesh Models/Widescreen_Laptop_2000_Light.obj }
+        ]
+    }
+    CompactNetbook2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Compact_Netbook_2000.png
+        Meshes
+        [
+            { Name Laptop2000Housing; Mesh Models/Compact_Netbook_2000.obj }
+            { Name Laptop2000Panel; Mesh Models/Compact_Netbook_2000_Panel.obj }
+            { Name Laptop2000Light; Mesh Models/Compact_Netbook_2000_Light.obj }
+        ]
+    }
+    SilverWedgeLaptop2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Silver_Wedge_Laptop_2000.png
+        Meshes
+        [
+            { Name Laptop2000Housing; Mesh Models/Silver_Wedge_Laptop_2000.obj }
+            { Name Laptop2000Panel; Mesh Models/Silver_Wedge_Laptop_2000_Panel.obj }
+            { Name Laptop2000Light; Mesh Models/Silver_Wedge_Laptop_2000_Light.obj }
+        ]
+    }
+}
+
+EE_OfficeLaptopStyles1995
+{
+    BusinessNotebook1995
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Business_Notebook_1995.png
+        Meshes
+        [
+            { Name Laptop1995Housing; Mesh Models/Business_Notebook_1995.obj }
+            { Name Laptop1995Light; Mesh Models/Business_Notebook_1995_Light.obj }
+            { Name Laptop1995TrimShell; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    TrackballPortable1995
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Trackball_Portable_1995.png
+        Meshes
+        [
+            { Name Laptop1995Housing; Mesh Models/Trackball_Portable_1995.obj }
+            { Name Laptop1995Light; Mesh Models/Trackball_Portable_1995_Light.obj }
+            { Name Laptop1995TrimShell; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    ClamshellLaptop1995
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Clamshell_Laptop_1995.png
+        Meshes
+        [
+            { Name Laptop1995Housing; Mesh Models/Clamshell_Laptop_1995.obj }
+            { Name Laptop1995Light; Mesh Models/Clamshell_Laptop_1995_Light.obj }
+            { Name Laptop1995TrimShell; Mesh Models/Clamshell_Laptop_1995_Trim.obj }
         ]
     }
 }

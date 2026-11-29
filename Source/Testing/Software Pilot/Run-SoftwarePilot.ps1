@@ -9,6 +9,9 @@ param(
     [string[]]$ExpectedSoftwareType,
     [switch]$Lifecycle,
     [switch]$Office,
+    [switch]$Editor2D,
+    [switch]$AudioTool,
+    [switch]$VideoEditor,
     [switch]$Accounting,
     [switch]$Database,
     [switch]$Inventory,
@@ -22,12 +25,17 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (@($Lifecycle, $Office, $Accounting, $Database, $Inventory, $Contacts, $Reporting, $Logistics, $VersionControl, $BuildAutomation, $SoftwareTesting, $FrameworkSdk).Where({ $_ }).Count -gt 1) { throw 'Choose one software lifecycle scenario per run.' }
-$useDatabaseMarket = $Database -or $Inventory -or $Contacts -or $Reporting -or $Logistics -or $VersionControl -or $BuildAutomation -or $SoftwareTesting -or $FrameworkSdk
+if (@($Lifecycle, $Office, $Editor2D, $AudioTool, $VideoEditor, $Accounting, $Database, $Inventory, $Contacts, $Reporting, $Logistics, $VersionControl, $BuildAutomation, $SoftwareTesting, $FrameworkSdk).Where({ $_ }).Count -gt 1) { throw 'Choose one software lifecycle scenario per run.' }
+$use2DEditor = $Editor2D -or $AudioTool -or $VideoEditor
+$use3DEditor = $Editor2D -or $VideoEditor
+$useAudioTool = $AudioTool -or $VideoEditor
+$useDatabaseMarket = $Database -or $Inventory -or $Contacts -or $Reporting -or $Logistics -or $VersionControl -or $BuildAutomation -or $SoftwareTesting -or $FrameworkSdk -or $use2DEditor
 if (!$DataModPath) {
     if ($Accounting -or $useDatabaseMarket) {
         $DataModPath = Join-Path $PSScriptRoot '../../Software/Enterprise Edition Software'
-        $ExpectedSoftwareType = if ($FrameworkSdk) { @('Framework SDK', 'Programming Language', 'IDE') }
+        $ExpectedSoftwareType = if ($VideoEditor) { @('Video Editor') }
+            elseif ($use2DEditor) { @('Programming Language', 'IDE') }
+            elseif ($FrameworkSdk) { @('Framework SDK', 'Programming Language', 'IDE') }
             elseif ($SoftwareTesting) { @('Software Testing', 'Build Automation', 'Version Control Software', 'IDE', 'Programming Language') }
             elseif ($BuildAutomation) { @('Build Automation', 'Version Control Software', 'IDE', 'Programming Language') }
             elseif ($VersionControl) { @('Version Control Software', 'IDE', 'Programming Language') }
@@ -75,9 +83,25 @@ function Start-Scenario($Phase) {
     if ($BuildAutomation) { $start.ArgumentList.Add('-ee-pilot-build-automation') }
     if ($SoftwareTesting) { $start.ArgumentList.Add('-ee-pilot-software-testing') }
     if ($FrameworkSdk) { $start.ArgumentList.Add('-ee-pilot-framework-sdk') }
-    if ($Office) {
-        $start.ArgumentList.Add('-ee-pilot-office')
+    if ($Office) { $start.ArgumentList.Add('-ee-pilot-office') }
+    if ($Office -or $Editor2D) {
+        $start.ArgumentList.Add('-ee-pilot-office-source')
         $start.ArgumentList.Add($officeSource)
+    }
+    if ($use2DEditor) {
+        $start.ArgumentList.Add('-ee-pilot-editor-2d-source')
+        $start.ArgumentList.Add($editor2DSource)
+    }
+    if ($Editor2D) { $start.ArgumentList.Add('-ee-pilot-editor-2d') }
+    if ($AudioTool) { $start.ArgumentList.Add('-ee-pilot-audio-tool') }
+    if ($VideoEditor) { $start.ArgumentList.Add('-ee-pilot-video-editor') }
+    if ($use3DEditor) {
+        $start.ArgumentList.Add('-ee-pilot-editor-3d-source')
+        $start.ArgumentList.Add($editor3DSource)
+    }
+    if ($useAudioTool) {
+        $start.ArgumentList.Add('-ee-pilot-audio-tool-source')
+        $start.ArgumentList.Add($audioToolSource)
     }
 
     $timer = [System.Diagnostics.Stopwatch]::StartNew()
@@ -133,9 +157,21 @@ try {
     $typeList = Join-Path $runDirectory 'expected-types.txt'
     $ExpectedSoftwareType | Set-Content -LiteralPath $typeList -Encoding utf8
     Copy-Directory $DataModPath $dataCopy
-    if ($Office) {
+    if ($Office -or $Editor2D) {
         $officeSource = Join-Path $runDirectory 'OfficeSoftwareFeatures.cs'
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../../DLLMods/Enterprise Edition Office Software/OfficeSoftwareFeatures.cs') -Destination $officeSource
+    }
+    if ($use2DEditor) {
+        $editor2DSource = Join-Path $runDirectory 'EditorFeatures.cs'
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../../DLLMods/Enterprise Edition 2D Editor/EditorFeatures.cs') -Destination $editor2DSource
+    }
+    if ($use3DEditor) {
+        $editor3DSource = Join-Path $runDirectory 'Editor3DFeatures.cs'
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../../DLLMods/Enterprise Edition 3D Editor/Editor3DFeatures.cs') -Destination $editor3DSource
+    }
+    if ($useAudioTool) {
+        $audioToolSource = Join-Path $runDirectory 'AudioToolFeatures.cs'
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../../DLLMods/Enterprise Edition Audio Tool/AudioToolFeatures.cs') -Destination $audioToolSource
     }
 
     foreach ($folder in @('Software Inc_Data', 'MonoBleedingEdge', 'Localization')) {
@@ -163,6 +199,9 @@ try {
         $probeSources = @(
             (Join-Path $PSScriptRoot 'SoftwarePilotProbe.cs'),
             (Join-Path $PSScriptRoot 'OfficePilotScenario.cs'),
+            (Join-Path $PSScriptRoot 'Editor2DPilotScenario.cs'),
+            (Join-Path $PSScriptRoot 'AudioToolPilotScenario.cs'),
+            (Join-Path $PSScriptRoot 'VideoEditorPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'AccountingPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'DatabasePilotScenario.cs'),
             (Join-Path $PSScriptRoot 'InventoryPilotScenario.cs'),

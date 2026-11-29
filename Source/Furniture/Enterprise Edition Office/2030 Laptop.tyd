@@ -1,0 +1,99 @@
+Furniture
+{
+    Name EE_OfficeLaptop2030
+    Base Laptop
+    Thumbnail Icons/Tall_Screen_Ultrathin_2030.png
+    Models
+    [
+        {
+            File Models/Tall_Screen_Ultrathin_2030.obj
+            ComponentName LaptopBody
+            Material EE_OfficePaint
+            Replacement Laptop2030Housing
+            Position [ 0; 0; 0.180 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Tall_Screen_Ultrathin_2030_Panel.obj
+            ComponentName LaptopLCD
+            TransformParent LaptopBody
+            Material EE_LcdGlass
+            Replacement Laptop2030Panel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Tall_Screen_Ultrathin_2030_Light.obj
+            ComponentName LaptopLights
+            TransformParent LaptopBody
+            Material EE_OfficeDisplay
+            Replacement Laptop2030Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LaptopLCD
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent LaptopLights
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name PCAddon
+            Position [ 0.338; 0; 0.100 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2030 Office Laptop"
+        ButtonDescription "Choose a tall-screen ultrathin or a slate convertible with an open kickstand and thin keyboard cover."
+        UnlockYear 2030
+        StartDowngrade 2147483647
+        ReplacementGroups [ EE_OfficeLaptopStyles2030 ]
+        Replacements [ TallScreenUltrathin2030 ]
+        AltStyles
+        [
+            {
+                Color1 "#54636E"
+                Color2 "#30383F"
+                Replacement1 KickstandConvertible2030
+            }
+        ]
+        ComputerTransform LaptopBody
+        TheScreen LaptopLCD
+        OnMat EE_DesktopRGB
+        OffMat EE_LcdGlass
+        DisableObjs [ LaptopLights ]
+        OriginalOffset [ 0; 0; 0.180 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ 0; 0; 0.180 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#DADBD6"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#78858E"
+        ChangeColorOffSecondary False
+        ChangeColorOffTertiary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.138; 0.181 ]
+        size [ 0.350; 0.280; 0.376 ]
+    }
+}

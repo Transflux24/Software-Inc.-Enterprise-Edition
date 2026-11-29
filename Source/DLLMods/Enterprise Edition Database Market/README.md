@@ -12,7 +12,9 @@ The design window also keeps the required Programming Language picker available 
 
 Rival SDK releases record their selected language even when the game charged no license fees. Automatic System technology updates stay within that license's cap and still apply bug fixes. Loading an older save applies the cap to existing rival SDKs with a recorded language. If the record is missing, bug fixes continue and automatic System technology upgrades are blocked.
 
-If no public Computer OS has shipped with Network after Server Database unlocks, the first eligible rival stock Computer OS already scheduled to release can include the stock Network feature. Its publisher must have access to the required technology. The regular simulation still schedules, releases, and sells the product.
+The market publishes the stock 1985 Network baseline when Server Database unlocks. If no suitable Computer OS launch is due, the rival scheduling code can bring forward a stock Computer OS project toward October 1985 with at least four months of development. The first eligible release can use the baseline Network feature. Rival Server Databases targeting compatible OS releases carry at least that baseline so their licenses can support Shared ledger. Later technology levels still come from normal research, and rivals develop and sell Server Database through the regular simulation.
+
+The same rollout makes the stock 1985 3D baseline available to the first qualifying Computer OS. Rival 3D Editor projects target Computer OS releases that include 3D rendering. Their first releases can use the 1985 baseline when their target OSs support it. The data pack provides one dedicated supplier that competes in the stock 3D Editor market and supplies the game's 3D Graphics license.
 
 Build the DLL with PowerShell 7 and a .NET SDK. The build uses the installed ModFramework runtime, tested with version 6.1.0. Run from the repository root.
 

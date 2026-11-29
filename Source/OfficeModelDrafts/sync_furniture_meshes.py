@@ -8,6 +8,10 @@ DRAFTS = Path(__file__).resolve().parent
 PACKAGE = DRAFTS.parent / "Furniture" / "Enterprise Edition Office"
 STARTER_STYLES = ("Compact_All_In_One", "Upright_Desktop", "Boxy_Terminal", "Horizontal_Office_PC", "Keyboard_Wedge")
 NINETIES_STYLES = ("Beige_Minitower_90s", "Graphite_Workstation_90s", "Aqua_All_In_One_90s")
+LAPTOP_1995_STYLES = ("Business_Notebook_1995", "Trackball_Portable_1995", "Clamshell_Laptop_1995")
+LAPTOP_2000_STYLES = ("Widescreen_Laptop_2000", "Compact_Netbook_2000", "Silver_Wedge_Laptop_2000")
+LAPTOP_RGB_STYLES = ("Business_Ultrabook_RGB", "Rear_Vent_Workstation_RGB", "Flat_Aluminum_Pro_RGB")
+LAPTOP_2030_STYLES = ("Tall_Screen_Ultrathin_2030", "Kickstand_Convertible_2030")
 TOWER_2000_STYLES = ("Slim_Tower_2000", "Black_Workstation_2000", "Beige_Bay_Tower_2000", "Aluminum_Tower_2000")
 TOWER_RGB_STYLES = (
     "Solid_Front_Tower_RGB", "Low_Cube_Tower_RGB", "Showcase_Tower_RGB", "Angular_Tower_RGB", "Perforated_Tower_RGB",
@@ -22,6 +26,7 @@ KEYBOARD_2030_STYLES = ("Shortcut_Strip_Keyboard_2030", "Left_Control_Deck_2030"
 MOUSE_2000_STYLES = ("Trackball_2000", "Vertical_Mouse_2000", "Oval_Mouse_2000")
 MOUSE_RGB_STYLES = ("Honeycomb_Mouse_RGB", "Aluminum_Trackpad_RGB", "MMO_Mouse_RGB")
 MOUSE_2030_STYLES = ("Low_Wedge_Mouse_2030", "Thumb_Trackball_2030", "Round_Puck_Mouse_2030")
+STUDIO_ACCESSORIES = ("Illuminated_Tracing_Board", "Padded_Studio_Headphones")
 ASSETS = (
     "Early_Terminal",
     "Early_Terminal_CRT",
@@ -48,6 +53,12 @@ ASSETS = (
     "Computer_90s_Empty_Shell",
     *NINETIES_STYLES,
     "Aqua_All_In_One_90s_Shell",
+    *(style + suffix for style in LAPTOP_1995_STYLES for suffix in ("", "_Light")),
+    "Laptop_LCD_1995_Panel",
+    "Clamshell_Laptop_1995_Trim",
+    *(style + suffix for style in LAPTOP_2000_STYLES for suffix in ("", "_Light", "_Panel")),
+    *(style + suffix for style in LAPTOP_RGB_STYLES for suffix in ("", "_Light", "_Panel")),
+    *(style + suffix for style in LAPTOP_2030_STYLES for suffix in ("", "_Light", "_Panel")),
     "Tower_RGB",
     "Tower_RGB_Lights",
     *(style + suffix for style in TOWER_RGB_STYLES for suffix in ("", "_Lights")),
@@ -72,6 +83,8 @@ ASSETS = (
     "Printing_Calculator",
     "Pocket_Calculator",
     "Wire_Inbox",
+    *STUDIO_ACCESSORIES,
+    "Illuminated_Tracing_Board_Light",
 )
 
 
@@ -115,8 +128,10 @@ if __name__ == "__main__":
                     "TerminalPhosphor.png", "Desktop90s.png",
                     "Desktop2000.png", "DesktopPortrait2000.png", "DesktopRGB.png", "DesktopStacked2030.png"):
         copyfile(DRAFTS / "Exports" / texture, PACKAGE / "Textures" / texture)
-    for style in (*STARTER_STYLES, *NINETIES_STYLES, *TOWER_2000_STYLES, *TOWER_RGB_STYLES, *TOWER_2030_STYLES,
+    for style in (*STARTER_STYLES, *NINETIES_STYLES, *LAPTOP_1995_STYLES, *LAPTOP_2000_STYLES, *LAPTOP_RGB_STYLES,
+                  *LAPTOP_2030_STYLES,
+                  *TOWER_2000_STYLES, *TOWER_RGB_STYLES, *TOWER_2030_STYLES,
                   *MONITOR_2000_STYLES, *MONITOR_RGB_STYLES, *MONITOR_2030_STYLES, *KEYBOARD_2000_STYLES, *KEYBOARD_RGB_STYLES,
-                  *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES):
+                  *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES, *STUDIO_ACCESSORIES):
         icon = style + ".png"
         copyfile(DRAFTS / "Exports" / icon, PACKAGE / "Icons" / icon)

@@ -1,0 +1,55 @@
+Furniture
+{
+    Name EE_KitchenCoffee
+    Base Coffee
+    UpgradeTo Coffee
+    Thumbnail Icons/Diner_Glass_Carafe_Brewer.png
+    Models
+    [
+        {
+            File Models/Diner_Glass_Carafe_Brewer.obj
+            ComponentName KitchenCoffeeBody
+            Material EE_KitchenPaint
+            Replacement KitchenCoffeeBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Diner_Carafe_Glazing.obj
+            ComponentName KitchenCoffeeGlazing
+            Material Glass
+            Replacement KitchenCoffeeGlazing
+            Tag IgnoreMesh
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent KitchenCoffeeGlazing
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Kitchen Coffee"
+        ButtonDescription "Brews drip coffee for employees."
+        ReplacementGroups [ EE_KitchenCoffeeStyles ]
+        Replacements [ DinerGlassCarafe ]
+        AltStyles
+        [
+            {
+                Color1 "#637381"
+                Replacement1 ThermalOfficeCarafe
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#E8DFCC"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

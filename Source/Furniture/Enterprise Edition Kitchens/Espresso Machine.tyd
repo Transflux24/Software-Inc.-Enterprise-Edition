@@ -1,0 +1,39 @@
+Furniture
+{
+    Name EE_KitchenEspressoMachine
+    Base "Espresso Machine"
+    UpgradeTo Coffee
+    Thumbnail Icons/Chrome_Lever_Espresso_Machine.png
+    Models
+    [
+        {
+            File Models/Chrome_Lever_Espresso_Machine.obj
+            ComponentName KitchenEspressoMachine
+            Material EE_KitchenPaint
+            Replacement KitchenEspressoMachine
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Espresso Machine"
+        ButtonDescription "Brews espresso for employees."
+        ReplacementGroups [ EE_KitchenEspressoMachineStyles ]
+        Replacements [ ChromeLeverEspresso ]
+        AltStyles
+        [
+            {
+                Color1 "#637381"
+                Replacement1 CompactPushButtonAutomatic
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#E8DFCC"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

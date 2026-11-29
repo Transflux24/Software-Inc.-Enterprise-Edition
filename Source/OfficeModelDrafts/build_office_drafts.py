@@ -27,6 +27,7 @@ RGB_ASSEMBLY = {
     "Mouse_RGB": (0.175, -0.204, 0),
 }
 POWER_OVERLAYS = {
+    "Illuminated_Tracing_Board": "Illuminated_Tracing_Board_Light",
     "Early_Terminal": "Early_Terminal_Indicator",
     "Tower_2000": "Tower_2000_Indicator",
     "Slim_Tower_2000": "Slim_Tower_2000_Indicator",
@@ -65,6 +66,17 @@ POWER_OVERLAYS = {
     "Low_Wedge_Mouse_2030": "Low_Wedge_Mouse_2030_Light",
     "Thumb_Trackball_2030": "Thumb_Trackball_2030_Light",
     "Round_Puck_Mouse_2030": "Round_Puck_Mouse_2030_Light",
+    "Business_Notebook_1995": "Business_Notebook_1995_Light",
+    "Trackball_Portable_1995": "Trackball_Portable_1995_Light",
+    "Clamshell_Laptop_1995": "Clamshell_Laptop_1995_Light",
+    "Widescreen_Laptop_2000": "Widescreen_Laptop_2000_Light",
+    "Compact_Netbook_2000": "Compact_Netbook_2000_Light",
+    "Silver_Wedge_Laptop_2000": "Silver_Wedge_Laptop_2000_Light",
+    "Business_Ultrabook_RGB": "Business_Ultrabook_RGB_Light",
+    "Rear_Vent_Workstation_RGB": "Rear_Vent_Workstation_RGB_Light",
+    "Flat_Aluminum_Pro_RGB": "Flat_Aluminum_Pro_RGB_Light",
+    "Tall_Screen_Ultrathin_2030": "Tall_Screen_Ultrathin_2030_Light",
+    "Kickstand_Convertible_2030": "Kickstand_Convertible_2030_Light",
     "Low_Aluminum_Desktop_2030": "Low_Aluminum_Desktop_2030_Light",
     "Slim_Upright_2030": "Slim_Upright_2030_Light",
     "Sculpted_Workstation_2030": "Sculpted_Workstation_2030_Light",
@@ -72,6 +84,15 @@ POWER_OVERLAYS = {
 SCREEN_EXPORTS = {
     "Early_Terminal": "Early_Terminal_CRT",
     "Computer_90s": "Computer_90s_CRT",
+    "Business_Notebook_1995": "Laptop_LCD_1995_Panel",
+    "Widescreen_Laptop_2000": "Widescreen_Laptop_2000_Panel",
+    "Compact_Netbook_2000": "Compact_Netbook_2000_Panel",
+    "Silver_Wedge_Laptop_2000": "Silver_Wedge_Laptop_2000_Panel",
+    "Business_Ultrabook_RGB": "Business_Ultrabook_RGB_Panel",
+    "Rear_Vent_Workstation_RGB": "Rear_Vent_Workstation_RGB_Panel",
+    "Flat_Aluminum_Pro_RGB": "Flat_Aluminum_Pro_RGB_Panel",
+    "Tall_Screen_Ultrathin_2030": "Tall_Screen_Ultrathin_2030_Panel",
+    "Kickstand_Convertible_2030": "Kickstand_Convertible_2030_Panel",
     "Monitor_2000": "Monitor_2000_Panel",
     "Flat_CRT_2000": "Flat_CRT_2000_Panel",
     "Aluminum_LCD_2000": "Aluminum_LCD_2000_Panel",
@@ -86,9 +107,15 @@ SCREEN_EXPORTS = {
 }
 ACCESSORIES = (
     "Rotary_Phone", "Pushbutton_Phone", "Printing_Calculator", "Pocket_Calculator", "Wire_Inbox",
+    "Illuminated_Tracing_Board", "Padded_Studio_Headphones",
 )
 STARTER_STYLES = ("Compact_All_In_One", "Upright_Desktop", "Boxy_Terminal", "Horizontal_Office_PC", "Keyboard_Wedge")
 NINETIES_STYLES = ("Beige_Minitower_90s", "Graphite_Workstation_90s", "Aqua_All_In_One_90s")
+LAPTOP_1995_STYLES = ("Business_Notebook_1995", "Trackball_Portable_1995", "Clamshell_Laptop_1995")
+LAPTOP_1995_LID = ((0, 0.100, 0.163), math.radians(-14))
+LAPTOP_2000_STYLES = ("Widescreen_Laptop_2000", "Compact_Netbook_2000", "Silver_Wedge_Laptop_2000")
+LAPTOP_RGB_STYLES = ("Business_Ultrabook_RGB", "Rear_Vent_Workstation_RGB", "Flat_Aluminum_Pro_RGB")
+LAPTOP_2030_STYLES = ("Tall_Screen_Ultrathin_2030", "Kickstand_Convertible_2030")
 TOWER_2000_STYLES = ("Slim_Tower_2000", "Black_Workstation_2000", "Beige_Bay_Tower_2000", "Aluminum_Tower_2000")
 TOWER_RGB_STYLES = (
     "Solid_Front_Tower_RGB", "Low_Cube_Tower_RGB", "Showcase_Tower_RGB", "Angular_Tower_RGB", "Perforated_Tower_RGB",
@@ -2526,6 +2553,561 @@ def build_round_puck_mouse_2030(group):
                   (0.007, 0.0023, 0.0007), "Indicator mint")
 
 
+def laptop_1995_screen(group):
+    framed_box(group, "Dark LCD surround", LAPTOP_1995_LID, (0, -0.0168, 0),
+               (0.231, 0.005, 0.175), "Black rubber", 0.002)
+    flat_screen(group, LAPTOP_1995_LID, -0.0196, 0.222, 0.1665, "90s desktop phosphor")
+
+
+def build_business_notebook_1995(group):
+    loft(group, "Compact black base", [
+        ring(0.264, -0.135, 0.093, 0.009, 0),
+        ring(0.279, -0.143, 0.103, 0.006, 0.009),
+        ring(0.279, -0.143, 0.103, 0.006, 0.031),
+        ring(0.270, -0.138, 0.098, 0.007, 0.036),
+    ], "Charcoal metal")
+    box(group, "Open expanding keyboard deck", (0, -0.017, 0.036),
+        (0.322, 0.110, 0.009), "Graphite plastic", 0.003)
+    box(group, "Recessed keyboard field", (0, -0.017, 0.0407),
+        (0.313, 0.103, 0.001), "Black rubber", 0.001)
+    keyboard_2030_typing_keys(group, ((0, 0, 0), 0), (0, 0.020), (0.0191, 0.0185),
+                            0.0428, 0.0042, "Workstation keys")
+    disc(group, "Red pointing stick", (0.0055, -0.025, 0.046),
+         0.0048, 0.005, "Pointing stick red", sides=10)
+    for x in (-0.025, 0.025):
+        box(group, "Low pointing-stick button", (x, -0.083, 0.0363),
+            (0.046, 0.013, 0.005), "Graphite plastic", 0.002)
+    box(group, "Front latch recess", (0, -0.140, 0.016), (0.040, 0.006, 0.010), "Black rubber", 0.002)
+    box(group, "Right drive slot", (-0.138, -0.077, 0.020), (0.005, 0.086, 0.010), "Black rubber", 0.001)
+    for x in (-0.098, 0.098):
+        box(group, "Square display hinge", (x, 0.070, 0.044), (0.050, 0.040, 0.025), "Graphite plastic", 0.004)
+    framed_box(group, "Thick rectangular lid", LAPTOP_1995_LID, (0, 0, 0),
+               (0.278, 0.031, 0.214), "Charcoal metal", 0.006)
+    laptop_1995_screen(group)
+    display_panel(group, "Notebook power and disk lamps", ((0, 0, 0), 0),
+                  (0.096, 0.051, 0.0362), (0.028, 0.005, 0.002), "Indicator mint")
+
+
+def build_trackball_portable_1995(group):
+    loft(group, "Thick stepped portable base", [
+        ring(0.348, -0.167, 0.104, 0.022, 0),
+        ring(0.363, -0.174, 0.110, 0.018, 0.010),
+        ring(0.383, -0.176, 0.116, 0.017, 0.021),
+        ring(0.383, -0.176, 0.116, 0.017, 0.044),
+        ring(0.372, -0.170, 0.112, 0.013, 0.050),
+    ], "90s beige")
+    box(group, "Inset taupe typing deck", (0, -0.040, 0.050),
+        (0.334, 0.111, 0.003), "90s shadow", 0.004)
+    keyboard_2030_typing_keys(group, ((0, 0, 0), 0), (0, -0.002), (0.0199, 0.0198),
+                            0.0527, 0.0048, "90s keys")
+    box(group, "Stepped front latch", (0.001, -0.175, 0.032), (0.050, 0.007, 0.015), "90s shadow", 0.002)
+    box(group, "Diskette slot and eject recess", (0.104, -0.175, 0.033),
+        (0.096, 0.004, 0.008), "Dark tobacco", 0.001)
+    box(group, "Diskette eject button", (0.146, -0.178, 0.023), (0.017, 0.005, 0.009), "90s shadow", 0.002)
+    for index in range(5):
+        box(group, "Deck speaker vent", (-0.130 + index * 0.009, -0.122, 0.050),
+            (0.004, 0.021, 0.0016), "Dark tobacco")
+    for x in (-0.097, 0.115):
+        box(group, "Wide cylindrical-look hinge", (x, 0.070, 0.050), (0.064, 0.042, 0.032), "90s shadow", 0.007)
+
+    framed_box(group, "Beige display housing with wider right bezel", LAPTOP_1995_LID, (0.021, 0, 0),
+               (0.361, 0.033, 0.218), "90s beige", 0.009)
+    laptop_1995_screen(group)
+    framed_box(group, "Trackball bezel insert", LAPTOP_1995_LID, (0.153, -0.017, -0.055),
+               (0.053, 0.004, 0.085), "90s shadow", 0.006)
+    position, tilt = LAPTOP_1995_LID
+    face = Euler((tilt, 0, 0)).to_matrix()
+    trackball_axis = Euler((math.pi / 2 + tilt, 0, 0)).to_matrix()
+    socket_center = Vector(position) + face @ Vector((0.153, -0.019, -0.048))
+    disc(group, "Bezel trackball socket", socket_center, 0.019, 0.006,
+         "Dark tobacco", angle=math.pi / 2 + tilt, sides=16)
+    ball_center = socket_center + trackball_axis @ Vector((0, 0, 0.002))
+    rings = []
+    for latitude in (0, 28, 54, 78, 87):
+        angle = math.radians(latitude)
+        radius = 0.0155 * math.cos(angle)
+        rings.append([ball_center + trackball_axis @ Vector((radius * math.cos(index * math.tau / 16),
+                      radius * math.sin(index * math.tau / 16), 0.0155 * math.sin(angle)))
+                      for index in range(16)])
+    ball = loft(group, "Bezel-mounted burgundy trackball", rings, "Trackball burgundy")
+    for polygon in ball.data.polygons:
+        polygon.use_smooth = True
+    for height in (-0.078, -0.021):
+        framed_box(group, "Trackball click button", LAPTOP_1995_LID, (0.153, -0.020, height),
+                   (0.033, 0.007, 0.012), "90s beige", 0.002)
+    display_panel(group, "Portable front power indicator", ((0, 0, 0), 0),
+                  (-0.142, -0.176, 0.035), (0.014, 0.004, 0.005), "Indicator mint")
+
+
+def build_clamshell_laptop_1995(group):
+    def rounded_ring(width, depth, corner, height, center_y=0):
+        return [
+            (side_x * (width / 2 - corner) + corner * math.cos(math.radians(start + step * 22.5)),
+             center_y + side_y * (depth / 2 - corner) + corner * math.sin(math.radians(start + step * 22.5)),
+             height)
+            for side_x, side_y, start in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270))
+            for step in range(5)
+        ]
+
+    loft(group, "Rounded ivory base", [
+        rounded_ring(width, depth, corner, height, -0.026)
+        for width, depth, corner, height in ((0.344, 0.263, 0.038, 0), (0.378, 0.287, 0.040, 0.008),
+            (0.383, 0.292, 0.042, 0.023), (0.374, 0.285, 0.043, 0.036), (0.351, 0.264, 0.038, 0.046))
+    ], "Off-white laminate")
+    loft(group, "Paintable base accent band", [
+        rounded_ring(width, depth, 0.042, height, -0.026)
+        for width, depth, height in ((0.378, 0.287, 0.009), (0.385, 0.296, 0.019), (0.380, 0.290, 0.032))
+    ], "RGB trim", cap_start=False, cap_end=False)
+    base_skin = loft(group, "Translucent base rim", [
+        rounded_ring(width, depth, 0.043, height, -0.026)
+        for width, depth, height in ((0.377, 0.290, 0.008), (0.390, 0.300, 0.020), (0.382, 0.294, 0.032))
+    ], "Aqua plastic", cap_start=False, cap_end=False)
+    base_skin["export_part"] = "clamshell_skin"
+
+    box(group, "Inset keyboard well", (0, -0.035, 0.046), (0.303, 0.105, 0.003), "Fixed silver", 0.006)
+    keyboard_2030_typing_keys(group, ((0, 0, 0), 0), (0, 0.004), (0.0176, 0.0182),
+                            0.049, 0.004, "Frosted ivory")
+    box(group, "Centered trackpad surround", (0, -0.119, 0.0455), (0.094, 0.057, 0.004), "RGB trim", 0.006)
+    box(group, "Frosted trackpad", (0, -0.112, 0.048), (0.080, 0.034, 0.002), "Light silver", 0.003)
+    box(group, "Wide ivory click bar", (0, -0.140, 0.0473), (0.078, 0.010, 0.0028), "Frosted ivory", 0.002)
+    box(group, "Side optical drive slot", (-0.193, -0.063, 0.020), (0.003, 0.077, 0.0055), "Graphite detail", 0.001)
+    for x in (-0.106, 0.106):
+        box(group, "Rounded ivory hinge", (x, 0.070, 0.052), (0.059, 0.042, 0.026), "Off-white laminate", 0.011)
+    tube(group, "Fold-out carry handle", [
+        (-0.089, 0.102, 0.026), (-0.092, 0.128, 0.026), (-0.080, 0.140, 0.028), (-0.063, 0.147, 0.028),
+        (0.063, 0.147, 0.028), (0.080, 0.140, 0.028), (0.092, 0.128, 0.026), (0.089, 0.102, 0.026),
+    ], 0.006, "RGB trim", bevel_resolution=2)
+
+    position, tilt = LAPTOP_1995_LID
+    lid_profile = (
+        ("Rounded ivory lid", "Off-white laminate", False, (
+            (0.302, 0.204, 0.032, -0.033), (0.338, 0.225, 0.034, -0.021),
+            (0.344, 0.231, 0.034, -0.005), (0.329, 0.216, 0.031, 0.015))),
+        ("Paintable lid accent band", "RGB trim", True, (
+            (0.332, 0.223, 0.034, -0.026), (0.347, 0.234, 0.035, -0.016), (0.344, 0.230, 0.034, 0.004))),
+        ("Translucent lid rim", "Aqua plastic", True, (
+            (0.336, 0.225, 0.035, -0.028), (0.352, 0.237, 0.036, -0.015), (0.348, 0.234, 0.035, 0.005))),
+    )
+    for name, material, rim, profile in lid_profile:
+        lid = loft(group, name, [rounded_ring(*dimensions) for dimensions in profile], material,
+                   cap_start=not rim, cap_end=not rim)
+        lid.location = position
+        lid.rotation_euler.x = math.pi / 2 + tilt
+        if material == "Aqua plastic":
+            lid["export_part"] = "clamshell_skin"
+    laptop_1995_screen(group)
+    display_panel(group, "Soft front power lamp", ((0, 0, 0), 0), (0.119, -0.172, 0.027),
+                  (0.014, 0.003, 0.004), "Indicator mint")
+
+
+def build_widescreen_laptop_2000(group):
+    loft(group, "Deep graphite chassis", [
+        ring(0.429, -0.183, 0.123, 0.023, 0),
+        ring(0.466, -0.190, 0.133, 0.017, 0.011),
+        ring(0.474, -0.191, 0.136, 0.016, 0.038),
+        ring(0.461, -0.184, 0.129, 0.014, 0.054),
+    ], "Charcoal metal")
+    box(group, "Silver keyboard and palm-rest deck", (0, -0.050, 0.053), (0.448, 0.256, 0.008),
+        "Graphite plastic", 0.007)
+    box(group, "Dark full-width keyboard well", (0, -0.025, 0.0575), (0.409, 0.122, 0.0026),
+        "Charcoal key well", 0.003)
+    full_size_keycaps(group, ((0, -0.027, 0), 0), "Graphite detail", 0.0605, 0.004, 0.017)
+    box(group, "Shallow touchpad rim", (-0.047, -0.128, 0.0575), (0.105, 0.059, 0.0028),
+        "Black rubber", 0.004)
+    box(group, "Inset touchpad", (-0.047, -0.120, 0.059), (0.092, 0.038, 0.0015), "Fixed silver", 0.003)
+    for x in (-0.070, -0.024):
+        box(group, "Touchpad click button", (x, -0.149, 0.0595), (0.043, 0.012, 0.0035),
+            "Workstation keys", 0.002)
+    for x in (-0.165, 0.165):
+        box(group, "Broad palm-rest speaker grille", (x, -0.126, 0.0576), (0.082, 0.062, 0.0028),
+            "Graphite detail", 0.007)
+        for row in range(5):
+            box(group, "Horizontal grille slot", (x, -0.147 + row * 0.0105, 0.059), (0.062, 0.0034, 0.0010),
+                "Black rubber", 0.0005)
+    for index in range(5):
+        box(group, "Front media button", (-0.048 + index * 0.024, -0.191, 0.031), (0.016, 0.005, 0.010),
+            "Fixed silver", 0.0025)
+    box(group, "Side optical drive tray", (-0.235, -0.081, 0.026), (0.005, 0.124, 0.014),
+        "Graphite detail", 0.003)
+    for index in range(7):
+        box(group, "Rear cooling vent", (0.087 + index * 0.014, 0.134, 0.027), (0.007, 0.004, 0.019),
+            "Black rubber", 0.001)
+    for x in (-0.155, 0.155):
+        box(group, "Wide metal hinge cap", (x, 0.076, 0.056), (0.079, 0.048, 0.033),
+            "Graphite plastic", 0.009)
+    lid = ((0, 0.103, 0.197), math.radians(-15))
+    framed_box(group, "Wide graphite lid", lid, (0, 0.002, 0), (0.448, 0.032, 0.281),
+               "Charcoal metal", 0.009)
+    framed_box(group, "Dark widescreen bezel", lid, (0, -0.015, 0), (0.411, 0.006, 0.262),
+               "Black rubber", 0.004)
+    flat_screen(group, lid, -0.0188, 0.382, 0.23875, "2000 desktop image")
+    for x in (0.135, 0.150, 0.165):
+        display_panel(group, "Front notebook status light", ((0, 0, 0), 0), (x, -0.193, 0.021),
+                      (0.007, 0.003, 0.004), "Indicator mint")
+
+
+def build_compact_netbook_2000(group):
+    loft(group, "Short pearl-white netbook base", [
+        ring(0.234, -0.155, 0.047, 0.013, 0),
+        ring(0.255, -0.164, 0.052, 0.013, 0.007),
+        ring(0.251, -0.160, 0.049, 0.012, 0.025),
+        ring(0.237, -0.153, 0.045, 0.011, 0.032),
+    ], "Off-white laminate")
+    box(group, "Small inset keyboard tray", (0, -0.039, 0.032), (0.230, 0.083, 0.003),
+        "Graphite plastic", 0.004)
+    keyboard_2030_typing_keys(group, ((0, 0, 0), 0), (0, -0.013), (0.0136, 0.0132),
+                            0.0348, 0.0033, "Frosted ivory")
+    box(group, "Compact touchpad recess", (0, -0.114, 0.031), (0.061, 0.043, 0.0027),
+        "Graphite plastic", 0.004)
+    box(group, "Small silver touchpad", (0, -0.109, 0.033), (0.051, 0.028, 0.0015),
+        "Light silver", 0.0025)
+    box(group, "Single netbook click bar", (0, -0.133, 0.033), (0.052, 0.009, 0.0025),
+        "Fixed silver", 0.002)
+    for x in (-0.083, 0.083):
+        box(group, "Small contrasting hinge", (x, 0.023, 0.036), (0.034, 0.032, 0.018),
+            "Graphite plastic", 0.005)
+    lid = ((0, 0.046, 0.117), math.radians(-15))
+    framed_box(group, "Rounded white lid", lid, (0, 0.001, 0), (0.243, 0.020, 0.161),
+               "Off-white laminate", 0.007)
+    framed_box(group, "Thick inset screen bezel", lid, (0, -0.0095, 0), (0.217, 0.004, 0.132),
+               "Graphite plastic", 0.004)
+    framed_box(group, "Recessed netbook screen surround", lid, (0, -0.012, 0), (0.169, 0.002, 0.109),
+               "Black rubber", 0.002)
+    flat_screen(group, lid, -0.0133, 0.161, 0.100625, "2000 desktop image")
+    for x in (-0.096, 0.096):
+        for index in range(5):
+            framed_box(group, "Side speaker strip slot", lid, (x, -0.012, -0.030 + index * 0.015),
+                       (0.013, 0.0015, 0.004), "Black rubber", 0.0005)
+    for z in (0.011, 0.022):
+        box(group, "Left card slot", (-0.126, -0.092, z), (0.0035, 0.037, 0.004), "Graphite detail", 0.0008)
+    display_panel(group, "Front netbook status light", ((0, 0, 0), 0), (0.069, -0.162, 0.017),
+                  (0.011, 0.003, 0.004), "Indicator mint")
+
+
+def build_silver_wedge_laptop_2000(group):
+    outline = [(x, y) for x, y, _ in ring(0.343, -0.173, 0.092, 0.015, 0)]
+    slope = 0.074
+    front_height = 0.0075
+
+    def top(y):
+        return front_height + slope * (y + 0.173)
+
+    loft(group, "Tapered aluminum unibody", [
+        [(x * 0.966, -0.041 + (y + 0.041) * 0.981, 0.0019) for x, y in outline],
+        [(x, y, top(y) - 0.0025) for x, y in outline],
+        [(x * 0.985, y, top(y)) for x, y in outline],
+    ], "Brushed aluminum")
+    for x in (-0.129, 0.129):
+        for y in (-0.129, 0.066):
+            disc(group, "Low rubber foot", (x, y, 0.0012), 0.009, 0.0024, "Black rubber", sides=10)
+
+    deck_y = -0.041
+    deck = ((0, deck_y, top(deck_y)), math.atan(slope))
+    framed_box(group, "Dark inset keyboard opening", deck, (0, -0.005, 0.0002),
+               (0.302, 0.107, 0.0012), "Graphite plastic", 0.004)
+    keyboard_2030_typing_keys(group, deck, (0, 0.017), (0.0180, 0.0150),
+                            0.0018, 0.002, "Graphite detail")
+    key_grid(group, deck, "Low function key", [[(index, 1) for index in range(13)]],
+             -0.131, 0.039, 0.0199, 0.010, "Graphite detail", 0.0018, 0.002)
+    framed_box(group, "Broad trackpad recess", deck, (0, -0.098, 0.0003),
+               (0.110, 0.058, 0.0013), "Graphite plastic", 0.004)
+    framed_box(group, "Brushed trackpad surface", deck, (0, -0.092, 0.0011),
+               (0.102, 0.038, 0.0011), "Fixed silver", 0.003)
+    framed_box(group, "Wide physical click bar", deck, (0, -0.120, 0.0011),
+               (0.102, 0.012, 0.0015), "Fixed silver", 0.002)
+    framed_box(group, "Flush round power button", deck, (0.135, 0.062, 0.0005),
+               (0.011, 0.011, 0.002), "Fixed silver", 0.0045)
+    box(group, "Long low hinge spine", (0, 0.069, 0.031), (0.277, 0.022, 0.015),
+        "Graphite plastic", 0.004)
+    box(group, "Inset side port recess", (-0.1707, 0.050, 0.014), (0.0026, 0.038, 0.006),
+        "Graphite detail", 0.0012)
+
+    lid = ((0, 0.084, 0.143), math.radians(-15))
+    framed_box(group, "Thin silver display lid", lid, (0, 0.001, 0), (0.335, 0.012, 0.219),
+               "Brushed aluminum", 0.005)
+    framed_box(group, "Recessed widescreen surround", lid, (0, -0.0058, 0),
+               (0.289, 0.0022, 0.184), "Black rubber", 0.0018)
+    flat_screen(group, lid, -0.0072, 0.282, 0.17625, "2000 desktop image")
+    framed_box(group, "Small front camera inset", lid, (0, -0.0055, 0.101),
+               (0.0058, 0.0014, 0.0058), "Graphite detail", 0.0012)
+    display_panel(group, "Near-edge sleep light", deck, (0.120, -0.116, 0.0008),
+                  (0.008, 0.0025, 0.0011), "Indicator mint")
+
+
+def build_business_ultrabook_rgb(group):
+    loft(group, "Slim squared graphite chassis", [
+        ring(0.310, -0.159, 0.077, 0.007, 0),
+        ring(0.326, -0.164, 0.083, 0.005, 0.005),
+        ring(0.326, -0.164, 0.083, 0.005, 0.017),
+        ring(0.318, -0.160, 0.080, 0.006, 0.021),
+    ], "Charcoal metal")
+    deck = ((0, 0, 0), 0)
+    box(group, "Flush keyboard well", (0, -0.023, 0.021), (0.294, 0.109, 0.0022),
+        "Graphite plastic", 0.003)
+    keyboard_2030_typing_keys(group, deck, (0, 0.003), (0.0174, 0.0168),
+                            0.023, 0.0026, "Graphite detail")
+    key_grid(group, deck, "Low function key", [[(index, 1) for index in range(13)]],
+             -0.121, 0.022, 0.0186, 0.011, "Workstation keys", 0.0228, 0.0023)
+    disc(group, "Red pointing stick", (0.0048, -0.026, 0.0255), 0.0040, 0.0035,
+         "Pointing stick red", sides=10)
+    box(group, "Trackpad border", (0, -0.120, 0.021), (0.109, 0.054, 0.0026),
+        "Graphite plastic", 0.004)
+    box(group, "Matte glass trackpad", (0, -0.124, 0.023), (0.099, 0.041, 0.0014),
+        "Charcoal key well", 0.0025)
+    for x, width in ((-0.037, 0.029), (0, 0.024), (0.037, 0.029)):
+        box(group, "Pointing-stick click button", (x, -0.088, 0.0223), (width, 0.011, 0.0026),
+            "Workstation keys", 0.0016)
+    for y in (-0.035, 0.005):
+        box(group, "Recessed side port", (-0.162, y, 0.010), (0.003, 0.018, 0.004),
+            "Black rubber", 0.001)
+    for x in (-0.111, 0.111):
+        box(group, "Short flush hinge", (x, 0.058, 0.027), (0.045, 0.024, 0.015),
+            "Graphite plastic", 0.003)
+    lid = ((0, 0.077, 0.127), math.radians(-13))
+    framed_box(group, "Thin black display lid", lid, (0, 0, 0), (0.319, 0.012, 0.189),
+               "Charcoal metal", 0.004)
+    framed_box(group, "Thin matte bezel", lid, (0, -0.006, 0), (0.308, 0.002, 0.179),
+               "Black rubber", 0.0014)
+    flat_screen(group, lid, -0.0074, 0.295, 0.1659375, "RGB desktop image")
+    framed_box(group, "Inset webcam", lid, (0, -0.0071, 0.086), (0.008, 0.0018, 0.0038),
+               "Fixed silver", 0.0008)
+    display_panel(group, "Small white power light", deck, (0.134, -0.112, 0.0215),
+                  (0.006, 0.003, 0.0012), "Light silver")
+
+
+def build_rear_vent_workstation_rgb(group):
+    outline = [(x, y) for x, y, _ in ring(0.466, -0.189, 0.176, 0.022, 0)]
+    slope = 0.028
+
+    def top(y):
+        return 0.041 + slope * (y + 0.189)
+
+    loft(group, "Deep angular workstation base", [
+        [(x * 0.95, y * 0.97, 0) for x, y in outline],
+        [(x, y, 0.012) for x, y in outline],
+        [(x, y, top(y) - 0.004) for x, y in outline],
+        [(x * 0.97, y * 0.985, top(y * 0.985)) for x, y in outline],
+    ], "Charcoal metal")
+    deck_y = -0.033
+    deck = ((0, deck_y, top(deck_y)), math.atan(slope))
+    framed_box(group, "Wide keyboard recess", deck, (0, 0.002, 0.0008), (0.421, 0.122, 0.0026),
+               "Graphite plastic", 0.004)
+    full_size_keycaps(group, deck, "Graphite detail", 0.0038, 0.003, 0.017)
+    framed_box(group, "Touchpad border", deck, (-0.046, -0.111, 0.001), (0.120, 0.061, 0.0025),
+               "Graphite plastic", 0.005)
+    framed_box(group, "Wide offset touchpad", deck, (-0.046, -0.109, 0.0021), (0.110, 0.052, 0.0015),
+               "Workstation keys", 0.004)
+    for x in (-0.153, 0.153):
+        box(group, "Display hinge set ahead of the shelf", (x, 0.108, 0.052),
+            (0.067, 0.037, 0.023), "Graphite plastic", 0.005)
+    box(group, "Raised vent shelf", (0, 0.148, 0.048), (0.423, 0.043, 0.011),
+        "Graphite plastic", 0.004)
+    for side in (-1, 1):
+        center_x = side * 0.144
+        box(group, "Deep rear exhaust opening", (center_x, 0.175, 0.027), (0.127, 0.008, 0.027),
+            "Black rubber", 0.003)
+        for index in range(7):
+            box(group, "Rear exhaust louver", (center_x + (index - 3) * 0.016, 0.1785, 0.027),
+                (0.004, 0.004, 0.020), "Graphite plastic", 0.0007)
+        for index in range(4):
+            box(group, "Side exhaust slot", (side * 0.233, 0.112 + index * 0.009, 0.026),
+                (0.003, 0.004, 0.016), "Black rubber", 0.0007)
+    box(group, "Rear accent diffuser", (0, 0.177, 0.030), (0.081, 0.005, 0.007),
+        "Graphite detail", 0.0016)
+    display_panel(group, "Short teal rear accent strip", ((0, 0, 0), 0), (0, 0.180, 0.030),
+                  (0.068, 0.002, 0.004), "RGB cyan")
+    display_panel(group, "Low front status light", deck, (0.145, -0.120, 0.001),
+                  (0.014, 0.003, 0.0014), "Indicator mint")
+
+    lid = ((0, 0.134, 0.172), math.radians(-12))
+    framed_box(group, "Wide angular display lid", lid, (0, 0.001, 0), (0.441, 0.019, 0.251),
+               "Charcoal metal", 0.006)
+    framed_box(group, "Narrow dark display frame", lid, (0, -0.008, 0.002), (0.420, 0.004, 0.235),
+               "Black rubber", 0.002)
+    flat_screen(group, lid, -0.0106, 0.404, 0.22725, "RGB desktop image", center_z=0.004)
+
+
+def build_flat_aluminum_pro_rgb(group):
+    loft(group, "Flat-sided aluminum chassis", [
+        ring(0.356, -0.178, 0.086, 0.013, 0.002),
+        ring(0.374, -0.185, 0.094, 0.010, 0.005),
+        ring(0.374, -0.185, 0.094, 0.010, 0.022),
+        ring(0.365, -0.179, 0.089, 0.010, 0.025),
+    ], "Brushed aluminum")
+    for x in (-0.151, 0.151):
+        for y in (-0.148, 0.066):
+            disc(group, "Low rubber foot", (x, y, 0.0013), 0.010, 0.0026, "Black rubber", sides=12)
+    box(group, "Centered front opening lip", (0, -0.184, 0.020), (0.072, 0.003, 0.005),
+        "Fixed silver", 0.0012)
+    for y in (-0.035, 0.011, 0.045):
+        box(group, "Side connection recess", (-0.186, y, 0.013), (0.004, 0.015, 0.005),
+            "Graphite detail", 0.0012)
+
+    deck = ((0, 0, 0), 0)
+    box(group, "Dark full-width keyboard well", (0, -0.034, 0.0251), (0.306, 0.110, 0.0018),
+        "Graphite plastic", 0.003)
+    keyboard_2030_typing_keys(group, deck, (0, -0.013), (0.0181, 0.0165),
+                            0.0271, 0.0023, "Graphite detail")
+    key_grid(group, deck, "Full height function key", [[(index, 1) for index in range(13)]],
+             -0.1332, 0.010, 0.0222, 0.013, "Graphite detail", 0.0271, 0.0023)
+    for x in (-0.167, 0.167):
+        box(group, "Long inset speaker grille", (x, -0.032, 0.0252), (0.018, 0.104, 0.0018),
+            "Fixed silver", 0.002)
+        for index in range(8):
+            box(group, "Speaker perforation row", (x, -0.074 + index * 0.012, 0.0262),
+                (0.011, 0.0020, 0.0008), "Graphite detail", 0.00035)
+    box(group, "Broad trackpad recess", (0, -0.134, 0.0253), (0.146, 0.066, 0.0015),
+        "Graphite plastic", 0.004)
+    box(group, "Wide continuous trackpad surface", (0, -0.134, 0.0262), (0.139, 0.059, 0.0012),
+        "Fixed silver", 0.004)
+    box(group, "Wide recessed hinge bar", (0, 0.069, 0.032), (0.290, 0.026, 0.016),
+        "Graphite plastic", 0.004)
+
+    lid = ((0, 0.092, 0.156), math.radians(-12))
+    framed_box(group, "Thin square aluminum display lid", lid, (0, 0.001, 0), (0.368, 0.016, 0.240),
+               "Brushed aluminum", 0.006)
+    framed_box(group, "Narrow dark display bezel", lid, (0, -0.008, 0.002),
+               (0.353, 0.003, 0.228), "Black rubber", 0.002)
+    width, height = 0.338, 0.21125
+    columns = (-width / 2, -0.018, 0.018, width / 2)
+    rows = (-height / 2, height / 2 - 0.010, height / 2)
+    vertices = [(x, -0.010, z + 0.002) for z in rows for x in columns]
+    # Leave out the top center quad for the camera notch, while preserving continuous desktop UVs.
+    faces = [(index, index + 1, index + 5, index + 4) for index in (0, 1, 2, 4, 6)]
+    panel = mesh_object(group, "Notched 16:10 LCD", vertices, faces, "RGB desktop image", lid[0], (lid[1], 0, 0))
+    panel["export_part"] = "screen"
+    uv = panel.data.uv_layers.new(name="LCD screen")
+    for loop in panel.data.loops:
+        x, _, z = vertices[loop.vertex_index]
+        uv.data[loop.index].uv = (0.5 + x / width, 0.5 + (z - 0.002) / height)
+    framed_box(group, "Tiny camera inside the notch", lid, (0, -0.010, 0.103),
+               (0.0043, 0.0016, 0.0035), "Graphite detail", 0.0007)
+    display_panel(group, "Small front status indicator", deck, (0.129, -0.161, 0.0255),
+                  (0.008, 0.0028, 0.0011), "Indicator mint")
+
+
+def build_tall_screen_ultrathin_2030(group):
+    loft(group, "Uniform thin aluminum base", [
+        ring(0.307, -0.170, 0.058, 0.011, 0.0015),
+        ring(0.320, -0.174, 0.063, 0.010, 0.004),
+        ring(0.320, -0.174, 0.063, 0.010, 0.0102),
+        ring(0.314, -0.171, 0.060, 0.010, 0.012),
+    ], "Brushed aluminum")
+    for x in (-0.123, 0.123):
+        for y in (-0.149, 0.038):
+            disc(group, "Low silicone glide", (x, y, 0.0011), 0.007, 0.0022, "Black rubber", sides=10)
+    box(group, "Dark front opening recess", (0, -0.1728, 0.009), (0.066, 0.0028, 0.0028),
+        "Graphite plastic", 0.001)
+    for y in (-0.003, 0.022):
+        box(group, "Narrow side connection recess", (-0.159, y, 0.0065), (0.0034, 0.012, 0.0028),
+            "Graphite detail", 0.0008)
+
+    deck = ((0, 0, 0), 0)
+    box(group, "Inlaid keyboard well", (0, -0.041, 0.012), (0.285, 0.091, 0.0012),
+        "Graphite plastic", 0.002)
+    keyboard_2030_typing_keys(group, deck, (0, -0.019), (0.0173, 0.0141),
+                            0.0133, 0.0016, "Frosted ivory")
+    key_grid(group, deck, "Shallow function key", [[(index, 1) for index in range(13)]],
+             -0.128, -0.001, 0.0213, 0.009, "Frosted ivory", 0.0133, 0.0015)
+    box(group, "Trackpad seam", (0, -0.127, 0.012), (0.139, 0.061, 0.0012),
+        "Graphite plastic", 0.003)
+    box(group, "Continuous glass trackpad", (0, -0.127, 0.013), (0.133, 0.055, 0.0012),
+        "Light silver", 0.0028)
+    box(group, "Slim continuous hinge", (0, 0.041, 0.020), (0.300, 0.018, 0.020),
+        "Graphite plastic", 0.003)
+
+    lid = ((0, 0.064, 0.130), math.radians(-13))
+
+    def outline(width, height, top_radius, bottom_radius):
+        points = []
+        for side_x, side_z, start in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
+            radius = top_radius if side_z > 0 else bottom_radius
+            x = side_x * (width / 2 - radius)
+            z = side_z * (height / 2 - radius)
+            for step in range(5):
+                angle = math.radians(start + step * 22.5)
+                points.append((x + radius * math.cos(angle), z + radius * math.sin(angle)))
+        return points
+
+    for name, material, layers in (
+        ("Rounded aluminum lid", "Brushed aluminum", (
+            (0.303, 0.204, 0.014, 0.007, -0.0039), (0.311, 0.213, 0.016, 0.008, -0.0019),
+            (0.311, 0.213, 0.016, 0.008, 0.0032))),
+        ("Narrow dark screen border", "Black rubber", (
+            (0.305, 0.207, 0.014, 0.006, 0.0027), (0.305, 0.207, 0.014, 0.006, 0.0048))),
+    ):
+        shell = loft(group, name, [
+            [(x, z, depth) for x, z in outline(width, height, top_radius, bottom_radius)]
+            for width, height, top_radius, bottom_radius, depth in layers
+        ], material)
+        shell.location = lid[0]
+        shell.rotation_euler.x = math.pi / 2 + lid[1]
+
+    width, height = 0.294, 0.196
+    corners = outline(width, height, 0.012, 0.0035)
+    panel = mesh_object(group, "Rounded 3:2 LCD", [(x, -0.0051, z - 0.001) for x, z in corners],
+                        [tuple(range(len(corners)))], "RGB desktop image", lid[0], (lid[1], 0, 0))
+    panel["export_part"] = "screen"
+    uv = panel.data.uv_layers.new(name="LCD screen")
+    for loop in panel.data.loops:
+        x, z = corners[loop.vertex_index]
+        uv.data[loop.index].uv = (0.5 + x / width, 0.5 + z / height)
+    framed_box(group, "Pinhole camera in the top border", lid, (0, -0.0049, 0.101),
+               (0.0036, 0.0008, 0.0028), "Graphite detail", 0.00065)
+    display_panel(group, "Discrete white front status light", deck, (0.126, -0.168, 0.0124),
+                  (0.006, 0.0022, 0.0012), "Light silver")
+
+
+def build_kickstand_convertible_2030(group):
+    loft(group, "Charcoal keyboard cover", [
+        ring(0.318, -0.170, 0.025, 0.013, 0),
+        ring(0.332, -0.174, 0.031, 0.012, 0.003),
+        ring(0.331, -0.172, 0.029, 0.012, 0.008),
+    ], "Graphite plastic")
+    box(group, "Slim keyboard attachment rail", (0, 0.018, 0.0075), (0.316, 0.025, 0.012),
+        "Graphite detail", 0.0025)
+    box(group, "Inset dark keyboard bed", (0, -0.043, 0.008), (0.304, 0.091, 0.0013),
+        "Black rubber", 0.003)
+    deck = ((0, 0, 0), 0)
+    keyboard_2030_typing_keys(group, deck, (0, -0.022), (0.0181, 0.0141),
+                            0.0093, 0.0018, "Workstation keys")
+    key_grid(group, deck, "Low cover function key", [[(index, 1) for index in range(13)]],
+             -0.133, -0.005, 0.0218, 0.008, "Workstation keys", 0.0092, 0.0016)
+    box(group, "Wide cover touchpad inset", (0, -0.127, 0.008), (0.128, 0.058, 0.0014),
+        "Black rubber", 0.004)
+    box(group, "Matte cover touchpad", (0, -0.127, 0.009), (0.122, 0.052, 0.0012),
+        "Graphite detail", 0.0032)
+    display_panel(group, "Small cover indicator", deck, (0.134, -0.139, 0.0086),
+                  (0.007, 0.002, 0.0012), "Indicator mint")
+
+    tablet = ((0, 0.067, 0.119), math.radians(-19))
+    framed_box(group, "Rigid slate tablet housing", tablet, (0, 0.001, 0), (0.335, 0.017, 0.236),
+               "Charcoal metal", 0.0055)
+    framed_box(group, "Dark tablet bezel", tablet, (0, -0.0081, 0.001), (0.324, 0.003, 0.225),
+               "Black rubber", 0.002)
+    flat_screen(group, tablet, -0.010, 0.309, 0.206, "RGB desktop image", center_z=0.002)
+    framed_box(group, "Camera in the narrow top bezel", tablet, (0, -0.0095, 0.110),
+               (0.0046, 0.001, 0.003), "Graphite detail", 0.0006)
+    box(group, "Tablet lower tabletop rail", (0, 0.031, 0.0048), (0.315, 0.015, 0.0096),
+        "Black rubber", 0.0024)
+    for z in (-0.035, -0.061):
+        framed_box(group, "Tablet side connection recess", tablet, (-0.166, 0, z),
+                   (0.003, 0.006, 0.012), "Black rubber", 0.0007)
+
+    tablet_position, tablet_tilt = tablet
+    top = Vector(tablet_position) + Euler((tablet_tilt, 0, 0)).to_matrix() @ Vector((0, 0.012, 0.018))
+    foot = Vector((0, 0.154, 0.0048))
+    rise = top - foot
+    stand_tilt = math.atan2(-rise.y, rise.z)
+    box(group, "Broad open metal kickstand", (top + foot) * 0.5, (0.261, 0.0075, rise.length),
+        "Charcoal metal", 0.0034, (stand_tilt, 0, 0))
+    box(group, "Rubber kickstand foot", (0, foot.y, 0.003), (0.244, 0.012, 0.006),
+        "Black rubber", 0.0012)
+    for x in (-0.102, 0.102):
+        box(group, "Inset kickstand hinge pad", (x, top.y - 0.004, top.z + 0.001),
+            (0.032, 0.015, 0.016), "Graphite plastic", 0.0026, (stand_tilt, 0, 0))
+
+
 def build_pedestal(group):
     box(group, "Oak worktop", (0, 0, 0.600), (1.598, 0.798, 0.060), "Oak laminate", 0.010)
     box(group, "Chamfered front edge", (0, -0.3875, 0.592), (1.562, 0.022, 0.034), "Oak edge", 0.004)
@@ -2707,6 +3289,76 @@ def build_wire_inbox(group):
         box(group, "Printed paper line", (0.016, along, 0.0292), (line_width, 0.0019, 0.0004), "Paper ink")
 
 
+def build_tracing_board(group):
+    loft(group, "Low sloped housing", [
+        ring(0.206, -0.096, 0.089, 0.010, 0.002),
+        ring(0.219, -0.100, 0.095, 0.011, 0.008),
+        [(x, y, 0.027 + y * 0.115) for x, y, _ in ring(0.219, -0.100, 0.095, 0.011, 0)],
+    ], "Warm ivory")
+    face = ((0, 0, 0.027), math.atan(0.115))
+    framed_box(group, "Inset panel surround", face, (0, 0.014, 0.001), (0.191, 0.147, 0.004),
+               "Tobacco trim", 0.005)
+    framed_box(group, "Frosted tracing pane", face, (0, 0.014, 0.0035), (0.178, 0.134, 0.002),
+               "Laminate edge", 0.002)
+    display_panel(group, "Powered tracing surface", face, (0, 0.014, 0.0048),
+                  (0.175, 0.131, 0.0005), "Frosted ivory")
+    framed_box(group, "Clipped tracing paper", face, (-0.022, 0.018, 0.006), (0.120, 0.106, 0.0014),
+               "Paper", 0.002)
+    framed_box(group, "Spring clip", face, (-0.027, 0.072, 0.008), (0.041, 0.015, 0.006),
+               "Fixed silver", 0.002)
+    for x, y, width, height in (
+        (-0.026, 0.043, 0.079, 0.002), (-0.026, -0.010, 0.079, 0.002),
+        (-0.065, 0.0165, 0.002, 0.053), (0.013, 0.0165, 0.002, 0.053),
+        (-0.012, 0.0165, 0.0015, 0.053), (-0.039, 0.016, 0.050, 0.0015),
+        (-0.046, -0.022, 0.038, 0.0015),
+    ):
+        framed_box(group, "Drafted plan line", face, (x, y, 0.0069), (width, height, 0.0004), "Paper ink")
+    framed_box(group, "Pencil rest", face, (0, -0.078, 0.0015), (0.139, 0.015, 0.003), "Tobacco trim", 0.003)
+    framed_box(group, "Ochre drafting pencil", face, (-0.005, -0.078, 0.005), (0.101, 0.006, 0.006),
+               "Muted ochre", 0.001)
+    framed_box(group, "Pencil point", face, (0.048, -0.078, 0.005), (0.009, 0.004, 0.004),
+               "Paper ink", 0.001)
+    framed_box(group, "Rocker switch", face, (0.085, -0.077, 0.0025), (0.017, 0.011, 0.005),
+               "Muted red control", 0.002)
+
+
+def build_studio_headphones(group):
+    headband = []
+    cushion = []
+    for step in range(17):
+        angle = math.pi * step / 16
+        cos, sin = math.cos(angle), math.sin(angle)
+        headband.append([(rx * cos, -0.025 + ry * sin, z) for rx, ry, z in (
+            (0.098, 0.105, 0.025), (0.091, 0.098, 0.025),
+            (0.091, 0.098, 0.049), (0.098, 0.105, 0.049),
+        )])
+        if 3 <= step <= 13:
+            cushion.append([(rx * cos, -0.025 + ry * sin, z) for rx, ry, z in (
+                (0.092, 0.099, 0.027), (0.080, 0.087, 0.027),
+                (0.080, 0.087, 0.047), (0.092, 0.099, 0.047),
+            )])
+    loft(group, "Wide spring headband", headband, "Charcoal metal")
+    loft(group, "Padded inner headband", cushion, "Black rubber")
+    for side in (-1, 1):
+        box(group, "Headband hinge", (side * 0.092, -0.031, 0.036), (0.017, 0.024, 0.018), "Fixed silver", 0.004)
+        for name, x, width, depth, height, material in (
+            ("Ear cup shell", 0.080, 0.030, 0.062, 0.060, "Charcoal metal"),
+            ("Cup trim ring", 0.068, 0.009, 0.065, 0.064, "Graphite plastic"),
+            ("Over-ear cushion", 0.055, 0.023, 0.060, 0.060, "Black rubber"),
+        ):
+            box(group, name, (side * x, -0.043, 0.033), (width, depth, height), material, 0.010)
+        box(group, "Cup badge", (side * 0.079, -0.043, 0.0635), (0.016, 0.023, 0.002), "Fixed silver", 0.003)
+    cord = [(-0.078, -0.069, 0.018), (-0.080, -0.085, 0.010)]
+    for step in range(37):
+        angle = math.tau * step / 6
+        cord.append((-0.080 + 0.019 * step / 6, -0.085 + 0.0065 * math.sin(angle),
+                     0.008 + 0.005 * math.cos(angle)))
+    cord.extend([(0.049, -0.081, 0.004), (0.068, -0.080, 0.004)])
+    tube(group, "Coiled headphone cord", cord, 0.002, "Black rubber", bevel_resolution=1)
+    box(group, "Jack grip", (0.071, -0.080, 0.004), (0.014, 0.008, 0.008), "Dark tobacco", 0.002)
+    box(group, "Headphone jack", (0.081, -0.080, 0.004), (0.010, 0.004, 0.004), "Fixed silver", 0.001)
+
+
 def create_asset(scene_name, asset_name, build_model):
     scene = bpy.data.scenes.new(scene_name)
     scene.unit_settings.system = "METRIC"
@@ -2785,7 +3437,7 @@ def atlas_uv(mesh):
             uv.data[loop].uv = (center[0] + 0.012 * math.cos(angle), center[1] + 0.012 * math.sin(angle))
 
 
-def export_asset(scene, collection, name, part=None):
+def export_asset(scene, collection, name, part=None, *, bottom_height=0):
     bpy.context.window.scene = scene
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.update()
@@ -2849,7 +3501,7 @@ def export_asset(scene, collection, name, part=None):
             assert len(parts) == 3 and all(part.count("/") == 2 and "//" not in part for part in parts)
             faces += 1
     if part is None:
-        assert abs(min(vertex[1] for vertex in vertices)) < 0.003, name
+        assert abs(min(vertex[1] for vertex in vertices) - bottom_height) < 0.003, name
     assert object_names == [name], (name, object_names)
     assert faces == triangles and uv_count > 0 and obj_file.with_suffix(".mtl").is_file(), name
     print(f"VERIFIED_OBJ {name}: {triangles} triangles, Blender X/Y/Z {bounds}", flush=True)
@@ -2918,6 +3570,8 @@ def build_all():
         ("19 Printing Calculator", "Printing_Calculator", build_printing_calculator),
         ("20 Pocket Calculator", "Pocket_Calculator", build_pocket_calculator),
         ("21 Wire Inbox", "Wire_Inbox", build_wire_inbox),
+        ("98 Illuminated Tracing Board", "Illuminated_Tracing_Board", build_tracing_board),
+        ("99 Padded Studio Headphones", "Padded_Studio_Headphones", build_studio_headphones),
         ("23 Compact All-in-One", STARTER_STYLES[0], build_compact_all_in_one),
         ("24 Late-80s Upright PC", STARTER_STYLES[1], build_upright_desktop),
         ("25 Boxy Terminal", STARTER_STYLES[2], build_boxy_terminal),
@@ -2965,6 +3619,17 @@ def build_all():
         ("80 2030 Low Wedge Mouse", MOUSE_2030_STYLES[0], build_low_wedge_mouse_2030),
         ("81 2030 Thumb Trackball", MOUSE_2030_STYLES[1], build_thumb_trackball_2030),
         ("82 2030 Round Puck Mouse", MOUSE_2030_STYLES[2], build_round_puck_mouse_2030),
+        ("84 1995 Black Business Notebook", LAPTOP_1995_STYLES[0], build_business_notebook_1995),
+        ("85 1995 Beige Trackball Portable", LAPTOP_1995_STYLES[1], build_trackball_portable_1995),
+        ("86 1995 Color Clamshell Laptop", LAPTOP_1995_STYLES[2], build_clamshell_laptop_1995),
+        ("88 2000 Widescreen Desktop Replacement", LAPTOP_2000_STYLES[0], build_widescreen_laptop_2000),
+        ("89 2000 Compact Netbook", LAPTOP_2000_STYLES[1], build_compact_netbook_2000),
+        ("90 2000 Silver Wedge Laptop", LAPTOP_2000_STYLES[2], build_silver_wedge_laptop_2000),
+        ("92 RGB Business Ultrabook", LAPTOP_RGB_STYLES[0], build_business_ultrabook_rgb),
+        ("93 RGB Rear-Vent Mobile Workstation", LAPTOP_RGB_STYLES[1], build_rear_vent_workstation_rgb),
+        ("94 RGB Flat Aluminum Pro Laptop", LAPTOP_RGB_STYLES[2], build_flat_aluminum_pro_rgb),
+        ("95 2030 Tall-Screen Ultrathin", LAPTOP_2030_STYLES[0], build_tall_screen_ultrathin_2030),
+        ("96 2030 Kickstand Convertible", LAPTOP_2030_STYLES[1], build_kickstand_convertible_2030),
     )
     for scene_name, name, model in specs:
         assets[name] = create_asset(scene_name, name, model)
@@ -3039,6 +3704,30 @@ def build_all():
         instance(mouse_2030_review, assets[name][1], f"2030 mouse comparison {index + 1}",
                  ((index - (len(MOUSE_2030_STYLES) - 1) / 2) * 0.155, 0, 0))
 
+    laptop_1995_review = bpy.data.scenes.new("83 1995 Laptop Comparison")
+    laptop_1995_review.unit_settings.system = "METRIC"
+    for index, name in enumerate(LAPTOP_1995_STYLES):
+        instance(laptop_1995_review, assets[name][1], f"1995 laptop comparison {index + 1}",
+                 ((index - (len(LAPTOP_1995_STYLES) - 1) / 2) * 0.51, 0, 0))
+
+    laptop_2000_review = bpy.data.scenes.new("87 2000 Laptop Comparison")
+    laptop_2000_review.unit_settings.system = "METRIC"
+    for index, name in enumerate(LAPTOP_2000_STYLES):
+        instance(laptop_2000_review, assets[name][1], f"2000 laptop comparison {index + 1}",
+                 ((index - (len(LAPTOP_2000_STYLES) - 1) / 2) * 0.54, 0, 0))
+
+    laptop_rgb_review = bpy.data.scenes.new("91 RGB Laptop Comparison")
+    laptop_rgb_review.unit_settings.system = "METRIC"
+    for index, name in enumerate(LAPTOP_RGB_STYLES):
+        instance(laptop_rgb_review, assets[name][1], f"RGB laptop comparison {index + 1}",
+                 ((index - (len(LAPTOP_RGB_STYLES) - 1) / 2) * 0.56, 0, 0))
+
+    laptop_2030_review = bpy.data.scenes.new("97 2030 Laptop Comparison")
+    laptop_2030_review.unit_settings.system = "METRIC"
+    for index, name in enumerate(LAPTOP_2030_STYLES):
+        instance(laptop_2030_review, assets[name][1], f"2030 laptop comparison {index + 1}",
+                 ((index - (len(LAPTOP_2030_STYLES) - 1) / 2) * 0.49, 0, 0))
+
     overview = bpy.context.window.scene
     overview.name = "00 Office Overview"
     overview.unit_settings.system = "METRIC"
@@ -3102,7 +3791,8 @@ def build_all():
     accessory_review = bpy.data.scenes.new("16 Desk Accessory Review")
     accessory_review.unit_settings.system = "METRIC"
     for index, name in enumerate(ACCESSORIES):
-        instance(accessory_review, assets[name][1], "Preview " + name, ((index - 2) * 0.29, 0, 0))
+        instance(accessory_review, assets[name][1], "Preview " + name,
+                 ((index - (len(ACCESSORIES) - 1) / 2) * 0.29, 0, 0))
 
     previews = (
         (overview, (0.03, 0.0, 0.40), (2.8, -5.9, 4.7), 5.10, (1416, 650), "overview.png"),
@@ -3113,7 +3803,9 @@ def build_all():
         (comparison, (0.02, -0.03, 0.18), (0.7, -4.5, 2.7), 3.48, (1416, 540), "era-comparison.png"),
         (assets["Computer_90s"][0], (0.010, -0.013, 0.206), (1.2, -2.7, 1.7), 1.20, (820, 525), "desktop90s.png"),
         (rgb_setup, (0.012, -0.021, 0.182), (1.10, -2.7, 1.8), 1.16, (820, 525), "rgb.png"),
-        (accessory_review, (0, 0, 0.035), (0.45, -2.3, 2.35), 1.56, (1520, 405), "accessories.png"),
+        (accessory_review, (0, 0, 0.035), (0.45, -2.3, 2.35), 2.14, (1840, 405), "accessories.png"),
+        *((assets[name][0], (0, 0, 0.025), (0.48, -1.6, 2.4), 0.294, (128, 128), name + ".png")
+          for name in ACCESSORIES[-2:]),
         (starter_review, (0.05, -0.02, 0.16), (0.60, -4.2, 2.0), 4.83, (1800, 540), "starter-comparison.png"),
         (nineties_review, (0.03, -0.02, 0.23), (1.10, -4.2, 1.95), 3.19, (1600, 560), "90s-comparison.png"),
         (tower_review, (0.02, 0, 0.23), (0.70, -4.5, 2.1), 5.11, (1800, 550), "2000-tower-comparison.png"),
@@ -3168,6 +3860,33 @@ def build_all():
         (mouse_review, (0, -0.014, 0.026), (0.10, -1.32, 2.05), 0.62, (1460, 535), "2000-mouse-comparison.png"),
         (rgb_mouse_review, (0.01, 0, 0.018), (0.12, -1.35, 2.3), 0.66, (1660, 500), "rgb-mouse-comparison.png"),
         (mouse_2030_review, (0, 0, 0.017), (0.10, -1.35, 2.4), 0.46, (1380, 530), "2030-mouse-comparison.png"),
+        (laptop_1995_review, (0, -0.01, 0.12), (0.65, -3.2, 2.3), 1.54, (1640, 620), "1995-laptop-comparison.png"),
+        (assets[LAPTOP_1995_STYLES[0]][0], (0, -0.017, 0.117), (0.60, -2.8, 1.9),
+         0.45, (128, 128), LAPTOP_1995_STYLES[0] + ".png"),
+        (assets[LAPTOP_1995_STYLES[1]][0], (0.006, -0.023, 0.117), (0.58, -2.8, 1.9),
+         0.50, (128, 128), LAPTOP_1995_STYLES[1] + ".png"),
+        (assets[LAPTOP_1995_STYLES[2]][0], (0.0, -0.023, 0.116), (0.62, -2.8, 1.9),
+         0.49, (128, 128), LAPTOP_1995_STYLES[2] + ".png"),
+        (laptop_2000_review, (-0.02, -0.02, 0.162), (0.42, -3.25, 2.48), 1.65, (1610, 640), "2000-laptop-comparison.png"),
+        (assets[LAPTOP_2000_STYLES[0]][0], (0, -0.025, 0.128), (0.56, -2.8, 1.9),
+         0.61, (128, 128), LAPTOP_2000_STYLES[0] + ".png"),
+        (assets[LAPTOP_2000_STYLES[1]][0], (0, -0.067, 0.080), (0.56, -2.8, 1.9),
+         0.337, (128, 128), LAPTOP_2000_STYLES[1] + ".png"),
+        (assets[LAPTOP_2000_STYLES[2]][0], (0, -0.04, 0.100), (1.2, -2.7, 1.9),
+         0.46, (128, 128), LAPTOP_2000_STYLES[2] + ".png"),
+        (laptop_rgb_review, (0, -0.012, 0.140), (0.40, -3.3, 2.46), 1.74, (1630, 670), "rgb-laptop-comparison.png"),
+        (assets[LAPTOP_RGB_STYLES[0]][0], (0, -0.040, 0.091), (0.63, -2.7, 2.0),
+         0.43, (128, 128), LAPTOP_RGB_STYLES[0] + ".png"),
+        (assets[LAPTOP_RGB_STYLES[1]][0], (0, 0.010, 0.123), (1.22, -2.7, 2.0),
+         0.58, (128, 128), LAPTOP_RGB_STYLES[1] + ".png"),
+        (assets[LAPTOP_RGB_STYLES[2]][0], (0, -0.033, 0.116), (0.83, -2.7, 1.9),
+         0.50, (128, 128), LAPTOP_RGB_STYLES[2] + ".png"),
+        (assets[LAPTOP_2030_STYLES[0]][0], (0, -0.046, 0.101), (0.65, -2.7, 1.8),
+         0.43, (128, 128), LAPTOP_2030_STYLES[0] + ".png"),
+        (laptop_2030_review, (0, -0.028, 0.109), (1.43, -2.75, 1.91),
+         1.15, (1390, 690), "2030-laptop-comparison.png"),
+        (assets[LAPTOP_2030_STYLES[1]][0], (0, -0.008, 0.107), (2.10, -1.83, 1.30),
+         0.47, (128, 128), LAPTOP_2030_STYLES[1] + ".png"),
         (assets[MOUSE_2030_STYLES[0]][0], (0, 0, 0.012), (0.39, -1.35, 2.2),
          0.150, (128, 128), MOUSE_2030_STYLES[0] + ".png"),
         (assets[MOUSE_2030_STYLES[1]][0], (-0.004, 0, 0.020), (-0.8, -1.36, 2.1),
@@ -3220,6 +3939,7 @@ def build_all():
             export_asset(scene, collection, SCREEN_EXPORTS[name], part="screen")
     export_asset(*assets["Computer_90s"], "Computer_90s_Empty_Shell", part="empty_shell")
     export_asset(*assets["Aqua_All_In_One_90s"], "Aqua_All_In_One_90s_Shell", part="aqua_shell")
+    export_asset(*assets["Clamshell_Laptop_1995"], "Clamshell_Laptop_1995_Trim", part="clamshell_skin")
     export_asset(*assets["Oval_Mouse_2000"], "Oval_Mouse_2000_Rim", part="oval_mouse_rim")
     export_asset(*assets["Showcase_Tower_RGB"], "Showcase_Tower_RGB_Glass", part="showcase_glass")
     export_asset(*assets["Stacked_Display_2030"], "Stacked_Display_2030_Upper", part="upper_screen")
@@ -3244,9 +3964,9 @@ def build_all():
     if "--skip-render" in sys.argv:
         return
     for name, file_name in render_scenes:
-        if "--accessory-preview" in sys.argv and file_name != "accessories.png":
-            continue
         asset_name = Path(file_name).stem
+        if "--accessory-preview" in sys.argv and asset_name not in (*ACCESSORIES, "accessories"):
+            continue
         if "--starter-preview" in sys.argv and asset_name not in STARTER_STYLES and asset_name != "starter-comparison":
             continue
         if "--90s-preview" in sys.argv and asset_name not in NINETIES_STYLES and asset_name != "90s-comparison":
@@ -3277,11 +3997,21 @@ def build_all():
             continue
         if "--2030-mouse-preview" in sys.argv and asset_name not in (*MOUSE_2030_STYLES, "2030-mouse-comparison"):
             continue
+        if "--1995-laptop-preview" in sys.argv and asset_name not in (*LAPTOP_1995_STYLES, "1995-laptop-comparison"):
+            continue
+        if "--2000-laptop-preview" in sys.argv and asset_name not in (*LAPTOP_2000_STYLES, "2000-laptop-comparison"):
+            continue
+        if "--rgb-laptop-preview" in sys.argv and asset_name not in (*LAPTOP_RGB_STYLES, "rgb-laptop-comparison"):
+            continue
+        if "--2030-laptop-preview" in sys.argv and asset_name not in (*LAPTOP_2030_STYLES, "2030-laptop-comparison"):
+            continue
         current = bpy.data.scenes[name]
         bpy.context.window.scene = current
         if asset_name in (*STARTER_STYLES, *NINETIES_STYLES, *TOWER_2000_STYLES, *TOWER_RGB_STYLES, *TOWER_2030_STYLES,
                           *MONITOR_2000_STYLES, *MONITOR_RGB_STYLES, *MONITOR_2030_STYLES, *KEYBOARD_2000_STYLES, *KEYBOARD_RGB_STYLES,
-                          *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES):
+                          *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES,
+                          *LAPTOP_1995_STYLES, *LAPTOP_2000_STYLES, *LAPTOP_RGB_STYLES, *LAPTOP_2030_STYLES,
+                          *ACCESSORIES[-2:]):
             current.render.film_transparent = True
             current.render.image_settings.color_mode = "RGBA"
             stage = next(obj for obj in current.objects if obj.name.startswith("Studio ground"))

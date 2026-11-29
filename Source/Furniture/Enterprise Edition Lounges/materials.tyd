@@ -1,0 +1,20 @@
+EE_LoungeUpholstery
+{
+    Type Standard
+    Texture Textures/LoungeUpholstery.png
+    ExtraMap Textures/LoungeUpholsteryExtra.png
+}
+
+EE_LoungeWovenFabric
+{
+    Type Standard
+    Texture Textures/LoungeWovenFabric.png
+    ExtraMap Textures/LoungeWovenFabricExtra.png
+}
+
+EE_LoungeLeather
+{
+    Type Standard
+    Texture Textures/LoungeLeather.png
+    ExtraMap Textures/LoungeLeatherExtra.png
+}

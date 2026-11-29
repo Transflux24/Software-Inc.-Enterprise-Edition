@@ -37,6 +37,42 @@ Run the Office extension against a fresh company and measure sales for a word pr
 
 This scenario checks the starting choices, later unlocks, original feature IDs, and Content Pack. It runs the same development and sales routine with 100,000 copies stocked per product and verifies the new features, 2D Editor license, and sales after reload.
 
+## 2D Editor pilot
+
+```powershell
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1980 -Editor2D
+```
+
+The 1980 run ships Pixel Art and Print Layout in the stock market on the same Computer OS at comparable effort. Each editor is selected through the native license picker for an Office, Audio Tool, and game release. The pilot checks feature scope, audiences, sales, and persisted license IDs and technology caps. It also checks the 3D lockout.
+
+## 3D Editor pilot
+
+```powershell
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1990 -Editor2D
+```
+
+The 1990 run ships Asset Modeling and Animation with Scene export on the same 3D-capable Computer OS. Matching Adventure releases license each player-built editor and check its technology cap below the game's available research. The pilot also ships a rival-licensed game and a game with 3D Graphics switched off after selecting an editor. It verifies all license records after reload and requires the first 3D-capable Computer OS and rival 3D Editor to ship in 1985 or 1986 with at least 1985 technology.
+
+Both creative editor runs load the Enterprise Edition data pack, Database Market, and the Office, 2D Editor, and 3D Editor extensions in the isolated game copy.
+
+## Audio Tool pilot
+
+```powershell
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1980 -AudioTool
+```
+
+The pilot ships Pixel Art and Print Layout at the same 2D technology, then licenses one for Music Sequencer and the other for Sound Editing. Both Audio Tools include Clip export. Matching Adventure releases license the two Audio Tools and choose their own 2D Editors. The pilot exercises both technology ceilings below available research and verifies the selected licenses and caps after reload. It runs the Audio Tool and 2D Editor extensions with the Enterprise Edition data pack in the isolated game copy.
+
+## Video Editor pilot
+
+```powershell
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1990 -VideoEditor
+```
+
+The 1990 pilot ships Assembly without licenses on a Computer OS without 3D. It ships Finishing on the same OS, then ships three builds with one license apiece and a Finishing build with all three. Switching the combined design to a non-3D OS clears compositing and its active license. Switching back restores the choice. The pilot exercises each editor's cap below available research and compares the saved license IDs, technology levels, and sales after reload.
+
+Use `-Year 2000` or `-Year 2010` to repeat the lifecycle in a later market. When every public Computer OS supports 3D, Assembly still ships with the feature off and no licenses. The logs record rival releases, compositor OS compatibility, and license cap mismatches before and after reload. A 1980 start checks the Video Editor lockout. All four starts use the Enterprise Edition data pack, Database Market, and the 2D Editor, Audio Tool, and 3D Editor extensions.
+
 ## Desktop Accounting Software pilot
 
 Run the Enterprise Edition data package from a 1980 start.
@@ -57,7 +93,7 @@ The scenario verifies that a rival already sells Accounting Software and the des
 
 The database pilot builds and loads the Database Market code mod in the isolated game copy. It needs ModFramework in the original game's `Software Inc_Data/Managed` directory as a build and runtime input. [Database Market build and installation](../../DLLMods/Enterprise%20Edition%20Database%20Market/README.md)
 
-The 1980 run ships a Desktop Database and checks that Server Database and Shared ledger are still locked. Later runs report the first Network-capable Computer OS and the first rival server database. They use the native tool picker to check that a server database enables Shared ledger and that a desktop database cannot support it. They check live rival projects and releases for valid server licenses and exercise rival feature generation with a desktop-only supplier. The player ships both database categories and a shared accounting product with Role permissions and Audit trail, and the pilot checks the features, license, and sales after reload. Server Database and Shared ledger unlock in 1985. Exact supplier dates vary with the simulated market.
+The 1980 run ships a Desktop Database and checks that Server Database, Shared ledger, and Network support for Computer OS are still locked. Later runs require the first Network-capable Computer OS and first rival Server Database to ship in 1985 or 1986, and record how many months passed after the 1985 unlock. They use the native tool picker to check that a server database enables Shared ledger and that a desktop database cannot support it. They check live rival projects and releases for valid server licenses and exercise rival feature generation with a desktop-only supplier. The player ships both database categories and a shared accounting product with Role permissions and Audit trail, and the pilot checks the features, license, and sales after reload.
 
 ## Inventory Software pilot
 

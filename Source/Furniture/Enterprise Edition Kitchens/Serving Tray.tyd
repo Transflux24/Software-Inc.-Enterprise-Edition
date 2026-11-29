@@ -1,0 +1,101 @@
+Furniture
+{
+    Name EE_KitchenServingTray
+    Base "Serving Tray"
+    Thumbnail Icons/Pressed_Stainless_Serving_Pan.png
+    Transforms
+    [
+        {
+            Name ServingPlate1
+            Position [ 0; 0.005; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingPlate2
+            Position [ -0.103; 0.029; 0.241 ]
+            Rotation [ 0; 90; 356.5862 ]
+        }
+        {
+            Name ServingPlate3
+            Position [ -0.241; 0.029; -0.103 ]
+            Rotation [ 0; 0; 356.5862 ]
+        }
+        {
+            Name ServingPlate4
+            Position [ 0.241; 0.029; 0.103 ]
+            Rotation [ 0; 180; 356.5862 ]
+        }
+        {
+            Name ServingPlate5
+            Position [ 0.103; 0.029; -0.241 ]
+            Rotation [ 0; 270; 356.5862 ]
+        }
+        {
+            Name ServingPlate6
+            Position [ -0.241; 0.029; -0.103 ]
+            Rotation [ 0; 0; 356.5862 ]
+        }
+        {
+            Name ServingPlate7
+            Position [ 0.103; 0.055; 0.245 ]
+            Rotation [ 356.0809; 30.32033; 357.711 ]
+        }
+        {
+            Name ServingPlate8
+            Position [ 0.245; 0.055; -0.103 ]
+            Rotation [ 356.0809; 120.3203; 357.711 ]
+        }
+        {
+            Name ServingPlate9
+            Position [ -0.103; 0.055; -0.245 ]
+            Rotation [ 356.0809; 210.3203; 357.711 ]
+        }
+        {
+            Name ServingPlate10
+            Position [ -0.245; 0.055; 0.103 ]
+            Rotation [ 356.0809; 300.3204; 357.711 ]
+        }
+        {
+            Name ServingPlate11
+            Position [ 0; 0.061; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Pressed_Stainless_Serving_Pan.obj
+            ComponentName KitchenServingTray
+            Material EE_KitchenPaint
+            Replacement KitchenServingTray
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Serving Tray"
+        ButtonDescription "Holds meals for employees to pick up."
+        HoldablePoints [ ServingPlate1; ServingPlate2; ServingPlate3; ServingPlate4; ServingPlate5; ServingPlate6; ServingPlate7; ServingPlate8; ServingPlate9; ServingPlate10; ServingPlate11 ]
+        ReplacementGroups [ EE_KitchenServingTrayStyles ]
+        Replacements [ PressedStainlessPan ]
+        AltStyles
+        [
+            {
+                Color1 "#DFD3B9"
+                Replacement1 ShallowCeramicPlatter
+            }
+            {
+                Color1 "#414D52"
+                Replacement1 MoldedCafeteriaTray
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#414D52"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

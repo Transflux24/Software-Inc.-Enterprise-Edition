@@ -1,0 +1,104 @@
+Furniture
+{
+    Name EE_OfficeLaptop2000
+    Base Laptop
+    Thumbnail Icons/Widescreen_Laptop_2000.png
+    Models
+    [
+        {
+            File Models/Widescreen_Laptop_2000.obj
+            ComponentName LaptopBody
+            Material EE_OfficePaint
+            Replacement Laptop2000Housing
+            Position [ 0; 0; 0.180 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Widescreen_Laptop_2000_Panel.obj
+            ComponentName LaptopLCD
+            TransformParent LaptopBody
+            Material EE_LcdGlass
+            Replacement Laptop2000Panel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Widescreen_Laptop_2000_Light.obj
+            ComponentName LaptopLights
+            TransformParent LaptopBody
+            Material EE_OfficeDisplay
+            Replacement Laptop2000Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LaptopLCD
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent LaptopLights
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name PCAddon
+            Position [ 0.358; 0; 0.100 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2000 Office Laptop"
+        ButtonDescription "Choose a widescreen desktop replacement, a compact netbook, or a slim silver wedge."
+        UnlockYear 2000
+        StartDowngrade 2015
+        ReplacementGroups [ EE_OfficeLaptopStyles2000 ]
+        Replacements [ WidescreenLaptop2000 ]
+        AltStyles
+        [
+            {
+                Color1 "#DEDFD9"
+                Color2 "#48535F"
+                Replacement1 CompactNetbook2000
+            }
+            {
+                Color1 "#BCC3CA"
+                Color2 "#444C58"
+                Replacement1 SilverWedgeLaptop2000
+            }
+        ]
+        ComputerTransform LaptopBody
+        TheScreen LaptopLCD
+        OnMat EE_Desktop2000
+        OffMat EE_LcdGlass
+        DisableObjs [ LaptopLights ]
+        OriginalOffset [ 0; 0; 0.180 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ 0; 0; 0.180 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#303844"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#A4ABB3"
+        ChangeColorOffSecondary False
+        ChangeColorOffTertiary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.169; 0.188 ]
+        size [ 0.490; 0.342; 0.382 ]
+    }
+}

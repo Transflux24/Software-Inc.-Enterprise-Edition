@@ -32,6 +32,14 @@ Open `Office Model Drafts.blend` in Blender 4.2 or later. `00 Office Overview` s
 
 `79 2030 Mouse Comparison` shows the Low Wedge Mouse, Thumb Trackball, and Round Puck Mouse. Edit them in scenes `80`–`82`.
 
+`83 1995 Laptop Comparison` shows the Black Business Notebook, Beige Trackball Portable, and Color Clamshell Laptop. Edit them in scenes `84`–`86`. They share a recessed 4:3 LCD. The clamshell exports its translucent rim separately from its paintable case and trim.
+
+`87 2000 Laptop Comparison` shows the Widescreen Desktop Replacement, Compact Netbook, and Silver Wedge Laptop. Edit them in scenes `88`–`90`. Each has its own 16:10 LCD mesh.
+
+`91 RGB Laptop Comparison` shows the Business Ultrabook, Rear-Vent Mobile Workstation, and Flat Aluminum Pro Laptop. Edit them in scenes `92`–`94`. The Windows-inspired laptops use 16:9 LCD meshes. The aluminum laptop has a taller 16:10 LCD with a camera notch. The workstation's powered overlay includes its rear accent strip.
+
+`97 2030 Laptop Comparison` shows the Tall-Screen Ultrathin and Kickstand Convertible. Edit them in scenes `95` and `96`. The convertible's keyboard cover and kickstand are modeled in their open typing position.
+
 | Draft | Visual details | Vanilla size reference |
 | --- | --- | --- |
 | Early terminal | Warm ivory CRT housing, green display and built-in keyboard | Fits the regular Desk |

@@ -162,10 +162,13 @@ namespace EnterpriseEdition.Office
 
             Bind(database, "EE_EarlyTerminal", "Old Computer", true);
             Bind(database, "EE_OfficeDesktop90s", "90s Computer", true);
+            Bind(database, "EE_OfficeLaptop1995", "Laptop", false);
             OfficeMonitorScreen.Register(database);
             SetTransparentShell(database.GetFurnitureComponent("EE_OfficeDesktop90s"), "Desktop90sShell", "EE_90sAquaPlastic");
+            SetTransparentShell(database.GetFurnitureComponent("EE_OfficeLaptop1995"), "Laptop1995TrimShell", "EE_ClamshellClearPlastic");
             SetTransparentShell(database.GetFurnitureComponent("EE_OfficeMouse2000"), "Mouse2000Rim", "EE_OvalMousePlastic");
             SetTransparentShell(database.GetFurnitureComponent("EE_OfficeTowerRGB"), "RgbTowerGlazing", "EE_RGBShowcaseGlass");
+            SetTransparentShell(database.GetFurnitureComponent("EE_CubicleWall"), "CubicleGlazing", "EE_CubicleFrostedGlass");
         }
 
         private static void SetTransparentShell(Furniture prefab, string replacementName, string materialName)
@@ -336,6 +339,12 @@ namespace EnterpriseEdition.Office
 
         public static void Register(ObjectDatabase database)
         {
+            RegisterFamily(database, "EE_OfficeLaptop2000", "EE_OfficeLaptopStyles2000", "Laptop2000Panel",
+                           "WidescreenLaptop2000", "Laptop");
+            RegisterFamily(database, "EE_OfficeLaptop2015", "EE_OfficeLaptopStyles2015", "Laptop2015Panel",
+                           "BusinessUltrabookRGB", "RGB Computer");
+            RegisterFamily(database, "EE_OfficeLaptop2030", "EE_OfficeLaptopStyles2030", "Laptop2030Panel",
+                           "TallScreenUltrathin2030", "RGB Computer");
             RegisterFamily(database, "EE_OfficeMonitor2000", "EE_OfficeMonitorStyles2000", "Monitor2000Panel",
                            "OfficeLCD2000", "Modern Computer");
             RegisterFamily(database, "EE_OfficeMonitorRGB", "EE_OfficeMonitorStylesRGB", "MonitorRGBPanel",

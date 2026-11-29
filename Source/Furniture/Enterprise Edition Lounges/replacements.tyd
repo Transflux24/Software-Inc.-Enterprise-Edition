@@ -1,0 +1,79 @@
+EE_LoungeCouchStyles
+{
+    TuftedFabricSofa
+    {
+        Material EE_LoungeUpholstery
+        Thumbnail Icons/Tufted_Fabric_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeCouch
+                Mesh Models/Tufted_Fabric_Sofa.obj
+            }
+        ]
+    }
+    MidCenturyWoodFrameSofa
+    {
+        Material EE_LoungeUpholstery
+        Thumbnail Icons/Mid_Century_Wood_Frame_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeCouch
+                Mesh Models/Mid_Century_Wood_Frame_Sofa.obj
+            }
+        ]
+    }
+    SquareArmWovenSofa
+    {
+        Material EE_LoungeWovenFabric
+        Thumbnail Icons/Square_Arm_Woven_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeCouch
+                Mesh Models/Square_Arm_Woven_Sofa.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeLeatherCouchStyles
+{
+    DeepButtonClubSofa
+    {
+        Material EE_LoungeLeather
+        Thumbnail Icons/Deep_Button_Club_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeLeatherCouch
+                Mesh Models/Deep_Button_Club_Sofa.obj
+            }
+        ]
+    }
+    ChromeFrameRibbedLeatherSofa
+    {
+        Material EE_LoungeLeather
+        Thumbnail Icons/Chrome_Frame_Ribbed_Leather_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeLeatherCouch
+                Mesh Models/Chrome_Frame_Ribbed_Leather_Sofa.obj
+            }
+        ]
+    }
+    SaddleStitchedLeatherSofa
+    {
+        Material EE_LoungeLeather
+        Thumbnail Icons/Saddle_Stitched_Leather_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeLeatherCouch
+                Mesh Models/Saddle_Stitched_Leather_Sofa.obj
+            }
+        ]
+    }
+}

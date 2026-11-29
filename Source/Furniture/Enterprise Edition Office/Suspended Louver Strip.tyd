@@ -1,0 +1,76 @@
+Furniture
+{
+    Name EE_SuspendedLouverStrip
+    Base "Thin Hanging Lamp"
+    UpgradeTo "Misc Ceiling"
+    Thumbnail Icons/Suspended_Louver_Strip.png
+    Models
+    [
+        {
+            File Models/Suspended_Louver_Strip.obj
+            ComponentName SuspendedLouverStripBody
+            Material EE_OfficePaint
+            Replacement SuspendedLouverStripBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Suspended_Louver_Strip_Diffuser.obj
+            ComponentName SuspendedLouverStripDiffuser
+            Material EE_OfficeLampDiffuser
+            Replacement SuspendedLouverStripDiffuser
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent SuspendedLouverStripDiffuser
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 1.749; 0 ]
+            Rotation [ 90; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#A7A7A7"
+        intensity 0.8
+        range 12
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+    }
+    Furniture
+    {
+        LocalizedName "Suspended Louver Strip"
+        ButtonDescription "A ceiling-mounted strip with a recessed diffuser, louvers, and twin hangers."
+        ColorableLights [ LampEmitter ]
+        ReplacementGroups [ EE_SuspendedLouverStripStyles ]
+        Replacements [ SuspendedLouverStrip ]
+        AltStyles
+        [
+            {
+                Color1 "#5C666D"
+                Color2 "#343E46"
+                Color3 "#FFFFFF"
+                Replacement1 SuspendedLouverStrip
+            }
+        ]
+        PrimaryColorName "Housing"
+        ColorPrimaryDefault "#DBDDDA"
+        SecondaryColorName "Support"
+        ColorSecondaryDefault "#52626A"
+        TertiaryColorName "Light"
+    }
+}

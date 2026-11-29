@@ -97,6 +97,30 @@ Systems SDK and Desktop Application SDK are available from a 1980 start for reta
 
 Scaffolds produce starter projects for the IDE's Project files and Repeatable build commands. The IDE's existing compiler and repository licenses are independent. Each SDK category can create and reuse the game's native frameworks within its own category, with the stock effort, technology caps, and royalties. An SDK's Programming Language license is still required when it reuses a native framework.
 
+## 2D Editor
+
+Pixel Art and Print Layout are builds in the stock 2D Editor market. Both are available from a 1980 start on Computer OS. Pixel Art targets Drawing with Palette editing, Tile preview, and Sprite-sheet export. Print Layout targets Design with Alignment guides, Reusable symbols, and Print area and scale. Selection transforms is available to either build. The stock Levels and curves and Image effects continue to serve Retouching.
+
+Both builds can supply the native 2D Editor license for Office Software, Audio Tool, and games. Review adjustment layers, batch processing, and color management for a later retouching build. Review SDK licensing with a future plugin or scripting workflow.
+
+## 3D Editor
+
+Asset Modeling and Animation are builds in the stock 3D Editor market. Both unlock in 1985 on a 3D-capable Computer OS. Low-polygon mesh editing, Texture mapping, and Object library serve Modeling. Keyframe timeline, Animation clips, and Camera paths serve Animation. Scene export can be selected for either build. Path tracing and Particles continue to serve Rendering. Review lighting rigs, material previews, and render passes for a later Rendering build.
+
+Either editor can supply the existing 3D Editor license for a game's optional 3D Graphics group. The licensed product caps the game's 3D technology. A game with 3D Graphics off still uses its stock 2D and audio tools.
+
+## Audio Tool
+
+Music Sequencer and Sound Editing are builds in the stock Audio Tool market from a 1980 start on Computer OS. Pattern sequencing, Tempo maps, and Instrument layering serve Composing. Waveform trimming, Take management, and Level normalization serve Recording and Mixing. Clip export is available to both builds. Stock Channel mixer and EQ and compression serve Mixing. Review automation lanes and routing for a later mixing build.
+
+Both builds license a 2D Editor for Interface and can supply the game's Audio Tool license. The 2D Editor caps the tool's Interface technology. The Audio Tool caps a game's Audio technology, while the game selects its own 2D Editor for 2D Graphics.
+
+## Video Editor
+
+Assembly and Finishing compete in one Video Editing market from 1990 on Computer OS. Timeline editing imports, trims, and orders footage, preserves source audio, and exports the cut. Assembly uses Shot bins, Ripple edits, and Edit decision list export. Timecode markers serve either build.
+
+Finishing combines Title cards and Layered overlays with Audio fades. Titles and overlays licenses a 2D Editor. Soundtrack editing licenses an Audio Tool for separate dialogue, music, and effects clips. Optional 3D compositing licenses a 3D Editor and requires every target OS to support 3D. It adds 3D layer transforms and Animated scene tracks. Each license caps its matching specialization. Review multicam, color grading, and background rendering for later versions.
+
 ## Implementation and playtesting
 
 - **Implement in dependency order.** Add the data for the core products, AI suppliers, and first consumers together. Implement code where a confirmed gameplay choice needs it. Keep product and feature identifiers stable once they appear in supported saves. Make changes to existing products with explicit checks for their dependent tools, add-ons, contracts, and sequels.

@@ -16,6 +16,8 @@ The starter era (1970–1989) target is **10 models** across the five families. 
 
 The first model pass covers both starter phones, the printing and pocket calculators, and the wire inbox. They use the standard PC accessory slot and their vanilla family profiles.
 
+The illuminated tracing board and padded studio headphones extend the starter lineup with the two remaining accessory families. The board lights up with the host computer, and the headphones sit directly on the desk with their cable coiled beside them.
+
 ## Console attachments
 
 Plan **two home consoles and one handheld per console generation**. These sit alongside the five ordinary attachment families and have their own model counts. Choose two home consoles with distinct silhouettes, such as a low horizontal case and a taller case with a different media-loading shape. Consider including a visible controller with a home console so it reads clearly beside a PC.

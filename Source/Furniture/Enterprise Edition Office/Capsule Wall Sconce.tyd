@@ -1,0 +1,74 @@
+Furniture
+{
+    Name EE_CapsuleWallSconce
+    Base "Wall Lamp"
+    UpgradeTo "WallDeco"
+    Thumbnail Icons/Capsule_Wall_Sconce.png
+    Models
+    [
+        {
+            File Models/Capsule_Wall_Sconce.obj
+            ComponentName CapsuleWallSconceBody
+            Material EE_OfficePaint
+            Replacement CapsuleWallSconceBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Capsule_Wall_Sconce_Diffuser.obj
+            ComponentName CapsuleWallSconceDiffuser
+            Material EE_OfficePrimaryLampDiffuser
+            Replacement CapsuleWallSconceDiffuser
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent CapsuleWallSconceDiffuser
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; -0.023; 0.197 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#FFFFFF"
+        intensity 0.7
+        range 6
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+    }
+    Furniture
+    {
+        LocalizedName "Capsule Wall Sconce"
+        ButtonDescription "An adjustable wall sconce with a rounded opal shade and a slim metal backplate."
+        CustomHeight True
+        ColorableLights [ LampEmitter ]
+        ReplacementGroups [ EE_CapsuleWallSconceStyles ]
+        Replacements [ CapsuleWallSconce ]
+        AltStyles
+        [
+            {
+                Color1 "#FFEF72"
+                Color2 "#B69559"
+                Replacement1 CapsuleWallSconce
+            }
+        ]
+        PrimaryColorName "Light"
+        SecondaryColorName "Backplate"
+        ColorSecondaryDefault "#484F53"
+    }
+}

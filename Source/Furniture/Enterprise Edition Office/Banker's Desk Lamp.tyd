@@ -1,0 +1,77 @@
+Furniture
+{
+    Name EE_BankersDeskLamp
+    Base "Desk Lamp"
+    UpgradeTo "Table Decoration"
+    Thumbnail Icons/Bankers_Desk_Lamp.png
+    Models
+    [
+        {
+            File Models/Bankers_Desk_Lamp.obj
+            ComponentName BankersDeskLampBody
+            Material EE_OfficePaint
+            Replacement BankersDeskLampBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Bankers_Desk_Lamp_Diffuser.obj
+            ComponentName BankersDeskLampDiffuser
+            Material EE_OfficeLampDiffuser
+            Replacement BankersDeskLampDiffuser
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent BankersDeskLampDiffuser
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 0.572; 0.160 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#A7A7A7"
+        intensity 0.7
+        range 3
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+    }
+    Furniture
+    {
+        LocalizedName "Banker's Desk Lamp"
+        ButtonDescription "A desk or shelf lamp with a curved shade and brass support."
+        IsIconic [ Lighting ]
+        ColorableLights [ LampEmitter ]
+        ReplacementGroups [ EE_BankersDeskLampStyles ]
+        Replacements [ BankersDeskLamp ]
+        AltStyles
+        [
+            {
+                Color1 "#2C504E"
+                Color2 "#889294"
+                Color3 "#FFFFFF"
+                Replacement1 BankersDeskLamp
+            }
+        ]
+        PrimaryColorName "Shade"
+        ColorPrimaryDefault "#116A4B"
+        SecondaryColorName "Metal"
+        ColorSecondaryDefault "#B69559"
+        TertiaryColorName "Light"
+    }
+}

@@ -41,9 +41,13 @@ namespace EnterpriseEdition.DatabaseMarket
         private const string ProgrammingLanguage = "Programming Language";
         private const string SystemSpec = "System";
         private const string Network = "Network";
+        private const string Graphics3D = "3D";
+        private const string Editor3D = "3D Editor";
+        private const string Editor3DDevelopers = "3D Editor Developers";
         private const string OperatingSystem = "Operating System";
         private const string Computer = "Computer";
         private const string Package = "Enterprise Edition Software";
+        private static readonly string[] FirstComputerCapabilities = { Network, Graphics3D };
         private static readonly Dictionary<string, string> NetworkCategories = new Dictionary<string, string>
         {
             { DatabaseType, ServerCategory },
@@ -84,7 +88,11 @@ namespace EnterpriseEdition.DatabaseMarket
             try
             {
                 patches.Patch(AccessTools.Method(typeof(SimulatedCompany), nameof(SimulatedCompany.ChooseOS)),
-                    postfix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(ChooseNetworkOS)));
+                    postfix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(ChooseCompatibleOS)));
+                patches.Patch(AccessTools.Method(typeof(MarketSimulation), nameof(MarketSimulation.SimulateMonth)),
+                    prefix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(PublishComputerBaselines)));
+                patches.Patch(AccessTools.Method(typeof(SimulatedCompany), "PickReleaseDate"),
+                    postfix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(PrioritizeFirstCapableComputerOS)));
                 patches.Patch(AccessTools.Method(typeof(SimulatedCompany.ProductPrototype), nameof(SimulatedCompany.ProductPrototype.ToProduct)),
                     prefix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(PrepareSimulatedRelease)));
                 patches.Patch(AccessTools.Method(typeof(SoftwareProduct), nameof(SoftwareProduct.Update)),
@@ -110,6 +118,9 @@ namespace EnterpriseEdition.DatabaseMarket
         {
             patches?.Unpatch(AccessTools.Method(typeof(SimulatedCompany), nameof(SimulatedCompany.ChooseOS)),
                 HarmonyPatchType.Postfix, patches.Id);
+            patches?.Unpatch(AccessTools.Method(typeof(MarketSimulation), nameof(MarketSimulation.SimulateMonth)),
+                HarmonyPatchType.Prefix, patches.Id);
+            patches?.Unpatch(AccessTools.Method(typeof(SimulatedCompany), "PickReleaseDate"), HarmonyPatchType.Postfix, patches.Id);
             patches?.Unpatch(AccessTools.Method(typeof(SimulatedCompany.ProductPrototype), nameof(SimulatedCompany.ProductPrototype.ToProduct)),
                 HarmonyPatchType.Prefix, patches.Id);
             patches?.Unpatch(AccessTools.Method(typeof(SoftwareProduct), nameof(SoftwareProduct.Update)),
@@ -200,12 +211,41 @@ namespace EnterpriseEdition.DatabaseMarket
         {
             if (IsFrameworkSdk(__instance.Type))
             {
-                // Stock tool records come from fees paid during development. Keep the actual license even when it cost nothing.
-                if (__instance.Needs.TryGetValue(ProgrammingLanguage, out var language) && language != null &&
-                    !__instance.Tools.ContainsKey(language)) __instance.Tools.Add(language, 0f);
+                RecordReleasedTool(__instance, ProgrammingLanguage);
                 return;
             }
-            CompleteFirstNetworkOS(__instance, time);
+            if (__instance.Type.Name == AccountingType && __instance.Type.ModName == Package &&
+                __instance.Features.Any(feature => feature.Name == SharedLedger)) RecordReleasedTool(__instance, DatabaseType);
+            ApplyRivalToolBaseline(__instance, time);
+            CompleteFirstCapableComputerOS(__instance, time);
+        }
+
+        private static void RecordReleasedTool(SimulatedCompany.ProductPrototype project, string type)
+        {
+            // Stock tool records come from fees paid during development. Keep the license when it cost nothing.
+            if (project.Needs.TryGetValue(type, out var tool) && tool != null && !project.Tools.ContainsKey(tool))
+                project.Tools.Add(tool, 0f);
+        }
+
+        private static void ApplyRivalToolBaseline(SimulatedCompany.ProductPrototype project, SDateTime time)
+        {
+            if (project.Type.Name == DatabaseType && project.Type.ModName == Package && project.Category.Name == ServerCategory &&
+                project.Category.IsUnlocked(time.Year) && project.Category.Unlock is int serverUnlock)
+                ApplyToolBaseline(project, Network, serverUnlock);
+            else if (project.Type.Name == Editor3D && HasUnlocked3DEditorMarket(MarketSimulation.Active, time) &&
+                project.Type.Unlock is int editorUnlock)
+                ApplyToolBaseline(project, Graphics3D, editorUnlock);
+        }
+
+        private static void ApplyToolBaseline(SimulatedCompany.ProductPrototype project, string spec, int unlockYear)
+        {
+            if (project.DevCompany.IsPlayerOwned(onlyLocal: false) || !project.Techs.TryGetValue(spec, out var current) ||
+                current.ActualYear >= unlockYear) return;
+
+            // A launch can still carry pre-unlock technology from the stock AI's initial research estimate.
+            var baseline = MarketSimulation.Active.TechLevels[spec].FirstOrDefault(level => level.ActualYear >= unlockYear);
+            if (baseline != null && project.OSs != null && project.OSs.Length > 0 && project.OSs.All(os =>
+                ProvidesSpecialization(os, spec) && os.TechLevels[spec].Year >= baseline.Year)) project.Techs[spec] = baseline;
         }
 
         private static TechLevel GetSdkLanguageCap(SoftwareProduct sdk)
@@ -247,36 +287,121 @@ namespace EnterpriseEdition.DatabaseMarket
             }
         }
 
-        private static void CompleteFirstNetworkOS(SimulatedCompany.ProductPrototype __instance, SDateTime time)
+        private static bool ServerDatabaseUnlocked(MarketSimulation market, SDateTime time)
         {
-            if (__instance.Type.Name != OperatingSystem || __instance.Type.Modded || __instance.Category.Name != Computer ||
-                __instance.InHouse || __instance.DevCompany.IsPlayerOwned(onlyLocal: false) || __instance.Techs.ContainsKey(Network)) return;
-
-            var market = MarketSimulation.Active;
-            if (!market.SoftwareTypes.TryGetValue(DatabaseType, out var database) || database.ModName != Package ||
-                !database.Categories.TryGetValue(ServerCategory, out var server) || !server.IsUnlocked(time.Year)) return;
-
-            var network = __instance.Type.Features.Values.OfType<SpecFeature>()
-                .FirstOrDefault(feature => feature.Spec == Network && feature.IsCompatible(Computer));
-            TechLevel tech = market.GetLatestTech(Network, time, __instance.Category, __instance.DevCompany);
-            if (network == null || !network.IsUnlocked(tech, __instance.Category) ||
-                market.GetAllProducts(archived: true).Any(IsPublicNetworkComputerOS) ||
-                market.Companies.Values.Any(company => company.Products.Any(IsPublicNetworkComputerOS))) return;
-
-            // Include stock Network in the first eligible rival Computer OS already due to ship.
-            __instance.Techs.Add(Network, tech);
-            __instance.Features = __instance.Features.Concat(new[] { network }).ToArray();
+            return market.SoftwareTypes.TryGetValue(DatabaseType, out var database) && database.ModName == Package &&
+                database.Categories.TryGetValue(ServerCategory, out var server) && server.IsUnlocked(time.Year);
         }
 
-        private static void ChooseNetworkOS(SimulatedCompany __instance, SoftwareType type, SDateTime time,
+        private static bool HasUnlocked3DEditorMarket(MarketSimulation market, SDateTime time)
+        {
+            return market.CompanyTypes.ContainsKey(Editor3DDevelopers) &&
+                market.SoftwareTypes.TryGetValue(Editor3D, out var editor) && !editor.Modded && editor.IsUnlocked(time.Year);
+        }
+
+        private static bool HasUnlockedComputerToolMarket(MarketSimulation market, string spec, SDateTime time)
+        {
+            return spec == Network ? ServerDatabaseUnlocked(market, time) : HasUnlocked3DEditorMarket(market, time);
+        }
+
+        private static SpecFeature FindComputerCapability(SoftwareType os, string spec)
+        {
+            return os.Features.Values.OfType<SpecFeature>().FirstOrDefault(feature => feature.Spec == spec && feature.IsCompatible(Computer));
+        }
+
+        private static void PublishComputerBaselines(MarketSimulation __instance, SDateTime time)
+        {
+            if (!__instance.SimulateCompanies || !__instance.SoftwareTypes.TryGetValue(OperatingSystem, out var os) || os.Modded ||
+                !os.Categories.TryGetValue(Computer, out var computer)) return;
+
+            foreach (string spec in FirstComputerCapabilities)
+            {
+                if (!HasUnlockedComputerToolMarket(__instance, spec, time) || !__instance.TechLevels.TryGetValue(spec, out var levels)) continue;
+                var feature = FindComputerCapability(os, spec);
+                if (feature?.Unlock is int unlock && feature.IsUnlocked(time.Year) && !feature.IsUnlocked(levels.Last(), computer))
+                {
+                    // Later technology levels still come from normal research.
+                    __instance.AddTechLevel(spec, unlock - 1900, time);
+                }
+            }
+        }
+
+        private static bool IsRivalComputerOS(SoftwareType type, SoftwareCategory category, SimulatedCompany publisher)
+        {
+            return type.Name == OperatingSystem && !type.Modded && category.Name == Computer &&
+                !publisher.IsPlayerOwned(onlyLocal: false);
+        }
+
+        private static void PrioritizeFirstCapableComputerOS(SimulatedCompany __instance, SoftwareType type, SoftwareCategory category,
+            SDateTime time, ref SDateTime __result)
+        {
+            if (!IsRivalComputerOS(type, category, __instance)) return;
+            foreach (string spec in FirstComputerCapabilities)
+                PrioritizeFirstComputerCapability(type, spec, time, ref __result);
+        }
+
+        private static void PrioritizeFirstComputerCapability(SoftwareType type, string spec, SDateTime time, ref SDateTime release)
+        {
+            if (!(FindComputerCapability(type, spec)?.Unlock is int unlockYear)) return;
+            var unlock = new SDateTime(unlockYear);
+            if (time < unlock - 12 || time >= unlock + 18 || release < unlock) return;
+
+            // Aim for October of the unlock year and leave four months for a project that starts later.
+            var deadline = unlock + 9;
+            var developmentEnd = time + 4;
+            if (developmentEnd > deadline) deadline = developmentEnd;
+            if (release <= deadline) return;
+
+            var market = MarketSimulation.Active;
+            if (!HasUnlockedComputerToolMarket(market, spec, unlock) ||
+                market.GetAllProducts(archived: true).Any(product => IsPublicComputerCapability(product, spec)) ||
+                market.Companies.Values.Where(company => !company.Bankrupt).SelectMany(company => company.Releases).Any(project =>
+                    !project.Released && !project.InHouse && IsRivalComputerOS(project.Type, project.Category, project.DevCompany) &&
+                    project.ReleaseDate >= unlock && project.ReleaseDate <= deadline && !project.IsInDeal())) return;
+
+            release = deadline;
+        }
+
+        private static void CompleteFirstCapableComputerOS(SimulatedCompany.ProductPrototype project, SDateTime time)
+        {
+            if (!IsRivalComputerOS(project.Type, project.Category, project.DevCompany) || project.InHouse) return;
+            foreach (string spec in FirstComputerCapabilities)
+                CompleteFirstComputerCapability(project, spec, time);
+        }
+
+        private static void CompleteFirstComputerCapability(SimulatedCompany.ProductPrototype project, string spec, SDateTime time)
+        {
+            var market = MarketSimulation.Active;
+            if (project.Techs.ContainsKey(spec) || !HasUnlockedComputerToolMarket(market, spec, time)) return;
+            var feature = FindComputerCapability(project.Type, spec);
+            if (feature == null || !feature.IsUnlocked(time.Year) ||
+                market.GetAllProducts(archived: true).Any(product => IsPublicComputerCapability(product, spec)) ||
+                market.Companies.Values.Any(company => company.Products.Any(product => IsPublicComputerCapability(product, spec)))) return;
+
+            TechLevel tech = market.GetLatestTech(spec, time, project.Category, project.DevCompany);
+            if (!feature.IsUnlocked(tech, project.Category))
+                tech = market.TechLevels[spec].FirstOrDefault(level => feature.IsUnlocked(level, project.Category));
+            if (tech == null) return;
+
+            // The first eligible Computer OS release can use the public baseline.
+            project.Techs.Add(spec, tech);
+            project.Features = project.Features.Concat(new[] { feature }).ToArray();
+        }
+
+        private static void ChooseCompatibleOS(SimulatedCompany __instance, SoftwareType type, SDateTime time,
             ref SoftwareProduct[] __result)
         {
+            if (__instance.IsPlayerOwned(onlyLocal: false)) return;
+            if (type.Name == Editor3D && HasUnlocked3DEditorMarket(MarketSimulation.Active, time))
+            {
+                __result = PreferCapableOS(type, Graphics3D, time, __result);
+                return;
+            }
             if (type.ModName != Package || __instance.Categories.Count != 1 ||
-                __instance.Categories[0].Key != type.Name ||
-                __instance.IsPlayerOwned(onlyLocal: false)) return;
+                __instance.Categories[0].Key != type.Name) return;
 
             // A single incompatible OS invalidates the Network feature for the entire project.
-            if (__result != null && __result.Length > 0 && __result.All(SupportsNetwork)) return;
+            if (__result != null && __result.Length > 0 && __result.All(os => ProvidesSpecialization(os, Network))) return;
             if (NetworkCategories.TryGetValue(type.Name, out var networkCategory))
             {
                 if (__instance.Categories[0].Value != networkCategory ||
@@ -284,25 +409,21 @@ namespace EnterpriseEdition.DatabaseMarket
             }
             else if (!SharedBranches.TryGetValue(type.Name, out var branch) || !CanStartSharedProject(__instance, type, branch, time)) return;
 
-            SoftwareProduct[] compatible = __result?.Where(SupportsNetwork).ToArray();
-            if (compatible != null && compatible.Length > 0)
-            {
-                __result = compatible;
-                return;
-            }
+            __result = PreferCapableOS(type, Network, time, __result);
+        }
+
+        private static SoftwareProduct[] PreferCapableOS(SoftwareType type, string spec, SDateTime time, SoftwareProduct[] proposed)
+        {
+            var compatible = proposed?.Where(os => ProvidesSpecialization(os, spec)).ToArray();
+            if (compatible != null && compatible.Length > 0) return compatible;
 
             SoftwareProduct platform = MarketSimulation.Active.GetAllProducts(archived: false)
                 .Where(product => product.Type.Name == OperatingSystem && type.SupportsOS(product.Category.Name) &&
-                    !product.InHouse && SupportsNetwork(product))
+                    !product.InHouse && ProvidesSpecialization(product, spec))
                 .OrderByDescending(product => product.Sequel == null && (time - product.Release).Year < 5 && product.FairPrice(time))
                 .ThenByDescending(product => product.PerceivedValue(time) * product.RealQuality)
                 .FirstOrDefault();
-            if (platform != null) __result = new[] { platform };
-        }
-
-        private static bool SupportsNetwork(SoftwareProduct product)
-        {
-            return ProvidesSpecialization(product, Network);
+            return platform != null ? new[] { platform } : proposed;
         }
 
         private static bool ProvidesSpecialization(SoftwareProduct product, string specialization)
@@ -311,9 +432,9 @@ namespace EnterpriseEdition.DatabaseMarket
                 product.Features.OfType<SpecFeature>().Any(feature => feature.Spec == specialization);
         }
 
-        private static bool IsPublicNetworkComputerOS(SoftwareProduct product)
+        private static bool IsPublicComputerCapability(SoftwareProduct product, string spec)
         {
-            return product.Type.Name == OperatingSystem && product.Category.Name == Computer && !product.InHouse && SupportsNetwork(product);
+            return product.Type.Name == OperatingSystem && product.Category.Name == Computer && !product.InHouse && ProvidesSpecialization(product, spec);
         }
 
         private static bool CanStartSharedProject(SimulatedCompany company, SoftwareType type, string branch, SDateTime time)

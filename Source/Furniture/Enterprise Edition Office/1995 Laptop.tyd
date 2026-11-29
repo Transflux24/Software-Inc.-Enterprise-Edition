@@ -1,0 +1,112 @@
+Furniture
+{
+    Name EE_OfficeLaptop1995
+    Base Laptop
+    Thumbnail Icons/Business_Notebook_1995.png
+    Models
+    [
+        {
+            File Models/Business_Notebook_1995.obj
+            ComponentName LaptopBody
+            Material EE_OfficePaint
+            Replacement Laptop1995Housing
+            Position [ 0; 0; 0.160 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Laptop_LCD_1995_Panel.obj
+            ComponentName LaptopLCD
+            TransformParent LaptopBody
+            Material EE_LcdGlass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Business_Notebook_1995_Light.obj
+            ComponentName LaptopLights
+            TransformParent LaptopBody
+            Material EE_OfficeDisplay
+            Replacement Laptop1995Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName LaptopClamshellTrim
+            TransformParent LaptopBody
+            Material EE_ClamshellClearPlastic
+            Replacement Laptop1995TrimShell
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LaptopLights
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent LaptopClamshellTrim
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name PCAddon
+            Position [ 0.320; 0; 0.100 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "1995 Office Laptop"
+        ButtonDescription "Choose a compact black business notebook, a beige trackball portable, or a rounded color clamshell."
+        ReplacementGroups [ EE_OfficeLaptopStyles1995 ]
+        Replacements [ BusinessNotebook1995 ]
+        AltStyles
+        [
+            {
+                Color1 "#CBBFA5"
+                Color2 "#A2977E"
+                Replacement1 TrackballPortable1995
+            }
+            {
+                Color1 "#E4E1D3"
+                Color2 "#3299AE"
+                Replacement1 ClamshellLaptop1995
+            }
+        ]
+        ComputerTransform LaptopBody
+        TheScreen LaptopLCD
+        OnMat EE_Desktop90sPhosphor
+        OffMat EE_LcdGlass
+        DisableObjs [ LaptopLights ]
+        OriginalOffset [ 0; 0; 0.160 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ 0; 0; 0.160 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#30353D"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#464E56"
+        ChangeColorOffSecondary False
+        ChangeColorOffTertiary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.006; 0.139; 0.176 ]
+        size [ 0.408; 0.282; 0.352 ]
+    }
+}

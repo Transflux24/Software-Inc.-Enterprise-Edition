@@ -1,0 +1,42 @@
+Furniture
+{
+    Name EE_LoungeLeatherCouch
+    Base LeatherCouch
+    UpgradeTo Couch
+    Thumbnail Icons/Deep_Button_Club_Sofa.png
+    Models
+    [
+        {
+            File Models/Deep_Button_Club_Sofa.obj
+            ComponentName LoungeLeatherCouch
+            Material EE_LoungeLeather
+            Replacement LoungeLeatherCouch
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Leather Couch"
+        ReplacementGroups [ EE_LoungeLeatherCouchStyles ]
+        Replacements [ DeepButtonClubSofa ]
+        AltStyles
+        [
+            {
+                Color1 "#434749"
+                Replacement1 ChromeFrameRibbedLeatherSofa
+            }
+            {
+                Color1 "#A16643"
+                Replacement1 SaddleStitchedLeatherSofa
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Leather
+        ColorPrimaryDefault "#803D38"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

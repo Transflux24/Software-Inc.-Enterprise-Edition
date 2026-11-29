@@ -15,6 +15,43 @@ EE_OfficePaint
     ExtraMap Textures/OfficePaintExtra.png
 }
 
+EE_OfficeLampDiffuser
+{
+    Type Standard
+    Texture Textures/OfficeLampDiffuser.png
+    ExtraMap Textures/OfficeLampDiffuserExtra.png
+}
+
+EE_OfficePrimaryLampDiffuser
+{
+    Type Standard
+    Texture Textures/OfficeWallLampDiffuser.png
+    ExtraMap Textures/OfficeLampDiffuserExtra.png
+}
+
+EE_CubicleFrostedGlass
+{
+    Type Unity
+    Colors
+    {
+        _Color "#BBD4DD9E"
+    }
+    Floats
+    {
+        _Mode 2
+        _SrcBlend 5
+        _DstBlend 10
+        _ZWrite 0
+        _Glossiness 0.28
+    }
+    Keywords
+    {
+        _ALPHATEST_ON False
+        _ALPHABLEND_ON True
+        _ALPHAPREMULTIPLY_ON False
+    }
+}
+
 EE_90sAquaPlastic
 {
     Type Unity
@@ -29,6 +66,29 @@ EE_90sAquaPlastic
         _DstBlend 10
         _ZWrite 0
         _Glossiness 0.46
+    }
+    Keywords
+    {
+        _ALPHATEST_ON False
+        _ALPHABLEND_ON True
+        _ALPHAPREMULTIPLY_ON False
+    }
+}
+
+EE_ClamshellClearPlastic
+{
+    Type Unity
+    Colors
+    {
+        _Color "#CBEAF754"
+    }
+    Floats
+    {
+        _Mode 2
+        _SrcBlend 5
+        _DstBlend 10
+        _ZWrite 0
+        _Glossiness 0.62
     }
     Keywords
     {

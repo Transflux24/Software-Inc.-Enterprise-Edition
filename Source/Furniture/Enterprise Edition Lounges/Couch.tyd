@@ -1,0 +1,42 @@
+Furniture
+{
+    Name EE_LoungeCouch
+    Base Couch
+    UpgradeTo Couch
+    Thumbnail Icons/Tufted_Fabric_Sofa.png
+    Models
+    [
+        {
+            File Models/Tufted_Fabric_Sofa.obj
+            ComponentName LoungeCouch
+            Material EE_LoungeUpholstery
+            Replacement LoungeCouch
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Couch"
+        ReplacementGroups [ EE_LoungeCouchStyles ]
+        Replacements [ TuftedFabricSofa ]
+        AltStyles
+        [
+            {
+                Color1 "#818A6C"
+                Replacement1 MidCenturyWoodFrameSofa
+            }
+            {
+                Color1 "#617C8C"
+                Replacement1 SquareArmWovenSofa
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Upholstery
+        ColorPrimaryDefault "#93556B"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

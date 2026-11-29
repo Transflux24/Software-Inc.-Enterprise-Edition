@@ -1,0 +1,104 @@
+Furniture
+{
+    Name EE_OfficeLaptop2015
+    Base Laptop
+    Thumbnail Icons/Business_Ultrabook_RGB.png
+    Models
+    [
+        {
+            File Models/Business_Ultrabook_RGB.obj
+            ComponentName LaptopBody
+            Material EE_OfficePaint
+            Replacement Laptop2015Housing
+            Position [ 0; 0; 0.180 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Business_Ultrabook_RGB_Panel.obj
+            ComponentName LaptopLCD
+            TransformParent LaptopBody
+            Material EE_LcdGlass
+            Replacement Laptop2015Panel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Business_Ultrabook_RGB_Light.obj
+            ComponentName LaptopLights
+            TransformParent LaptopBody
+            Material EE_OfficeDisplay
+            Replacement Laptop2015Light
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent LaptopLCD
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent LaptopLights
+        ReplaceMaterial False
+    }
+    SnapPoints
+    [
+        {
+            Name PCAddon
+            Position [ 0.358; 0; 0.100 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "RGB Office Laptop"
+        ButtonDescription "Choose a matte-black business ultrabook, a rear-vent mobile workstation, or a flat aluminum pro laptop."
+        UnlockYear 2015
+        StartDowngrade 2030
+        ReplacementGroups [ EE_OfficeLaptopStyles2015 ]
+        Replacements [ BusinessUltrabookRGB ]
+        AltStyles
+        [
+            {
+                Color1 "#353F4A"
+                Color2 "#4B6172"
+                Replacement1 RearVentWorkstationRGB
+            }
+            {
+                Color1 "#B6BDC6"
+                Color2 "#313743"
+                Replacement1 FlatAluminumProRGB
+            }
+        ]
+        ComputerTransform LaptopBody
+        TheScreen LaptopLCD
+        OnMat EE_DesktopRGB
+        OffMat EE_LcdGlass
+        DisableObjs [ LaptopLights ]
+        OriginalOffset [ 0; 0; 0.180 ]
+        OriginalRotation [ 0; 0; 0 ]
+        PCAddonOffset [ 0; 0; 0.180 ]
+        PCAddonRotation [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#272C33"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#3B444E"
+        ChangeColorOffSecondary False
+        ChangeColorOffTertiary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.164; 0.184 ]
+        size [ 0.488; 0.332; 0.396 ]
+    }
+}

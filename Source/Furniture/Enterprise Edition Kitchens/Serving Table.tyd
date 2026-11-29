@@ -1,0 +1,152 @@
+Furniture
+{
+    Name EE_KitchenServingTable
+    Base ServingTable
+    UpgradeTo Desk
+    Thumbnail Icons/Open_Leg_Stainless_Serving_Station.png
+    Transforms
+    [
+        {
+            Name ServingTablePlate1
+            Position [ 0.2; 0.731; -0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate2
+            Position [ 0.2; 0.731; 0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate3
+            Position [ 0.2; 0.75; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate4
+            Position [ -0.2; 0.731; -0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate5
+            Position [ -0.2; 0.731; 0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate6
+            Position [ -0.2; 0.75; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate7
+            Position [ 0; 0.75; -0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate8
+            Position [ 0; 0.75; 0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate9
+            Position [ 0; 0.77; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate10
+            Position [ -0.6; 0.731; -0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate11
+            Position [ -0.6; 0.731; 0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate12
+            Position [ -0.6; 0.75; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate13
+            Position [ 0.6; 0.731; -0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate14
+            Position [ 0.6; 0.731; 0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate15
+            Position [ 0.6; 0.75; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate16
+            Position [ -0.4; 0.75; -0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate17
+            Position [ -0.4; 0.75; 0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate18
+            Position [ -0.4; 0.77; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate19
+            Position [ 0.4; 0.75; -0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate20
+            Position [ 0.4; 0.75; 0.2 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name ServingTablePlate21
+            Position [ 0.4; 0.77; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Open_Leg_Stainless_Serving_Station.obj
+            ComponentName KitchenServingTable
+            Material EE_KitchenPaint
+            Replacement KitchenServingTable
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Serving Table"
+        ButtonDescription "A freestanding station for cooks to serve meals and employees to pick them up."
+        HoldablePoints [ ServingTablePlate1; ServingTablePlate2; ServingTablePlate3; ServingTablePlate4; ServingTablePlate5; ServingTablePlate6; ServingTablePlate7; ServingTablePlate8; ServingTablePlate9; ServingTablePlate10; ServingTablePlate11; ServingTablePlate12; ServingTablePlate13; ServingTablePlate14; ServingTablePlate15; ServingTablePlate16; ServingTablePlate17; ServingTablePlate18; ServingTablePlate19; ServingTablePlate20; ServingTablePlate21 ]
+        ReplacementGroups [ EE_KitchenServingTableStyles ]
+        Replacements [ OpenLegStainlessStation ]
+        AltStyles
+        [
+            {
+                Color1 "#E8DFCC"
+                Replacement1 LaminateBuffetTable
+            }
+            {
+                Color1 "#677C73"
+                Replacement1 WoodFrontCafeteriaCounter
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#414D52"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

@@ -1,0 +1,64 @@
+Furniture
+{
+    Name EE_CubicleWall
+    Base CubicleWall2
+    UpgradeTo Cubicle
+    Thumbnail Icons/Rounded_Fabric_Tackboard.png
+    Models
+    [
+        {
+            File Models/Rounded_Fabric_Tackboard.obj
+            ComponentName CubicleBody
+            Material EE_OfficePaint
+            Replacement CubicleBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName CubicleGlazing
+            TransformParent CubicleBody
+            Material EE_CubicleFrostedGlass
+            Replacement CubicleGlazing
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent CubicleGlazing
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Office Cubicle Wall"
+        ButtonDescription "A freestanding office divider in rounded fabric, frosted-transom, and recessed-rail styles."
+        ReplacementGroups [ EE_CubicleWallStyles ]
+        Replacements [ RoundedFabricTackboard ]
+        AltStyles
+        [
+            {
+                Color1 "#E1E4DE"
+                Color2 "#586D75"
+                Replacement1 FrostedGlassTransom
+            }
+            {
+                Color1 "#D7D7CA"
+                Color2 "#48545A"
+                Replacement1 RecessedRailPanel
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Panel
+        ColorPrimaryDefault "#89977E"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName Frame
+        ColorSecondaryDefault "#4D5857"
+        ColorTertiaryEnabled False
+    }
+}

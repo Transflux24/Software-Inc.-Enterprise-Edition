@@ -1,0 +1,47 @@
+Furniture
+{
+    Name EE_OfficeFilingCabinet
+    Base Bookshelf
+    Thumbnail Icons/Steel_Filing_Cabinet.png
+    Models
+    [
+        {
+            File Models/Steel_Filing_Cabinet.obj
+            ComponentName FilingCabinetBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+            Replacement FilingCabinetBody
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Steel Filing Cabinet"
+        ButtonDescription "Freestanding office storage in steel filing, timber tambour, and binder bookcase styles."
+        ReplacementGroups [ EE_OfficeFilingCabinetStyles ]
+        Replacements [ SteelFilingCabinet ]
+        AltStyles
+        [
+            {
+                Color1 "#899482"
+                Color2 "#485359"
+                Replacement1 SteelFilingCabinet
+            }
+            {
+                Color1 "#AE8255"
+                Color2 "#55443A"
+                Replacement1 TambourCabinet
+            }
+            {
+                Color1 "#D6D4C8"
+                Color2 "#52626A"
+                Replacement1 BinderBookcase
+            }
+        ]
+        PrimaryColorName "Cabinet"
+        ColorPrimaryDefault "#DBDDDA"
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#52626A"
+    }
+}

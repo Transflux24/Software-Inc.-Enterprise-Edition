@@ -1,0 +1,39 @@
+Furniture
+{
+    Name EE_KitchenInstantCoffee
+    Base "Instant Coffee"
+    UpgradeTo Coffee
+    Thumbnail Icons/Enamel_Kettle_Coffee_Tin.png
+    Models
+    [
+        {
+            File Models/Enamel_Kettle_Coffee_Tin.obj
+            ComponentName KitchenInstantCoffee
+            Material EE_KitchenPaint
+            Replacement KitchenInstantCoffee
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Instant Coffee"
+        ButtonDescription "Provides instant coffee for employees."
+        ReplacementGroups [ EE_KitchenInstantCoffeeStyles ]
+        Replacements [ EnamelKettleCoffeeTin ]
+        AltStyles
+        [
+            {
+                Color1 "#637381"
+                Replacement1 CompactElectricJugPacketCaddy
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#E8DFCC"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

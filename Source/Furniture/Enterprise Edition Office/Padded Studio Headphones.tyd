@@ -1,0 +1,38 @@
+Furniture
+{
+    Name EE_PaddedStudioHeadphones
+    Base Headphones
+    Thumbnail Icons/Padded_Studio_Headphones.png
+    Models
+    [
+        {
+            File Models/Padded_Studio_Headphones.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Padded Studio Headphones"
+        ButtonDescription "Wired over-ear studio headphones with a padded band and a coiled cable."
+        Unlockable ""
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#3D4247"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Cup Trim"
+        ColorSecondaryDefault "#77706B"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.033; -0.0065 ]
+        size [ 0.205; 0.066; 0.181 ]
+    }
+}

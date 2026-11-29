@@ -38,7 +38,24 @@ Furniture
             Rotation [ 180; 0; 0 ]
             Scale [ 1; 1; 1 ]
         }
+        {
+            File Models/Mini_Fridge_No_Glass.obj
+            ComponentName KitchenFridgeGlazing
+            TransformParent KitchenFridgeDoor
+            Material Glass
+            Replacement KitchenFridgeGlazing
+            Tag IgnoreMesh
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
     ]
+    ReplacementMesh
+    {
+        TransformParent KitchenFridgeGlazing
+        ReplaceMaterial False
+    }
     Furniture
     {
         LocalizedName "Kitchen Mini Fridge"
@@ -51,6 +68,10 @@ Furniture
             {
                 Color1 "#414D52"
                 Replacement1 VentedSteelBar
+            }
+            {
+                Color1 "#4C6868"
+                Replacement1 GlassFrontLunchCooler
             }
         ]
         ColorPrimaryEnabled True

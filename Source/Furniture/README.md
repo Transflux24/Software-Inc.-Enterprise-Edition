@@ -6,10 +6,15 @@ Tested with Software Inc. Beta 1.8.42. The furniture package is `Enterprise Edit
 | --- | --- | --- |
 | Starter Computer | Old Computer | Six styles share one desk snap and one normal PC accessory slot |
 | 90s Office Computer | 90s Computer | Beige Desktop, Beige Minitower, Graphite Workstation, and Aqua All-in-One each have a CRT, keyboard, mouse, and one normal PC accessory slot |
+| 1995 Office Laptop | Laptop | Black Business Notebook, Beige Trackball Portable, and Color Clamshell Laptop share one style picker and one PC accessory slot each |
+| 2000 Office Laptop | Laptop | Widescreen Desktop Replacement, Compact Netbook, and Silver Wedge Laptop share one style picker and one PC accessory slot each |
+| RGB Office Laptop | Laptop | Business Ultrabook, Rear-Vent Mobile Workstation, and Flat Aluminum Pro Laptop share one style picker and one PC accessory slot each |
+| 2030 Office Laptop | Laptop | Tall-Screen Ultrathin and Kickstand Convertible share one style picker and one PC accessory slot each |
 | Pedestal Desk | Desk | Pedestal Desk, Cubicle Panel Desk, Writing Desk, and Crank-Frame Desk styles share one chair and the standard Desk's surface and snap layout |
 | Bench Desk | Modern Desk | Bench Desk and Steel Loop Bench styles share the Modern Desk's two side workstations and center anchor |
 | Tubular Sled Chair | Office Chair | Tubular Sled Chair, Molded Shell Chair, and Split-Back Mesh Chair styles share the standard chair anchor and the Office Chair's seating and repair points |
 | Ribbed Executive Chair | Executive Chair | Keeps the Executive Chair's seating, repair, comfort, posture, and wear settings |
+| Office Cubicle Wall | Cubicle Wall | Rounded Fabric Tackboard, Frosted-Glass Transom, and Recessed Rail Panel share the stock divider's build and navigation bounds |
 | 2000 Office Tower | Modern Computer | Snaps to a desk and provides individual monitor, keyboard, mouse, and PC accessory slots |
 | RGB Mesh Tower | RGB Computer | Snaps to a desk and provides slots for a modular monitor, keyboard, mouse, and one normal PC accessory |
 | 2030 Office Computer | HoloComputer | Three case styles share four modular attachment slots |
@@ -26,6 +31,8 @@ The Pedestal Desk styles cost $300 and use the same stock workstation anchors. T
 
 Both Bench Desk styles cost $150 and keep the Modern Desk's two side workstation positions and its separate center anchor. The Ribbed Executive Chair costs $400 and keeps the Executive Chair's stock comfort, neutral posture setting, and 120-month wear setting.
 
+All Office Cubicle Wall styles cost $100, carry the stock 0.99 environment value, and use the vanilla Cubicle type for noise and nearby-coworker screening. They use the stock placement grid and expose Panel and Frame paint. Enable Office Power for the frosted pane's transparent render order.
+
 Starter Computer offers the Early Terminal, Compact All-in-One, Late-’80s Upright PC, Boxy Terminal, Horizontal Office PC, and Keyboard Wedge. All six styles are available from 1980 and retain the Old Computer's price, age curve, wattage, and wear. Existing Early Terminal placements use the original housing by default.
 
 The four ’90s styles share the 1990 unlock and the vanilla ’90s Computer's stats. Existing placements default to the Beige Desktop. The Graphite Workstation has fixed graphite accents around the CRT and on the front fascia. The Aqua All-in-One has a fixed aqua shell and paintable front fascia, drive trim, and keyboard deck.
@@ -38,6 +45,7 @@ The office items use the native color picker. Their default colors follow the au
 | --- | --- |
 | Pedestal Desk styles and Bench Desk | Worktop, Frame |
 | Tubular Sled Chair and Ribbed Executive Chair | Upholstery, Frame |
+| Office Cubicle Wall | Panel, Frame |
 | Starter Computer and 90s Office Computer styles | Case, Trim |
 | 2000 and RGB towers | Case, Front Panel |
 | 2030 Office Computer | Case, Trim |
@@ -94,6 +102,8 @@ Each complete set matches its tower's vanilla tier for productivity and power at
 The 2035 workspace playtest used Replace Furniture in both directions between the 2000 and RGB towers. The same peripherals stayed snapped, including the painted 2000 trackball on the RGB tower. The mixed workstations survived a rotated blueprint copy and a save reload. Both matched their tower's vanilla power, price, and productivity at that date.
 
 ## Model edits
+
+The divider source scenes are in `Source/OfficeModelDrafts/Cubicle Wall Drafts.blend`. Run `build_cubicle_dividers.py` in Blender 4.2 to rebuild their game meshes and icons.
 
 The workstation desk and chair models have editable scenes in `Source/OfficeModelDrafts/Workstation Furniture.blend`. The `build_workstation_furniture.py` script rebuilds their game meshes and icons in Blender 4.2.
 

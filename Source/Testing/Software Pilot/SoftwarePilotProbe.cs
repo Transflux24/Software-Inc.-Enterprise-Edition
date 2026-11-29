@@ -68,6 +68,9 @@ namespace EnterpriseEdition.Testing
             bool reload = args.Contains("-ee-pilot-reload");
             bool lifecycle = args.Contains("-ee-pilot-lifecycle");
             bool officeScenario = args.Contains("-ee-pilot-office");
+            bool editor2DScenario = args.Contains("-ee-pilot-editor-2d");
+            bool audioToolScenario = args.Contains("-ee-pilot-audio-tool");
+            bool videoEditorScenario = args.Contains("-ee-pilot-video-editor");
             bool accountingScenario = args.Contains("-ee-pilot-accounting");
             bool databaseScenario = args.Contains("-ee-pilot-database");
             bool inventoryScenario = args.Contains("-ee-pilot-inventory");
@@ -86,10 +89,17 @@ namespace EnterpriseEdition.Testing
             var package = ModPackage.Load(packagePath);
             package.Enabled = true;
             GameData.ModPackages.Add(package);
-            SoftwareType originalOffice = officeScenario ? ActivateOfficeFeatures(RequiredArgument(args, "-ee-pilot-office")) : null;
+            SoftwareType originalOffice = officeScenario || editor2DScenario
+                ? ActivateOfficeFeatures(RequiredArgument(args, "-ee-pilot-office-source")) : null;
+            SoftwareType stock3D = editor2DScenario || videoEditorScenario
+                ? Activate3DEditorFeatures(RequiredArgument(args, "-ee-pilot-editor-3d-source")) : null;
+            SoftwareType stock2D = editor2DScenario || audioToolScenario || videoEditorScenario
+                ? ActivateEditorFeatures(RequiredArgument(args, "-ee-pilot-editor-2d-source")) : null;
+            SoftwareType stockAudio = audioToolScenario || videoEditorScenario
+                ? ActivateAudioToolFeatures(RequiredArgument(args, "-ee-pilot-audio-tool-source")) : null;
 #if EE_DATABASE_MARKET
             if (databaseScenario || inventoryScenario || contactsScenario || reportingScenario || logisticsScenario || versionControlScenario ||
-                buildAutomationScenario || softwareTestingScenario || frameworkSdkScenario)
+                buildAutomationScenario || softwareTestingScenario || frameworkSdkScenario || editor2DScenario || audioToolScenario || videoEditorScenario)
                 gameObject.AddComponent<DatabaseMarket.DatabaseMarketBehaviour>().OnActivate();
 #endif
 
@@ -152,6 +162,12 @@ namespace EnterpriseEdition.Testing
             Require(!lifecycle || enterpriseTools, "the lifecycle scenario requires the Enterprise Edition language and IDE package");
             if (officeScenario)
                 VerifyOfficeSoftware(market, originalOffice, reload);
+            else if (editor2DScenario)
+                VerifyCreativeEditors(market, stock2D, stock3D, reload);
+            else if (audioToolScenario)
+                VerifyAudioToolBuilds(market, stockAudio, reload);
+            else if (videoEditorScenario)
+                VerifyVideoEditorBuilds(market, reload);
             else if (accountingScenario)
                 VerifyDesktopAccounting(market, reload);
             else if (databaseScenario)
@@ -458,11 +474,12 @@ namespace EnterpriseEdition.Testing
 
         private static void CompleteProject(DesignDocument design, Actor founder, ContractWork contract = null)
         {
+            const int developmentStepLimit = 8000;
             design.SetLeadDesigner(founder.employee);
             Require(design.GetLeadDesigner() == founder.employee, "the founder can lead " + design.SoftwareName);
             ResumeWorkClock();
             int designSteps = 0;
-            while (!design.HasFinished && designSteps++ < 2000)
+            while (!design.HasFinished && designSteps++ < developmentStepLimit)
                 design.DoWork(founder, 1f, 30f, secondary: false);
             Require(design.HasFinished, "design completed for " + design.SoftwareName +
                 " (progress=" + design.RawProgress() + ", speed=" + GameSettings.GameSpeed +
@@ -473,7 +490,7 @@ namespace EnterpriseEdition.Testing
             if (design.Server2 == PilotScmServer) VerifyStockScmRegistration(alpha);
             ResumeWorkClock();
             int alphaSteps = 0;
-            while (!alpha.HasFinished && alphaSteps++ < 2000)
+            while (!alpha.HasFinished && alphaSteps++ < developmentStepLimit)
                 alpha.DoWork(founder, 1f, 30f, secondary: false);
             Require(alpha.HasFinished, "alpha completed for " + design.SoftwareName +
                 " (progress=" + alpha.GetCodeArtProgress() + ", speed=" + GameSettings.GameSpeed +

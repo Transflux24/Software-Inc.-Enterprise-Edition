@@ -1,0 +1,75 @@
+Furniture
+{
+    Name EE_BrassRingFloorPuck
+    Base "Floor Light"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Brass_Ring_Floor_Puck.png
+    Models
+    [
+        {
+            File Models/Brass_Ring_Floor_Puck.obj
+            ComponentName BrassRingFloorPuckBody
+            Material EE_OfficePaint
+            Replacement BrassRingFloorPuckBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Brass_Ring_Floor_Puck_Diffuser.obj
+            ComponentName BrassRingFloorPuckDiffuser
+            Material EE_OfficePrimaryLampDiffuser
+            Replacement BrassRingFloorPuckDiffuser
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent BrassRingFloorPuckDiffuser
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 0.050; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#FFFABC"
+        intensity 0.7
+        range 6
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+    }
+    Furniture
+    {
+        LocalizedName "Brass-Ring Floor Puck"
+        ButtonDescription "An inset floor light with a frosted disc and a beveled brass retaining ring."
+        DisableObjs []
+        ColorableLights [ LampEmitter ]
+        ReplacementGroups [ EE_BrassRingFloorPuckStyles ]
+        Replacements [ BrassRingFloorPuck ]
+        AltStyles
+        [
+            {
+                Color1 "#FFFABC"
+                Color2 "#8C6A49"
+                Replacement1 BrassRingFloorPuck
+            }
+        ]
+        PrimaryColorName "Light"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Ring"
+        ColorSecondaryDefault "#B69559"
+    }
+}

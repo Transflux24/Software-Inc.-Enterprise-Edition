@@ -1,0 +1,17 @@
+# Blender 4.2.23 LTS
+# www.blender.org
+mtllib Kickstand_Convertible_2030_Panel.mtl
+o Kickstand_Convertible_2030_Panel
+v -0.154500 0.026758 -0.024662
+v 0.154500 0.026758 -0.024662
+v 0.154500 0.221535 -0.091729
+v -0.154500 0.221535 -0.091729
+vn -0.0000 0.3256 0.9455
+vt 1.000000 0.000000
+vt 0.000000 1.000000
+vt 0.000000 0.000000
+vt 1.000000 1.000000
+s 0
+usemtl RGB_desktop_image
+f 2/1/1 4/2/1 1/3/1
+f 2/1/1 3/4/1 4/2/1

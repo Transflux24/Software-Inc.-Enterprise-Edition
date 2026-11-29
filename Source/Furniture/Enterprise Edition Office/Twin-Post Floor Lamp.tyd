@@ -1,0 +1,73 @@
+Furniture
+{
+    Name EE_TwinPostFloorLamp
+    Base "Floor Lamp"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Twin_Post_Floor_Lamp.png
+    Models
+    [
+        {
+            File Models/Twin_Post_Floor_Lamp.obj
+            ComponentName TwinPostFloorLampBody
+            Material EE_OfficePaint
+            Replacement TwinPostFloorLampBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Twin_Post_Floor_Lamp_Diffuser.obj
+            ComponentName TwinPostFloorLampDiffuser
+            Material EE_OfficePrimaryLampDiffuser
+            Replacement TwinPostFloorLampDiffuser
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent TwinPostFloorLampDiffuser
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 1.528; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#A7A7A7"
+        intensity 0.7
+        range 12
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+    }
+    Furniture
+    {
+        LocalizedName "Twin-Post Floor Lamp"
+        ButtonDescription "A freestanding lamp with twin metal uprights, a weighted base, and an oval linen shade."
+        ColorableLights [ LampEmitter ]
+        ReplacementGroups [ EE_TwinPostFloorLampStyles ]
+        Replacements [ TwinPostFloorLamp ]
+        AltStyles
+        [
+            {
+                Color1 "0.8014706, 0.7055542, 0.4537738"
+                Color2 "#8A7256"
+                Replacement1 TwinPostFloorLamp
+            }
+        ]
+        PrimaryColorName "Light"
+        SecondaryColorName "Stand"
+        ColorSecondaryDefault "#52626A"
+    }
+}
