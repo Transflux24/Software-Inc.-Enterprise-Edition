@@ -4,3 +4,10 @@ EE_TemperaturePaint
     Texture Textures/TemperaturePaint.png
     ExtraMap Textures/TemperatureExtra.png
 }
+
+EE_DuctPaint
+{
+    Type Standard
+    Texture Textures/DuctPaint.png
+    ExtraMap Textures/DuctExtra.png
+}

@@ -36,3 +36,11 @@ The floor registers share the stock central heating and cooling reward and sit w
 Both entries use the vanilla Ceiling Fan's price, cooling, power draw, sound, and occupancy switching. Both desk styles snap to desktops and shelves. The standing styles share a freestanding placement footprint. The wire-cage, box, tripod, and pedestal fans spin their visible blades while running. The tower's status indicator follows its power state.
 
 The Temperature fixtures and portable fans are editable in `Source/TemperatureModelDrafts/Temperature Furniture Drafts.blend`. Run `build_temperature_drafts.py` with Blender 4.2 to rebuild their meshes, paint textures, and style thumbnails. The generator also updates the Blender source file.
+
+## Modular HVAC ducts
+
+Find **Interior Duct** and **Exterior Duct** parts in Temperature. Each kit has a straight, a 90-degree elbow, a tee, an end cap, and a grille. Place the parts on adjacent tiles and rotate them in 90-degree steps so their flanges meet. Use the end cap to close a branch or the grille for a finished vent. Both kits offer galvanized steel with slate fittings and charcoal with zinc fittings.
+
+Interior ducts hang from the ceiling and have a round profile. Exterior ducts have a rectangular profile and sit on outdoor paving or open-air roof terraces. The duct runs are decorative and draw zero power. Use the game's heating, cooling, and ventilation fixtures for climate control.
+
+The duct models are editable in `Source/TemperatureModelDrafts/HVAC Duct Modules.blend`. Run `build_duct_modules.py` with Blender 4.2 to rebuild their models, paint textures, thumbnails, and furniture definitions.

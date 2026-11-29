@@ -1,0 +1,84 @@
+Furniture
+{
+    Name EE_InteriorDuctEndCap
+    Base "Thin Hanging Lamp"
+    Thumbnail Icons/Interior_Duct_End_Cap.png
+    Models
+    [
+        {
+            File Models/Interior_Duct_End_Cap.obj
+            ComponentName DuctBody
+            Material EE_DuctPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    LampScript
+    {
+        RemoveComponent True
+    }
+    Upgradable
+    {
+        RemoveComponent True
+    }
+    InteractionPoints []
+    Furniture
+    {
+        LocalizedName "Interior Duct End Cap"
+        ButtonDescription "Ceiling-mounted round duct. Closes the end of a duct run. Decorative."
+        Type "HVAC Duct"
+        Category [ Common ]
+        FunctionCategory Temperature
+        UnlockYear 0
+        Cost 20
+        CanAssign False
+        Environment 0
+        Lighting 0
+        Wattage 0
+        Noisiness 0
+        TempControlType None
+        HeatCoolArea 0
+        TemperatureModifyUsage False
+        AlwaysOn False
+        DefaultOn False
+        TurnOnOccupants False
+        UseEffects {}
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        IsSnapping False
+        CanRotate True
+        OnXEdge False
+        OnYEdge False
+        Height1 1.608
+        Height2 2
+        YOffset 0
+        BuildBoundary [
+            [ -0.492; -0.492 ]
+            [ 0.492; -0.492 ]
+            [ 0.492; 0.492 ]
+            [ -0.492; 0.492 ]
+        ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        ColorTertiaryEnabled False
+        PrimaryColorName Casing
+        SecondaryColorName Fittings
+        ColorPrimaryDefault "#ADB8BD"
+        ColorSecondaryDefault "#626D74"
+        AltStyles
+        [
+            {
+                Color1 "#42494D"
+                Color2 "#929B9C"
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 1.804; 0 ]
+        size [ 0.984; 0.392; 0.984 ]
+    }
+}
