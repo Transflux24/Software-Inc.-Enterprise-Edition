@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_KitchenUprightPaperTowelHolder
+    Base "Table Cactus"
+    Thumbnail Icons/Timber_Dowel_Towel_Holder.png
+    Models
+    [
+        {
+            File Models/Timber_Dowel_Towel_Holder.obj
+            ComponentName UprightTowelHolderBody
+            Material EE_KitchenClutter
+            Replacement UprightTowelHolderBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Upright Paper Towel Holder"
+        ButtonDescription "A countertop paper towel roll on a turned timber or weighted steel stand."
+        Type "Kitchen Clutter"
+        Category [ Breakroom; Canteen ]
+        FunctionCategory Decoration
+        Cost 25
+        Environment 1
+        AirCleaning 0
+        Water 0
+        AlwaysOn False
+        DefaultOn False
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        SnapsTo [ OnTable ]
+        SurfaceSnapRadius 0.111
+        Height1 0
+        Height2 0.309
+        BuildBoundary
+        [
+            [ -0.102; -0.102 ]
+            [ 0.102; -0.102 ]
+            [ 0.102; 0.102 ]
+            [ -0.102; 0.102 ]
+        ]
+        ReplacementGroups [ EE_UprightPaperTowelHolderStyles ]
+        Replacements [ TimberDowel ]
+        AltStyles
+        [
+            {
+                Color1 "#BDC8CB"
+                Replacement1 BrushedSteelUpright
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Stand
+        ColorPrimaryDefault "#B7895C"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.1545; 0 ]
+        size [ 0.204; 0.309; 0.204 ]
+    }
+}

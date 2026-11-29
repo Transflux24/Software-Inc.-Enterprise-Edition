@@ -18,3 +18,10 @@ EE_KitchenCountertopCooker
     Texture Textures/KitchenCountertopCooker.png
     ExtraMap Textures/KitchenCountertopCookerExtra.png
 }
+
+EE_KitchenClutter
+{
+    Type Standard
+    Texture Textures/KitchenClutter.png
+    ExtraMap Textures/KitchenClutterExtra.png
+}

@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_KitchenMapleKnifeBlock
+    Base "Table Cactus"
+    Thumbnail Icons/Maple_Knife_Block.png
+    Models
+    [
+        {
+            File Models/Maple_Knife_Block.obj
+            ComponentName KnifeBlockBody
+            Material EE_KitchenClutter
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Maple Knife Block"
+        ButtonDescription "An angled maple block with dark handles."
+        Type "Kitchen Clutter"
+        Category [ Breakroom; Canteen ]
+        FunctionCategory Decoration
+        Cost 25
+        Environment 1
+        AirCleaning 0
+        Water 0
+        AlwaysOn False
+        DefaultOn False
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        SnapsTo [ OnTable ]
+        SurfaceSnapRadius 0.118
+        Height1 0
+        Height2 0.278
+        BuildBoundary
+        [
+            [ -0.072; -0.088 ]
+            [ 0.072; -0.088 ]
+            [ 0.072; 0.092 ]
+            [ -0.072; 0.092 ]
+        ]
+        ColorPrimaryEnabled False
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.139; 0.002 ]
+        size [ 0.144; 0.278; 0.18 ]
+    }
+}

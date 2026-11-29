@@ -51,6 +51,22 @@ COOKER_PALETTE = {
     "Cooker display": ("A5D9BD", None, 85),
     "Toaster enamel": ("A96E48", "FF0000", 100),
 }
+CLUTTER_PALETTE = {
+    "Maple": ("C69E69", None, 53),
+    "Light maple": ("D8B780", None, 58),
+    "Shaded maple": ("AC8154", None, 48),
+    "Knife grip": ("313836", None, 36),
+    "Rack chrome": ("CCD7DA", None, 154),
+    "Rack tray": ("536665", "FF0000", 59),
+    "Rack recess": ("394C4C", None, 48),
+    "Rack porcelain": ("EAE4D6", None, 107),
+    "Rack blue stoneware": ("739CA9", None, 101),
+    "Timber holder": ("B7895C", "FF0000", 61),
+    "Brushed holder steel": ("BDC8CB", "FF0000", 119),
+    "Towel paper": ("F2EEE3", None, 30),
+    "Towel edge": ("DCD4C5", None, 31),
+    "Towel core": ("A79476", None, 37),
+}
 MATERIALS = {}
 # Blender scene coordinates for the game's (-.33661, 0, .15230) hinge.
 HINGE = Vector((.33661, -.15230, 0))
@@ -62,14 +78,14 @@ def make_materials():
         value = channel / 255
         return value / 12.92 if value <= .04045 else ((value + .055) / 1.055) ** 2.4
 
-    for name, (color, _, smoothness) in {**PALETTE, **COUNTER_PALETTE, **COOKER_PALETTE}.items():
+    for name, (color, _, smoothness) in {**PALETTE, **COUNTER_PALETTE, **COOKER_PALETTE, **CLUTTER_PALETTE}.items():
         material = bpy.data.materials.new(name)
         material.diffuse_color = tuple(map(linear, bytes.fromhex(color))) + (1,)
         material.use_nodes = True
         shader = material.node_tree.nodes["Principled BSDF"]
         shader.inputs["Base Color"].default_value = material.diffuse_color
         shader.inputs["Roughness"].default_value = 1 - smoothness / 255
-        if name in {"Chrome", "Stainless steel", "Steel in shadow"}:
+        if name in {"Chrome", "Stainless steel", "Steel in shadow", "Rack chrome", "Brushed holder steel"}:
             shader.inputs["Metallic"].default_value = .55
         MATERIALS[name] = material
 
@@ -923,6 +939,117 @@ def compact_toaster_oven():
     return body, door
 
 
+def maple_knife_block():
+    for x, finish in ((-.047, "Maple"), (0, "Light maple"), (.047, "Maple")):
+        part = box("Maple lamination", x, 0, .093, .047, .174, .174, .004, finish)
+        for vertex in part.data.vertices:
+            if vertex.co.z > 0:
+                vertex.co.z += .43 * vertex.co.y
+    for x in (-.024, .024):
+        part = box("Lamination seam", x, .083, .074, .002, .009, .129, .0008, "Shaded maple")
+        part.rotation_euler.x = math.radians(3)
+    for x in (-.05, .05):
+        box("Rubber foot", x, .060, .004, .025, .026, .008, .002, "Knife grip")
+
+    for x, depth, grip_height in ((-.037, -.037, .067), (.033, -.037, .061),
+                                 (-.032, .027, .050), (.031, .027, .044)):
+        top = .180 - .43 * depth
+        box("Dark slot", x, depth, top + .001, .023, .027, .004, .002, "Shaded maple").rotation_euler.x = .40
+        box("Steel bolster", x, depth, top + .007, .015, .016, .012, .003, "Rack chrome")
+        grip = box("Knife handle", x, depth + .009, top + grip_height / 2 + .010,
+                   .016, .022, grip_height, .004, "Knife grip")
+        grip.rotation_euler.x = .19
+        box("Handle pin", x, depth + .020, top + grip_height * .55, .004, .003, .004, .001, "Rack chrome")
+
+
+def chrome_dish_rack():
+    def wire(name, start, end, radius=.0036):
+        a = Vector((start[0], -start[1], start[2]))
+        b = Vector((end[0], -end[1], end[2]))
+        delta = b - a
+        x, y, z = (a + b) * .5
+        part = cylinder(name, x, -y, z, radius, delta.length, "Rack chrome", sides=6)
+        part.rotation_mode = "QUATERNION"
+        part.rotation_quaternion = delta.to_track_quat("Z", "Y")
+
+    box("Drip tray", 0, 0, .015, .342, .207, .026, .010, "Rack tray")
+    box("Recessed drip surface", 0, 0, .028, .311, .175, .007, .007, "Rack recess")
+    for depth in (-.082, .082):
+        wire("Upper side rail", (-.147, depth, .098), (.147, depth, .098), .004)
+        wire("Lower side rail", (-.147, depth, .048), (.147, depth, .048), .004)
+    for x in (-.147, .147):
+        wire("End crossbar", (x, -.082, .098), (x, .082, .098), .004)
+    for x in (-.141, -.093, -.045, .003, .051, .099, .146):
+        wire("Raised divider", (x, -.082, .098), (x, -.056, .055))
+        wire("Divider bed", (x, -.056, .055), (x, .056, .055))
+        wire("Raised divider", (x, .056, .055), (x, .082, .098))
+    for x, radius, color in ((-.117, .077, "Rack porcelain"), (-.068, .065, "Rack blue stoneware"),
+                             (-.020, .067, "Rack porcelain")):
+        plate = cylinder("Drying plate", x, -.006, .044 + radius, radius, .012, color, sides=18)
+        plate.rotation_euler.y = math.radians(80)
+    box("Utensil cup", .106, .004, .067, .058, .067, .075, .008, "Rack tray")
+    box("Utensil cup opening", .106, .004, .106, .046, .053, .007, .005, "Rack recess")
+    wire("Utensil handle", (.092, .004, .106), (.086, -.011, .156), .004)
+    wire("Utensil handle", (.118, .005, .106), (.128, .017, .149), .004)
+
+
+def upright_towel_roll(outline, base_height):
+    tray_surface("Paper roll with exposed core", outline, [
+        (.062, base_height, "Towel edge"),
+        (.069, base_height + .004, "Towel edge"),
+        (.071, base_height + .011, "Towel paper"),
+        (.071, base_height + .226, "Towel paper"),
+        (.068, base_height + .234, "Towel edge"),
+        (.024, base_height + .235, "Towel paper"),
+        (.020, base_height + .229, "Towel core"),
+        (.020, base_height + .199, "Towel core"),
+    ])
+    sheet = box("Loose towel", .041, .066, base_height + .118, .048, .004, .182, .002, "Towel paper")
+    sheet.rotation_euler.z = .27
+    hem = box("Loose towel edge", .041, .068, base_height + .030, .046, .002, .004, .001, "Towel edge")
+    hem.rotation_euler.z = .27
+
+
+def timber_dowel_towel_holder():
+    outline = appliance_outline(24)
+    tray_surface("Turned timber base", outline, [
+        (.086, 0, "Shaded maple"),
+        (.093, .006, "Timber holder"),
+        (.094, .016, "Timber holder"),
+        (.089, .028, "Timber holder"),
+        (.075, .038, "Light maple"),
+        (.026, .038, "Timber holder"),
+    ])
+    cylinder("Timber dowel", 0, 0, .164, .016, .272, "Maple", sides=16)
+    tray_surface("Rounded timber finial", outline, [
+        (.017, .266, "Timber holder"),
+        (.021, .274, "Timber holder"),
+        (.021, .286, "Timber holder"),
+        (.016, .299, "Light maple"),
+        (.010, .302, "Light maple"),
+    ])
+    upright_towel_roll(outline, .039)
+
+
+def brushed_steel_towel_holder():
+    outline = appliance_outline(24)
+    tray_surface("Weighted brushed steel foot", outline, [
+        (.097, 0, "Rack recess"),
+        (.100, .005, "Rack recess"),
+        (.100, .012, "Rack recess"),
+        (.098, .015, "Brushed holder steel"),
+        (.094, .022, "Brushed holder steel"),
+        (.079, .027, "Brushed holder steel"),
+        (.028, .027, "Brushed holder steel"),
+    ])
+    cylinder("Center spindle", 0, 0, .153, .015, .248, "Brushed holder steel", sides=16)
+    cylinder("Low top cap", 0, 0, .273, .022, .017, "Brushed holder steel", sides=20)
+    upright_towel_roll(outline, .029)
+    guide = box("Tear guide stem", -.083, .027, .092, .011, .013, .155, .004, "Rack chrome")
+    guide.rotation_euler.z = .10
+    box("Tear guide tip", -.079, .029, .171, .020, .018, .015, .005, "Brushed holder steel")
+
+
 def write_png(path, swatches):
     size = 32
     pixels = swatches + [bytes((0, 0, 0, 255))] * (16 - len(swatches))
@@ -1015,6 +1142,7 @@ def build():
     write_paint_maps("KitchenPaint", PALETTE)
     write_paint_maps("WoodCounterPaint", COUNTER_PALETTE)
     write_paint_maps("KitchenCountertopCooker", COOKER_PALETTE)
+    write_paint_maps("KitchenClutter", CLUTTER_PALETTE)
     fridge_styles = (
         ("Rounded Enamel Fridge", "Rounded_Enamel_Fridge", fridge_cabinet, fridge_door, HINGE, (0, .095, .76), 1.77),
         ("Stainless Commercial Reach-In Fridge", "Stainless_Reach_In_Fridge",
@@ -1147,6 +1275,18 @@ def build():
         export(body, asset + "_Body", swatches=COOKER_PALETTE)
         export(moving_part, asset + "_Motion", swatches=COOKER_PALETTE)
         render_icon(scene, asset, (0, -.012, .18), .58, angle=(1.6, -3.4, 1.95))
+
+    for name, asset, model, target, size in (
+        ("Maple Knife Block", "Maple_Knife_Block", maple_knife_block, (0, 0, .133), .331),
+        ("Chrome Dish Rack", "Chrome_Dish_Rack", chrome_dish_rack, (0, 0, .090), .430),
+        ("Timber Dowel Towel Holder", "Timber_Dowel_Towel_Holder", timber_dowel_towel_holder, (0, 0, .147), .345),
+        ("Brushed Steel Towel Holder", "Brushed_Steel_Towel_Holder", brushed_steel_towel_holder, (0, 0, .139), .328),
+    ):
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        model()
+        export(list(scene.objects), asset, swatches=CLUTTER_PALETTE)
+        render_icon(scene, asset, target, size, angle=(2.3, -3.4, 2.2))
 
     bpy.context.window.scene = bpy.data.scenes[fridge_styles[0][0]]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Kitchen Model Drafts.blend"))

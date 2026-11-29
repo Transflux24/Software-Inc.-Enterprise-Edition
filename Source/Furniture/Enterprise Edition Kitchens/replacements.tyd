@@ -362,6 +362,34 @@ EE_KitchenCountertopCookerStyles
     }
 }
 
+EE_UprightPaperTowelHolderStyles
+{
+    TimberDowel
+    {
+        Material EE_KitchenClutter
+        Thumbnail Icons/Timber_Dowel_Towel_Holder.png
+        Meshes
+        [
+            {
+                Name UprightTowelHolderBody
+                Mesh Models/Timber_Dowel_Towel_Holder.obj
+            }
+        ]
+    }
+    BrushedSteelUpright
+    {
+        Material EE_KitchenClutter
+        Thumbnail Icons/Brushed_Steel_Towel_Holder.png
+        Meshes
+        [
+            {
+                Name UprightTowelHolderBody
+                Mesh Models/Brushed_Steel_Towel_Holder.obj
+            }
+        ]
+    }
+}
+
 EE_KitchenEspressoMachineStyles
 {
     ChromeLeverEspresso

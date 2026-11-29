@@ -1,0 +1,55 @@
+Furniture
+{
+    Name EE_KitchenChromeDishRack
+    Base "Table Cactus"
+    Thumbnail Icons/Chrome_Dish_Rack.png
+    Models
+    [
+        {
+            File Models/Chrome_Dish_Rack.obj
+            ComponentName DishRackBody
+            Material EE_KitchenClutter
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Chrome Dish Rack"
+        ButtonDescription "A wire drying rack with plates, a utensil cup, and a drip tray."
+        Type "Kitchen Clutter"
+        Category [ Breakroom; Canteen ]
+        FunctionCategory Decoration
+        Cost 45
+        Environment 1
+        AirCleaning 0
+        Water 0
+        AlwaysOn False
+        DefaultOn False
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        SnapsTo [ OnTable ]
+        SurfaceSnapRadius 0.203
+        Height1 0
+        Height2 0.202
+        BuildBoundary
+        [
+            [ -0.172; -0.104 ]
+            [ 0.172; -0.104 ]
+            [ 0.172; 0.104 ]
+            [ -0.172; 0.104 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Drip tray"
+        ColorPrimaryDefault "#536665"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.101; 0 ]
+        size [ 0.344; 0.202; 0.208 ]
+    }
+}
