@@ -289,6 +289,67 @@ EE_BrassRingFloorPuckStyles
     }
 }
 
+EE_GlazedJadePotStyles
+{
+    GlazedJadePot
+    {
+        Material EE_OfficePlantPalette
+        Thumbnail Icons/Glazed_Jade_Pot.png
+        Meshes
+        [
+            { Name GlazedJadePotBody; Mesh Models/Glazed_Jade_Pot.obj }
+        ]
+    }
+}
+
+EE_LowSplitLeafPlanterStyles
+{
+    LowSplitLeafPlanter
+    {
+        Material EE_OfficePlantPalette
+        Thumbnail Icons/Low_Split_Leaf_Planter.png
+        Meshes
+        [
+            { Name LowSplitLeafPlanterBody; Mesh Models/Low_Split_Leaf_Planter.obj }
+        ]
+    }
+    SquareZZPlanter
+    {
+        Material EE_OfficePlantPalette
+        Thumbnail Icons/Square_ZZ_Planter.png
+        Meshes
+        [
+            { Name LowSplitLeafPlanterBody; Mesh Models/Square_ZZ_Planter.obj }
+        ]
+    }
+}
+
+EE_TerracottaBarrelCactusStyles
+{
+    TerracottaBarrelCactus
+    {
+        Material EE_OfficePlantPalette
+        Thumbnail Icons/Terracotta_Barrel_Cactus.png
+        Meshes
+        [
+            { Name TerracottaBarrelCactusBody; Mesh Models/Terracotta_Barrel_Cactus.obj }
+        ]
+    }
+}
+
+EE_CanePalmStyles
+{
+    CanePalm
+    {
+        Material EE_OfficePlantPalette
+        Thumbnail Icons/Cane_Palm.png
+        Meshes
+        [
+            { Name CanePalmBody; Mesh Models/Cane_Palm.obj }
+        ]
+    }
+}
+
 EE_StarterComputer
 {
     EarlyTerminal

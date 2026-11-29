@@ -26,7 +26,11 @@ KEYBOARD_2030_STYLES = ("Shortcut_Strip_Keyboard_2030", "Left_Control_Deck_2030"
 MOUSE_2000_STYLES = ("Trackball_2000", "Vertical_Mouse_2000", "Oval_Mouse_2000")
 MOUSE_RGB_STYLES = ("Honeycomb_Mouse_RGB", "Aluminum_Trackpad_RGB", "MMO_Mouse_RGB")
 MOUSE_2030_STYLES = ("Low_Wedge_Mouse_2030", "Thumb_Trackball_2030", "Round_Puck_Mouse_2030")
-STUDIO_ACCESSORIES = ("Illuminated_Tracing_Board", "Padded_Studio_Headphones")
+ACCESSORY_ICONS = (
+    "Illuminated_Tracing_Board", "Padded_Studio_Headphones", "Graphing_Calculator", "Desktop_Digitizer",
+    "Stacked_In_Out_Tray",
+    "Multiline_LCD_Phone", "Compact_Pen_Tablet",
+)
 ASSETS = (
     "Early_Terminal",
     "Early_Terminal_CRT",
@@ -83,7 +87,7 @@ ASSETS = (
     "Printing_Calculator",
     "Pocket_Calculator",
     "Wire_Inbox",
-    *STUDIO_ACCESSORIES,
+    *ACCESSORY_ICONS,
     "Illuminated_Tracing_Board_Light",
 )
 
@@ -132,6 +136,6 @@ if __name__ == "__main__":
                   *LAPTOP_2030_STYLES,
                   *TOWER_2000_STYLES, *TOWER_RGB_STYLES, *TOWER_2030_STYLES,
                   *MONITOR_2000_STYLES, *MONITOR_RGB_STYLES, *MONITOR_2030_STYLES, *KEYBOARD_2000_STYLES, *KEYBOARD_RGB_STYLES,
-                  *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES, *STUDIO_ACCESSORIES):
+                  *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES, *ACCESSORY_ICONS):
         icon = style + ".png"
         copyfile(DRAFTS / "Exports" / icon, PACKAGE / "Icons" / icon)

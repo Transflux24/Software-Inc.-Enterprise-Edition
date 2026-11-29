@@ -18,6 +18,12 @@ The first model pass covers both starter phones, the printing and pocket calcula
 
 The illuminated tracing board and padded studio headphones extend the starter lineup with the two remaining accessory families. The board lights up with the host computer, and the headphones sit directly on the desk with their cable coiled beside them.
 
+The graphing calculator and desktop digitizer represent the later starter era. The calculator has an olive LCD and a separate cursor rocker. The digitizer has a matte drawing area, function pads, and a tethered stylus.
+
+The stacked in/out tray completes the ten starter accessories. Two molded plastic tiers hold incoming papers and an outgoing folder, with the standard Inbox effects.
+
+The first 1990s batch pairs the multiline LCD phone with the compact pen tablet. The phone has separate dialing and line-selection keys, and the tablet has a low-profile shell and a separate stylus. They use the vanilla Phone and Drawing Tablet effects.
+
 ## Console attachments
 
 Plan **two home consoles and one handheld per console generation**. These sit alongside the five ordinary attachment families and have their own model counts. Choose two home consoles with distinct silhouettes, such as a low horizontal case and a taller case with a different media-loading shape. Consider including a visible controller with a home console so it reads clearly beside a PC.

@@ -14,10 +14,25 @@ namespace EnterpriseEdition.Lounges
 
     public sealed class LoungeComfortBehaviour : ModBehaviour
     {
-        private const string StockId = "LeatherCouch";
-        private const string LoungeId = "EE_LoungeLeatherCouch";
-        private Furniture boundPrefab;
-        private float loadedComfort;
+        private sealed class ComfortBinding
+        {
+            public readonly string StockId;
+            public readonly string LoungeId;
+            public Furniture Prefab;
+            public float LoadedComfort;
+
+            public ComfortBinding(string stockId, string loungeId)
+            {
+                StockId = stockId;
+                LoungeId = loungeId;
+            }
+        }
+
+        private readonly ComfortBinding[] bindings =
+        {
+            new ComfortBinding("LeatherCouch", "EE_LoungeLeatherCouch"),
+            new ComfortBinding("ModernCouch", "EE_LoungeModernCouch")
+        };
 
         public override void OnActivate()
         {
@@ -28,12 +43,15 @@ namespace EnterpriseEdition.Lounges
         public override void OnDeactivate()
         {
             GameSettings.GameReady -= OnGameReady;
-            if (boundPrefab != null)
+            foreach (var binding in bindings)
             {
-                boundPrefab.Comfort = loadedComfort;
-                SetPlacedComfort(loadedComfort);
+                if (binding.Prefab != null)
+                {
+                    binding.Prefab.Comfort = binding.LoadedComfort;
+                    SetPlacedComfort(binding.LoungeId, binding.LoadedComfort);
+                }
+                binding.Prefab = null;
             }
-            boundPrefab = null;
         }
 
         private void Update()
@@ -53,27 +71,30 @@ namespace EnterpriseEdition.Lounges
             if (database == null)
                 return;
 
-            var couch = database.GetFurnitureComponent(LoungeId);
-            if (couch == null)
-                return;
-
-            if (couch != boundPrefab)
+            foreach (var binding in bindings)
             {
-                var stock = database.GetFurnitureComponent(StockId);
-                if (stock == null)
-                    return;
+                var couch = database.GetFurnitureComponent(binding.LoungeId);
+                if (couch == null)
+                    continue;
 
-                // The TyD loader clamps inherited comfort to 1.0. Read the built-in tier after loading.
-                loadedComfort = couch.Comfort;
-                couch.Comfort = stock.Comfort;
-                boundPrefab = couch;
-                includePlaced = true;
+                bool replaced = couch != binding.Prefab;
+                if (replaced)
+                {
+                    var stock = database.GetFurnitureComponent(binding.StockId);
+                    if (stock == null)
+                        continue;
+
+                    // The TyD loader clamps inherited comfort to 1.0. Read the built-in tier after loading.
+                    binding.LoadedComfort = couch.Comfort;
+                    couch.Comfort = stock.Comfort;
+                    binding.Prefab = couch;
+                }
+                if (includePlaced || replaced)
+                    SetPlacedComfort(binding.LoungeId, couch.Comfort);
             }
-            if (includePlaced)
-                SetPlacedComfort(couch.Comfort);
         }
 
-        private static void SetPlacedComfort(float comfort)
+        private static void SetPlacedComfort(string loungeId, float comfort)
         {
             var game = GameSettings.Instance;
             if (game == null || game.sRoomManager == null)
@@ -81,7 +102,7 @@ namespace EnterpriseEdition.Lounges
 
             foreach (Furniture item in game.sRoomManager.AllFurniture)
             {
-                if (item != null && item.name == LoungeId)
+                if (item != null && item.name == loungeId)
                     item.Comfort = comfort;
             }
         }

@@ -77,3 +77,71 @@ EE_LoungeLeatherCouchStyles
         ]
     }
 }
+
+EE_LoungeModernCouchStyles
+{
+    LowModularSofa
+    {
+        Material EE_LoungeModernUpholstery
+        Thumbnail Icons/Low_Modular_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeModernCouch
+                Mesh Models/Low_Modular_Sofa.obj
+            }
+        ]
+    }
+    CurvedUpholsteredShellSofa
+    {
+        Material EE_LoungeModernUpholstery
+        Thumbnail Icons/Curved_Upholstered_Shell_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeModernCouch
+                Mesh Models/Curved_Upholstered_Shell_Sofa.obj
+            }
+        ]
+    }
+    SlimSteelBaseSofa
+    {
+        Material EE_LoungeModernUpholstery
+        Thumbnail Icons/Slim_Steel_Base_Sofa.png
+        Meshes
+        [
+            {
+                Name LoungeModernCouch
+                Mesh Models/Slim_Steel_Base_Sofa.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeWaitingChairStyles
+{
+    LinkedUpholsteredSeats
+    {
+        Material EE_LoungeWaitingChairs
+        Thumbnail Icons/Linked_Upholstered_Seats.png
+        Meshes
+        [
+            {
+                Name LoungeWaitingChairs
+                Mesh Models/Linked_Upholstered_Seats.obj
+            }
+        ]
+    }
+    PerforatedSteelBeamSeats
+    {
+        Material EE_LoungeWaitingChairs
+        Thumbnail Icons/Perforated_Steel_Beam_Seats.png
+        Meshes
+        [
+            {
+                Name LoungeWaitingChairs
+                Mesh Models/Perforated_Steel_Beam_Seats.obj
+            }
+        ]
+    }
+}

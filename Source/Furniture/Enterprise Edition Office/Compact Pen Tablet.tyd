@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_CompactPenTablet
+    Base "Drawing Tablet"
+    Thumbnail Icons/Compact_Pen_Tablet.png
+    Models
+    [
+        {
+            File Models/Compact_Pen_Tablet.obj
+            Material EE_OfficePaint
+            Position [ 0.028; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Compact Pen Tablet"
+        ButtonDescription "A low-profile drawing tablet with a matte surface and a separate stylus."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#9194AB"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim and Stylus Grip"
+        ColorSecondaryDefault "#424657"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.011; 0.0105; -0.009 ]
+        size [ 0.184; 0.021; 0.144 ]
+    }
+}

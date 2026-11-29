@@ -1,0 +1,42 @@
+Furniture
+{
+    Name EE_LoungeModernCouch
+    Base ModernCouch
+    UpgradeTo Couch
+    Thumbnail Icons/Low_Modular_Sofa.png
+    Models
+    [
+        {
+            File Models/Low_Modular_Sofa.obj
+            ComponentName LoungeModernCouch
+            Material EE_LoungeModernUpholstery
+            Replacement LoungeModernCouch
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Modern Couch"
+        ReplacementGroups [ EE_LoungeModernCouchStyles ]
+        Replacements [ LowModularSofa ]
+        AltStyles
+        [
+            {
+                Color1 "#AE735F"
+                Replacement1 CurvedUpholsteredShellSofa
+            }
+            {
+                Color1 "#B48B52"
+                Replacement1 SlimSteelBaseSofa
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Upholstery
+        ColorPrimaryDefault "#557A78"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

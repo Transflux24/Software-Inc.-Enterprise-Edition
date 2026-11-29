@@ -38,6 +38,9 @@ namespace EnterpriseEdition.DatabaseMarket
         private const string IdeType = "IDE";
         private const string RepositoryIntegration = "Repository integration";
         private const string FrameworkSdk = "Framework SDK";
+        private const string VideoEditor = "Video Editor";
+        private const string BackupType = "Backup Software";
+        private const string NetworkBackup = "Network Backup";
         private const string ProgrammingLanguage = "Programming Language";
         private const string SystemSpec = "System";
         private const string Network = "Network";
@@ -68,7 +71,8 @@ namespace EnterpriseEdition.DatabaseMarket
             { ContactType, SharedContacts },
             { ReportingType, SharedReporting },
             { LogisticsType, SharedDispatch },
-            { IdeType, RepositoryIntegration }
+            { IdeType, RepositoryIntegration },
+            { BackupType, NetworkBackup }
         };
         private static readonly Dictionary<string, string[]> CalendarFeatures = new Dictionary<string, string[]>
         {
@@ -76,7 +80,8 @@ namespace EnterpriseEdition.DatabaseMarket
             { ContactType, new[] { SharedContacts, "Contact ownership", "Team follow-up queue", "Change history" } },
             { ReportingType, new[] { SharedReporting, "Scheduled snapshots", "Shared report templates" } },
             { LogisticsType, new[] { SharedDispatch, "Shared dispatch board", "Warehouse handoff queue" } },
-            { IdeType, new[] { RepositoryIntegration, "Change browser", "Merge conflict editor" } }
+            { IdeType, new[] { RepositoryIntegration, "Change browser", "Merge conflict editor" } },
+            { BackupType, new[] { NetworkBackup, "Workstation backup jobs", "Shared storage targets", "Failed-job queue" } }
         };
         private Harmony patches;
 
@@ -96,9 +101,9 @@ namespace EnterpriseEdition.DatabaseMarket
                 patches.Patch(AccessTools.Method(typeof(SimulatedCompany.ProductPrototype), nameof(SimulatedCompany.ProductPrototype.ToProduct)),
                     prefix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(PrepareSimulatedRelease)));
                 patches.Patch(AccessTools.Method(typeof(SoftwareProduct), nameof(SoftwareProduct.Update)),
-                    prefix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(CapRivalSdkUpdate)));
+                    prefix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(CapRivalLicensedTechUpdate)));
                 patches.Patch(AccessTools.Method(typeof(MarketSimulation), nameof(MarketSimulation.FixMarketRecognition)),
-                    postfix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(RepairRivalSdkTechOnLoad)));
+                    postfix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(RepairRivalLicensedTechOnLoad)));
                 patches.Patch(AccessTools.Method(typeof(FeatureBase), nameof(FeatureBase.IsUnlocked),
                     new[] { typeof(TechLevel), typeof(SoftwareCategory) }),
                     postfix: new HarmonyMethod(typeof(DatabaseMarketBehaviour), nameof(UnlockSharedFeaturesByDate)));
@@ -198,7 +203,7 @@ namespace EnterpriseEdition.DatabaseMarket
             if (__instance.Spec != Network || cat?.Parent.ModName != Package || __instance.Software == null ||
                 !CalendarFeatures.TryGetValue(__instance.Software, out var features) || !features.Contains(__instance.Name)) return;
 
-            // The year gates the workflow. The licensed tool still caps Network technology.
+            // The calendar sets availability independently of the project’s Network tech level.
             __result = tech != null && __instance.IsUnlocked(SDateTime.Now().Year);
         }
 
@@ -212,6 +217,12 @@ namespace EnterpriseEdition.DatabaseMarket
             if (IsFrameworkSdk(__instance.Type))
             {
                 RecordReleasedTool(__instance, ProgrammingLanguage);
+                return;
+            }
+            if (__instance.Type.Name == VideoEditor && __instance.Type.ModName == Package)
+            {
+                foreach (var feature in GetVideoToolFeatures(__instance.Features))
+                    RecordReleasedTool(__instance, feature.Dependencies[0]);
                 return;
             }
             if (__instance.Type.Name == AccountingType && __instance.Type.ModName == Package &&
@@ -248,42 +259,62 @@ namespace EnterpriseEdition.DatabaseMarket
                 ProvidesSpecialization(os, spec) && os.TechLevels[spec].Year >= baseline.Year)) project.Techs[spec] = baseline;
         }
 
-        private static TechLevel GetSdkLanguageCap(SoftwareProduct sdk)
+        private static IEnumerable<SpecFeature> GetVideoToolFeatures(IEnumerable<FeatureBase> features)
         {
-            foreach (var tool in sdk.GetTools())
+            return features.OfType<SpecFeature>().Where(feature => feature.Dependencies.Length == 1);
+        }
+
+        private static IEnumerable<(string Spec, string ToolType)> GetRivalToolCaps(SoftwareProduct product)
+        {
+            if (!(product.DevCompany is SimulatedCompany) || product.Type.ModName != Package) yield break;
+            if (product.Type.Name == FrameworkSdk) yield return (SystemSpec, ProgrammingLanguage);
+            if (product.Type.Name == VideoEditor)
+                foreach (var feature in GetVideoToolFeatures(product.Features))
+                    yield return (feature.Spec, feature.Dependencies[0]);
+        }
+
+        private static TechLevel GetLicensedTechCap(SoftwareProduct product, string spec, string toolType)
+        {
+            foreach (var record in product.GetTools())
             {
-                var language = tool.Item1;
-                if (language.Type.Name == ProgrammingLanguage && language.TechLevels.TryGetValue(SystemSpec, out var cap)) return cap;
+                var tool = record.Item1;
+                if (tool.Type.Name == toolType && tool.TechLevels.TryGetValue(spec, out var cap)) return cap;
             }
             return null;
         }
 
-        private static void CapRivalSdkUpdate(SoftwareProduct __instance, ref Dictionary<string, TechLevel> techs)
+        private static void CapRivalLicensedTechUpdate(SoftwareProduct __instance, ref Dictionary<string, TechLevel> techs)
         {
-            if (techs == null || !techs.TryGetValue(SystemSpec, out var requested) ||
-                !(__instance.DevCompany is SimulatedCompany) || !IsFrameworkSdk(__instance.Type) ||
-                !__instance.TechLevels.TryGetValue(SystemSpec, out var current)) return;
+            if (techs == null || techs.Count == 0) return;
+            Dictionary<string, TechLevel> adjusted = null;
+            foreach (var (spec, toolType) in GetRivalToolCaps(__instance))
+            {
+                if (!techs.TryGetValue(spec, out var requested) || !__instance.TechLevels.TryGetValue(spec, out var current)) continue;
+                var cap = GetLicensedTechCap(__instance, spec, toolType);
+                if (cap != null && requested.Year <= cap.Year && requested.Year > current.Year) continue;
 
-            var cap = GetSdkLanguageCap(__instance);
-            if (cap != null && requested.Year <= cap.Year && requested.Year > current.Year) return;
-
-            // Copy the proposal before changing it so only this release's System update is affected.
-            techs = new Dictionary<string, TechLevel>(techs, techs.Comparer);
-            if (cap != null && cap.Year > current.Year && requested.Year > cap.Year) techs[SystemSpec] = cap;
-            else techs.Remove(SystemSpec);
+                // The updater may reuse its proposal. Change only the copy passed to this release.
+                if (adjusted == null) adjusted = new Dictionary<string, TechLevel>(techs, techs.Comparer);
+                if (cap != null && cap.Year > current.Year && requested.Year > cap.Year) adjusted[spec] = cap;
+                else adjusted.Remove(spec);
+            }
+            if (adjusted != null) techs = adjusted;
         }
 
-        private static void RepairRivalSdkTechOnLoad(MarketSimulation __instance)
+        private static void RepairRivalLicensedTechOnLoad(MarketSimulation __instance)
         {
-            foreach (var sdk in __instance.GetAllProducts(archived: true))
+            foreach (var product in __instance.GetAllProducts(archived: true))
             {
-                if (!(sdk.DevCompany is SimulatedCompany) || !IsFrameworkSdk(sdk.Type) ||
-                    !sdk.TechLevels.TryGetValue(SystemSpec, out var current)) continue;
-
-                var cap = GetSdkLanguageCap(sdk);
-                if (cap == null || current.Year <= cap.Year) continue;
-                sdk.TechLevels[SystemSpec] = cap;
-                sdk.ReleaseRelevancy = Math.Min(sdk.ReleaseRelevancy, sdk.CalculateRelevancy());
+                bool repaired = false;
+                foreach (var (spec, toolType) in GetRivalToolCaps(product))
+                {
+                    if (!product.TechLevels.TryGetValue(spec, out var current)) continue;
+                    var cap = GetLicensedTechCap(product, spec, toolType);
+                    if (cap == null || current.Year <= cap.Year) continue;
+                    product.TechLevels[spec] = cap;
+                    repaired = true;
+                }
+                if (repaired) product.ReleaseRelevancy = Math.Min(product.ReleaseRelevancy, product.CalculateRelevancy());
             }
         }
 
@@ -440,11 +471,11 @@ namespace EnterpriseEdition.DatabaseMarket
         private static bool CanStartSharedProject(SimulatedCompany company, SoftwareType type, string branch, SDateTime time)
         {
             if (!type.Features.TryGetValue(branch, out var feature) || !(feature is SpecFeature shared) ||
-                shared.Dependencies.Length != 1 || !shared.IsUnlocked(time.Year) ||
+                shared.Dependencies.Length > 1 || !shared.IsUnlocked(time.Year) ||
                 company.Products.Any(product => product.Type == type && product.Features.Contains(shared)) ||
                 company.Releases.Any(project => project.Type == type && project.Features.Contains(shared))) return false;
 
-            return MarketSimulation.Active.GetAllProducts(archived: false).Any(product =>
+            return shared.Dependencies.Length == 0 || MarketSimulation.Active.GetAllProducts(archived: false).Any(product =>
                 product.Type.Name == shared.Dependencies[0] && !product.InHouse && product.TechLevels.ContainsKey(Network) &&
                 (time - product.Release).Year < 5 && product.FairPrice(time));
         }

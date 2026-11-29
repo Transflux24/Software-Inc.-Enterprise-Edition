@@ -1,0 +1,35 @@
+Furniture
+{
+    Name EE_CanePalm
+    Base "Big Plant"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Cane_Palm.png
+    Models
+    [
+        {
+            File Models/Cane_Palm.obj
+            ComponentName CanePalmBody
+            Material EE_OfficePlantPalette
+            Replacement CanePalmBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Cane Palm"
+        ButtonDescription "A tall floor plant with clustered canes, feathered fronds, and a tapered planter."
+        ReplacementGroups [ EE_CanePalmStyles ]
+        Replacements [ CanePalm ]
+        AltStyles
+        [
+            {
+                Color1 "#627571"
+                Replacement1 CanePalm
+            }
+        ]
+        PrimaryColorName "Planter"
+        ColorPrimaryDefault "#ADA58F"
+    }
+}

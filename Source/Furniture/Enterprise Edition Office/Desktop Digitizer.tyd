@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_DesktopDigitizer
+    Base "Drawing Tablet"
+    Thumbnail Icons/Desktop_Digitizer.png
+    Models
+    [
+        {
+            File Models/Desktop_Digitizer.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desktop Digitizer"
+        ButtonDescription "A thick graphics tablet with programmable keys and a tethered stylus."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Housing"
+        ColorPrimaryDefault "#C8C1AE"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#56616A"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.029; 0.0065 ]
+        size [ 0.220; 0.058; 0.181 ]
+    }
+}

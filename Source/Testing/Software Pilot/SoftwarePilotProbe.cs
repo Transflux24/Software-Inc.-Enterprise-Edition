@@ -71,6 +71,8 @@ namespace EnterpriseEdition.Testing
             bool editor2DScenario = args.Contains("-ee-pilot-editor-2d");
             bool audioToolScenario = args.Contains("-ee-pilot-audio-tool");
             bool videoEditorScenario = args.Contains("-ee-pilot-video-editor");
+            bool videoReplay = args.Contains("-ee-pilot-video-replay");
+            bool backupScenario = args.Contains("-ee-pilot-backup");
             bool accountingScenario = args.Contains("-ee-pilot-accounting");
             bool databaseScenario = args.Contains("-ee-pilot-database");
             bool inventoryScenario = args.Contains("-ee-pilot-inventory");
@@ -99,14 +101,15 @@ namespace EnterpriseEdition.Testing
                 ? ActivateAudioToolFeatures(RequiredArgument(args, "-ee-pilot-audio-tool-source")) : null;
 #if EE_DATABASE_MARKET
             if (databaseScenario || inventoryScenario || contactsScenario || reportingScenario || logisticsScenario || versionControlScenario ||
-                buildAutomationScenario || softwareTestingScenario || frameworkSdkScenario || editor2DScenario || audioToolScenario || videoEditorScenario)
+                buildAutomationScenario || softwareTestingScenario || frameworkSdkScenario || editor2DScenario || audioToolScenario || videoEditorScenario || backupScenario)
                 gameObject.AddComponent<DatabaseMarket.DatabaseMarketBehaviour>().OnActivate();
 #endif
 
-            if (reload)
+            if (reload || videoReplay)
             {
-                Require(File.Exists(savePath), "the test save exists before reload");
-                var save = SaveGame.LoadGame(savePath, build: false, canWrite: false);
+                string input = videoReplay && !reload ? RequiredArgument(args, "-ee-pilot-video-replay-source") : savePath;
+                Require(File.Exists(input), "the test save exists before reload");
+                var save = SaveGame.LoadGame(input, build: false, canWrite: false);
                 if (softwareTestingScenario && year >= 1990)
                 {
                     playableYear = save.InGameTime.RealYear;
@@ -167,7 +170,12 @@ namespace EnterpriseEdition.Testing
             else if (audioToolScenario)
                 VerifyAudioToolBuilds(market, stockAudio, reload);
             else if (videoEditorScenario)
-                VerifyVideoEditorBuilds(market, reload);
+            {
+                VerifyVideoEditorBuilds(market, reload || videoReplay);
+                if (videoReplay) VerifyRivalVideoUpdates(market, reload);
+            }
+            else if (backupScenario)
+                VerifyBackupSoftware(market, reload);
             else if (accountingScenario)
                 VerifyDesktopAccounting(market, reload);
             else if (databaseScenario)
@@ -199,6 +207,7 @@ namespace EnterpriseEdition.Testing
             }
             if (reload)
             {
+                if (backupScenario) VerifyNaturalRivalBackup(market, year >= 1990);
                 if (inventoryScenario && year >= 1990)
                     VerifyNaturalRivalSharedRelease(market, InventoryType, SharedWarehouse, "INVENTORY firstRivalWarehouse");
                 if (contactsScenario && year >= 1990)
@@ -344,6 +353,19 @@ namespace EnterpriseEdition.Testing
             design.ProductName.text = name;
             if (lifecycle) design.SelectDefaultPrice();
             design.DevelopNow(null, instaDevelop: false);
+        }
+
+        private static void SelectExactPilotPlatform(DesignDocumentWindow design, string name, SoftwareProduct platform)
+        {
+            design.OSList.Selected.Clear();
+            for (int index = 0; index < design.OSList.Items.Count; index++) design.OSList.Selected.Add(index);
+            design.RemoveOS();
+            design.AddOS();
+            var picker = HUD.Instance.GetProductWindow("DesignDoc");
+            Require(picker.ProductList.ActualItems.Contains(platform), name + " can target " + platform.Name);
+            picker.ProductList.Select(platform, keepInView: false);
+            picker.PressOK();
+            Require(design.GetOSs().SequenceEqual(new[] { platform }), name + " targets the exact selected Computer OS");
         }
 
         private static void SelectFeature(DesignDocumentWindow design, string name)

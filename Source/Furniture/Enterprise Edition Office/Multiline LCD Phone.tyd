@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_MultilineLCDPhone
+    Base Phone
+    Thumbnail Icons/Multiline_LCD_Phone.png
+    Models
+    [
+        {
+            File Models/Multiline_LCD_Phone.obj
+            Material EE_OfficePaint
+            Position [ 0.028; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Multiline LCD Phone"
+        ButtonDescription "An office phone with a two-line LCD, line keys, and a left-side handset."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#4B5057"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Handset and Line Keys"
+        ColorSecondaryDefault "#252932"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.028; 0.0335; 0.0065 ]
+        size [ 0.202; 0.067; 0.197 ]
+    }
+}

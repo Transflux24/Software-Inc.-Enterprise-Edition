@@ -15,6 +15,13 @@ EE_OfficePaint
     ExtraMap Textures/OfficePaintExtra.png
 }
 
+EE_OfficePlantPalette
+{
+    Type Standard
+    Texture Textures/OfficePlantPalette.png
+    ExtraMap Textures/OfficePlantExtra.png
+}
+
 EE_OfficeLampDiffuser
 {
     Type Standard

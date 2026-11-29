@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_GraphingCalculator
+    Base Calculator
+    Thumbnail Icons/Graphing_Calculator.png
+    Models
+    [
+        {
+            File Models/Graphing_Calculator.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Graphing Calculator"
+        ButtonDescription "A chunky handheld calculator with an olive graph display and a cursor rocker."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#454950"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Display Trim and Rocker"
+        ColorSecondaryDefault "#242B30"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0195; 0 ]
+        size [ 0.114; 0.039; 0.188 ]
+    }
+}

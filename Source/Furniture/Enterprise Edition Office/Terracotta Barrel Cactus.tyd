@@ -1,0 +1,35 @@
+Furniture
+{
+    Name EE_TerracottaBarrelCactus
+    Base "Table Cactus"
+    UpgradeTo "Table Decoration"
+    Thumbnail Icons/Terracotta_Barrel_Cactus.png
+    Models
+    [
+        {
+            File Models/Terracotta_Barrel_Cactus.obj
+            ComponentName TerracottaBarrelCactusBody
+            Material EE_OfficePlantPalette
+            Replacement TerracottaBarrelCactusBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Terracotta Barrel Cactus"
+        ButtonDescription "A compact ribbed cactus in a terracotta cup for desks and shelves."
+        ReplacementGroups [ EE_TerracottaBarrelCactusStyles ]
+        Replacements [ TerracottaBarrelCactus ]
+        AltStyles
+        [
+            {
+                Color1 "#B9A187"
+                Replacement1 TerracottaBarrelCactus
+            }
+        ]
+        PrimaryColorName "Planter"
+        ColorPrimaryDefault "#B27656"
+    }
+}

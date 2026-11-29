@@ -73,6 +73,17 @@ The 1990 pilot ships Assembly without licenses on a Computer OS without 3D. It s
 
 Use `-Year 2000` or `-Year 2010` to repeat the lifecycle in a later market. When every public Computer OS supports 3D, Assembly still ships with the feature off and no licenses. The logs record rival releases, compositor OS compatibility, and license cap mismatches before and after reload. A 1980 start checks the Video Editor lockout. All four starts use the Enterprise Edition data pack, Database Market, and the 2D Editor, Audio Tool, and 3D Editor extensions.
 
+Pass `-ReplayVideoSave` with the path to an existing Video Editor pilot save and its original 2000 or 2010 `-Year`. The runner loads the input read-only, checks the repaired rival caps, submits valid and over-cap updates to each specialization, and saves and reloads a separate copy. It logs any missing supplier records and checks that bug fixes still work for those releases.
+
+## Backup Software pilot
+
+```powershell
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1980 -Backup
+& './Source/Testing/Software Pilot/Run-SoftwarePilot.ps1' -Year 1990 -Backup
+```
+
+The 1980 pilot ships Local Backup on a Computer OS without Network and checks that Network Backup is unavailable. The 1990 pilot ships both builds and exercises the compatible and incompatible OS choices in native player and rival design. Both runs check the platform, features, license-free toolchain, and sales after reload, then advance the market if needed to confirm a rival release in that era.
+
 ## Desktop Accounting Software pilot
 
 Run the Enterprise Edition data package from a 1980 start.

@@ -33,6 +33,22 @@ LEATHER_PALETTE = {
     "Saddle leather": ("A16643", 255, 73),
     "Saddle thread": ("E1C699", 0, 30),
 }
+MODERN_PALETTE = {
+    "Modular upholstery": ("557A78", 255, 28),
+    "Modular kick fabric": ("426664", 211, 23),
+    "Shell upholstery": ("AE735F", 255, 30),
+    "Shell lower band": ("995E4E", 229, 28),
+    "Graphite base": ("353D43", 0, 48),
+    "Ochre upholstery": ("B48B52", 255, 34),
+    "Brushed steel": ("778287", 0, 124),
+}
+WAITING_PALETTE = {
+    "Waiting seat upholstery": ("676B8C", 255, 32),
+    "Waiting chair beam": ("39424A", 0, 72),
+    "Waiting chair arms": ("27313C", 0, 33),
+    "Perforated steel": ("B6C4C9", 255, 116),
+    "Beam glides": ("252A2C", 0, 21),
+}
 MATERIALS = {}
 
 
@@ -41,7 +57,7 @@ def create_materials():
         scale = value / 255
         return scale / 12.92 if scale <= .04045 else ((scale + .055) / 1.055) ** 2.4
 
-    for name, (rgb, _, gloss) in (PALETTE | WOVEN_PALETTE | LEATHER_PALETTE).items():
+    for name, (rgb, _, gloss) in (PALETTE | WOVEN_PALETTE | LEATHER_PALETTE | MODERN_PALETTE | WAITING_PALETTE).items():
         material = bpy.data.materials.new(name)
         material.diffuse_color = tuple(map(linear, bytes.fromhex(rgb))) + (1,)
         material.use_nodes = True
@@ -50,6 +66,10 @@ def create_materials():
         shader.inputs["Roughness"].default_value = 1 - gloss / 255
         if name == "Polished chrome":
             shader.inputs["Metallic"].default_value = .75
+        if name == "Brushed steel":
+            shader.inputs["Metallic"].default_value = .50
+        if name == "Perforated steel":
+            shader.inputs["Metallic"].default_value = .40
         MATERIALS[name] = material
 
 
@@ -341,6 +361,196 @@ def saddle_stitched_sofa():
                    (x + .304, -.356, .426), (0, 0, .0032), 15)
 
 
+def low_modular_sofa():
+    fabric = "Modular upholstery"
+    for side in (-1, 1):
+        x = side * .463
+        soft_box("Inset modular base", x, -.015, .076, (.747, .611, .152), .018, "Graphite base")
+        soft_box("Upholstered module", x, -.023, .256, (.926, .741, .278), .041,
+                 "Modular kick fabric", segments=2)
+        soft_box("Wide seat cushion", side * .405, .043, .429, (.786, .617, .090),
+                 .024, fabric, segments=2)
+        soft_box("Low lounge back", x, -.276, .558, (.918, .235, .311),
+                 .042, fabric, segments=2, lean=-7)
+        soft_box("Low end bolster", side * .821, -.007, .485, (.209, .647, .165),
+                 .040, fabric, segments=2)
+
+
+def contoured_pad(name, bottom, top, x_scale, depth_scale, depth_offset, finish):
+    right = (
+        (0, .362), (.49, .351), (.735, .315), (.861, .234), (.909, .128),
+        (.896, -.045), (.833, -.201), (.696, -.31), (.475, -.365), (.238, -.391), (0, -.4),
+    )
+    outline = right + tuple((-x, depth) for x, depth in reversed(right[1:-1]))
+    inset = min(.022, (top - bottom) * .25)
+    sections = ((.92, bottom), (1, bottom + inset), (1, top - inset), (.94, top))
+    vertices = [(x * scale * x_scale, -(depth * scale * depth_scale + depth_offset), height)
+                for scale, height in sections for x, depth in outline]
+    size = len(outline)
+    faces = [tuple(reversed(range(size)))]
+    for ring in range(len(sections) - 1):
+        for i in range(size):
+            start = ring * size
+            a, b = start + i, start + (i + 1) % size
+            faces.append((a, b, b + size, a + size))
+    faces.append(tuple(range((len(sections) - 1) * size, len(sections) * size)))
+    mesh_object(name, vertices, faces, finish, smooth=True)
+
+
+def upholstered_shell_back():
+    left = (
+        (-.814, .201, .588), (-.854, .117, .650), (-.859, -.010, .710),
+        (-.826, -.144, .761), (-.736, -.245, .805), (-.601, -.309, .834),
+        (-.393, -.344, .849), (-.182, -.357, .854), (0, -.358, .854),
+    )
+    path = left + tuple((-x, depth, height) for x, depth, height in reversed(left[:-1]))
+    vertices, faces = [], []
+    for index, (x, depth, height) in enumerate(path):
+        before = Vector(path[max(index - 1, 0)][:2])
+        after = Vector(path[min(index + 1, len(path) - 1)][:2])
+        direction = (after - before).normalized()
+        outward = Vector((direction.y, -direction.x))
+        section = (
+            (.027, .343), (.066, height - .064), (.046, height - .017), (.004, height),
+            (-.048, height - .016), (-.081, height - .065), (-.077, .427), (-.025, .347),
+        )
+        for offset, y in section:
+            vertices.append((x + outward.x * offset, -(depth + outward.y * offset), y))
+    size = len(section)
+    faces.append(tuple(reversed(range(size))))
+    for ring in range(len(path) - 1):
+        for i in range(size):
+            start = ring * size
+            a, b = start + i, start + (i + 1) % size
+            faces.append((a, b, b + size, a + size))
+    faces.append(tuple(range((len(path) - 1) * size, len(path) * size)))
+    mesh_object("Swept upholstered shell", vertices, faces, "Shell upholstery", smooth=True)
+
+
+def curved_shell_sofa():
+    contoured_pad("Recessed rounded plinth", 0, .205, .805, .725, -.009, "Graphite base")
+    contoured_pad("Rounded shell lower band", .187, .407, 1.020, 1.025, 0, "Shell lower band")
+    upholstered_shell_back()
+    contoured_pad("Continuous crescent seat", .378, .474, .890, .879, .034, "Shell upholstery")
+
+
+def steel_sled(x):
+    outer = ((.315, .009), (-.333, .009), (-.270, .378), (.248, .378))
+    inner = ((.275, .045), (-.291, .045), (-.239, .343), (.222, .343))
+    vertices = [(x + side * .020, -depth, height)
+                for side in (-1, 1) for depth, height in outer + inner]
+    faces = []
+    for i in range(4):
+        j = (i + 1) % 4
+        faces.extend(((j, i, i + 4, j + 4), (i + 8, j + 8, j + 12, i + 12),
+                      (i, j, j + 8, i + 8), (j + 4, i + 4, i + 12, j + 12)))
+    mesh_object("Open steel sled frame", vertices, faces, "Brushed steel")
+
+
+def slim_steel_base_sofa():
+    fabric = "Ochre upholstery"
+    steel = "Brushed steel"
+    soft_box("Front steel cross rail", 0, .243, .358, (1.561, .038, .039), .006, steel)
+    soft_box("Rear steel cross rail", 0, -.241, .358, (1.561, .038, .039), .006, steel)
+    soft_box("Slim upholstered seat frame", 0, -.021, .393, (1.840, .677, .074), .018, fabric)
+    soft_box("Shallow bench cushion", 0, .024, .445, (1.583, .647, .058), .023, fabric, segments=2)
+    soft_box("Tapered backrest", 0, -.262, .604, (1.796, .089, .356), .025, fabric, lean=-12)
+    for side in (-1, 1):
+        steel_sled(side * .756)
+        for depth in (-.287, .269):
+            soft_box("Sled glide", side * .756, depth, .008, (.047, .083, .016), .003, "Graphite base")
+        soft_box("Thin upholstered back pad", side * .393, -.206, .610, (.770, .088, .313),
+                 .028, fabric, segments=2, lean=-12)
+        soft_box("Slim padded arm", side * .859, -.014, .520, (.135, .641, .208),
+                 .032, fabric, segments=2)
+
+
+def waiting_beam():
+    beam = "Waiting chair beam"
+    soft_box("Common twin-seat beam", 0, -.096, .329, (1.458, .098, .068), .009, beam)
+    for side in (-1, 1):
+        x = side * .493
+        soft_box("Low beam foot", x, -.060, .052, (.106, .500, .068), .017, beam)
+        soft_box("Raked beam support", x, -.113, .199, (.076, .089, .275), .012, beam, lean=-10)
+        for depth in (-.235, .124):
+            soft_box("Floor glide", x, depth, .012, (.087, .079, .024), .005, "Beam glides")
+
+
+def linked_upholstered_seats():
+    fabric = "Waiting seat upholstery"
+    frame = "Waiting chair beam"
+    waiting_beam()
+    for side in (-1, 1):
+        x = side * .375
+        soft_box("Back support post", x, -.232, .494, (.085, .060, .319), .012, frame, lean=-11)
+        soft_box("Individual seat cushion", x, -.030, .400, (.581, .478, .091),
+                 .030, fabric, segments=2)
+        soft_box("Tailored back cushion", x, -.248, .648, (.550, .104, .327),
+                 .038, fabric, segments=2, lean=-13)
+    for x in (-.706, 0, .706):
+        soft_box("Upright arm support", x, -.146, .462, (.052, .058, .236), .010, frame, lean=-10)
+        soft_box("Rounded arm cap", x, -.070, .578, (.076, .324, .041),
+                 .015, "Waiting chair arms", segments=2)
+
+
+def perforated_panel(x):
+    columns, rows = 4, 2
+    width, height = .546, .317
+    directions = ((1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1))
+    vertices, faces, normals, grid = [], [], [], {}
+    front_normal = Vector((0, -1, .267)).normalized()
+
+    def append_vertex(a, z, layer):
+        index = len(vertices)
+        vertices.append((a, .214 + (z - .473) * .267 + layer * .018, z))
+        normals.append(-front_normal if layer else front_normal)
+        return index
+
+    for col in range(columns):
+        for row in range(rows):
+            xy = [(2 * col + 1 + u, 2 * row + 1 + v) for u, v in directions]
+            surround, holes = [], []
+            for layer in range(2):
+                edge = []
+                for i, j in xy:
+                    key = layer, i, j
+                    if key not in grid:
+                        grid[key] = append_vertex(x + width * (i / (2 * columns) - .5),
+                                                  .473 + height * j / (2 * rows), layer)
+                    edge.append(grid[key])
+                surround.append(edge)
+                ring = []
+                for i in range(8):
+                    angle = math.tau * i / 8
+                    a = x + width * ((col + .5) / columns - .5) + .032 * math.cos(angle)
+                    z = .473 + height * (row + .5) / rows + .032 * math.sin(angle)
+                    ring.append(append_vertex(a, z, layer))
+                holes.append(ring)
+            for i in range(8):
+                j = (i + 1) % 8
+                front, rear = surround
+                front_hole, rear_hole = holes
+                faces.extend(((front[i], front[j], front_hole[j], front_hole[i]),
+                              (rear[j], rear[i], rear_hole[i], rear_hole[j]),
+                              (front_hole[i], front_hole[j], rear_hole[j], rear_hole[i])))
+                a, b = xy[i], xy[j]
+                if (a[0] == b[0] and a[0] in (0, 2 * columns)) or (a[1] == b[1] and a[1] in (0, 2 * rows)):
+                    faces.append((front[j], front[i], rear[i], rear[j]))
+    panel = mesh_object("Perforated folded-steel back", vertices, faces, "Perforated steel", smooth=True)
+    panel.data.normals_split_custom_set_from_vertices(normals)
+
+
+def perforated_steel_beam_seats():
+    waiting_beam()
+    for side in (-1, 1):
+        x = side * .375
+        soft_box("Stiffened metal seat pan", x, -.038, .405, (.583, .498, .073),
+                 .025, "Perforated steel")
+        soft_box("Under-seat back bracket", x, -.260, .429, (.240, .079, .230),
+                 .011, "Waiting chair beam", lean=-12)
+        perforated_panel(x)
+
+
 def write_png(path, pixels):
     pixels += [bytes((0, 0, 0, 255))] * (16 - len(pixels))
     data = bytearray()
@@ -412,10 +622,15 @@ def export_mesh(parts, asset, palette=PALETTE, *, woven=False):
         normal_matrix = matrix.to_3x3().inverted().transposed()
         offset = len(vertices) + 1
         try:
+            custom_normals = {}
+            if mesh.has_custom_normals:
+                for loop, corner in zip(mesh.loops, mesh.corner_normals):
+                    custom_normals[loop.vertex_index] = corner.vector
             for vertex in mesh.vertices:
                 x, y, z = matrix @ vertex.co
                 vertices.append(f"v {-x:.6f} {z:.6f} {-y:.6f}")
-                nx, ny, nz = (normal_matrix @ vertex.normal).normalized()
+                normal = custom_normals.get(vertex.index, vertex.normal)
+                nx, ny, nz = (normal_matrix @ normal).normalized()
                 normals.append(f"vn {-nx:.6f} {nz:.6f} {-ny:.6f}")
             mesh.calc_loop_triangles()
             for face in mesh.loop_triangles:
@@ -485,6 +700,8 @@ def build():
     maps = PACKAGE / "Textures"
     write_palette_maps(maps, "LoungeUpholstery", PALETTE)
     write_palette_maps(maps, "LoungeLeather", LEATHER_PALETTE)
+    write_palette_maps(maps, "LoungeModernUpholstery", MODERN_PALETTE)
+    write_palette_maps(maps, "LoungeWaitingChairs", WAITING_PALETTE)
     write_woven_maps(maps)
     styles = (
         ("Tufted Fabric Sofa", "Tufted_Fabric_Sofa", tufted_sofa, PALETTE),
@@ -493,6 +710,11 @@ def build():
         ("Deep-Button Club Sofa", "Deep_Button_Club_Sofa", deep_button_club_sofa, LEATHER_PALETTE),
         ("Chrome-Frame Ribbed Leather Sofa", "Chrome_Frame_Ribbed_Leather_Sofa", chrome_ribbed_sofa, LEATHER_PALETTE),
         ("Saddle-Stitched Leather Sofa", "Saddle_Stitched_Leather_Sofa", saddle_stitched_sofa, LEATHER_PALETTE),
+        ("Low Modular Sofa", "Low_Modular_Sofa", low_modular_sofa, MODERN_PALETTE),
+        ("Curved Upholstered Shell Sofa", "Curved_Upholstered_Shell_Sofa", curved_shell_sofa, MODERN_PALETTE),
+        ("Slim Steel-Base Sofa", "Slim_Steel_Base_Sofa", slim_steel_base_sofa, MODERN_PALETTE),
+        ("Linked Upholstered Seats", "Linked_Upholstered_Seats", linked_upholstered_seats, WAITING_PALETTE),
+        ("Perforated Steel Beam Seats", "Perforated_Steel_Beam_Seats", perforated_steel_beam_seats, WAITING_PALETTE),
     )
     for name, asset, model, palette in styles:
         scene = bpy.data.scenes.new(name)

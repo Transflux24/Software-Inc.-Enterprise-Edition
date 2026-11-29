@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_StackedInOutTray
+    Base Inbox
+    Thumbnail Icons/Stacked_In_Out_Tray.png
+    Models
+    [
+        {
+            File Models/Stacked_In_Out_Tray.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Stacked In/Out Tray"
+        ButtonDescription "Two molded office trays with incoming papers and an outgoing folder."
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Trays"
+        ColorPrimaryDefault "#914A3D"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Stacking Posts"
+        ColorSecondaryDefault "#3C3433"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.054; -0.002 ]
+        size [ 0.201; 0.108; 0.213 ]
+    }
+}

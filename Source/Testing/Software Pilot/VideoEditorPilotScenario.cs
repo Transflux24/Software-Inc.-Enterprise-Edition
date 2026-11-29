@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using UnityEngine;
 
 namespace EnterpriseEdition.Testing
@@ -25,6 +27,26 @@ namespace EnterpriseEdition.Testing
             ("Pilot Compositing Video Editor", new[] { 2 }),
             ("Pilot Finishing Video Editor with 3D", new[] { 0, 1, 2 })
         };
+        private static readonly FieldInfo VideoToolRecords = typeof(SoftwareProduct).GetField("_tools", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        // Observe the loaded IDs before the cap repair uses the resolved licenses.
+        public static void TraceVideoToolsBeforeRepair(MarketSimulation market)
+        {
+            foreach (var product in market.GetAllProducts(archived: false).Where(product =>
+                product.Type.Name == VideoEditorType && product.DevCompany is SimulatedCompany))
+            {
+                product.InitTools();
+                var records = (Dictionary<uint, float>)VideoToolRecords.GetValue(product);
+                var suppliers = records.Keys.Select(id => (Id: id,
+                    Product: market.GetProduct(id, withMock: true))).ToArray();
+                var missing = VideoLicenseGroups.Where(group => product.Features.Any(feature => feature.Name == group.Name) &&
+                    !suppliers.Any(supplier => supplier.Product?.Type.Name == group.ToolType)).Select(group => group.ToolType).ToArray();
+                if (missing.Length == 0) continue;
+                Debug.Log(Prefix + $"VIDEO EDITOR preRepair id={product.ID} start={product.DevStart} release={product.Release} " +
+                    $"missing={string.Join(",", missing)} records=" +
+                    string.Join(",", suppliers.Select(supplier => $"{supplier.Id}:{supplier.Product?.Type.Name ?? "unresolved"}")));
+            }
+        }
 
         private static void VerifyVideoEditorBuilds(MarketSimulation market, bool reload)
         {
@@ -149,7 +171,8 @@ namespace EnterpriseEdition.Testing
                 Debug.Log(Prefix + $"VIDEO EDITOR rivalPlatformMismatch phase={phase} id={product.ID} archived={product.Archived} " +
                     "targets=" + string.Join(",", platforms.Select(os => $"{os.ID}:{Is3DComputerOS(os)}")));
             }
-            int licenseMismatches = 0;
+            int unresolvedLicenses = 0;
+            int overCap = 0;
             foreach (var product in rivals)
             {
                 foreach (var group in VideoLicenseGroups.Where(group => product.Features.Contains(video.Features[group.Name])))
@@ -158,15 +181,97 @@ namespace EnterpriseEdition.Testing
                     product.TechLevels.TryGetValue(group.Spec, out var tech);
                     TechLevel cap = null;
                     tool?.TechLevels.TryGetValue(group.Spec, out cap);
-                    if (cap != null && tech != null && tech.Year <= cap.Year) continue;
-                    licenseMismatches++;
+                    if (cap == null) unresolvedLicenses++;
+                    else if (tech != null && tech.Year > cap.Year) overCap++;
+                    else continue;
                     Debug.Log(Prefix + $"VIDEO EDITOR rivalLicenseMismatch phase={phase} id={product.ID} archived={product.Archived} spec={group.Spec} toolId={tool?.ID} " +
                         $"productTech={tech?.ActualYear} toolTech={cap?.ActualYear}");
                 }
             }
             Debug.Log(Prefix + $"VIDEO EDITOR rivals phase={phase} publicReleases={rivals.Length} firstRelease={rivals.FirstOrDefault()?.Release} " +
                 $"compositors={compositors.Length} incompatibleCompositors={incompatibleCompositors} " +
-                $"unresolvedPlatforms={unresolvedPlatforms} licenseMismatches={licenseMismatches}");
+                $"unresolvedPlatforms={unresolvedPlatforms} unresolvedLicenses={unresolvedLicenses} overCap={overCap}");
+            Require(overCap == 0, "rival Video Editors stay within their recorded tool caps during " + phase);
+        }
+
+        private static void VerifyRivalVideoUpdates(MarketSimulation market, bool reload)
+        {
+            var video = market.SoftwareTypes[VideoEditorType];
+            var activeRivals = market.GetAllProducts(archived: false).Where(product => product.Type == video &&
+                product.DevCompany is SimulatedCompany).OrderBy(product => product.ID).ToArray();
+            var now = SDateTime.Now();
+            foreach (var group in VideoLicenseGroups)
+            {
+                var levels = market.TechLevels[group.Spec];
+                var oldest = levels.First();
+                var latest = levels.Last();
+                var candidates = activeRivals.Where(product => product.Features.Contains(video.Features[group.Name]) &&
+                    product.TechLevels.ContainsKey(group.Spec)).Select(product => (Product: product, Tool: product.GetTools()
+                        .Select(record => record.Item1).FirstOrDefault(tool => tool.Type.Name == group.ToolType))).ToArray();
+                var licensed = candidates.FirstOrDefault(candidate => candidate.Tool != null &&
+                    candidate.Tool.TechLevels.TryGetValue(group.Spec, out var limit) &&
+                    levels.Any(tech => oldest.Year < tech.Year && tech.Year < limit.Year) && limit.Year < latest.Year);
+                Require(licensed.Product != null, "the replay has a rival with a usable " + group.Spec + " license cap");
+                var rival = licensed.Product;
+                var cap = licensed.Tool.TechLevels[group.Spec];
+                if (!reload)
+                {
+                    var withinCap = levels.Last(tech => tech.Year < cap.Year);
+                    var valid = new Dictionary<string, TechLevel> { [group.Spec] = withinCap };
+                    var proposal = new Dictionary<string, TechLevel> { [group.Spec] = latest };
+                    var otherTech = rival.TechLevels.Where(tech => tech.Key != group.Spec).ToArray();
+                    int bugs = rival.Bugss;
+                    rival.TechLevels[group.Spec] = oldest;
+                    rival.Update(0, 0, valid, now);
+                    Require(rival.TechLevels[group.Spec] == withinCap, "a valid " + group.Spec + " upgrade is applied unchanged");
+                    rival.Update(0, 1, proposal, now);
+                    Require(rival.TechLevels[group.Spec] == cap && rival.Bugss == bugs + 1 && proposal[group.Spec] == latest &&
+                        otherTech.All(tech => rival.TechLevels[tech.Key] == tech.Value),
+                        "an above-cap " + group.Spec + " update clamps only its own tech and preserves the bug change and original proposal");
+                    string version = rival.Version;
+                    rival.Update(0, 0, proposal, now);
+                    Require(rival.Version == version, "a repeated above-cap " + group.Spec + " proposal does not create an update");
+                    Debug.Log(Prefix + $"VIDEO EDITOR update spec={group.Spec} valid={withinCap.ActualYear} requested={latest.ActualYear} applied={cap.ActualYear}");
+                }
+                Require(rival.TechLevels[group.Spec] == cap, "the updated rival is at its licensed " + group.Spec + " cap");
+                Debug.Log(Prefix + $"TOOL Rival Video Editor spec={group.Spec} id={rival.ID} toolId={licensed.Tool.ID} tech={cap.ActualYear}");
+
+                foreach (var unresolved in candidates.Where(candidate => candidate.Tool == null))
+                {
+                    var product = unresolved.Product;
+                    var current = product.TechLevels[group.Spec];
+                    if (!reload)
+                    {
+                        int bugs = product.Bugss;
+                        product.Update(0, 1, new Dictionary<string, TechLevel> { [group.Spec] = latest }, now);
+                        Require(product.TechLevels[group.Spec] == current && product.Bugss == bugs + 1,
+                            "an unresolved " + group.Spec + " license blocks the tech change while the bug change still applies");
+                    }
+                    Debug.Log(Prefix + $"TOOL Rival Video Editor unresolved spec={group.Spec} id={product.ID} tech={current.ActualYear}");
+                }
+            }
+            if (reload && now.RealYear == 2010) VerifyRivalReleaseLicenseRecords((SimulatedCompany)activeRivals[0].DevCompany, now);
+        }
+
+        private static void VerifyRivalReleaseLicenseRecords(SimulatedCompany rival, SDateTime now)
+        {
+            var template = GameSettings.Instance.MyCompany.Products.Single(product => product.Name == VideoProjects[5].Name);
+            var tools = template.GetTools().ToDictionary(record => record.Item1.Type.Name, record => record.Item1);
+            var project = new SimulatedCompany.ProductPrototype("Pilot zero-fee licenses", template.Type, template.Category,
+                tools, template.GetOSs().ToArray(), 1, 1, 0.8, 0.8, template.Price, false, template.Submarkets.ToArray(),
+                rival, false, 0.2f, null, template.Features.ToArray(), new Dictionary<string, TechLevel>(template.TechLevels), 0, null, null)
+            {
+                DevStart = now - new SDateTime(0, 1, 0),
+                ReleaseDate = now
+            };
+            const float recordedFee = 175f;
+            project.Tools.Add(tools[EditorType], recordedFee);
+            var released = project.ToProduct(now, null);
+            Require(released.GetTools().Count() == tools.Count && tools.Values.All(released.HasTool) &&
+                released.GetToolValue(tools[EditorType]) == recordedFee &&
+                released.GetToolValue(tools[AudioToolType]) == 0 && released.GetToolValue(tools[Editor3DType]) == 0,
+                "the native release retains both zero-fee choices and the existing paid license record");
+            Debug.Log(Prefix + "VIDEO EDITOR releaseRecords paidPreserved=1 zeroFeePreserved=2");
         }
 
         private static DesignDocument QueueVideoDesign(string name, int[] groups, SoftwareProduct platform, SoftwareProduct[] tools,
@@ -175,7 +280,7 @@ namespace EnterpriseEdition.Testing
             var design = HUD.Instance.docWindow;
             design.ShowWith(VideoEditorType, VideoCategory);
             if (design.CurrentPage == 0) design.ChangePage(1);
-            SelectVideoPlatform(design, name, platform);
+            SelectExactPilotPlatform(design, name, platform);
             if (!platform.TechLevels.ContainsKey("3D"))
             {
                 var compositing = design.FeatureCards.Single(card => card.Feature.Spec == "3D");
@@ -189,10 +294,10 @@ namespace EnterpriseEdition.Testing
             {
                 var compositing = design.FeatureCards.Single(card => card.Feature.Spec == "3D");
                 PickCreativeTool(design, name, tools[2]);
-                SelectVideoPlatform(design, name, incompatiblePlatform);
+                SelectExactPilotPlatform(design, name, incompatiblePlatform);
                 Require(!compositing.MainToggle.interactable && !compositing.MainToggle.isOn && !design.GetNeeds().ContainsKey(Editor3DType),
                     "switching to a non-3D Computer OS clears compositing and its active 3D Editor license");
-                SelectVideoPlatform(design, name, platform);
+                SelectExactPilotPlatform(design, name, platform);
                 Require(compositing.MainToggle.interactable && !compositing.MainToggle.isOn && !design.GetNeeds().ContainsKey(Editor3DType),
                     "switching back enables the compositing choice without silently reactivating its license");
                 SelectOnlyFeatures(design, options);
@@ -214,17 +319,5 @@ namespace EnterpriseEdition.Testing
             return queued;
         }
 
-        private static void SelectVideoPlatform(DesignDocumentWindow design, string name, SoftwareProduct platform)
-        {
-            design.OSList.Selected.Clear();
-            for (int index = 0; index < design.OSList.Items.Count; index++) design.OSList.Selected.Add(index);
-            design.RemoveOS();
-            design.AddOS();
-            var picker = HUD.Instance.GetProductWindow("DesignDoc");
-            Require(picker.ProductList.ActualItems.Contains(platform), name + " can target " + platform.Name);
-            picker.ProductList.Select(platform, keepInView: false);
-            picker.PressOK();
-            Require(design.GetOSs().SequenceEqual(new[] { platform }), name + " targets the exact selected Computer OS");
-        }
     }
 }

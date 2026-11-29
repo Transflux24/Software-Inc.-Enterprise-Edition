@@ -1,0 +1,38 @@
+Furniture
+{
+    Name EE_LoungeWaitingChairs
+    Base "Waiting Chairs"
+    UpgradeTo Couch
+    Thumbnail Icons/Linked_Upholstered_Seats.png
+    Models
+    [
+        {
+            File Models/Linked_Upholstered_Seats.obj
+            ComponentName LoungeWaitingChairs
+            Material EE_LoungeWaitingChairs
+            Replacement LoungeWaitingChairs
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lounge Waiting Chairs"
+        ReplacementGroups [ EE_LoungeWaitingChairStyles ]
+        Replacements [ LinkedUpholsteredSeats ]
+        AltStyles
+        [
+            {
+                Color1 "#B6C4C9"
+                Replacement1 PerforatedSteelBeamSeats
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#676B8C"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

@@ -18,3 +18,17 @@ EE_LoungeLeather
     Texture Textures/LoungeLeather.png
     ExtraMap Textures/LoungeLeatherExtra.png
 }
+
+EE_LoungeModernUpholstery
+{
+    Type Standard
+    Texture Textures/LoungeModernUpholstery.png
+    ExtraMap Textures/LoungeModernUpholsteryExtra.png
+}
+
+EE_LoungeWaitingChairs
+{
+    Type Standard
+    Texture Textures/LoungeWaitingChairs.png
+    ExtraMap Textures/LoungeWaitingChairsExtra.png
+}

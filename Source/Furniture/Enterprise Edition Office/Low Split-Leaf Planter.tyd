@@ -1,0 +1,40 @@
+Furniture
+{
+    Name EE_LowSplitLeafPlanter
+    Base "Floor Plant"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Low_Split_Leaf_Planter.png
+    Models
+    [
+        {
+            File Models/Low_Split_Leaf_Planter.obj
+            ComponentName LowSplitLeafPlanterBody
+            Material EE_OfficePlantPalette
+            Replacement LowSplitLeafPlanterBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Low Split-Leaf Planter"
+        ButtonDescription "A low floor planter in split-leaf and square ZZ styles."
+        IsIconic [ Decoration ]
+        ReplacementGroups [ EE_LowSplitLeafPlanterStyles ]
+        Replacements [ LowSplitLeafPlanter ]
+        AltStyles
+        [
+            {
+                Color1 "#6B7267"
+                Replacement1 LowSplitLeafPlanter
+            }
+            {
+                Color1 "#535B5B"
+                Replacement1 SquareZZPlanter
+            }
+        ]
+        PrimaryColorName "Planter"
+        ColorPrimaryDefault "#B27656"
+    }
+}

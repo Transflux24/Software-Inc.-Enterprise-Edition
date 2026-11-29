@@ -1,0 +1,35 @@
+Furniture
+{
+    Name EE_GlazedJadePot
+    Base "Table Plant"
+    UpgradeTo "Table Decoration"
+    Thumbnail Icons/Glazed_Jade_Pot.png
+    Models
+    [
+        {
+            File Models/Glazed_Jade_Pot.obj
+            ComponentName GlazedJadePotBody
+            Material EE_OfficePlantPalette
+            Replacement GlazedJadePotBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Glazed Jade Pot"
+        ButtonDescription "A compact jade plant in a shallow glazed bowl for a desk or shelf."
+        ReplacementGroups [ EE_GlazedJadePotStyles ]
+        Replacements [ GlazedJadePot ]
+        AltStyles
+        [
+            {
+                Color1 "#C6BF9E"
+                Replacement1 GlazedJadePot
+            }
+        ]
+        PrimaryColorName "Planter"
+        ColorPrimaryDefault "#39787A"
+    }
+}

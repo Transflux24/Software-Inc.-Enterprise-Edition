@@ -121,6 +121,12 @@ Assembly and Finishing compete in one Video Editing market from 1990 on Computer
 
 Finishing combines Title cards and Layered overlays with Audio fades. Titles and overlays licenses a 2D Editor. Soundtrack editing licenses an Audio Tool for separate dialogue, music, and effects clips. Optional 3D compositing licenses a 3D Editor and requires every target OS to support 3D. It adds 3D layer transforms and Animated scene tracks. Each license caps its matching specialization. Review multicam, color grading, and background rendering for later versions.
 
+## Backup Software
+
+Local Backup opens in 1980 in a single Backup market on Computer OS. The local core copies files to another drive or removable media and restores them from a catalog. Folder selection, Scheduled copies, Version retention, and Selective restore serve Personal Files and Workstation Recovery.
+
+Network Backup opens as an optional branch in 1990. Workstation backup jobs, Shared storage targets, and Failed-job queue serve Fleet Backup. Every targeted Computer OS must support Network. Both builds use the game's ordinary development and sales flow and require zero tool licenses. Rival backup specialists prefer compatible OS releases when starting their first network build.
+
 ## Implementation and playtesting
 
 - **Implement in dependency order.** Add the data for the core products, AI suppliers, and first consumers together. Implement code where a confirmed gameplay choice needs it. Keep product and feature identifiers stable once they appear in supported saves. Make changes to existing products with explicit checks for their dependent tools, add-ons, contracts, and sequels.

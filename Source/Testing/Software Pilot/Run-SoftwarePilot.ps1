@@ -12,6 +12,8 @@ param(
     [switch]$Editor2D,
     [switch]$AudioTool,
     [switch]$VideoEditor,
+    [string]$ReplayVideoSave,
+    [switch]$Backup,
     [switch]$Accounting,
     [switch]$Database,
     [switch]$Inventory,
@@ -25,15 +27,21 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (@($Lifecycle, $Office, $Editor2D, $AudioTool, $VideoEditor, $Accounting, $Database, $Inventory, $Contacts, $Reporting, $Logistics, $VersionControl, $BuildAutomation, $SoftwareTesting, $FrameworkSdk).Where({ $_ }).Count -gt 1) { throw 'Choose one software lifecycle scenario per run.' }
+if (@($Lifecycle, $Office, $Editor2D, $AudioTool, $VideoEditor, $Backup, $Accounting, $Database, $Inventory, $Contacts, $Reporting, $Logistics, $VersionControl, $BuildAutomation, $SoftwareTesting, $FrameworkSdk).Where({ $_ }).Count -gt 1) { throw 'Choose one software lifecycle scenario per run.' }
+if ($ReplayVideoSave) {
+    if (!$VideoEditor -or $Year -lt 2000) { throw 'Replay requires -VideoEditor and the original 2000 or 2010 start year.' }
+    $ReplayVideoSave = (Resolve-Path -LiteralPath $ReplayVideoSave).Path
+    if (!(Test-Path -LiteralPath $ReplayVideoSave -PathType Leaf)) { throw 'Provide the original Video Editor pilot save file.' }
+}
 $use2DEditor = $Editor2D -or $AudioTool -or $VideoEditor
 $use3DEditor = $Editor2D -or $VideoEditor
 $useAudioTool = $AudioTool -or $VideoEditor
-$useDatabaseMarket = $Database -or $Inventory -or $Contacts -or $Reporting -or $Logistics -or $VersionControl -or $BuildAutomation -or $SoftwareTesting -or $FrameworkSdk -or $use2DEditor
+$useDatabaseMarket = $Database -or $Inventory -or $Contacts -or $Reporting -or $Logistics -or $VersionControl -or $BuildAutomation -or $SoftwareTesting -or $FrameworkSdk -or $Backup -or $use2DEditor
 if (!$DataModPath) {
     if ($Accounting -or $useDatabaseMarket) {
         $DataModPath = Join-Path $PSScriptRoot '../../Software/Enterprise Edition Software'
         $ExpectedSoftwareType = if ($VideoEditor) { @('Video Editor') }
+            elseif ($Backup) { @('Backup Software') }
             elseif ($use2DEditor) { @('Programming Language', 'IDE') }
             elseif ($FrameworkSdk) { @('Framework SDK', 'Programming Language', 'IDE') }
             elseif ($SoftwareTesting) { @('Software Testing', 'Build Automation', 'Version Control Software', 'IDE', 'Programming Language') }
@@ -95,6 +103,14 @@ function Start-Scenario($Phase) {
     if ($Editor2D) { $start.ArgumentList.Add('-ee-pilot-editor-2d') }
     if ($AudioTool) { $start.ArgumentList.Add('-ee-pilot-audio-tool') }
     if ($VideoEditor) { $start.ArgumentList.Add('-ee-pilot-video-editor') }
+    if ($Backup) { $start.ArgumentList.Add('-ee-pilot-backup') }
+    if ($ReplayVideoSave) {
+        $start.ArgumentList.Add('-ee-pilot-video-replay')
+        if ($Phase -eq 'SAVE') {
+            $start.ArgumentList.Add('-ee-pilot-video-replay-source')
+            $start.ArgumentList.Add($ReplayVideoSave)
+        }
+    }
     if ($use3DEditor) {
         $start.ArgumentList.Add('-ee-pilot-editor-3d-source')
         $start.ArgumentList.Add($editor3DSource)
@@ -151,8 +167,9 @@ try {
     $runId = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
     $runDirectory = Join-Path $testRoot "runs/$runId"
     $null = New-Item -ItemType Directory -Path $runDirectory -Force
-    $saveName = "EE Software Pilot $runId"
+    $saveName = if ($ReplayVideoSave) { [IO.Path]::GetFileNameWithoutExtension($ReplayVideoSave) } else { "EE Software Pilot $runId" }
     $savePath = Join-Path $testGame "Saves/$saveName.sav"
+    if ($ReplayVideoSave -and (Test-Path -LiteralPath $savePath)) { throw "Replay output already exists in the isolated game copy. $savePath" }
     $dataCopy = Join-Path $runDirectory 'data-mod'
     $typeList = Join-Path $runDirectory 'expected-types.txt'
     $ExpectedSoftwareType | Set-Content -LiteralPath $typeList -Encoding utf8
@@ -202,6 +219,7 @@ try {
             (Join-Path $PSScriptRoot 'Editor2DPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'AudioToolPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'VideoEditorPilotScenario.cs'),
+            (Join-Path $PSScriptRoot 'BackupPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'AccountingPilotScenario.cs'),
             (Join-Path $PSScriptRoot 'DatabasePilotScenario.cs'),
             (Join-Path $PSScriptRoot 'InventoryPilotScenario.cs'),
@@ -232,6 +250,14 @@ try {
                 $instructions = $menu.Body.GetILProcessor()
                 $hook = $instructions.Create([Mono.Cecil.Cil.OpCodes]::Call, $gameModule.ImportReference($begin))
                 $instructions.InsertBefore($menu.Body.Instructions[0], $hook)
+                if ($ReplayVideoSave) {
+                    $resolver = $gameModule.GetType('MarketSimulation').Methods | Where-Object Name -EQ 'FixMarketRecognition'
+                    $trace = $probeModule.GetType('EnterpriseEdition.Testing.SoftwarePilotProbe').Methods | Where-Object Name -EQ 'TraceVideoToolsBeforeRepair'
+                    $firstInstruction = $resolver.Body.Instructions[0]
+                    $resolverInstructions = $resolver.Body.GetILProcessor()
+                    $resolverInstructions.InsertBefore($firstInstruction, $resolverInstructions.Create([Mono.Cecil.Cil.OpCodes]::Ldarg_0))
+                    $resolverInstructions.InsertBefore($firstInstruction, $resolverInstructions.Create([Mono.Cecil.Cil.OpCodes]::Call, $gameModule.ImportReference($trace)))
+                }
                 $gameModule.Write($patched)
             } finally {
                 $probeModule.Dispose()
