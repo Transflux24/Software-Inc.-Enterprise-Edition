@@ -1,0 +1,175 @@
+EE_TemperatureAssets
+{
+    ReflectorDishHeater
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Reflector_Dish_Heater.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Reflector_Dish_Heater.obj
+            }
+        ]
+    }
+    ThreeBladeSweepFan
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Three_Blade_Sweep_Fan.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Three_Blade_Sweep_Fan.obj
+            }
+            {
+                Name Blades
+                Mesh Models/Three_Blade_Sweep_Fan_Blades.obj
+            }
+        ]
+    }
+    CastIronColumnRadiator
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Cast_Iron_Column_Radiator.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Cast_Iron_Column_Radiator.obj
+            }
+        ]
+    }
+    SteppedThroughWallAC
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Stepped_Through_Wall_AC.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Stepped_Through_Wall_AC.obj
+            }
+        ]
+    }
+    LowBaseboardConvector
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Low_Baseboard_Convector.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Low_Baseboard_Convector.obj
+            }
+        ]
+    }
+    TwinFanRoofUnit
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Twin_Fan_Roof_Unit.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Twin_Fan_Roof_Unit.obj
+            }
+        ]
+    }
+    SectionalGasBoiler
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Sectional_Gas_Boiler.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Sectional_Gas_Boiler.obj
+            }
+        ]
+    }
+    RoundWallDiffuser
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Round_Wall_Diffuser.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Round_Wall_Diffuser.obj
+            }
+        ]
+    }
+    HoodedServerExhaust
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Hooded_Server_Exhaust.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Hooded_Server_Exhaust.obj
+            }
+        ]
+    }
+    EnamelRadiantBar
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Enamel_Radiant_Bar.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Enamel_Radiant_Bar.obj
+            }
+        ]
+    }
+    SideDischargeHeatPump
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Side_Discharge_Heat_Pump.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Side_Discharge_Heat_Pump.obj
+            }
+        ]
+    }
+    TwinSlotCeilingBeam
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Twin_Slot_Ceiling_Beam.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Twin_Slot_Ceiling_Beam.obj
+            }
+        ]
+    }
+    CastIronBarRegister
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Cast_Iron_Bar_Register.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Cast_Iron_Bar_Register.obj
+            }
+        ]
+    }
+    BrushedAluminumSlotRegister
+    {
+        Material EE_TemperaturePaint
+        Thumbnail Icons/Brushed_Aluminum_Slot_Register.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Brushed_Aluminum_Slot_Register.obj
+            }
+        ]
+    }
+}

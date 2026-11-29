@@ -1,0 +1,6 @@
+EE_TemperaturePaint
+{
+    Type Standard
+    Texture Textures/TemperaturePaint.png
+    ExtraMap Textures/TemperatureExtra.png
+}
