@@ -1,0 +1,112 @@
+Furniture
+{
+    Name EE_TallAirPurifier
+    Base "Ceiling Fan"
+    Thumbnail Icons/Filter_Cabinet.png
+    Models
+    [
+        {
+            File Models/Filter_Cabinet.obj
+            ComponentName PurifierBody
+            Material EE_PurifierPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name PurifierMotorSmoke
+            Position [ 0; 0.88; -0.06 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    TurnOnOccupants
+    {
+        RemoveComponent True
+    }
+    Upgradable
+    {
+        SmokePosition PurifierMotorSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName RepairPoint
+            Name Repair
+            Animation Idle
+            Position [ 0; 0; 0.66 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Tall Air Purifier"
+        ButtonDescription "A freestanding purifier that filters indoor air continuously."
+        Type "Air Purifier"
+        TempControlType None
+        TemperatureController False
+        TemperatureOutput False
+        TemperatureModifyUsage False
+        EqualizeTemperature False
+        HeatCoolArea 0
+        AirCleaning 20
+        TurnOnOccupants False
+        AlwaysOn True
+        DefaultOn True
+        EmissionOnWithFurniture True
+        ValidOutdoors False
+        ValidOutside False
+        IsSnapping False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.958
+        YOffset 0.479
+        BuildBoundary
+        [
+            [ 0.250; -0.175 ]
+            [ 0.250; 0.206 ]
+            [ -0.250; 0.206 ]
+            [ -0.250; -0.175 ]
+        ]
+        NavBoundary
+        [
+            [ 0.250; -0.175 ]
+            [ 0.250; 0.206 ]
+            [ -0.250; 0.206 ]
+            [ -0.250; -0.175 ]
+        ]
+        PrimaryColorName Housing
+        SecondaryColorName "Grille and trim"
+        ColorPrimaryDefault "#C4B394"
+        ColorSecondaryDefault "#5D493C"
+        ReplacementGroups [ EE_TallAirPurifierStyles ]
+        Replacements [ FilterCabinet ]
+        AltStyles
+        [
+            {
+                Color1 "#626B50"
+                Color2 "#333838"
+                Replacement1 FilterCabinet
+            }
+            {
+                Color1 "#E6E3D8"
+                Color2 "#80917A"
+                Replacement1 DrumPurifier
+            }
+            {
+                Color1 "#3F4548"
+                Color2 "#B1BABD"
+                Replacement1 DrumPurifier
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.479; 0.0155 ]
+        size [ 0.500; 0.958; 0.381 ]
+    }
+}

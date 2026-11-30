@@ -176,11 +176,14 @@ BOUNDARY = """[
         ]"""
 
 
-def write_furniture(title, asset, indoor, kind, cost, description):
+def write_furniture(title, asset, indoor, cost, description, *, bounds=BOUNDARY, collider=None):
     mount = "Ceiling-mounted round duct." if indoor else "Rectangular duct for outdoor paving and roof terraces."
     bottom, top, offset = ("1.608", "2", "0") if indoor else ("0", "0.48", "0.24")
     inside, outside = ("True", "False") if indoor else ("False", "True")
-    nav_boundary = "[]" if indoor else BOUNDARY
+    nav_boundary = "[]" if indoor else bounds
+    if collider is None:
+        collider = ("0; 1.804; 0", "0.984; 0.392; 0.984") if indoor else ("0; 0.24; 0", "0.984; 0.48; 0.984")
+    center, size = collider
     name = "EE_" + asset.replace("_", "")
     desc = f"{mount} {description} Decorative."
     furniture = f"""Furniture
@@ -239,7 +242,7 @@ def write_furniture(title, asset, indoor, kind, cost, description):
         Height1 {bottom}
         Height2 {top}
         YOffset {offset}
-        BuildBoundary {BOUNDARY}
+        BuildBoundary {bounds}
         NavBoundary {nav_boundary}
         ColorPrimaryEnabled True
         ColorSecondaryEnabled True
@@ -258,8 +261,8 @@ def write_furniture(title, asset, indoor, kind, cost, description):
     }}
     BoxCollider
     {{
-        center [ 0; {1.804 if indoor else .240}; 0 ]
-        size [ 0.984; {0.392 if indoor else .480}; 0.984 ]
+        center [ {center} ]
+        size [ {size} ]
     }}
 }}
 """
@@ -300,7 +303,7 @@ def build():
                 scene.render.filepath = str(PACKAGE / "Icons" / f"{asset}.png")
                 bpy.ops.render.render(write_still=True, scene=scene.name)
                 scene.render.filepath = f"//../Furniture/Enterprise Edition Temperature/Icons/{asset}.png"
-                write_furniture(title, asset, indoor, kind, cost, description)
+                write_furniture(title, asset, indoor, cost, description)
     bpy.context.window.scene = bpy.data.scenes["Interior Duct Elbow"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "HVAC Duct Modules.blend"))
 

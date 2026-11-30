@@ -1,0 +1,94 @@
+Furniture
+{
+    Name EE_PortableFloorAC
+    Base "AC Unit"
+    Thumbnail Icons/Portable_Floor_AC.png
+    Models
+    [
+        {
+            File Models/Portable_Floor_AC.obj
+            ComponentName PortableACBody
+            Material EE_PortableACPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name PortableACSmoke
+            Position [ 0; 0.721; -0.070 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    Upgradable
+    {
+        SmokePosition PortableACSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName RepairPoint
+            Name Repair
+            Animation Idle
+            Position [ 0; 0; 0.66 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Portable Floor AC"
+        ButtonDescription "A wheeled room air conditioner for indoor floor placement."
+        WallFurn False
+        OnlyExteriorWalls False
+        OnlyInteriorWalls False
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        CustomHeight False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        IsSnapping False
+        CanRotate True
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.797
+        YOffset 0.40
+        BuildBoundary
+        [
+            [ 0.340; -0.294 ]
+            [ 0.340; 0.205 ]
+            [ -0.340; 0.205 ]
+            [ -0.340; -0.294 ]
+        ]
+        NavBoundary
+        [
+            [ 0.340; -0.294 ]
+            [ 0.340; 0.205 ]
+            [ -0.340; 0.205 ]
+            [ -0.340; -0.294 ]
+        ]
+        PrimaryColorName Housing
+        SecondaryColorName "Grille and trim"
+        ColorPrimaryDefault "#D8DCD7"
+        ColorSecondaryDefault "#57636A"
+        ReplacementGroups [ EE_PortableFloorACStyles ]
+        Replacements [ PortableFloorAC ]
+        AltStyles
+        [
+            {
+                Color1 "#43484A"
+                Color2 "#A6AFB2"
+                Replacement1 PortableFloorAC
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.3985; -0.0445 ]
+        size [ 0.680; 0.797; 0.499 ]
+    }
+}

@@ -4,10 +4,27 @@ EE_TemperaturePaint
     Texture Textures/TemperaturePaint.png
     ExtraMap Textures/TemperatureExtra.png
 }
-
 EE_DuctPaint
 {
     Type Standard
     Texture Textures/DuctPaint.png
     ExtraMap Textures/DuctExtra.png
+}
+EE_PurifierPaint
+{
+    Type Standard
+    Texture Textures/PurifierPaint.png
+    ExtraMap Textures/PurifierExtra.png
+}
+EE_PortableACPaint
+{
+    Type Standard
+    Texture Textures/PortableACPaint.png
+    ExtraMap Textures/PortableACExtra.png
+}
+EE_ThermostatPaint
+{
+    Type Standard
+    Texture Textures/ThermostatPaint.png
+    ExtraMap Textures/ThermostatExtra.png
 }

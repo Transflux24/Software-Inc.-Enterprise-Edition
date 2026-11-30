@@ -1,0 +1,110 @@
+Furniture
+{
+    Name EE_ShortAirPurifier
+    Base "Ceiling Fan"
+    Thumbnail Icons/Low_Console_Purifier.png
+    Models
+    [
+        {
+            File Models/Low_Console_Purifier.obj
+            ComponentName PurifierBody
+            Material EE_PurifierPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name PurifierMotorSmoke
+            Position [ 0; 0.164; -0.041 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    TurnOnOccupants
+    {
+        RemoveComponent True
+    }
+    Upgradable
+    {
+        SmokePosition PurifierMotorSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName RepairPoint
+            Name Repair
+            Animation Idle
+            SubAnimation 1
+            Position [ 0; -0.63; 0.58 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Short Air Purifier"
+        ButtonDescription "A compact purifier that filters indoor air continuously. Fits desks and shelves."
+        Type "Air Purifier"
+        TempControlType None
+        TemperatureController False
+        TemperatureOutput False
+        TemperatureModifyUsage False
+        EqualizeTemperature False
+        HeatCoolArea 0
+        AirCleaning 10
+        TurnOnOccupants False
+        AlwaysOn True
+        DefaultOn True
+        EmissionOnWithFurniture True
+        ValidOutdoors False
+        ValidOutside False
+        IsSnapping True
+        CanNotSnap False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.222
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.185
+        YOffset 0.0925
+        BuildBoundary
+        [
+            [ 0.173; -0.113 ]
+            [ 0.173; 0.138 ]
+            [ -0.173; 0.138 ]
+            [ -0.173; -0.113 ]
+        ]
+        NavBoundary []
+        PrimaryColorName Housing
+        SecondaryColorName "Grille and trim"
+        ColorPrimaryDefault "#E1D4AF"
+        ColorSecondaryDefault "#78563F"
+        ReplacementGroups [ EE_ShortAirPurifierStyles ]
+        Replacements [ LowConsole ]
+        AltStyles
+        [
+            {
+                Color1 "#73764F"
+                Color2 "#A19784"
+                Replacement1 LowConsole
+            }
+            {
+                Color1 "#BEBBB2"
+                Color2 "#8EA9B4"
+                Replacement1 PebblePurifier
+            }
+            {
+                Color1 "#3B4143"
+                Color2 "#DBDDD3"
+                Replacement1 PebblePurifier
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0925; 0.0125 ]
+        size [ 0.346; 0.185; 0.251 ]
+    }
+}

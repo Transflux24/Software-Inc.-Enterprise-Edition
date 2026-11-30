@@ -44,3 +44,43 @@ Find **Interior Duct** and **Exterior Duct** parts in Temperature. Each kit has 
 Interior ducts hang from the ceiling and have a round profile. Exterior ducts have a rectangular profile and sit on outdoor paving or open-air roof terraces. The duct runs are decorative and draw zero power. Use the game's heating, cooling, and ventilation fixtures for climate control.
 
 The duct models are editable in `Source/TemperatureModelDrafts/HVAC Duct Modules.blend`. Run `build_duct_modules.py` with Blender 4.2 to rebuild their models, paint textures, thumbnails, and furniture definitions.
+
+## Portable cooling and duct transitions
+
+**Portable Floor AC** has casters and a corrugated hose. The presets are warm white and slate, or charcoal and silver. It uses the stock AC Unit's thermostat, 2,000 W rated draw, cooling area of 75, and filtration of 20 m²/h. Place it on an indoor floor. Its hose is part of the model.
+
+Use the **Interior Duct Roof Riser** at the end of a round ceiling run. Put the **Exterior Duct Roof Collar** on the same tile one floor up with the same rotation. It starts a rectangular run on an open-air roof terrace. The **Exterior Duct Equipment Adapter** finishes that run at the cabinet. Use fine placement to position the Twin-Fan Roof Unit on the adapter's flared side, with 1.7 units between their centers. These three pieces share the duct kits' two paints and are decorative.
+
+Edit the AC and transition models in `Source/TemperatureModelDrafts/HVAC Extensions.blend`. Run `build_hvac_extensions.py` with Blender 4.2 to rebuild their meshes, thumbnails, and paint textures and the transition definitions.
+
+## Air purifiers
+
+| Catalog entry | Style | Placement | Presets | Air filtration |
+| --- | --- | --- | --- | ---: |
+| Tall Air Purifier | Filter Cabinet | Floor | Almond and brown, or industrial green and charcoal | 20 m²/h |
+| Tall Air Purifier | Drum Purifier | Floor | Chalk and sage, or graphite and silver | 20 m²/h |
+| Short Air Purifier | Low Console | Desk or shelf | Cream and tobacco, or olive and warm gray | 10 m²/h |
+| Short Air Purifier | Pebble Purifier | Desk or shelf | Pumice and mist blue, or charcoal and soft white | 10 m²/h |
+
+Both purifier sizes inherit the Ceiling Fan's price, 50 W running draw, noise, and maintenance. They run continuously and provide filtration only. The status light follows the appliance's power state. Vanilla counts standalone air filtration even while an appliance is unpowered.
+
+The **Commercial Air Scrubber** is a freestanding floor appliance derived from Industrial Ventilation. It retains the stock unit's $500 price, 800 W draw, noise rating of 12, maintenance, and 50 m²/h air filtration. It runs continuously and provides filtration only. Its two styles use the same floor footprint and show power status with an indicator.
+
+| Commercial Air Scrubber style | Presets |
+| --- | --- |
+| Wide Filter Cabinet | Industrial blue and charcoal, or putty and olive |
+| Low Rolling Case | Burnt orange and graphite, or slate and black |
+
+The purifier models are editable in `Source/TemperatureModelDrafts/Air Purifier Drafts.blend`. Run `build_purifier_drafts.py` with Blender 4.2 to rebuild their meshes, paint textures, and thumbnails.
+
+## Wall thermostats
+
+**Wall Thermostat** is a $25 decorative fixture in Temperature. It has adjustable indoor wall placement and draws 0 W. The dial, slider, and digital readout are fixed details. Room temperature and HVAC operation follow the game's existing rules.
+
+| Style | Presets |
+| --- | --- |
+| Round Dial Thermostat | Ivory and brass, or sage and champagne |
+| Slider Thermostat | Almond and brown, or white and blue-gray |
+| Digital Thermostat | Matte white and slate, or graphite and silver |
+
+Edit the three models in `Source/TemperatureModelDrafts/Wall Thermostat Drafts.blend`. Run `build_thermostat_drafts.py` with Blender 4.2 to rebuild their meshes, thumbnails, and paint textures.

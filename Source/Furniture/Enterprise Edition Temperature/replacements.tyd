@@ -173,7 +173,6 @@ EE_TemperatureAssets
         ]
     }
 }
-
 EE_DeskFanStyles
 {
     WireCageDeskFan
@@ -256,6 +255,141 @@ EE_StandingFanStyles
             {
                 Name Rotor
                 Mesh Models/Home_Pedestal_Fan_Rotor.obj
+            }
+        ]
+    }
+}
+EE_TallAirPurifierStyles
+{
+    FilterCabinet
+    {
+        Material EE_PurifierPaint
+        Thumbnail Icons/Filter_Cabinet.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Filter_Cabinet.obj
+            }
+        ]
+    }
+    DrumPurifier
+    {
+        Material EE_PurifierPaint
+        Thumbnail Icons/Drum_Purifier.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Drum_Purifier.obj
+            }
+        ]
+    }
+}
+EE_ShortAirPurifierStyles
+{
+    LowConsole
+    {
+        Material EE_PurifierPaint
+        Thumbnail Icons/Low_Console_Purifier.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Low_Console_Purifier.obj
+            }
+        ]
+    }
+    PebblePurifier
+    {
+        Material EE_PurifierPaint
+        Thumbnail Icons/Pebble_Purifier.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Pebble_Purifier.obj
+            }
+        ]
+    }
+}
+EE_PortableFloorACStyles
+{
+    PortableFloorAC
+    {
+        Material EE_PortableACPaint
+        Thumbnail Icons/Portable_Floor_AC.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Portable_Floor_AC.obj
+            }
+        ]
+    }
+}
+EE_CommercialAirScrubberStyles
+{
+    WideFilterCabinet
+    {
+        Material EE_PurifierPaint
+        Thumbnail Icons/Wide_Filter_Cabinet.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Wide_Filter_Cabinet.obj
+            }
+        ]
+    }
+    LowRollingCase
+    {
+        Material EE_PurifierPaint
+        Thumbnail Icons/Low_Rolling_Case.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Low_Rolling_Case.obj
+            }
+        ]
+    }
+}
+EE_WallThermostatStyles
+{
+    RoundDialThermostat
+    {
+        Material EE_ThermostatPaint
+        Thumbnail Icons/Round_Dial_Thermostat.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Round_Dial_Thermostat.obj
+            }
+        ]
+    }
+    SliderThermostat
+    {
+        Material EE_ThermostatPaint
+        Thumbnail Icons/Slider_Thermostat.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Slider_Thermostat.obj
+            }
+        ]
+    }
+    DigitalThermostat
+    {
+        Material EE_ThermostatPaint
+        Thumbnail Icons/Digital_Thermostat.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Digital_Thermostat.obj
             }
         ]
     }

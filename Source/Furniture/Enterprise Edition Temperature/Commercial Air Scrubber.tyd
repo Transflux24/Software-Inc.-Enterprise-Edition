@@ -1,0 +1,114 @@
+Furniture
+{
+    Name EE_CommercialAirScrubber
+    Base "Industrial ventilation"
+    Thumbnail Icons/Wide_Filter_Cabinet.png
+    Models
+    [
+        {
+            File Models/Wide_Filter_Cabinet.obj
+            ComponentName ScrubberBody
+            Material EE_PurifierPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name ScrubberMotorSmoke
+            Position [ 0; 0.312; -0.112 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    Upgradable
+    {
+        SmokePosition ScrubberMotorSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName RepairPoint
+            Name Repair
+            Animation Idle
+            Position [ 0; 0; 0.78 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Commercial Air Scrubber"
+        ButtonDescription "A high-capacity floor appliance that filters indoor air continuously."
+        Type "Air Purifier"
+        TempControlType None
+        TemperatureController False
+        TemperatureOutput False
+        TemperatureModifyUsage False
+        EqualizeTemperature False
+        HeatCoolArea 0
+        AlwaysOn True
+        DefaultOn True
+        EmissionOnWithFurniture True
+        WallFurn False
+        OnlyExteriorWalls False
+        OnlyInteriorWalls False
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        CustomHeight False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        IsSnapping False
+        CanRotate True
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.680
+        YOffset 0.340
+        BuildBoundary
+        [
+            [ 0.370; -0.265 ]
+            [ 0.370; 0.265 ]
+            [ -0.370; 0.265 ]
+            [ -0.370; -0.265 ]
+        ]
+        NavBoundary
+        [
+            [ 0.370; -0.265 ]
+            [ 0.370; 0.265 ]
+            [ -0.370; 0.265 ]
+            [ -0.370; -0.265 ]
+        ]
+        PrimaryColorName Housing
+        SecondaryColorName "Grille and trim"
+        ColorPrimaryDefault "#527082"
+        ColorSecondaryDefault "#3A4144"
+        ReplacementGroups [ EE_CommercialAirScrubberStyles ]
+        Replacements [ WideFilterCabinet ]
+        AltStyles
+        [
+            {
+                Color1 "#B7AC93"
+                Color2 "#535D4D"
+                Replacement1 WideFilterCabinet
+            }
+            {
+                Color1 "#C47940"
+                Color2 "#3D4345"
+                Replacement1 LowRollingCase
+            }
+            {
+                Color1 "#526976"
+                Color2 "#272D31"
+                Replacement1 LowRollingCase
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.340; 0 ]
+        size [ 0.740; 0.680; 0.530 ]
+    }
+}

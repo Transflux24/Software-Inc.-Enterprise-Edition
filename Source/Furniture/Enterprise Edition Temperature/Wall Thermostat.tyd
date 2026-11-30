@@ -1,0 +1,101 @@
+Furniture
+{
+    Name EE_WallThermostat
+    Base Painting
+    Thumbnail Icons/Round_Dial_Thermostat.png
+    Models
+    [
+        {
+            File Models/Round_Dial_Thermostat.obj
+            ComponentName ThermostatBody
+            Material EE_ThermostatPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wall Thermostat"
+        ButtonDescription "A decorative wall thermostat with dial, slider, and digital styles. The controls and display are fixed."
+        Type "Wall Thermostat"
+        FunctionCategory Temperature
+        Cost 25
+        Environment 0
+        CanAssign False
+        AuraValues [ -1; -1; -1 ]
+        CustomHeight True
+        WallHeight 1.45
+        ValidHeights [ 1.70; 1.55; 1.45; 1.25 ]
+        WallWidth 0.254
+        Height1 -0.111
+        Height2 0.111
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Wattage 0
+        Lighting 0
+        AirCleaning 0
+        TempControlType None
+        HeatCoolArea 0
+        TemperatureController False
+        TemperatureOutput False
+        TemperatureModifyUsage False
+        AlwaysOn False
+        DefaultOn False
+        BuildBoundary
+        [
+            [ -0.127; 0.072 ]
+            [ 0.127; 0.072 ]
+            [ 0.127; 0.162 ]
+            [ -0.127; 0.162 ]
+        ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        ColorTertiaryEnabled False
+        PrimaryColorName Housing
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#E3D8BD"
+        ColorSecondaryDefault "#A88D63"
+        ReplacementGroups [ EE_WallThermostatStyles ]
+        Replacements [ RoundDialThermostat ]
+        AltStyles
+        [
+            {
+                Color1 "#79806E"
+                Color2 "#BAB19E"
+                Replacement1 RoundDialThermostat
+            }
+            {
+                Color1 "#C9B697"
+                Color2 "#635044"
+                Replacement1 SliderThermostat
+            }
+            {
+                Color1 "#DEDFD5"
+                Color2 "#69767C"
+                Replacement1 SliderThermostat
+            }
+            {
+                Color1 "#E3E6E2"
+                Color2 "#536168"
+                Replacement1 DigitalThermostat
+            }
+            {
+                Color1 "#41484B"
+                Color2 "#ADB7BC"
+                Replacement1 DigitalThermostat
+            }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.117 ]
+        size [ 0.254; 0.222; 0.090 ]
+    }
+}
