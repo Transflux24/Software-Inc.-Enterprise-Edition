@@ -1,0 +1,85 @@
+Furniture
+{
+    Name EE_LowHoodedDeckLight
+    Base "Floor Lamp"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Low_Hooded_Deck_Light.png
+    Models
+    [
+        {
+            File Models/Low_Hooded_Deck_Light.obj
+            ComponentName DeckLightHousing
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Low_Hooded_Deck_Light_Diffuser.obj
+            ComponentName DeckLightDiffuser
+            Material EE_OutdoorLampLens
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 0.116; 0.159 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#FFE1BA"
+        intensity 1.68
+        range 2.52
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+        EnableShadows True
+    }
+    Furniture
+    {
+        LocalizedName "Low Hooded Deck Light"
+        ButtonDescription "A low steel light with a recessed lens and hood for terrace paving and garden paths."
+        Cost 80
+        Wattage 8
+        Lighting 0.45
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        AlwaysOn False
+        DefaultOn False
+        LightPrimary True
+        EmissionOnWithFurniture True
+        EmissionWarmUp False
+        ColorableLights [ LampEmitter ]
+        DisableObjs []
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.233
+        BuildBoundary [ [ -0.226; -0.181 ] [ 0.226; -0.181 ] [ 0.226; 0.187 ] [ -0.226; 0.187 ] ]
+        NavBoundary [ [ -0.226; -0.181 ] [ 0.226; -0.181 ] [ 0.226; 0.187 ] [ -0.226; 0.187 ] ]
+        MeshBoundary []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Light"
+        ColorPrimaryDefault "#FFE1BA"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Housing"
+        ColorSecondaryDefault "#46535A"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.1165; 0.003 ]
+        size [ 0.452; 0.233; 0.368 ]
+    }
+}

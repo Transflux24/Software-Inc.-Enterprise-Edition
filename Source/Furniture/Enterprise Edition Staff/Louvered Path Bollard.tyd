@@ -1,0 +1,85 @@
+Furniture
+{
+    Name EE_LouveredPathBollard
+    Base "Floor Lamp"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Louvered_Path_Bollard.png
+    Models
+    [
+        {
+            File Models/Louvered_Path_Bollard.obj
+            ComponentName BollardHousing
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Louvered_Path_Bollard_Diffuser.obj
+            ComponentName BollardDiffuser
+            Material EE_OutdoorLampLens
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; 0.54; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#FFE0AD"
+        intensity 0.94
+        range 2.75
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+        EnableShadows False
+    }
+    Furniture
+    {
+        LocalizedName "Louvered Path Bollard"
+        ButtonDescription "A short outdoor path light with a warm opal lens behind three louvers."
+        Cost 85
+        Wattage 12
+        Lighting 0.5
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        AlwaysOn False
+        DefaultOn False
+        LightPrimary True
+        EmissionOnWithFurniture True
+        EmissionWarmUp False
+        ColorableLights [ LampEmitter ]
+        DisableObjs []
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.69
+        BuildBoundary [ [ -0.158; -0.158 ] [ 0.158; -0.158 ] [ 0.158; 0.158 ] [ -0.158; 0.158 ] ]
+        NavBoundary [ [ -0.158; -0.158 ] [ 0.158; -0.158 ] [ 0.158; 0.158 ] [ -0.158; 0.158 ] ]
+        MeshBoundary []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Light"
+        ColorPrimaryDefault "#FFE0AD"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Housing"
+        ColorSecondaryDefault "#3E494D"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.345; 0 ]
+        size [ 0.316; 0.69; 0.316 ]
+    }
+}

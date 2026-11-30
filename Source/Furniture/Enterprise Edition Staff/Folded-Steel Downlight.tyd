@@ -1,0 +1,93 @@
+Furniture
+{
+    Name EE_FoldedSteelDownlight
+    Base "Wall Lamp"
+    UpgradeTo WallDeco
+    Thumbnail Icons/Folded-Steel_Downlight.png
+    Models
+    [
+        {
+            File Models/Folded-Steel_Downlight.obj
+            ComponentName DownlightHousing
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Folded-Steel_Downlight_Diffuser.obj
+            ComponentName DownlightDiffuser
+            Material EE_OutdoorLampLens
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; -0.104; 0.232 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#FFE8C9"
+        intensity 1.46
+        range 2.85
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+        EnableShadows True
+    }
+    Furniture
+    {
+        LocalizedName "Folded-Steel Downlight"
+        ButtonDescription "A slim exterior wall light with a recessed underside lens for entries and landings."
+        Cost 100
+        Wattage 14
+        Lighting 0.60
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        ValidAgainstOutdoorArea True
+        OnlyExteriorWalls True
+        OnlyInteriorWalls False
+        ValidOnFence False
+        CustomHeight True
+        ValidHeights [ 1.84; 1.74; 1.59; 1.44; 1.24 ]
+        WallHeight 1.74
+        WallWidth 0.436
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 -0.112
+        Height2 0.112
+        BuildBoundary [ [ -0.218; 0.070 ] [ 0.218; 0.070 ] [ 0.218; 0.300 ] [ -0.218; 0.300 ] ]
+        NavBoundary []
+        AlwaysOn False
+        DefaultOn False
+        LightPrimary True
+        EmissionOnWithFurniture True
+        EmissionWarmUp False
+        ColorableLights [ LampEmitter ]
+        DisableObjs []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Light"
+        ColorPrimaryDefault "#FFE8C9"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Housing"
+        ColorSecondaryDefault "#526067"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.185 ]
+        size [ 0.436; 0.224; 0.230 ]
+    }
+}

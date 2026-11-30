@@ -10,3 +10,9 @@ EE_StaffClutterPaint
     Texture Textures/StationClutterPaint.png
     ExtraMap Textures/StationClutterExtra.png
 }
+EE_OutdoorLampLens
+{
+    Type Standard
+    Texture Textures/OutdoorLampLens.png
+    ExtraMap Textures/OutdoorLampLensExtra.png
+}

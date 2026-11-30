@@ -1,0 +1,93 @@
+Furniture
+{
+    Name EE_OvalBulkheadSconce
+    Base "Wall Lamp"
+    UpgradeTo WallDeco
+    Thumbnail Icons/Oval_Bulkhead_Sconce.png
+    Models
+    [
+        {
+            File Models/Oval_Bulkhead_Sconce.obj
+            ComponentName BulkheadHousing
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Oval_Bulkhead_Sconce_Diffuser.obj
+            ComponentName BulkheadDiffuser
+            Material EE_OutdoorLampLens
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name LampEmitter
+            Position [ 0; -0.055; 0.258 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Light
+    {
+        TransformParent LampEmitter
+        type Point
+        color "#FFE5BC"
+        intensity 1.22
+        range 3.15
+        shadowType None
+    }
+    LampScript
+    {
+        Lights [ LampEmitter ]
+        EnableShadows False
+    }
+    Furniture
+    {
+        LocalizedName "Oval Bulkhead Sconce"
+        ButtonDescription "A cast-metal exterior wall light with a caged frosted lens and a broad pool of warm light."
+        Cost 95
+        Wattage 18
+        Lighting 0.65
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        ValidAgainstOutdoorArea True
+        OnlyExteriorWalls True
+        OnlyInteriorWalls False
+        ValidOnFence False
+        CustomHeight True
+        ValidHeights [ 1.82; 1.68; 1.52; 1.35; 1.15 ]
+        WallHeight 1.68
+        WallWidth 0.448
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 -0.129
+        Height2 0.129
+        BuildBoundary [ [ -0.224; 0.072 ] [ 0.224; 0.072 ] [ 0.224; 0.257 ] [ -0.224; 0.257 ] ]
+        NavBoundary []
+        AlwaysOn False
+        DefaultOn False
+        LightPrimary True
+        EmissionOnWithFurniture True
+        EmissionWarmUp False
+        ColorableLights [ LampEmitter ]
+        DisableObjs []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Light"
+        ColorPrimaryDefault "#FFE5BC"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Housing"
+        ColorSecondaryDefault "#667478"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.1645 ]
+        size [ 0.448; 0.258; 0.185 ]
+    }
+}
