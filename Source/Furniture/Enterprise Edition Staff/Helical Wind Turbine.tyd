@@ -1,0 +1,56 @@
+Furniture
+{
+    Name EE_HelicalWindTurbine
+    Base "Wind turbine"
+    Thumbnail Icons/Helical_Wind_Turbine.png
+    Transforms
+    [
+        {
+            Name WindHeading
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name HelicalRotor
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Helical_Wind_Turbine.obj
+            ComponentName HelicalTurbineMast
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Helical_Wind_Turbine_Rotor.obj
+            ComponentName HelicalTurbineBlades
+            TransformParent HelicalRotor
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    WindTurbine
+    {
+        Housing WindHeading
+        Blades HelicalRotor
+    }
+    Furniture
+    {
+        LocalizedName "Helical Wind Turbine"
+        ButtonDescription "Three pale helical blades on a graphite mast. Uses the standard wind turbine footprint and output."
+        ColorPrimaryEnabled True
+        PrimaryColorName "Blades"
+        ColorPrimaryDefault "#E0E6E4"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Mast"
+        ColorSecondaryDefault "#46545A"
+        ColorTertiaryEnabled False
+    }
+}

@@ -1,0 +1,29 @@
+Furniture
+{
+    Name EE_WeatherproofBatteryCabinet
+    Base Battery
+    Thumbnail Icons/Weatherproof_Battery_Cabinet.png
+    Models
+    [
+        {
+            File Models/Weatherproof_Battery_Cabinet.obj
+            ComponentName BatteryCabinetHousing
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Weatherproof Battery Cabinet"
+        ButtonDescription "A louvered steel battery cabinet with gasketed doors, a recessed latch, and an inset status window."
+        ColorPrimaryEnabled True
+        PrimaryColorName "Cabinet"
+        ColorPrimaryDefault "#718477"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#465057"
+        ColorTertiaryEnabled False
+    }
+}

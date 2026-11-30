@@ -1,0 +1,49 @@
+Furniture
+{
+    Name EE_BlackSolarArray
+    Base "Solar Panel"
+    Thumbnail Icons/Low-Profile_Black_Solar_Array.png
+    Models
+    [
+        {
+            File Models/Low-Profile_Black_Solar_Array_Inverter.obj
+            ComponentName SolarArrayInverter
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Low-Profile_Black_Solar_Array.obj
+            ComponentName SolarArrayRoof
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    BoxCollider
+    {
+        TransformParent SolarArrayRoof
+        center [ 0; 2.12; 0 ]
+        size [ 1.994; 0.25; 0.930 ]
+    }
+    SelectRefer
+    {
+        TransformParent SolarArrayRoof
+        Target Self
+    }
+    Furniture
+    {
+        LocalizedName "Low-Profile Black Solar Array"
+        ButtonDescription "Dark solar modules on a shallow graphite roof rack. Place it in the room below, as with the standard solar panel."
+        OnRoofObject SolarArrayRoof
+        ColorPrimaryEnabled True
+        PrimaryColorName "Cells"
+        ColorPrimaryDefault "#18292E"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#3D494E"
+        ColorTertiaryEnabled False
+    }
+}
