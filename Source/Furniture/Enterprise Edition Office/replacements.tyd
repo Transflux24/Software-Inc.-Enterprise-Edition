@@ -1081,6 +1081,26 @@ EE_BankersDeskLampStyles
             { Name BankersDeskLampDiffuser; Mesh Models/Bankers_Desk_Lamp_Diffuser.obj }
         ]
     }
+    FlexibleGooseneckDeskLamp
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Flexible_Gooseneck_Desk_Lamp.png
+        Meshes
+        [
+            { Name BankersDeskLampBody; Mesh Models/Flexible_Gooseneck_Desk_Lamp.obj }
+            { Name BankersDeskLampDiffuser; Mesh Models/Flexible_Gooseneck_Desk_Lamp_Diffuser.obj }
+        ]
+    }
+    ClampSwingArmDeskLamp
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Clamp_Swing_Arm_Desk_Lamp.png
+        Meshes
+        [
+            { Name BankersDeskLampBody; Mesh Models/Clamp_Swing_Arm_Desk_Lamp.obj }
+            { Name BankersDeskLampDiffuser; Mesh Models/Clamp_Swing_Arm_Desk_Lamp_Diffuser.obj }
+        ]
+    }
 }
 
 EE_SuspendedLouverStripStyles
@@ -1121,6 +1141,16 @@ EE_CapsuleWallSconceStyles
         [
             { Name CapsuleWallSconceBody; Mesh Models/Capsule_Wall_Sconce.obj }
             { Name CapsuleWallSconceDiffuser; Mesh Models/Capsule_Wall_Sconce_Diffuser.obj }
+        ]
+    }
+    FrostedCylinderWallSconce
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Frosted_Cylinder_Wall_Sconce.png
+        Meshes
+        [
+            { Name CapsuleWallSconceBody; Mesh Models/Frosted_Cylinder_Wall_Sconce.obj }
+            { Name CapsuleWallSconceDiffuser; Mesh Models/Frosted_Cylinder_Wall_Sconce_Diffuser.obj }
         ]
     }
 }

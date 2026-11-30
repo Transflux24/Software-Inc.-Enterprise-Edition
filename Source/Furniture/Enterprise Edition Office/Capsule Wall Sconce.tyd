@@ -54,7 +54,7 @@ Furniture
     Furniture
     {
         LocalizedName "Capsule Wall Sconce"
-        ButtonDescription "An adjustable wall sconce with a rounded opal shade and a slim metal backplate."
+        ButtonDescription "An adjustable wall sconce with an opal diffuser and a slim metal backplate."
         CustomHeight True
         ColorableLights [ LampEmitter ]
         ReplacementGroups [ EE_CapsuleWallSconceStyles ]
@@ -65,6 +65,11 @@ Furniture
                 Color1 "#FFEF72"
                 Color2 "#B69559"
                 Replacement1 CapsuleWallSconce
+            }
+            {
+                Color1 "#FFE6CC"
+                Color2 "#262B30"
+                Replacement1 FrostedCylinderWallSconce
             }
         ]
         PrimaryColorName "Light"

@@ -54,7 +54,7 @@ Furniture
     Furniture
     {
         LocalizedName "Banker's Desk Lamp"
-        ButtonDescription "A desk or shelf lamp with a curved shade and brass support."
+        ButtonDescription "A task lamp with swappable styles and adjustable frame and light colors."
         IsIconic [ Lighting ]
         ColorableLights [ LampEmitter ]
         ReplacementGroups [ EE_BankersDeskLampStyles ]
@@ -66,6 +66,18 @@ Furniture
                 Color2 "#889294"
                 Color3 "#FFFFFF"
                 Replacement1 BankersDeskLamp
+            }
+            {
+                Color1 "#EBEAE2"
+                Color2 "#C3CBC8"
+                Color3 "#FFF2D8"
+                Replacement1 FlexibleGooseneckDeskLamp
+            }
+            {
+                Color1 "#272C30"
+                Color2 "#535C63"
+                Color3 "#FAFAF5"
+                Replacement1 ClampSwingArmDeskLamp
             }
         ]
         PrimaryColorName "Shade"
