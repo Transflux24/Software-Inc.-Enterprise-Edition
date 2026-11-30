@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_PlannerWithStickyNotes
+    Base "Table Cactus"
+    Thumbnail Icons/Planner_with_Sticky_Notes.png
+    Models
+    [
+        {
+            File Models/Planner_with_Sticky_Notes.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Planner with Sticky Notes"
+        ButtonDescription "A closed linen planner with a ribbon bookmark and a small sticky-note stack."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 8
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.13
+        Height1 0
+        Height2 0.025
+        BuildBoundary
+        [
+            [ -0.095; -0.087 ]
+            [ 0.095; -0.087 ]
+            [ 0.095; 0.087 ]
+            [ -0.095; 0.087 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Cover"
+        ColorPrimaryDefault "#536986"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0125; 0 ]
+        size [ 0.19; 0.025; 0.174 ]
+    }
+}

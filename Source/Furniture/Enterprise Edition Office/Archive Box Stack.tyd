@@ -1,0 +1,67 @@
+Furniture
+{
+    Name EE_ArchiveBoxStack
+    Base "Floor Plant"
+    Thumbnail Icons/Archive_Box_Stack.png
+    Models
+    [
+        {
+            File Models/Archive_Box_Stack.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Archive Box Stack"
+        ButtonDescription "Two lidded cardboard archive boxes with folded handholds and card index labels."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 20
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.464
+        BuildBoundary
+        [
+            [ -0.199; -0.165 ]
+            [ 0.199; -0.165 ]
+            [ 0.199; 0.165 ]
+            [ -0.199; 0.165 ]
+        ]
+        NavBoundary
+        [
+            [ -0.199; -0.165 ]
+            [ 0.199; -0.165 ]
+            [ 0.199; 0.165 ]
+            [ -0.199; 0.165 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Cardboard"
+        ColorPrimaryDefault "#B38F64"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.232; 0 ]
+        size [ 0.398; 0.464; 0.33 ]
+    }
+}

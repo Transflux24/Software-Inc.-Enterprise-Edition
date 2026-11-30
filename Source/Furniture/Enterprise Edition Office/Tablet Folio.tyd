@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_TabletFolio
+    Base "Table Cactus"
+    Thumbnail Icons/Tablet_Folio.png
+    Models
+    [
+        {
+            File Models/Tablet_Folio.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Tablet Folio"
+        ButtonDescription "A slim landscape tablet propped up in a folded folio case."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 40
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.145
+        Height1 0
+        Height2 0.141
+        BuildBoundary
+        [
+            [ -0.117; -0.084 ]
+            [ 0.117; -0.084 ]
+            [ 0.117; 0.084 ]
+            [ -0.117; 0.084 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Folio"
+        ColorPrimaryDefault "#3E5065"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0705; 0 ]
+        size [ 0.234; 0.141; 0.168 ]
+    }
+}

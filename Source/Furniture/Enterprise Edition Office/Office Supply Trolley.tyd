@@ -1,0 +1,69 @@
+Furniture
+{
+    Name EE_OfficeSupplyTrolley
+    Base "Floor Plant"
+    Thumbnail Icons/Office_Supply_Trolley.png
+    Models
+    [
+        {
+            File Models/Office_Supply_Trolley.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Office Supply Trolley"
+        ButtonDescription "A two-tier office cart with paper packs on the lower shelf and stationery in the upper tray."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 65
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.703
+        BuildBoundary
+        [
+            [ -0.264; -0.141 ]
+            [ 0.228; -0.141 ]
+            [ 0.228; 0.141 ]
+            [ -0.264; 0.141 ]
+        ]
+        NavBoundary
+        [
+            [ -0.264; -0.141 ]
+            [ 0.228; -0.141 ]
+            [ 0.228; 0.141 ]
+            [ -0.264; 0.141 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Shelves"
+        ColorPrimaryDefault "#C4C9BD"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#545F66"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ -0.018; 0.3515; 0 ]
+        size [ 0.492; 0.703; 0.282 ]
+    }
+}

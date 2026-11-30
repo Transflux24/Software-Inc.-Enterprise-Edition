@@ -1,0 +1,68 @@
+Furniture
+{
+    Name EE_RibbedCeramicPencilCup
+    Base "Table Cactus"
+    Thumbnail Icons/Ribbed_Ceramic_Pencil_Cup.png
+    Models
+    [
+        {
+            File Models/Ribbed_Ceramic_Pencil_Cup.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Ribbed Ceramic Pencil Cup"
+        ButtonDescription "A glazed, vertically ribbed ceramic cup holding three colored pencils."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.052
+        Height1 0
+        Height2 0.149
+        BuildBoundary
+        [
+            [ 0.051; 0 ]
+            [ 0.0442; 0.0255 ]
+            [ 0.0255; 0.0442 ]
+            [ 0; 0.051 ]
+            [ -0.0255; 0.0442 ]
+            [ -0.0442; 0.0255 ]
+            [ -0.051; 0 ]
+            [ -0.0442; -0.0255 ]
+            [ -0.0255; -0.0442 ]
+            [ 0; -0.051 ]
+            [ 0.0255; -0.0442 ]
+            [ 0.0442; -0.0255 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Glaze"
+        ColorPrimaryDefault "#93AAA1"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0745; 0 ]
+        size [ 0.1; 0.149; 0.1 ]
+    }
+}

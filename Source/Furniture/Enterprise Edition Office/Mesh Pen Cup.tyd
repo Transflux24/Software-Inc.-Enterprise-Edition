@@ -1,0 +1,68 @@
+Furniture
+{
+    Name EE_MeshPenCup
+    Base "Table Cactus"
+    Thumbnail Icons/Mesh_Pen_Cup.png
+    Models
+    [
+        {
+            File Models/Mesh_Pen_Cup.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Mesh Pen Cup"
+        ButtonDescription "A welded wire cup with pencils, pens and red-handled scissors."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.058
+        Height1 0
+        Height2 0.153
+        BuildBoundary
+        [
+            [ 0.056; 0 ]
+            [ 0.0485; 0.028 ]
+            [ 0.028; 0.0485 ]
+            [ 0; 0.056 ]
+            [ -0.028; 0.0485 ]
+            [ -0.0485; 0.028 ]
+            [ -0.056; 0 ]
+            [ -0.0485; -0.028 ]
+            [ -0.028; -0.0485 ]
+            [ 0; -0.056 ]
+            [ 0.028; -0.0485 ]
+            [ 0.0485; -0.028 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Mesh"
+        ColorPrimaryDefault "#4C5356"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0765; 0 ]
+        size [ 0.112; 0.153; 0.112 ]
+    }
+}

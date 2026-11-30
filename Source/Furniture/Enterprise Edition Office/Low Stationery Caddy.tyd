@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_LowStationeryCaddy
+    Base "Table Cactus"
+    Thumbnail Icons/Low_Stationery_Caddy.png
+    Models
+    [
+        {
+            File Models/Low_Stationery_Caddy.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Low Stationery Caddy"
+        ButtonDescription "A shallow divided organizer with sideways pens, a binder clip, and paper clips."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.093
+        Height1 0
+        Height2 0.041
+        BuildBoundary
+        [
+            [ -0.074; -0.054 ]
+            [ 0.074; -0.054 ]
+            [ 0.074; 0.054 ]
+            [ -0.074; 0.054 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Caddy"
+        ColorPrimaryDefault "#929B85"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0205; 0 ]
+        size [ 0.148; 0.041; 0.108 ]
+    }
+}

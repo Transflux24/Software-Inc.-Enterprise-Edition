@@ -1,0 +1,69 @@
+Furniture
+{
+    Name EE_RolledPlanBin
+    Base "Floor Plant"
+    Thumbnail Icons/Rolled_Plan_Bin.png
+    Models
+    [
+        {
+            File Models/Rolled_Plan_Bin.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Rolled Plan Bin"
+        ButtonDescription "A powder-coated floor bin holding kraft tubes and loose rolled plans."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 30
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.662
+        BuildBoundary
+        [
+            [ -0.14; -0.129 ]
+            [ 0.14; -0.129 ]
+            [ 0.14; 0.129 ]
+            [ -0.14; 0.129 ]
+        ]
+        NavBoundary
+        [
+            [ -0.14; -0.129 ]
+            [ 0.14; -0.129 ]
+            [ 0.14; 0.129 ]
+            [ -0.14; 0.129 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Bin"
+        ColorPrimaryDefault "#647B86"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Rim"
+        ColorSecondaryDefault "#3C4B54"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.331; 0 ]
+        size [ 0.28; 0.662; 0.258 ]
+    }
+}

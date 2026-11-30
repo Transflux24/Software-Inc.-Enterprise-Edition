@@ -1,0 +1,62 @@
+Furniture
+{
+    Name EE_SmartphoneOnChargingPuck
+    Base "Table Cactus"
+    Thumbnail Icons/Smartphone_on_Charging_Puck.png
+    Models
+    [
+        {
+            File Models/Smartphone_on_Charging_Puck.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Smartphone on Charging Puck"
+        ButtonDescription "A slim touchscreen phone resting on a low round charging puck."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 25
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.09
+        Height1 0
+        Height2 0.023
+        BuildBoundary
+        [
+            [ -0.05; -0.074 ]
+            [ 0.05; -0.074 ]
+            [ 0.05; 0.074 ]
+            [ -0.05; 0.074 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Handset"
+        ColorPrimaryDefault "#343A42"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Charging Puck"
+        ColorSecondaryDefault "#CBD1CF"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0115; 0 ]
+        size [ 0.1; 0.023; 0.148 ]
+    }
+}

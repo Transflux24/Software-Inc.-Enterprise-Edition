@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_CandyBarPhone
+    Base "Table Cactus"
+    Thumbnail Icons/Candy_Bar_Phone.png
+    Models
+    [
+        {
+            File Models/Candy_Bar_Phone.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Candy-Bar Phone"
+        ButtonDescription "A pocket mobile phone with a stub antenna, olive LCD, and raised number keys."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 25
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.078
+        Height1 0
+        Height2 0.026
+        BuildBoundary
+        [
+            [ -0.026; -0.072 ]
+            [ 0.026; -0.072 ]
+            [ 0.026; 0.072 ]
+            [ -0.026; 0.072 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#455971"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.013; 0 ]
+        size [ 0.052; 0.026; 0.144 ]
+    }
+}

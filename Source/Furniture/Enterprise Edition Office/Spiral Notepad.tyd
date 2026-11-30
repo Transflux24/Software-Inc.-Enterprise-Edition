@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_SpiralNotepad
+    Base "Table Cactus"
+    Thumbnail Icons/Spiral_Notepad.png
+    Models
+    [
+        {
+            File Models/Spiral_Notepad.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Spiral Notepad"
+        ButtonDescription "A small ruled notepad with visible spiral binding and a ballpoint across the page."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 8
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.115
+        Height1 0
+        Height2 0.023
+        BuildBoundary
+        [
+            [ -0.066; -0.092 ]
+            [ 0.066; -0.092 ]
+            [ 0.066; 0.092 ]
+            [ -0.066; 0.092 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Cover"
+        ColorPrimaryDefault "#375575"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0115; 0 ]
+        size [ 0.132; 0.023; 0.184 ]
+    }
+}

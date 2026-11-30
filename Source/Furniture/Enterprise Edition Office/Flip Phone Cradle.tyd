@@ -1,0 +1,62 @@
+Furniture
+{
+    Name EE_FlipPhoneCradle
+    Base "Table Cactus"
+    Thumbnail Icons/Flip_Phone_Cradle.png
+    Models
+    [
+        {
+            File Models/Flip_Phone_Cradle.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Flip Phone Cradle"
+        ButtonDescription "An open clamshell phone with a physical keypad and a compact desktop cradle."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 25
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.074
+        Height1 0
+        Height2 0.13
+        BuildBoundary
+        [
+            [ -0.046; -0.055 ]
+            [ 0.046; -0.055 ]
+            [ 0.046; 0.055 ]
+            [ -0.046; 0.055 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Handset"
+        ColorPrimaryDefault "#AEBBC3"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Cradle"
+        ColorSecondaryDefault "#3A4249"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.065; 0 ]
+        size [ 0.092; 0.13; 0.11 ]
+    }
+}

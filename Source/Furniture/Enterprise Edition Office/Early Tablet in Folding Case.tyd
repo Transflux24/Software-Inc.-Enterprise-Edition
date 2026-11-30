@@ -1,0 +1,62 @@
+Furniture
+{
+    Name EE_EarlyTabletInFoldingCase
+    Base "Table Cactus"
+    Thumbnail Icons/Early_Tablet_in_Folding_Case.png
+    Models
+    [
+        {
+            File Models/Early_Tablet_in_Folding_Case.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Early Tablet in Folding Case"
+        ButtonDescription "A thick early touchscreen tablet with physical controls and an open book-style case."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 40
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.144
+        Height1 0
+        Height2 0.037
+        BuildBoundary
+        [
+            [ -0.108; -0.094 ]
+            [ 0.108; -0.094 ]
+            [ 0.108; 0.094 ]
+            [ -0.108; 0.094 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Tablet"
+        ColorPrimaryDefault "#B3B1A9"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Case"
+        ColorSecondaryDefault "#776758"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0185; 0 ]
+        size [ 0.216; 0.037; 0.188 ]
+    }
+}

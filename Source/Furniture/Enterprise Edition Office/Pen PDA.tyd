@@ -1,0 +1,62 @@
+Furniture
+{
+    Name EE_PenPDA
+    Base "Table Cactus"
+    Thumbnail Icons/Pen_PDA.png
+    Models
+    [
+        {
+            File Models/Pen_PDA.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pen PDA"
+        ButtonDescription "A compact handheld organizer with an olive monochrome display and a stylus held alongside."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 40
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.089
+        Height1 0
+        Height2 0.031
+        BuildBoundary
+        [
+            [ -0.054; -0.069 ]
+            [ 0.054; -0.069 ]
+            [ 0.054; 0.069 ]
+            [ -0.054; 0.069 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#BCB7A5"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Bezel"
+        ColorSecondaryDefault "#434A50"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0155; 0 ]
+        size [ 0.108; 0.031; 0.138 ]
+    }
+}

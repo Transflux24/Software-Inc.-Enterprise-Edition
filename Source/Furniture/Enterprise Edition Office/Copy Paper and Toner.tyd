@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_CopyPaperAndToner
+    Base "Table Cactus"
+    Thumbnail Icons/Copy_Paper_and_Toner.png
+    Models
+    [
+        {
+            File Models/Copy_Paper_and_Toner.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Copy Paper and Toner"
+        ButtonDescription "Two paper reams, one opened, with a spare toner carton for a shelf or printer counter."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 18
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.168
+        Height1 0
+        Height2 0.078
+        BuildBoundary
+        [
+            [ -0.142; -0.088 ]
+            [ 0.142; -0.088 ]
+            [ 0.142; 0.088 ]
+            [ -0.142; 0.088 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Wrapper"
+        ColorPrimaryDefault "#4E6890"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.039; 0 ]
+        size [ 0.284; 0.078; 0.176 ]
+    }
+}

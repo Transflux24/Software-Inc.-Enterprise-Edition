@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_YellowLegalPad
+    Base "Table Cactus"
+    Thumbnail Icons/Yellow_Legal_Pad.png
+    Models
+    [
+        {
+            File Models/Yellow_Legal_Pad.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Yellow Legal Pad"
+        ButtonDescription "A yellow ruled legal pad with red margins, pencil notes, and a lifted page corner."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 8
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.12
+        Height1 0
+        Height2 0.022
+        BuildBoundary
+        [
+            [ -0.07; -0.096 ]
+            [ 0.07; -0.096 ]
+            [ 0.07; 0.096 ]
+            [ -0.07; 0.096 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Paper"
+        ColorPrimaryDefault "#ECD47D"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.011; 0 ]
+        size [ 0.14; 0.022; 0.192 ]
+    }
+}

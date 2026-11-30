@@ -1,0 +1,62 @@
+Furniture
+{
+    Name EE_BrickPhoneStand
+    Base "Table Cactus"
+    Thumbnail Icons/Brick_Phone_Stand.png
+    Models
+    [
+        {
+            File Models/Brick_Phone_Stand.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Brick Phone Stand"
+        ButtonDescription "A chunky early mobile phone with a raised keypad, rubber antenna and desktop charging stand."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 25
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.076
+        Height1 0
+        Height2 0.235
+        BuildBoundary
+        [
+            [ -0.049; -0.057 ]
+            [ 0.049; -0.057 ]
+            [ 0.049; 0.057 ]
+            [ -0.049; 0.057 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Handset"
+        ColorPrimaryDefault "#4C4947"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Stand"
+        ColorSecondaryDefault "#31393F"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.1175; 0 ]
+        size [ 0.098; 0.235; 0.114 ]
+    }
+}
