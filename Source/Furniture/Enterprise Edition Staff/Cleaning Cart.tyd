@@ -1,0 +1,68 @@
+Furniture
+{
+    Name EE_CleaningCart
+    Base "Floor Plant"
+    Thumbnail Icons/Tubular_Mop_Cart.png
+    Models
+    [
+        {
+            File Models/Tubular_Mop_Cart.obj
+            ComponentName ServiceCleaningCart
+            Material EE_StaffClutterPaint
+            Replacement ServiceCleaningCart
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Cleaning Cart"
+        ButtonDescription "A cleaning cart in tubular mop and molded housekeeping styles."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 60
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.22
+        BuildBoundary [ [ -0.410; -0.220 ] [ 0.410; -0.220 ] [ 0.410; 0.220 ] [ -0.410; 0.220 ] ]
+        NavBoundary [ [ -0.410; -0.220 ] [ 0.410; -0.220 ] [ 0.410; 0.220 ] [ -0.410; 0.220 ] ]
+        ReplacementGroups [ EE_CleaningCartStyles ]
+        Replacements [ TubularMopCart ]
+        AltStyles
+        [
+            { Color1 "#424B50"; Color2 "#81939B"; Replacement1 MoldedHousekeepingCart }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#3B708D"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#819293"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.61; 0 ]
+        size [ 0.82; 1.22; 0.44 ]
+    }
+}

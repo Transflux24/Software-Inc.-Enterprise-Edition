@@ -323,3 +323,57 @@ EE_ReceptionUmbrellaStandStyles
         ]
     }
 }
+EE_CleaningCartStyles
+{
+    TubularMopCart
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Tubular_Mop_Cart.png
+        Meshes
+        [
+            {
+                Name ServiceCleaningCart
+                Mesh Models/Tubular_Mop_Cart.obj
+            }
+        ]
+    }
+    MoldedHousekeepingCart
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Molded_Housekeeping_Cart.png
+        Meshes
+        [
+            {
+                Name ServiceCleaningCart
+                Mesh Models/Molded_Housekeeping_Cart.obj
+            }
+        ]
+    }
+}
+EE_JanitorShelvingStyles
+{
+    SlottedSteelStockRack
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Slotted_Steel_Stock_Rack.png
+        Meshes
+        [
+            {
+                Name ServiceJanitorShelving
+                Mesh Models/Slotted_Steel_Stock_Rack.obj
+            }
+        ]
+    }
+    MoldedUtilityRack
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Molded_Utility_Rack.png
+        Meshes
+        [
+            {
+                Name ServiceJanitorShelving
+                Mesh Models/Molded_Utility_Rack.obj
+            }
+        ]
+    }
+}

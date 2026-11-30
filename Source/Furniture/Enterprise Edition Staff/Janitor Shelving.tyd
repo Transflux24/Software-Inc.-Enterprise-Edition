@@ -1,0 +1,68 @@
+Furniture
+{
+    Name EE_JanitorShelving
+    Base "Floor Plant"
+    Thumbnail Icons/Slotted_Steel_Stock_Rack.png
+    Models
+    [
+        {
+            File Models/Slotted_Steel_Stock_Rack.obj
+            ComponentName ServiceJanitorShelving
+            Material EE_StaffClutterPaint
+            Replacement ServiceJanitorShelving
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Janitor Shelving"
+        ButtonDescription "A stocked janitor rack in slotted steel and molded utility styles."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 80
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.45
+        BuildBoundary [ [ -0.415; -0.203 ] [ 0.415; -0.203 ] [ 0.415; 0.203 ] [ -0.415; 0.203 ] ]
+        NavBoundary [ [ -0.415; -0.203 ] [ 0.415; -0.203 ] [ 0.415; 0.203 ] [ -0.415; 0.203 ] ]
+        ReplacementGroups [ EE_JanitorShelvingStyles ]
+        Replacements [ SlottedSteelStockRack ]
+        AltStyles
+        [
+            { Color1 "#4E5C65"; Color2 "#7E8D92"; Replacement1 MoldedUtilityRack }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Uprights"
+        ColorPrimaryDefault "#B6AE9A"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Shelves"
+        ColorSecondaryDefault "#788589"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.725; 0 ]
+        size [ 0.83; 1.45; 0.406 ]
+    }
+}
