@@ -1,7 +1,8 @@
 #Requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$GamePath = 'E:\SteamLibrary\steamapps\common\Software Inc',
+    [string]$GamePath,
+    [string]$BuildPath,
     [string]$BlenderPath = 'D:\Mod Tools\Blender\4.2.23\blender-4.2.23-windows-x64\blender.exe',
     [string]$CecilPath = 'D:\Mod Tools\ILSpy\11.0.0.9375\ILSpy_windows_11.0.0.9375-x64\Mono.Cecil.dll'
 )
@@ -9,20 +10,24 @@ param(
 $ErrorActionPreference = 'Stop'
 $workspace = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../../..')).Path
 $pilot = Join-Path $workspace 'Resources/Research/character-beard-pilot'
-$gameCopy = (Resolve-Path -LiteralPath (Join-Path $pilot '.game')).Path
-$gameSource = (Resolve-Path -LiteralPath $GamePath).Path
-if ($gameCopy -eq $gameSource) { throw 'Build the founder probe only in the separate game copy.' }
-if (Get-Process -Name 'Software Inc' -ErrorAction SilentlyContinue |
-    Where-Object Path -EQ (Join-Path $gameCopy 'Software Inc.exe')) {
-    throw 'Close the beard test copy before rebuilding.'
+. (Join-Path $PSScriptRoot '../Shared Test Game.ps1')
+if (!$GamePath) { $GamePath = Get-SharedTestGame $workspace }
+if (!$BuildPath) { $BuildPath = Join-Path $pilot 'build' }
+$gameSource = (Resolve-Path -LiteralPath $GamePath).ProviderPath
+$BuildPath = [IO.Path]::GetFullPath($BuildPath)
+$pilotPath = (Resolve-Path -LiteralPath $pilot).ProviderPath
+if (!$BuildPath.StartsWith($pilotPath + '\', [StringComparison]::OrdinalIgnoreCase)) {
+    throw 'Keep the beard build output under the character pilot research folder.'
 }
-
-$dataPath = Join-Path $gameCopy 'Software Inc_Data'
-$managed = Join-Path $dataPath 'Managed'
-$stockAssembly = Join-Path $gameSource 'Software Inc_Data/Managed/Assembly-CSharp.dll'
-$gameAssembly = Join-Path $managed 'Assembly-CSharp.dll'
-$probeAssembly = Join-Path $managed 'EnterpriseEdition.FounderBeardPilot.dll'
-$pilotAssetPath = Join-Path $dataPath 'BeardPilot'
+$null = New-Item -ItemType Directory -Path $BuildPath -Force
+$managed = Join-Path $gameSource 'Software Inc_Data/Managed'
+$stockAssembly = Join-Path $managed 'Assembly-CSharp.dll'
+$manifest = Import-Csv -LiteralPath (Join-Path $workspace 'Resources/Test Game/Baseline checksums.csv')
+$expected = $manifest | Where-Object Path -EQ 'Software Inc_Data/Managed/Assembly-CSharp.dll'
+if ((Get-FileHash -LiteralPath $stockAssembly).Hash -ine $expected.SHA256) { throw 'Build against the stock shared game assembly.' }
+$gameAssembly = Join-Path $BuildPath 'Assembly-CSharp.dll'
+$probeAssembly = Join-Path $BuildPath 'EnterpriseEdition.FounderBeardPilot.dll'
+$pilotAssetPath = Join-Path $BuildPath 'BeardPilot'
 $blenderSource = Join-Path $workspace 'Resources/Research/character-beard-review/Close-Cropped Beard.blend'
 & $BlenderPath --background $blenderSource --python-exit-code 1 --python (Join-Path $PSScriptRoot 'Export-BeardFit.py') -- $pilotAssetPath
 if ($LASTEXITCODE -ne 0) { throw 'The beard fit export did not complete.' }
@@ -39,7 +44,7 @@ $officeSource = Join-Path $PSScriptRoot 'BeardOfficeScenario.cs'
 if ($LASTEXITCODE -ne 0) { throw 'The founder beard probe did not compile.' }
 
 Add-Type -Path (Resolve-Path -LiteralPath $CecilPath).Path
-$patched = Join-Path $managed 'Assembly-CSharp.beard-pilot.tmp'
+$patched = Join-Path $BuildPath 'Assembly-CSharp.beard-pilot.tmp'
 $gameModule = [Mono.Cecil.ModuleDefinition]::ReadModule($stockAssembly)
 try {
     $probeModule = [Mono.Cecil.ModuleDefinition]::ReadModule($probeAssembly)
@@ -65,4 +70,4 @@ try {
     } finally { $probeModule.Dispose() }
 } finally { $gameModule.Dispose() }
 Move-Item -LiteralPath $patched -Destination $gameAssembly -Force
-Write-Host "Founder beard staged in $gameCopy"
+Write-Host "Founder beard fixtures built in $BuildPath"
