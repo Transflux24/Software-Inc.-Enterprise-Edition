@@ -39,9 +39,10 @@
           <article class="entry">
             <p>A single Workshop collection link is pending. The individual item links below reflect the working lineup.</p>
             <ol class="steps">
-              <li>Subscribe to MegaMod Data and MegaMod Core and enable Core under the game's Code mods.</li>
-              <li>Start a fresh company with MegaMod Data selected. Keep any saves from the retired Enterprise Edition gameplay build with their original mod setup.</li>
-              <li>When adding other data mods, choose them before starting the company. Keep one install of each enabled item and check the required items on its Workshop page.</li>
+              <li>Subscribe to the Workshop items below. Check each item's required items and keep one installed copy per mod.</li>
+              <li>On a clean install, review the game's code-mod agreement before approving individual mods. Restart and repeat until the prompts stop.</li>
+              <li>In the main menu, open <strong>Mods &rarr; Code mods</strong>. Click the leftmost cell on each code mod row until it shows a checkmark. Approval lets the game load the code. The checkmark enables it during play.</li>
+              <li>For the full collection, select MegaMod Data, Kntrkt, and cntrct on the New Game screen. Start a fresh company and keep any saves from the retired Enterprise Edition gameplay build with their original mod setup.</li>
             </ol>
             <p>See <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3813625905">MegaMod Data's setup notes</a> and <a href="../reference/index.html#starting-years">the starting year reference</a>.</p>
           </article>
@@ -49,7 +50,7 @@
 
         <section class="catalog-section" id="workshop-lineup" aria-labelledby="lineup-title">
           <h2 id="lineup-title">Workshop lineup</h2>
-          <p>The 15-item lineup is awaiting a compatibility playtest.</p>
+          <p>All 15 Workshop items loaded together in a fresh January 1980 company on Beta Steam 1.8.42. See <a href="#fresh-save-check">what the playtest covered</a>.</p>
           <article class="entry" id="foundation">
             <h3>MegaMod foundation</h3>
             <dl class="mod-list">
@@ -58,7 +59,7 @@
             </dl>
           </article>
           <article class="entry" id="gameplay-additions">
-            <h3>Gameplay additions under review</h3>
+            <h3>Gameplay additions</h3>
             <dl class="mod-list">
               <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3815885615">Server Farm</a></dt><dd>Server racks and supporting cooling and power equipment.</dd>
               <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3815934717">Server Operations</a></dt><dd>Server management for native servers and Server Farm equipment.</dd>
@@ -76,8 +77,8 @@
               <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3687263569">FreeWalls</a></dt><dd>Relaxes wall placement angles and spacing.</dd>
               <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3733430884">MindScape</a></dt><dd>In-game notes stored with the company.</dd>
               <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3744479028">NameScape</a></dt><dd>Look up names previously used for software and add-ons.</dd>
-              <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3760749170">LogoScape</a></dt><dd>Imports local logos.</dd>
-              <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3776225454">MunicipalScape</a></dt><dd>Request municipal infrastructure near your site.</dd>
+              <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3760749170">LogoScape</a></dt><dd>Imports local logos. Its optional dependency prompt offers an Ignore button to continue in manifest mode with the Workshop lineup.</dd>
+              <dt><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3776225454">MunicipalScape</a></dt><dd>Request municipal infrastructure near your site. The Workshop lineup uses approximate station routing. Per-employee routing requires its optional companions.</dd>
             </dl>
           </article>
         </section>
@@ -99,13 +100,26 @@
 
         <section class="catalog-section" id="compatibility" aria-labelledby="compatibility-title">
           <h2 id="compatibility-title">Compatibility</h2>
+          <article class="entry" id="fresh-save-check">
+            <h3>Fresh-save check</h3>
+            <p>On Beta Steam 1.8.42, the full Workshop lineup loaded and the January 1980 save reopened after a restart without any new approvals. The Mods screen's Error tab was empty. Server Farm's Industrial Ceiling Fan was available in the build catalog. The follow-up test reopened the same company with all 11 code mod checkmarks enabled.</p>
+            <p>The game compiled six, then four, then one code mod over three launches. Initial source compiler errors cleared after the restarts. Staging local copies alongside Workshop subscriptions produced duplicate data mod entries. The save test used only the Workshop copies.</p>
+          </article>
           <article class="entry" id="contract-overlap">
-            <h3>Contract packs and automation</h3>
-            <p>Both cntrct and Kntrkt add early contracts. Their combined offer mix is still untested. Document the MegaMod Core preset when comparing offers or testing Outsource Inc. on a job Core can also manage.</p>
+            <h3>Contract packs</h3>
+            <p>The same opening board showed Physics Engine from MegaMod Data, File Encryption from Kntrkt, and offers including Data Analysis and Code Debug from cntrct. All of those offers were still present after reload. A file check also found no shared software type IDs among the three packages.</p>
+            <p>Contract completion and later-year offer balance still need playtesting.</p>
+          </article>
+          <article class="entry" id="outsourcing-automation">
+            <h3>MegaMod Core automation and Outsource Inc.</h3>
+            <p>In the follow-up on the same 15-mod save with MegaMod Core 4.10.0, Outsource Inc. took over Core's launch campaign and the product's support job. Both vendors stayed assigned through a rollover and a restart. Core created no duplicate jobs during that check.</p>
+            <p>Core can still close outsourced work. With <strong>End support for old or dead products</strong> enabled in Autopilot, Core ended support for a bug-free product with few users. Core also stopped its own launch campaign when sales slowed. In both cases Outsource Inc. recorded the job as finished. Leave the end-support rule off when you want an outsourced support job to stay open.</p>
+            <p>A replacement campaign started manually in <strong>Your releases</strong> stayed assigned to the vendor through the next rollover with Core automation still on. A single-target outsourced port stayed assigned over the same rollover. Automatic expansion of a contracted port and the other outsourced job types still need separate tests.</p>
           </article>
           <article class="entry" id="bridges">
             <h3>Bridges and patches</h3>
-            <p>Each bridge will list the mods and versions it connects. The current MegaMod - Server Operations Bridge is a private Harmony/DLL prototype. It requires a manual install and is outside the Workshop lineup. See <a href="https://softwareinc.coredumping.com/wiki/index.php/Code_Modding#Compile">Software Inc.'s Workshop code requirements</a>.</p>
+            <p>Each bridge will list the mods and versions it connects. The current MegaMod - Server Operations Bridge is a private Harmony/DLL prototype that requires a manual install. The Workshop test covered startup only for Server Operations. Server Farm placement, cooling performance, and MegaMod hosted services still need an in-game test.</p>
+            <p>See <a href="https://softwareinc.coredumping.com/wiki/index.php/Code_Modding#Compile">Software Inc.'s Workshop code requirements</a>.</p>
           </article>
         </section>
       </div>
