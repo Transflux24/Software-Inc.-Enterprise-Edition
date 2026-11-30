@@ -1,3 +1,652 @@
+EE_ProductArtOperatingSystem
+{
+    Type Unity
+    Texture Textures/Product_Art_Operating_System.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtOfficeSuite
+{
+    Type Unity
+    Texture Textures/Product_Art_Office_Suite.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtGraphicsEditor
+{
+    Type Unity
+    Texture Textures/Product_Art_Graphics_Editor.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtAudioWorkstation
+{
+    Type Unity
+    Texture Textures/Product_Art_Audio_Workstation.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtDatabaseSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Database_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtBackupUtility
+{
+    Type Unity
+    Texture Textures/Product_Art_Backup_Utility.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtVideoEditor
+{
+    Type Unity
+    Texture Textures/Product_Art_Video_Editor.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtWebPublishing
+{
+    Type Unity
+    Texture Textures/Product_Art_Web_Publishing.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtEndpointSecurity
+{
+    Type Unity
+    Texture Textures/Product_Art_Endpoint_Security.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtDevelopmentEnvironment
+{
+    Type Unity
+    Texture Textures/Product_Art_Development_Environment.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtNetworkUtilities
+{
+    Type Unity
+    Texture Textures/Product_Art_Network_Utilities.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtAccountingSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Accounting_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtWebBrowser
+{
+    Type Unity
+    Texture Textures/Product_Art_Web_Browser.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtVirtualizationSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Virtualization_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtVersionControlSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Version_Control_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtProgrammingLanguage
+{
+    Type Unity
+    Texture Textures/Product_Art_Programming_Language.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtSoftwareTesting
+{
+    Type Unity
+    Texture Textures/Product_Art_Software_Testing.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtContactManagementSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Contact_Management_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtLogisticsSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Logistics_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtInventorySoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Inventory_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtBusinessReportingSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Business_Reporting_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtBuildAutomation
+{
+    Type Unity
+    Texture Textures/Product_Art_Build_Automation.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtFrameworkSDK
+{
+    Type Unity
+    Texture Textures/Product_Art_Framework_SDK.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtWebHosting
+{
+    Type Unity
+    Texture Textures/Product_Art_Web_Hosting.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtThreeDEditor
+{
+    Type Unity
+    Texture Textures/Product_Art_3D_Editor.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtGameEngine
+{
+    Type Unity
+    Texture Textures/Product_Art_Game_Engine.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtEmailClient
+{
+    Type Unity
+    Texture Textures/Product_Art_Email_Client.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtMappingSoftware
+{
+    Type Unity
+    Texture Textures/Product_Art_Mapping_Software.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtDesktopPublishing
+{
+    Type Unity
+    Texture Textures/Product_Art_Desktop_Publishing.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ProductArtFileCompression
+{
+    Type Unity
+    Texture Textures/Product_Art_File_Compression.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtCloudvaultLeap
+{
+    Type Unity
+    Texture Textures/Game_Art_Cloudvault_Leap.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtApexInTheRain
+{
+    Type Unity
+    Texture Textures/Game_Art_Apex_in_the_Rain.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtLanternPass
+{
+    Type Unity
+    Texture Textures/Game_Art_Lantern_Pass.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtRiverlineCommand
+{
+    Type Unity
+    Texture Textures/Game_Art_Riverline_Command.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtPlatformJunction
+{
+    Type Unity
+    Texture Textures/Game_Art_Platform_Junction.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtRedshiftSalvage
+{
+    Type Unity
+    Texture Textures/Game_Art_Redshift_Salvage.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtAfterHoursMaze
+{
+    Type Unity
+    Texture Textures/Game_Art_After_Hours_Maze.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtFruitCrateDrop
+{
+    Type Unity
+    Texture Textures/Game_Art_Fruit_Crate_Drop.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtCometConvoy
+{
+    Type Unity
+    Texture Textures/Game_Art_Comet_Convoy.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtMidnightMarquee
+{
+    Type Unity
+    Texture Textures/Game_Art_Midnight_Marquee.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtFoundryHop
+{
+    Type Unity
+    Texture Textures/Game_Art_Foundry_Hop.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtTidemarkDash
+{
+    Type Unity
+    Texture Textures/Game_Art_Tidemark_Dash.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtCrownAndCompass
+{
+    Type Unity
+    Texture Textures/Game_Art_Crown_and_Compass.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtPassageOfBanners
+{
+    Type Unity
+    Texture Textures/Game_Art_Passage_of_Banners.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtMoonBasin
+{
+    Type Unity
+    Texture Textures/Game_Art_Moon_Basin.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtBoroughWorks
+{
+    Type Unity
+    Texture Textures/Game_Art_Borough_Works.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtHarborLedger
+{
+    Type Unity
+    Texture Textures/Game_Art_Harbor_Ledger.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtGlasshouseSeasons
+{
+    Type Unity
+    Texture Textures/Game_Art_Glasshouse_Seasons.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtSunkenArchive
+{
+    Type Unity
+    Texture Textures/Game_Art_Sunken_Archive.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtCircuitQuarter
+{
+    Type Unity
+    Texture Textures/Game_Art_Circuit_Quarter.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtEmberCaravan
+{
+    Type Unity
+    Texture Textures/Game_Art_Ember_Caravan.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtPendulumEstate
+{
+    Type Unity
+    Texture Textures/Game_Art_Pendulum_Estate.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtJadeOrrery
+{
+    Type Unity
+    Texture Textures/Game_Art_Jade_Orrery.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GameArtNorthboundSurvey
+{
+    Type Unity
+    Texture Textures/Game_Art_Northbound_Survey.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_GeometricScreenPrint
+{
+    Type Unity
+    Texture Textures/Geometric_Screen_Print.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_ArchitecturalLineStudy
+{
+    Type Unity
+    Texture Textures/Architectural_Line_Study.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_BlackAndWhiteCityPhoto
+{
+    Type Unity
+    Texture Textures/Black_and_White_City_Photo.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_BotanicalPlate
+{
+    Type Unity
+    Texture Textures/Botanical_Plate.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
+EE_MistyHillsLandscape
+{
+    Type Unity
+    Texture Textures/Misty_Hills_Landscape.png
+    Floats
+    {
+        _Glossiness 0.08
+        _Metallic 0
+    }
+}
+
 EE_OfficePalette
 {
     Type Unity

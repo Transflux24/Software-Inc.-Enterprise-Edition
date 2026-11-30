@@ -1,3 +1,605 @@
+EE_ProductArtStyles
+{
+    OperatingSystem
+    {
+        Material EE_ProductArtOperatingSystem
+        Thumbnail Icons/Product_Art_Operating_System.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    OfficeSuite
+    {
+        Material EE_ProductArtOfficeSuite
+        Thumbnail Icons/Product_Art_Office_Suite.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    GraphicsEditor
+    {
+        Material EE_ProductArtGraphicsEditor
+        Thumbnail Icons/Product_Art_Graphics_Editor.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    AudioWorkstation
+    {
+        Material EE_ProductArtAudioWorkstation
+        Thumbnail Icons/Product_Art_Audio_Workstation.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    DatabaseSoftware
+    {
+        Material EE_ProductArtDatabaseSoftware
+        Thumbnail Icons/Product_Art_Database_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    BackupUtility
+    {
+        Material EE_ProductArtBackupUtility
+        Thumbnail Icons/Product_Art_Backup_Utility.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    VideoEditor
+    {
+        Material EE_ProductArtVideoEditor
+        Thumbnail Icons/Product_Art_Video_Editor.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    WebPublishing
+    {
+        Material EE_ProductArtWebPublishing
+        Thumbnail Icons/Product_Art_Web_Publishing.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    EndpointSecurity
+    {
+        Material EE_ProductArtEndpointSecurity
+        Thumbnail Icons/Product_Art_Endpoint_Security.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    DevelopmentEnvironment
+    {
+        Material EE_ProductArtDevelopmentEnvironment
+        Thumbnail Icons/Product_Art_Development_Environment.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    NetworkUtilities
+    {
+        Material EE_ProductArtNetworkUtilities
+        Thumbnail Icons/Product_Art_Network_Utilities.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    AccountingSoftware
+    {
+        Material EE_ProductArtAccountingSoftware
+        Thumbnail Icons/Product_Art_Accounting_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    WebBrowser
+    {
+        Material EE_ProductArtWebBrowser
+        Thumbnail Icons/Product_Art_Web_Browser.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    VirtualizationSoftware
+    {
+        Material EE_ProductArtVirtualizationSoftware
+        Thumbnail Icons/Product_Art_Virtualization_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    VersionControlSoftware
+    {
+        Material EE_ProductArtVersionControlSoftware
+        Thumbnail Icons/Product_Art_Version_Control_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    ProgrammingLanguage
+    {
+        Material EE_ProductArtProgrammingLanguage
+        Thumbnail Icons/Product_Art_Programming_Language.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    SoftwareTesting
+    {
+        Material EE_ProductArtSoftwareTesting
+        Thumbnail Icons/Product_Art_Software_Testing.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    ContactManagementSoftware
+    {
+        Material EE_ProductArtContactManagementSoftware
+        Thumbnail Icons/Product_Art_Contact_Management_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    LogisticsSoftware
+    {
+        Material EE_ProductArtLogisticsSoftware
+        Thumbnail Icons/Product_Art_Logistics_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    InventorySoftware
+    {
+        Material EE_ProductArtInventorySoftware
+        Thumbnail Icons/Product_Art_Inventory_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    BusinessReportingSoftware
+    {
+        Material EE_ProductArtBusinessReportingSoftware
+        Thumbnail Icons/Product_Art_Business_Reporting_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    BuildAutomation
+    {
+        Material EE_ProductArtBuildAutomation
+        Thumbnail Icons/Product_Art_Build_Automation.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    FrameworkSDK
+    {
+        Material EE_ProductArtFrameworkSDK
+        Thumbnail Icons/Product_Art_Framework_SDK.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    WebHosting
+    {
+        Material EE_ProductArtWebHosting
+        Thumbnail Icons/Product_Art_Web_Hosting.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    ThreeDEditor
+    {
+        Material EE_ProductArtThreeDEditor
+        Thumbnail Icons/Product_Art_3D_Editor.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    GameEngine
+    {
+        Material EE_ProductArtGameEngine
+        Thumbnail Icons/Product_Art_Game_Engine.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    EmailClient
+    {
+        Material EE_ProductArtEmailClient
+        Thumbnail Icons/Product_Art_Email_Client.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    MappingSoftware
+    {
+        Material EE_ProductArtMappingSoftware
+        Thumbnail Icons/Product_Art_Mapping_Software.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    DesktopPublishing
+    {
+        Material EE_ProductArtDesktopPublishing
+        Thumbnail Icons/Product_Art_Desktop_Publishing.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    FileCompression
+    {
+        Material EE_ProductArtFileCompression
+        Thumbnail Icons/Product_Art_File_Compression.png
+        Meshes
+        [
+            { Name ProductArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name ProductArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+}
+
+EE_GameArtStyles
+{
+    CloudvaultLeap
+    {
+        Material EE_GameArtCloudvaultLeap
+        Thumbnail Icons/Game_Art_Cloudvault_Leap.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    ApexInTheRain
+    {
+        Material EE_GameArtApexInTheRain
+        Thumbnail Icons/Game_Art_Apex_in_the_Rain.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    LanternPass
+    {
+        Material EE_GameArtLanternPass
+        Thumbnail Icons/Game_Art_Lantern_Pass.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    RiverlineCommand
+    {
+        Material EE_GameArtRiverlineCommand
+        Thumbnail Icons/Game_Art_Riverline_Command.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    PlatformJunction
+    {
+        Material EE_GameArtPlatformJunction
+        Thumbnail Icons/Game_Art_Platform_Junction.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    RedshiftSalvage
+    {
+        Material EE_GameArtRedshiftSalvage
+        Thumbnail Icons/Game_Art_Redshift_Salvage.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    AfterHoursMaze
+    {
+        Material EE_GameArtAfterHoursMaze
+        Thumbnail Icons/Game_Art_After_Hours_Maze.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    FruitCrateDrop
+    {
+        Material EE_GameArtFruitCrateDrop
+        Thumbnail Icons/Game_Art_Fruit_Crate_Drop.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    CometConvoy
+    {
+        Material EE_GameArtCometConvoy
+        Thumbnail Icons/Game_Art_Comet_Convoy.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    MidnightMarquee
+    {
+        Material EE_GameArtMidnightMarquee
+        Thumbnail Icons/Game_Art_Midnight_Marquee.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    FoundryHop
+    {
+        Material EE_GameArtFoundryHop
+        Thumbnail Icons/Game_Art_Foundry_Hop.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    TidemarkDash
+    {
+        Material EE_GameArtTidemarkDash
+        Thumbnail Icons/Game_Art_Tidemark_Dash.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    CrownAndCompass
+    {
+        Material EE_GameArtCrownAndCompass
+        Thumbnail Icons/Game_Art_Crown_and_Compass.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    PassageOfBanners
+    {
+        Material EE_GameArtPassageOfBanners
+        Thumbnail Icons/Game_Art_Passage_of_Banners.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    MoonBasin
+    {
+        Material EE_GameArtMoonBasin
+        Thumbnail Icons/Game_Art_Moon_Basin.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    BoroughWorks
+    {
+        Material EE_GameArtBoroughWorks
+        Thumbnail Icons/Game_Art_Borough_Works.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    HarborLedger
+    {
+        Material EE_GameArtHarborLedger
+        Thumbnail Icons/Game_Art_Harbor_Ledger.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    GlasshouseSeasons
+    {
+        Material EE_GameArtGlasshouseSeasons
+        Thumbnail Icons/Game_Art_Glasshouse_Seasons.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    SunkenArchive
+    {
+        Material EE_GameArtSunkenArchive
+        Thumbnail Icons/Game_Art_Sunken_Archive.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    CircuitQuarter
+    {
+        Material EE_GameArtCircuitQuarter
+        Thumbnail Icons/Game_Art_Circuit_Quarter.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    EmberCaravan
+    {
+        Material EE_GameArtEmberCaravan
+        Thumbnail Icons/Game_Art_Ember_Caravan.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+    PendulumEstate
+    {
+        Material EE_GameArtPendulumEstate
+        Thumbnail Icons/Game_Art_Pendulum_Estate.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    JadeOrrery
+    {
+        Material EE_GameArtJadeOrrery
+        Thumbnail Icons/Game_Art_Jade_Orrery.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Portrait_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Portrait_Print.obj }
+        ]
+    }
+    NorthboundSurvey
+    {
+        Material EE_GameArtNorthboundSurvey
+        Thumbnail Icons/Game_Art_Northbound_Survey.png
+        Meshes
+        [
+            { Name GameArtFrame; Mesh Models/Game_Art_Landscape_Frame.obj }
+            { Name GameArtPrint; Mesh Models/Game_Art_Landscape_Print.obj }
+        ]
+    }
+}
+
+EE_OfficeWallArtStyles
+{
+    GeometricScreenPrint
+    {
+        Material EE_GeometricScreenPrint
+        Thumbnail Icons/Geometric_Screen_Print.png
+        Meshes
+        [
+            { Name OfficeWallArtFrame; Mesh Models/Geometric_Screen_Print_Frame.obj }
+            { Name OfficeWallArtPrint; Mesh Models/Geometric_Screen_Print_Print.obj }
+        ]
+    }
+    ArchitecturalLineStudy
+    {
+        Material EE_ArchitecturalLineStudy
+        Thumbnail Icons/Architectural_Line_Study.png
+        Meshes
+        [
+            { Name OfficeWallArtFrame; Mesh Models/Architectural_Line_Study_Frame.obj }
+            { Name OfficeWallArtPrint; Mesh Models/Architectural_Line_Study_Print.obj }
+        ]
+    }
+    BlackAndWhiteCityPhoto
+    {
+        Material EE_BlackAndWhiteCityPhoto
+        Thumbnail Icons/Black_and_White_City_Photo.png
+        Meshes
+        [
+            { Name OfficeWallArtFrame; Mesh Models/Black_and_White_City_Photo_Frame.obj }
+            { Name OfficeWallArtPrint; Mesh Models/Black_and_White_City_Photo_Print.obj }
+        ]
+    }
+    BotanicalPlate
+    {
+        Material EE_BotanicalPlate
+        Thumbnail Icons/Botanical_Plate.png
+        Meshes
+        [
+            { Name OfficeWallArtFrame; Mesh Models/Botanical_Plate_Frame.obj }
+            { Name OfficeWallArtPrint; Mesh Models/Botanical_Plate_Print.obj }
+        ]
+    }
+    MistyHillsLandscape
+    {
+        Material EE_MistyHillsLandscape
+        Thumbnail Icons/Misty_Hills_Landscape.png
+        Meshes
+        [
+            { Name OfficeWallArtFrame; Mesh Models/Misty_Hills_Landscape_Frame.obj }
+            { Name OfficeWallArtPrint; Mesh Models/Misty_Hills_Landscape_Print.obj }
+        ]
+    }
+}
+
 EE_PedestalCornerDeskRightStyles
 {
     PedestalCornerRight

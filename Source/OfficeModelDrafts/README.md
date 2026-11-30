@@ -1,10 +1,30 @@
 # Office model drafts
 
+Open `Product Art Drafts.blend` for the fictional software box covers and launch ads. Run `python build_product_art.py --textures` with Pillow, then `blender --background --python build_product_art.py` with Blender 4.2 for the picker icons. This collection uses the same portrait and landscape meshes exported by the Game Art builder. The original PNGs and prompts are in [Artwork/Product Art](Artwork/Product%20Art/README.md).
+
+Open `Game Art Drafts.blend` for the fictional game posters. Run `python build_game_art.py --textures` with Pillow, then `blender --background --python build_game_art.py` with Blender 4.2 to regenerate the shared frames and picker icons. The original PNGs from the built-in ImageGen tool and their prompts are in [Artwork/Game Art](Artwork/Game%20Art/README.md).
+
+Open `Office Wall Art Drafts.blend` for the geometric print, architectural stair study, city photograph, botanical plate, and misty hills landscape. Run `build_office_wall_art_textures.py` with Pillow to regenerate the game textures, then run `build_office_wall_art.py` with Blender 4.2 to regenerate the frames and picker icons.
+
+`Artwork/Black_and_White_City_Photo.png` is the original output from the built-in ImageGen tool. The geometric print and stair study are drawn by the texture builder.
+
+> Square black-and-white street photograph for an original framed print. Rainy downtown at dusk, seen from sidewalk level down a broad street between dark masonry buildings. Strong silhouettes, a few streetlights, luminous reflections on wet pavement, and a clear vanishing point that reads at thumbnail size. Timeless film photography, deep blacks with clean midtones and fine grain. Edge-to-edge photograph, with no mat, frame, border, text, trademarks, or watermarks.
+
+`Artwork/Botanical_Plate.png` is the original ImageGen output for the framed fern print.
+
+> Portrait botanical plate of a single fern frond for an original framed office print. Delicate botanical ink drawing with gently muted sage-green watercolor on smooth warm ivory paper. The frond rises from one visible stem and its broad silhouette and separate leaflets read clearly at small thumbnail size. Center the entire frond with generous evenly spaced warm paper around it. Edge-to-edge paper, with no text, numbering, border, frame, watermark, or other plants.
+
+`Artwork/Misty_Hills_Landscape.png` is the original ImageGen output for the framed landscape.
+
+> Wide 4:3 landscape photograph for an original framed office print. A succession of gently rounded wooded hills at early morning, with muted blue-gray and sage ridges fading into pale mist and a warm ivory sky. Clear overlapping silhouettes and softly filtered light, with a darker foreground ridge giving depth at thumbnail size. Natural film-like tones, edge-to-edge scene, with no frame, mat, lettering, buildings, logos, or watermarks.
+
+Open `Artist Workstation Drafts.blend` for the artist workstations, steel drafting stand, and supply kits. Run `build_artist_workstations.py` with Blender 4.2 to regenerate the models, sequencer texture, and catalog icons. The Compact Synth and Studio Music Workstation use a desk's linked tabletop and chair snaps and export their CRT glass separately for the native power switch. The Tilting Drafting Board and Cel Animation Desk snap to their matching supply kits on the Drafting Stand. From 2000 onward the music controllers use the modular keyboard snap.
+
 Open `Office Server Drafts.blend` for all five server housings. Run `build_server_drafts.py` with Blender 4.2 to regenerate their meshes, style icons, and shared paint textures.
 
 Open `Office Printing Drafts.blend` for the office printers and copiers. Run `build_office_printing.py` with Blender 4.2 to regenerate their meshes and catalog icons.
 
-Open `Office Projection Drafts.blend` for the overhead, tabletop, and ceiling projectors and the pull-down screen. Run `build_office_projectors.py` with Blender 4.2 to regenerate their meshes and catalog icons.
+Open `Office Projection Drafts.blend` for the projectors and pull-down screen. The ultra-short-throw ceiling scene instances the tabletop housing beside its bracket. Run `build_office_projectors.py` with Blender 4.2 to regenerate the meshes and catalog icons.
 
 Open `Office Model Drafts.blend` in Blender 4.2 or later. `00 Office Overview` shows the two furnished desks at the same scale. `01 Modular Setup` shows the four 2000 pieces assembled. `09 Computer Era Comparison` shows the ’90s, 2000, and RGB setups together. The ’90s computer is editable in scene `10`. Scene `11` shows the RGB assembly, and scenes `12`–`15` contain its individual pieces.
 

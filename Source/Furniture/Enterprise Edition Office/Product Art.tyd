@@ -1,0 +1,80 @@
+Furniture
+{
+    Name EE_ProductArt
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Product_Art_Operating_System.png
+    Models
+    [
+        {
+            File Models/Game_Art_Portrait_Frame.obj
+            ComponentName ProductArtFrame
+            Material EE_OfficePaint
+            Replacement ProductArtFrame
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Game_Art_Portrait_Print.obj
+            ComponentName ProductArtPrint
+            Material EE_ProductArtOperatingSystem
+            Replacement ProductArtPrint
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent ProductArtFrame
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Product Art"
+        ButtonDescription "Framed software packaging and launch ads."
+        CustomHeight True
+        AtlasCount 0
+        ReplacementGroups [ EE_ProductArtStyles ]
+        Replacements [ OperatingSystem ]
+        AltStyles
+        [
+            { Color1 "#635047"; Replacement1 OfficeSuite }
+            { Color1 "#464459"; Replacement1 GraphicsEditor }
+            { Color1 "#393940"; Replacement1 AudioWorkstation }
+            { Color1 "#465655"; Replacement1 DatabaseSoftware }
+            { Color1 "#545854"; Replacement1 BackupUtility }
+            { Color1 "#493D39"; Replacement1 VideoEditor }
+            { Color1 "#4D4D62"; Replacement1 WebPublishing }
+            { Color1 "#554667"; Replacement1 EndpointSecurity }
+            { Color1 "#414837"; Replacement1 DevelopmentEnvironment }
+            { Color1 "#505758"; Replacement1 NetworkUtilities }
+            { Color1 "#574C36"; Replacement1 AccountingSoftware }
+            { Color1 "#43576C"; Replacement1 WebBrowser }
+            { Color1 "#505A5E"; Replacement1 VirtualizationSoftware }
+            { Color1 "#685040"; Replacement1 VersionControlSoftware }
+            { Color1 "#605044"; Replacement1 ProgrammingLanguage }
+            { Color1 "#505749"; Replacement1 SoftwareTesting }
+            { Color1 "#5E4B60"; Replacement1 ContactManagementSoftware }
+            { Color1 "#344859"; Replacement1 LogisticsSoftware }
+            { Color1 "#566450"; Replacement1 InventorySoftware }
+            { Color1 "#5C5143"; Replacement1 BusinessReportingSoftware }
+            { Color1 "#41465A"; Replacement1 BuildAutomation }
+            { Color1 "#654450"; Replacement1 FrameworkSDK }
+            { Color1 "#4A4A66"; Replacement1 WebHosting }
+            { Color1 "#45565B"; Replacement1 ThreeDEditor }
+            { Color1 "#4E5348"; Replacement1 GameEngine }
+            { Color1 "#634B38"; Replacement1 EmailClient }
+            { Color1 "#485951"; Replacement1 MappingSoftware }
+            { Color1 "#503B4D"; Replacement1 DesktopPublishing }
+            { Color1 "#574D34"; Replacement1 FileCompression }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#3A455D"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

@@ -1,0 +1,55 @@
+Furniture
+{
+    Name EE_OfficeWallArt
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Geometric_Screen_Print.png
+    Models
+    [
+        {
+            File Models/Geometric_Screen_Print_Frame.obj
+            ComponentName OfficeWallArtFrame
+            Material EE_OfficePaint
+            Replacement OfficeWallArtFrame
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Geometric_Screen_Print_Print.obj
+            ComponentName OfficeWallArtPrint
+            Material EE_GeometricScreenPrint
+            Replacement OfficeWallArtPrint
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent OfficeWallArtFrame
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Office Wall Art"
+        ButtonDescription "Original framed prints and photography for offices and workrooms."
+        CustomHeight True
+        AtlasCount 0
+        ReplacementGroups [ EE_OfficeWallArtStyles ]
+        Replacements [ GeometricScreenPrint ]
+        AltStyles
+        [
+            { Color1 "#A4B1B5"; Replacement1 ArchitecturalLineStudy }
+            { Color1 "#383536"; Replacement1 BlackAndWhiteCityPhoto }
+            { Color1 "#BC9B70"; Replacement1 BotanicalPlate }
+            { Color1 "#805C43"; Replacement1 MistyHillsLandscape }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#282E30"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}

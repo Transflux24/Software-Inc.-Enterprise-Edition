@@ -1,0 +1,74 @@
+Furniture
+{
+    Name EE_GameArt
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Game_Art_Cloudvault_Leap.png
+    Models
+    [
+        {
+            File Models/Game_Art_Landscape_Frame.obj
+            ComponentName GameArtFrame
+            Material EE_OfficePaint
+            Replacement GameArtFrame
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Game_Art_Landscape_Print.obj
+            ComponentName GameArtPrint
+            Material EE_GameArtCloudvaultLeap
+            Replacement GameArtPrint
+            Shadows False
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent GameArtFrame
+        ReplaceMaterial False
+    }
+    Furniture
+    {
+        LocalizedName "Game Art"
+        ButtonDescription "Framed promotional posters for fictional games."
+        CustomHeight True
+        AtlasCount 0
+        ReplacementGroups [ EE_GameArtStyles ]
+        Replacements [ CloudvaultLeap ]
+        AltStyles
+        [
+            { Color1 "#24282B"; Replacement1 ApexInTheRain }
+            { Color1 "#684531"; Replacement1 LanternPass }
+            { Color1 "#454945"; Replacement1 RiverlineCommand }
+            { Color1 "#54616C"; Replacement1 PlatformJunction }
+            { Color1 "#333742"; Replacement1 RedshiftSalvage }
+            { Color1 "#292743"; Replacement1 AfterHoursMaze }
+            { Color1 "#5A402B"; Replacement1 FruitCrateDrop }
+            { Color1 "#484650"; Replacement1 CometConvoy }
+            { Color1 "#422838"; Replacement1 MidnightMarquee }
+            { Color1 "#474333"; Replacement1 FoundryHop }
+            { Color1 "#2B575D"; Replacement1 TidemarkDash }
+            { Color1 "#65473B"; Replacement1 CrownAndCompass }
+            { Color1 "#51656D"; Replacement1 PassageOfBanners }
+            { Color1 "#5E5648"; Replacement1 MoonBasin }
+            { Color1 "#4B4B51"; Replacement1 BoroughWorks }
+            { Color1 "#2E5054"; Replacement1 HarborLedger }
+            { Color1 "#53523B"; Replacement1 GlasshouseSeasons }
+            { Color1 "#304749"; Replacement1 SunkenArchive }
+            { Color1 "#3B4754"; Replacement1 CircuitQuarter }
+            { Color1 "#734533"; Replacement1 EmberCaravan }
+            { Color1 "#4E3548"; Replacement1 PendulumEstate }
+            { Color1 "#4B503B"; Replacement1 JadeOrrery }
+            { Color1 "#52677A"; Replacement1 NorthboundSurvey }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#35334B"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+}
