@@ -26,7 +26,8 @@ namespace EnterpriseEdition.Kitchens
 
             foreach (var tree in GameData.AITrees.Values)
             {
-                if (tree.TryGetValue(FridgeNode, out BehaviorNode node) && node.Atomic && !bindings.ContainsKey(node))
+                BehaviorNode node;
+                if (tree.TryGetValue(FridgeNode, out node) && node.Atomic && !bindings.ContainsKey(node))
                     bindings.Add(node, new Binding(this, node));
             }
         }
@@ -70,7 +71,8 @@ namespace EnterpriseEdition.Kitchens
 
         private int Run(Actor actor, Func<Actor, int> vanillaRun)
         {
-            if (heating.TryGetValue(actor, out Heating job))
+            Heating job;
+            if (heating.TryGetValue(actor, out job))
             {
                 if (job.Step(actor))
                     return 1;
@@ -115,7 +117,8 @@ namespace EnterpriseEdition.Kitchens
 
         private void Stop(Actor actor)
         {
-            if (heating.TryGetValue(actor, out Heating job))
+            Heating job;
+            if (heating.TryGetValue(actor, out job))
             {
                 heating.Remove(actor);
                 Finish(actor, job);
