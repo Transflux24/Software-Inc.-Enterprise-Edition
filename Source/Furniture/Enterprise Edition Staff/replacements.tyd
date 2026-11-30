@@ -1,0 +1,244 @@
+EE_StaffDeskAssets
+{
+    ElectronicsServiceBench
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Electronics_Service_Bench.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Electronics_Service_Bench.obj
+            }
+        ]
+    }
+    CurvedWalnutReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Curved_Walnut_Reception.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Curved_Walnut_Reception.obj
+            }
+        ]
+    }
+    SlimOperationsPod
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Slim_Operations_Pod.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Slim_Operations_Pod.obj
+            }
+            {
+                Name Display
+                Mesh Models/Slim_Operations_Pod_Display.obj
+            }
+        ]
+    }
+    FoldedShellReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Folded-Shell_Reception.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Folded-Shell_Reception.obj
+            }
+        ]
+    }
+}
+EE_ITWorkbenchStyles
+{
+    ElectronicsServiceBench
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Electronics_IT_Workbench.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Electronics_IT_Workbench.obj
+            }
+        ]
+    }
+    SlimOperationsPod
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Operations_IT_Workbench.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Operations_IT_Workbench.obj
+            }
+        ]
+    }
+}
+EE_ITStraightBenchStyles
+{
+    ElectronicsServiceBench
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Electronics_IT_Straight_Bench.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Electronics_IT_Straight_Bench.obj
+            }
+        ]
+    }
+    SlimOperationsPod
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Operations_IT_Straight_Bench.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Operations_IT_Straight_Bench.obj
+            }
+        ]
+    }
+}
+EE_ITCornerBenchStyles
+{
+    ElectronicsServiceBench
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Electronics_IT_Corner_Bench.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Electronics_IT_Corner_Bench.obj
+            }
+        ]
+    }
+    SlimOperationsPod
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Operations_IT_Corner_Bench.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Operations_IT_Corner_Bench.obj
+            }
+        ]
+    }
+}
+EE_ITDrawerEndStyles
+{
+    ElectronicsServiceBench
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Electronics_IT_Drawer_End.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Electronics_IT_Drawer_End.obj
+            }
+        ]
+    }
+    SlimOperationsPod
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Operations_IT_Drawer_End.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Operations_IT_Drawer_End.obj
+            }
+        ]
+    }
+}
+EE_ReceptionStraightCounterStyles
+{
+    CurvedWalnutReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Walnut_Reception_Straight_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Walnut_Reception_Straight_Counter.obj
+            }
+        ]
+    }
+    FoldedShellReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Folded_Reception_Straight_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Folded_Reception_Straight_Counter.obj
+            }
+        ]
+    }
+}
+EE_ReceptionCornerCounterStyles
+{
+    CurvedWalnutReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Walnut_Reception_Corner_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Walnut_Reception_Corner_Counter.obj
+            }
+        ]
+    }
+    FoldedShellReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Folded_Reception_Corner_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Folded_Reception_Corner_Counter.obj
+            }
+        ]
+    }
+}
+EE_ReceptionEndCabinetStyles
+{
+    CurvedWalnutReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Walnut_Reception_End_Cabinet.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Walnut_Reception_End_Cabinet.obj
+            }
+        ]
+    }
+    FoldedShellReception
+    {
+        Material EE_StaffDeskPaint
+        Thumbnail Icons/Folded_Reception_End_Cabinet.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Folded_Reception_End_Cabinet.obj
+            }
+        ]
+    }
+}

@@ -1,0 +1,61 @@
+Furniture
+{
+    Name EE_ITWorkbench
+    Base MordernDesk
+    Thumbnail Icons/Electronics_IT_Workbench.png
+    Models
+    [
+        {
+            File Models/Electronics_IT_Workbench.obj
+            ComponentName StaffModuleBody
+            Material EE_StaffDeskPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "IT Workbench"
+        ButtonDescription "A two-tile workbench with the native IT Station and chair snaps. Start the workbench run here."
+        FunctionCategory Staff
+        Cost 150
+        ReplacementGroups [ EE_ITWorkbenchStyles ]
+        Replacements [ ElectronicsServiceBench ]
+        Height1 0
+        Height2 0.63
+        BuildBoundary [
+            [ -0.99; -0.421 ]
+            [ 0.99; -0.421 ]
+            [ 0.99; 0.421 ]
+            [ -0.99; 0.421 ]
+        ]
+        NavBoundary [
+            [ -0.99; -0.421 ]
+            [ 0.99; -0.421 ]
+            [ 0.99; 0.421 ]
+            [ -0.99; 0.421 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#DED6BD"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#365963"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#ACA59B"; Color2 "#68705A"; Replacement1 ElectronicsServiceBench }
+            { Color1 "#D1D7D9"; Color2 "#536A80"; Replacement1 SlimOperationsPod }
+            { Color1 "#42494B"; Color2 "#578278"; Replacement1 SlimOperationsPod }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.315; 0 ]
+        size [ 1.98; 0.63; 0.842 ]
+    }
+}

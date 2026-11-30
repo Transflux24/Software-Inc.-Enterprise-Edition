@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_BadgePrinterAndTray
+    Base "Table Cactus"
+    Thumbnail Icons/Badge_Printer_and_Tray.png
+    Models
+    [
+        {
+            File Models/Badge_Printer_and_Tray.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Badge Printer and Tray"
+        ButtonDescription "A compact printer with an issued badge and a tray of blank passes."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.12714
+        Height1 0
+        Height2 0.10300
+        BuildBoundary
+        [
+            [ -0.09800; -0.08100 ]
+            [ 0.09800; -0.08100 ]
+            [ 0.09800; 0.08100 ]
+            [ -0.09800; 0.08100 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#E8E6DB"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#4E5B68"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#414548"; Color2 "#A8705C" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.051500; 0 ]
+        size [ 0.19600; 0.10300; 0.16200 ]
+    }
+}

@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_DiagnosticsDock
+    Base "Table Cactus"
+    Thumbnail Icons/Diagnostics_Dock.png
+    Models
+    [
+        {
+            File Models/Diagnostics_Dock.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Diagnostics Dock"
+        ButtonDescription "An upright instrument with a tilted display and a probe lead."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.10439
+        Height1 0
+        Height2 0.14579
+        BuildBoundary
+        [
+            [ -0.08187; -0.06477 ]
+            [ 0.08187; -0.06477 ]
+            [ 0.08187; 0.06477 ]
+            [ -0.08187; 0.06477 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#D1D7D9"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#536A80"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#42494B"; Color2 "#578278" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.072895; 0 ]
+        size [ 0.16374; 0.14579; 0.12954 ]
+    }
+}

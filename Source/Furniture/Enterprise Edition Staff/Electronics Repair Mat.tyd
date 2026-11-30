@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_ElectronicsRepairMat
+    Base "Table Cactus"
+    Thumbnail Icons/Electronics_Repair_Mat.png
+    Models
+    [
+        {
+            File Models/Electronics_Repair_Mat.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Electronics Repair Mat"
+        ButtonDescription "A low bench mat with an open drive and precision tools."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.15172
+        Height1 0
+        Height2 0.04800
+        BuildBoundary
+        [
+            [ -0.12700; -0.08300 ]
+            [ 0.12700; -0.08300 ]
+            [ 0.12700; 0.08300 ]
+            [ -0.12700; 0.08300 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#365963"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#ACA59B"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#394B43"; Color2 "#C0A16E" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.024000; 0 ]
+        size [ 0.25400; 0.04800; 0.16600 ]
+    }
+}

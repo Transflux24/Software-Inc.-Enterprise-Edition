@@ -1,0 +1,95 @@
+Furniture
+{
+    Name EE_ITDrawerEnd
+    Base "Floor Plant"
+    Thumbnail Icons/Electronics_IT_Drawer_End.png
+    Models
+    [
+        {
+            File Models/Electronics_IT_Drawer_End.obj
+            ComponentName StaffModuleBody
+            Material EE_StaffDeskPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface [ [ -0.371; -0.345 ]; [ 0.371; -0.345 ]; [ 0.371; 0.345 ]; [ -0.371; 0.345 ] ]
+        }
+    ]
+    InteractionPoints []
+    Furniture
+    {
+        LocalizedName "IT Drawer End"
+        ButtonDescription "A rounded drawer cabinet for finishing the modular IT workbench."
+        FunctionCategory Staff
+        Type "Staff Module"
+        Category [ Common ]
+        UnlockYear 0
+        CanAssign False
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        AirCleaning 0
+        Noisiness 0
+        Lighting 0
+        Wattage 0
+        Water 0
+        Gas 0
+        AlwaysOn False
+        DefaultOn False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Cost 100
+        ReplacementGroups [ EE_ITDrawerEndStyles ]
+        Replacements [ ElectronicsServiceBench ]
+        Height1 0
+        Height2 0.63
+        BuildBoundary [
+            [ -0.498; -0.421 ]
+            [ 0.498; -0.421 ]
+            [ 0.498; 0.421 ]
+            [ -0.498; 0.421 ]
+        ]
+        NavBoundary [
+            [ -0.498; -0.421 ]
+            [ 0.498; -0.421 ]
+            [ 0.498; 0.421 ]
+            [ -0.498; 0.421 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#DED6BD"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#365963"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#ACA59B"; Color2 "#68705A"; Replacement1 ElectronicsServiceBench }
+            { Color1 "#D1D7D9"; Color2 "#536A80"; Replacement1 SlimOperationsPod }
+            { Color1 "#42494B"; Color2 "#578278"; Replacement1 SlimOperationsPod }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.315; 0 ]
+        size [ 0.996; 0.63; 0.842 ]
+    }
+}

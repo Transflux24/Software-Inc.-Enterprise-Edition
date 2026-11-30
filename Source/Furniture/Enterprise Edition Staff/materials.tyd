@@ -1,0 +1,12 @@
+EE_StaffDeskPaint
+{
+    Type Standard
+    Texture Textures/StaffDeskPaint.png
+    ExtraMap Textures/StaffDeskExtra.png
+}
+EE_StaffClutterPaint
+{
+    Type Standard
+    Texture Textures/StationClutterPaint.png
+    ExtraMap Textures/StationClutterExtra.png
+}

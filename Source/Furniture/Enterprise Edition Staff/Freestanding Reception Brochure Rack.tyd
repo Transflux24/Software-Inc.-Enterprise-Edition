@@ -1,0 +1,74 @@
+Furniture
+{
+    Name EE_ReceptionBrochureRack
+    Base "Floor Plant"
+    Thumbnail Icons/Freestanding_Reception_Brochure_Rack.png
+    Models
+    [
+        {
+            File Models/Freestanding_Reception_Brochure_Rack.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Freestanding Reception Brochure Rack"
+        ButtonDescription "A narrow, three-tier floor stand with printed brochures."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 55
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        Height1 0.00000
+        Height2 1.08350
+        BuildBoundary [
+            [ -0.22000; -0.19850 ]
+            [ 0.22000; -0.19850 ]
+            [ 0.22000; 0.16450 ]
+            [ -0.22000; 0.16450 ]
+        ]
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        NavBoundary [
+            [ -0.22000; -0.19850 ]
+            [ 0.22000; -0.19850 ]
+            [ 0.22000; 0.16450 ]
+            [ -0.22000; 0.16450 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#765039"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#A5926B"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#E8E6DB"; Color2 "#4E5B68" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0.000000; 0.541750; -0.017000 ]
+        size [ 0.44000; 1.08350; 0.36300 ]
+    }
+}

@@ -1,0 +1,95 @@
+Furniture
+{
+    Name EE_ReceptionEndCabinet
+    Base "Floor Plant"
+    Thumbnail Icons/Walnut_Reception_End_Cabinet.png
+    Models
+    [
+        {
+            File Models/Walnut_Reception_End_Cabinet.obj
+            ComponentName StaffModuleBody
+            Material EE_StaffDeskPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.79; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface [ [ -0.371; -0.208 ]; [ 0.371; -0.208 ]; [ 0.371; 0.208 ]; [ -0.371; 0.208 ] ]
+        }
+    ]
+    InteractionPoints []
+    Furniture
+    {
+        LocalizedName "Reception End Cabinet"
+        ButtonDescription "A rounded cabinet for finishing the modular reception counter."
+        FunctionCategory Staff
+        Type "Staff Module"
+        Category [ Common ]
+        UnlockYear 0
+        CanAssign False
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        AirCleaning 0
+        Noisiness 0
+        Lighting 0
+        Wattage 0
+        Water 0
+        Gas 0
+        AlwaysOn False
+        DefaultOn False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Cost 100
+        ReplacementGroups [ EE_ReceptionEndCabinetStyles ]
+        Replacements [ CurvedWalnutReception ]
+        Height1 0
+        Height2 0.78
+        BuildBoundary [
+            [ -0.498; -0.248 ]
+            [ 0.498; -0.248 ]
+            [ 0.498; 0.248 ]
+            [ -0.498; 0.248 ]
+        ]
+        NavBoundary [
+            [ -0.498; -0.248 ]
+            [ 0.498; -0.248 ]
+            [ 0.498; 0.248 ]
+            [ -0.498; 0.248 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#765039"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#A5926B"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#C7AB7A"; Color2 "#E7DCC4"; Replacement1 CurvedWalnutReception }
+            { Color1 "#E8E6DB"; Color2 "#4E5B68"; Replacement1 FoldedShellReception }
+            { Color1 "#414548"; Color2 "#A8705C"; Replacement1 FoldedShellReception }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.39; 0 ]
+        size [ 0.996; 0.78; 0.496 ]
+    }
+}

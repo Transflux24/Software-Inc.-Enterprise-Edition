@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_VisitorSignInStand
+    Base "Table Cactus"
+    Thumbnail Icons/Visitor_Sign-In_Stand.png
+    Models
+    [
+        {
+            File Models/Visitor_Sign-In_Stand.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Visitor Sign-In Stand"
+        ButtonDescription "A sloping visitor ledger with a tethered pen."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.10969
+        Height1 0
+        Height2 0.09313
+        BuildBoundary
+        [
+            [ -0.08607; -0.06800 ]
+            [ 0.08607; -0.06800 ]
+            [ 0.08607; 0.06800 ]
+            [ -0.08607; 0.06800 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#765039"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#B09A6B"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#C7AB7A"; Color2 "#E7DCC4" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.046565; 0 ]
+        size [ 0.17214; 0.09313; 0.13600 ]
+    }
+}

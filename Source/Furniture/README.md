@@ -6,7 +6,7 @@ Small Server has an upright tabletop style with a recessed intake. Medium Server
 
 All six desktop printers snap to desk and shelf surfaces. All five standing copiers, including the department model with a separate finisher cabinet, have front-facing standing use points. Both lines are available from game start as decorative office furnishings.
 
-The Overhead Projector Cart, Portable Tabletop Projector, Ceiling-Mounted Conference Projector, and Pull-Down Projection Screen are separate decorative furnishings available from game start. The projector mounts suit different meeting-room layouts, and the screen mounts at adjustable wall heights.
+The overhead cart, portable projector, ceiling conference projector, ultra-short-throw projector, and pull-down screen are available from game start as decorative furnishings. The ultra-short-throw housing has tabletop and ceiling entries that share the same model. The screen mounts independently at adjustable wall heights.
 
 | Item | Vanilla base | Placement |
 | --- | --- | --- |
@@ -107,7 +107,19 @@ Each complete set matches its tower's vanilla tier for productivity and power at
 
 The 2035 workspace playtest used Replace Furniture in both directions between the 2000 and RGB towers. The same peripherals stayed snapped, including the painted 2000 trackball on the RGB tower. The mixed workstations survived a rotated blueprint copy and a save reload. Both matched their tower's vanilla power, price, and productivity at that date.
 
+## Lounge games
+
+The Foosball Table, Arcade Cabinet, Pinball Machine, and Air Hockey Table are decorative Breakroom furniture with separate style pickers. Foosball reserves standing space along the long sides. The arcade cabinet and pinball machine reserve space in front of the controls. Air hockey reserves space at both goals. The reserved areas stay walkable.
+
+The Foosball Table offers walnut and blue laminate with square steel legs. The Arcade Cabinet offers woodgrain and a painted amber-and-teal cabinet with a wider marquee. Each pair shares its cabinet footprint, player positions, and animation pivots.
+
+Edit `Source/LoungeModelDrafts/Lounge Game Drafts.blend` or rebuild it and the game assets with `build_lounge_games.py` in Blender 4.2. The eight `FoosballRod` parts translate and rotate around local Z in game. `FoosballBall`, `ArcadeCRT`, `ArcadeMarquee`, `ArcadeJoystick`, and the three `ArcadeButton` parts have separate transforms. `FoosballPlayerNear`, `FoosballPlayerFar`, and `ArcadePlayer` mark the standing positions for future animation.
+
+The arcade marquees and both pinball designs use an original set of fictional glyphs. The Space-Race and Neon City pinball styles have separate backglass, playfield lamps, and score window parts for future lighting and sound. The white-and-blue air hockey table mounts its displays overhead. The low black table recesses the same two display parts into the end rails so each face can be animated independently of the puck and mallets. `PinballPlayer`, `AirHockeyPlayerNear`, and `AirHockeyPlayerFar` mark the standing positions.
+
 ## Model edits
+
+Kitchen Base Cabinets, Overhead Cabinets, and Office Storage Cabinets support automatic straight runs through the [Cabinet Runs companion](../DLLMods/Enterprise%20Edition%20Cabinet%20Runs/README.md). Place matching cabinets on consecutive tiles and use **Select cabinet run** from the furniture context menu to move or duplicate them together.
 
 The divider source scenes are in `Source/OfficeModelDrafts/Cubicle Wall Drafts.blend`. Run `build_cubicle_dividers.py` in Blender 4.2 to rebuild their game meshes and icons.
 

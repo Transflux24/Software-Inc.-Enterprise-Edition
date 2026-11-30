@@ -1,0 +1,74 @@
+Furniture
+{
+    Name EE_RollingITPartsCart
+    Base "Floor Plant"
+    Thumbnail Icons/Rolling_IT_Parts_Cart.png
+    Models
+    [
+        {
+            File Models/Rolling_IT_Parts_Cart.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Rolling IT Parts Cart"
+        ButtonDescription "A castered parts cart with shallow tool drawers, a work tray, and spare hardware."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 70
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        Height1 0.00000
+        Height2 0.72868
+        BuildBoundary [
+            [ -0.36409; -0.17050 ]
+            [ 0.29150; -0.17050 ]
+            [ 0.29150; 0.18500 ]
+            [ -0.36409; 0.18500 ]
+        ]
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        NavBoundary [
+            [ -0.36409; -0.17050 ]
+            [ 0.29150; -0.17050 ]
+            [ 0.29150; 0.18500 ]
+            [ -0.36409; 0.18500 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#6C8590"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#394B51"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#C8C9B9"; Color2 "#566559" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ -0.036297; 0.364342; 0.007250 ]
+        size [ 0.65559; 0.72868; 0.35550 ]
+    }
+}
