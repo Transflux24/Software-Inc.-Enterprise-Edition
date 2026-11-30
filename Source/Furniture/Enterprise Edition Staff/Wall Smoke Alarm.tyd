@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_WallSmokeAlarm
+    Base "Fire Alarm"
+    UpgradeTo WallSec
+    Thumbnail Icons/Wall_Smoke_Alarm.png
+    Models
+    [
+        {
+            File Models/Wall_Smoke_Alarm.obj
+            ComponentName SmokeAlarmHousing
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Wall_Smoke_Alarm_Indicator.obj
+            ComponentName SmokeAlarmIndicator
+            Material EE_SmokeAlarmIndicator
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wall Smoke Alarm"
+        ButtonDescription "A low-profile indoor wall alarm with a vented housing and a red alarm indicator."
+        WallFurn True
+        ReverseWallSide False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        OnlyInteriorWalls False
+        OnlyExteriorWalls False
+        ValidOnFence False
+        CustomHeight True
+        ValidHeights [ 1.84; 1.65; 1.48; 1.32; 1.15 ]
+        WallHeight 1.65
+        WallWidth 0.304
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 -0.152
+        Height2 0.152
+        BuildBoundary [ [ -0.152; 0.099 ] [ 0.152; 0.099 ] [ 0.152; 0.192 ] [ -0.152; 0.192 ] ]
+        NavBoundary []
+        DisableObjs []
+        InteractAnimation False
+        InteractOnAnimation False
+        EmissionOnWithFurniture True
+        EmissionWarmUp False
+        ColorPrimaryEnabled False
+        ColorSecondaryEnabled True
+        SecondaryColorName "Housing"
+        ColorSecondaryDefault "#E7E5DC"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.1455 ]
+        size [ 0.304; 0.304; 0.093 ]
+    }
+}

@@ -1,0 +1,59 @@
+Furniture
+{
+    Name EE_CeilingSmokeAlarm
+    Base "Fire Alarm"
+    UpgradeTo "Misc Ceiling"
+    Thumbnail Icons/Ceiling_Smoke_Alarm.png
+    Models
+    [
+        {
+            File Models/Ceiling_Smoke_Alarm.obj
+            ComponentName SmokeAlarmHousing
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Ceiling_Smoke_Alarm_Indicator.obj
+            ComponentName SmokeAlarmIndicator
+            Material EE_SmokeAlarmIndicator
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Ceiling Smoke Alarm"
+        ButtonDescription "A low-profile ceiling alarm with a vented housing and a red alarm indicator."
+        WallFurn False
+        ReverseWallSide False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        OnXEdge False
+        OnYEdge False
+        Height1 1.905
+        Height2 2
+        BuildBoundary [ [ -0.152; -0.152 ] [ 0.152; -0.152 ] [ 0.152; 0.152 ] [ -0.152; 0.152 ] ]
+        MeshBoundary []
+        NavBoundary []
+        BlocksFloor False
+        DisableObjs []
+        InteractAnimation False
+        InteractOnAnimation False
+        EmissionOnWithFurniture True
+        EmissionWarmUp False
+        ColorPrimaryEnabled False
+        ColorSecondaryEnabled True
+        SecondaryColorName "Housing"
+        ColorSecondaryDefault "#E7E5DC"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 1.9525; 0 ]
+        size [ 0.304; 0.095; 0.304 ]
+    }
+}
