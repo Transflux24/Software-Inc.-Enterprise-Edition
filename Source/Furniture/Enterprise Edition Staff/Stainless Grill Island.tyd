@@ -1,0 +1,73 @@
+Furniture
+{
+    Name EE_TerraceGrillIsland
+    Base Stove
+    UpgradeTo "Misc Food"
+    Thumbnail Icons/Stainless_Grill_Island.png
+    Transforms
+    [
+        {
+            Name IslandFrontLeftPot
+            Position [ 0.024; 0.965; 0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name IslandFrontRightPot
+            Position [ 0.384; 0.965; 0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name IslandRearLeftPot
+            Position [ 0.024; 0.965; -0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name IslandRearRightPot
+            Position [ 0.384; 0.965; -0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Stainless_Grill_Island.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Stainless Grill Island"
+        ButtonDescription "An outdoor electric grill with four cooking positions, a prep ledge, and built-in cabinets."
+        HoldablePoints [ IslandFrontLeftPot; IslandFrontRightPot; IslandRearLeftPot; IslandRearRightPot ]
+        Cost 610
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.42
+        BuildBoundary [ [ -0.868; -0.428 ] [ 0.868; -0.428 ] [ 0.868; 0.410 ] [ -0.868; 0.410 ] ]
+        MeshBoundary []
+        NavBoundary [ [ -0.868; -0.428 ] [ 0.868; -0.428 ] [ 0.868; 0.410 ] [ -0.868; 0.410 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Stainless"
+        ColorPrimaryDefault "#B7C3C7"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#596667"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.71; -0.009 ]
+        size [ 1.736; 1.42; 0.838 ]
+    }
+}

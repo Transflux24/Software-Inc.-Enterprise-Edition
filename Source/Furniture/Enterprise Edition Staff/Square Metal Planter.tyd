@@ -1,0 +1,45 @@
+Furniture
+{
+    Name EE_TerraceMetalPlanter
+    Base "Floor Plant"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Square_Metal_Planter.png
+    Models
+    [
+        {
+            File Models/Square_Metal_Planter.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Square Metal Planter"
+        ButtonDescription "A folded-metal outdoor planter with a recessed plinth and an evergreen shrub."
+        Cost 85
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.30
+        BuildBoundary [ [ -0.335; -0.335 ] [ 0.335; -0.335 ] [ 0.335; 0.335 ] [ -0.335; 0.335 ] ]
+        MeshBoundary []
+        NavBoundary [ [ -0.335; -0.335 ] [ 0.335; -0.335 ] [ 0.335; 0.335 ] [ -0.335; 0.335 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Shell"
+        ColorPrimaryDefault "#56676A"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Plinth"
+        ColorSecondaryDefault "#394548"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.65; 0 ]
+        size [ 0.670; 1.30; 0.670 ]
+    }
+}

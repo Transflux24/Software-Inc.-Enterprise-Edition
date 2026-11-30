@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_TerraceBistroTable
+    Base Table
+    UpgradeTo "Standard Table"
+    Thumbnail Icons/Round_Bistro_Table.png
+    Models
+    [
+        {
+            File Models/Round_Bistro_Table.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name AtTable
+            Position [ 0; 0; -0.615 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name AtTable
+            Position [ 0; 0; 0.615 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name OnTable
+            Position [ 0; 0.664; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface [ [ -0.36; 0 ]; [ -0.255; -0.255 ]; [ 0; -0.36 ]; [ 0.255; -0.255 ]; [ 0.36; 0 ]; [ 0.255; 0.255 ]; [ 0; 0.36 ]; [ -0.255; 0.255 ] ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Round Bistro Table"
+        ButtonDescription "A compact two-seat outdoor table with a round top and a weighted pedestal."
+        Cost 90
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.675
+        BuildBoundary [ [ -0.404; -0.404 ] [ 0.404; -0.404 ] [ 0.404; 0.404 ] [ -0.404; 0.404 ] ]
+        MeshBoundary []
+        NavBoundary [ [ -0.404; -0.404 ] [ 0.404; -0.404 ] [ 0.404; 0.404 ] [ -0.404; 0.404 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Top"
+        ColorPrimaryDefault "#78897D"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Pedestal"
+        ColorSecondaryDefault "#485658"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.3375; 0 ]
+        size [ 0.808; 0.675; 0.808 ]
+    }
+}

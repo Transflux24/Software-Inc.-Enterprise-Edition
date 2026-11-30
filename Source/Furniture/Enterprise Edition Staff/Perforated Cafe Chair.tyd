@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_TerraceCafeChair
+    Base "Dining Chair"
+    UpgradeTo Chair
+    Thumbnail Icons/Perforated_Cafe_Chair.png
+    Models
+    [
+        {
+            File Models/Perforated_Cafe_Chair.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Perforated Café Chair"
+        ButtonDescription "A powder-coated café chair with punched steel panels that attaches to outdoor tables."
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        ColorPrimaryEnabled True
+        PrimaryColorName "Panels"
+        ColorPrimaryDefault "#78897D"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#485658"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.36; -0.021 ]
+        size [ 0.438; 0.72; 0.458 ]
+    }
+}

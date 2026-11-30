@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_TerraceBench
+    Base "Waiting Chairs"
+    UpgradeTo Couch
+    Thumbnail Icons/Folded-Steel_Terrace_Bench.png
+    Models
+    [
+        {
+            File Models/Folded-Steel_Terrace_Bench.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Folded-Steel Terrace Bench"
+        ButtonDescription "A two-seat terrace bench with rounded armrails and a powder-coated steel back."
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        ColorPrimaryEnabled True
+        PrimaryColorName "Panels"
+        ColorPrimaryDefault "#78897D"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#485658"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.442; -0.0795 ]
+        size [ 1.568; 0.884; 0.601 ]
+    }
+}
