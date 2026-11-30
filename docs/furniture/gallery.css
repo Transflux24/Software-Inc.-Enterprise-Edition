@@ -208,6 +208,31 @@
   background: var(--wash);
 }
 
+.furniture-carpet-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: .3rem;
+  background: var(--wash);
+}
+
+.furniture-thumbnail .furniture-carpet-preview { width: min(100%, 8rem); }
+
+.furniture-carpet-preview img {
+  position: absolute;
+  top: var(--crop-top);
+  left: var(--crop-left);
+  width: 200%;
+  max-width: none;
+  aspect-ratio: auto;
+}
+
+.carpet-wool { --crop-top: -15%; --crop-left: 0; }
+.carpet-pinstripe { --crop-top: -23%; --crop-left: -97%; }
+.carpet-deco { --crop-top: -8%; --crop-left: -4%; }
+.carpet-heather { --crop-top: -18%; --crop-left: -100%; }
+
 .furniture-variants-list p {
   margin-top: .25rem;
   color: var(--muted);

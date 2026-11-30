@@ -72,7 +72,12 @@ function openLinkedVariant() {
   const variant = document.getElementById(location.hash.slice(1));
   const dialog = variant?.closest(".furniture-variants");
   if (dialog?.showModal && !dialog.open) {
-    dialog.closest(".furniture-card").scrollIntoView({ block: "center" });
+    const card = dialog.closest(".furniture-card");
+    if (card.hidden) {
+      furnitureQuery.value = "";
+      filterFurniture();
+    }
+    card.scrollIntoView({ block: "center" });
     dialog.showModal();
     variant.scrollIntoView({ block: "center" });
   }
