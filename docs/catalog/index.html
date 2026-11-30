@@ -56,6 +56,7 @@
           <li>
             <a href="#furniture">Furniture</a>
             <ul>
+              <li><a href="#workshop-furniture">Workshop compatibility</a></li>
               <li><a href="#computer-furniture">Computers and peripherals</a></li>
               <li><a href="#creative-workstations">Creative workstations</a></li>
               <li><a href="#projection-furniture">Projection</a></li>
@@ -554,12 +555,12 @@
 
           <article class="entry" id="kitchen">
             <h3>Kitchen meals and coffee</h3>
-            <p>A cook can take stock from the Kitchen Fridge, use the Kitchen Range, and serve a meal. The Kitchen Mini Fridge handles packed lunches. With Kitchen Animations enabled, an employee can warm a packed lunch at a free Countertop Cooker in the same room. A busy cooker can be bypassed. The cooker draws 1,000 W while heating.</p>
+            <p>A cook can take stock from the Kitchen Fridge, use the Kitchen Range, and serve a meal. The Kitchen Mini Fridge handles packed lunches. With the manual Kitchen Animations DLL enabled, an employee can warm a packed lunch at a free Countertop Cooker in the same room. A busy cooker can be bypassed. The cooker draws 1,000 W while heating. See <a href="#workshop-furniture">Workshop compatibility</a> for the placement-only cooker.</p>
           </article>
 
           <article class="entry" id="lounge">
             <h3>Lounge comfort and refreshments</h3>
-            <p>Lounge Comfort restores the stock Leather Couch and Modern Couch comfort values of 1.25 and 1.5. Water coolers support drinking and social contact. Vending machines use stock purchases and restocking.</p>
+            <p>The Lounge Comfort source mod restores the stock Leather Couch and Modern Couch comfort values of 1.25 and 1.5. Water coolers support drinking and social contact. Vending machines use stock purchases and restocking.</p>
           </article>
 
           <article class="entry" id="restroom">
@@ -576,6 +577,19 @@
         <section class="catalog-section" id="furniture" aria-labelledby="furniture-title">
           <h2 id="furniture-title">Furniture</h2>
           <p>Use the Furnish catalog to find these entries. In-game style pickers show the available finishes and housing variants. The <a href="../furniture/index.html">furniture gallery</a> shows in-game thumbnails and placement for furnishings and fixture styles.</p>
+          <article class="entry" id="workshop-furniture">
+            <h3>Workshop compatibility</h3>
+            <p>On Software Inc. 1.8.42, a local Workshop-style setup loaded all 92 new Furnish entries and their catalog thumbnails. The test used the stock game with furniture data and game-compiled source mods. It checked representative placements, snap points, and style pickers. A starter drafting station, an IT Station on its workbench, and a selected Game Art poster style survived a save and reload.</p>
+            <p>Office Power, Security Styles, Temperature Styles, and Lounge Comfort loaded as source mods. Enable Office Power for drafting station readiness and the stock server housings. Enable Security Styles for the alternate camera, guard desk, surveillance, IT, and reception looks. Temperature Styles supplies alternate stock HVAC housings. Lounge Comfort restores the couch comfort values.</p>
+            <p>These optional features require manual DLL installation in the current build. The game rejected their sources on C# syntax. Software Inc. uses a separate full-access permission for unrestricted APIs.</p>
+            <ul class="item-list">
+              <li><strong>Cabinet Runs</strong> joins matching kitchen and office cabinets and adds Select cabinet run. Workshop cabinets place as separate pieces with their worktops and wall mounts.</li>
+              <li><strong>Mirror Preview</strong> adds live reflections. The Bathroom Mirror places in Workshop with its satin finish.</li>
+              <li><strong>Kitchen Animations</strong> adds fridge door animations and packed-lunch reheating. The Countertop Cooker remains placeable as a prop in Workshop.</li>
+            </ul>
+            <p>Furniture unlock years and rewards still apply. The wall-sconce placement check was inconclusive because the same test also rejected the stock Wall Lamp. Steam upload and subscription were outside this local test. <a href="https://softwareinc.coredumping.com/wiki/index.php/Code_Modding">Software Inc. code modding rules</a>.</p>
+          </article>
+
           <article class="entry" id="computer-furniture">
             <h3>Computers and peripherals</h3>
             <p>Starter Computer has no year gate. 90s Office Computer opens in 1990, and the first Office Laptop opens in 1995. The modular tower and peripheral families arrive in 2000, 2015 (RGB), and 2030, alongside their laptop tiers. See <a href="#workstations">Modular workstations</a> for attachment rules. Browse in-game styles and thumbnails in the <a href="../furniture/index.html#computers">computer gallery</a> and <a href="../furniture/index.html#peripherals">modular peripherals gallery</a>.</p>
@@ -628,7 +642,7 @@
 
           <article class="entry" id="creative-workstations">
             <h3>Creative workstations</h3>
-            <p>Build a drawing station from a matching supply kit, work surface, and linked chair. Enable Office Power for workstation readiness and the scoring console’s mouse position. Music workstations use a desk and linked chair. Later controllers fit the modular keyboard slot. <a href="../furniture/index.html#creative-workstations">Browse the workstation parts and unlock years</a>.</p>
+            <p>Build a drawing station from a matching supply kit, work surface, and linked chair. Enable the Office Power source mod for workstation readiness and the scoring console’s mouse position. Music workstations use a desk and linked chair. Later controllers fit the modular keyboard slot. <a href="../furniture/index.html#creative-workstations">Browse the workstation parts and unlock years</a>.</p>
             <ul class="item-list">
               <li>Starter Drafting Supply Kit</li>
               <li>Tilting Drafting Board</li>
@@ -760,7 +774,7 @@
 
           <article class="entry" id="storage">
             <h3>Storage</h3>
-            <p>Folded Steel Shelf mounts on the wall and provides snap points for small items. Steel Filing Cabinet and its styles stand on the floor. <a href="../furniture/index.html#office-storage">Browse all ten storage models and placement notes</a>.</p>
+            <p>Folded Steel Shelf mounts on the wall and provides snap points for small items. Steel Filing Cabinet and its styles stand on the floor. Office Storage Cabinets join in straight runs with the manual Cabinet Runs DLL. <a href="../furniture/index.html#office-storage">Browse all ten storage models and placement notes</a>.</p>
             <ul class="item-list">
               <li>Folded Steel Shelf</li>
               <li>Steel Filing Cabinet</li>
@@ -826,7 +840,7 @@
 
           <article class="entry" id="kitchen-furniture">
             <h3>Kitchen furnishings</h3>
-            <p>Choose a Furnish item below and use its style picker. Countertop Cooker unlocks in 1980 and comes in microwave, air fryer, and toaster oven styles. Kitchen Serving Table is a canteen reward. With the Cabinet Runs DLL enabled, matching cabinets in the same room join in straight runs when spaced one tile apart and aligned at the same height. <a href="../furniture/index.html#kitchen-furniture">Browse all 30 kitchen styles and placement notes</a>.</p>
+            <p>Choose a Furnish item below and use its style picker. Countertop Cooker unlocks in 1980 and comes in microwave, air fryer, and toaster oven styles. Kitchen Serving Table is a canteen reward. Cabinets place individually in Workshop. With the manual Cabinet Runs DLL, matching cabinets in the same room join in straight runs when spaced one tile apart and aligned at the same height. <a href="../furniture/index.html#kitchen-furniture">Browse all 30 kitchen styles and placement notes</a>.</p>
             <ul class="item-list">
               <li>Kitchen Coffee</li>
               <li>Countertop Cooker</li>
@@ -871,7 +885,7 @@
 
           <article class="entry" id="restroom-furniture">
             <h3>Restroom furnishings</h3>
-            <p>Choose a Furnish item below and use its style picker. <a href="../furniture/index.html#restroom-furniture">Browse all 22 restroom styles and placement notes</a>.</p>
+            <p>Choose a Furnish item below and use its style picker. The Bathroom Mirror places with satin glass in Workshop. Live reflections require the manual Mirror Preview DLL. <a href="../furniture/index.html#restroom-furniture">Browse all 22 restroom styles and placement notes</a>.</p>
             <ul class="item-list">
               <li>Open-Top Trash Can</li>
               <li>Pedestal Sink</li>
