@@ -377,3 +377,30 @@ EE_JanitorShelvingStyles
         ]
     }
 }
+EE_IndoorRouterStyles
+{
+    BeigeWiredRouter
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Beige_Wired_Router.png
+        Meshes
+        [
+            {
+                Name IndoorRouterBody
+                Mesh Models/Beige_Wired_Router.obj
+            }
+        ]
+    }
+    DualAntennaWirelessRouter
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Dual-Antenna_Wireless_Router.png
+        Meshes
+        [
+            {
+                Name IndoorRouterBody
+                Mesh Models/Dual-Antenna_Wireless_Router.obj
+            }
+        ]
+    }
+}

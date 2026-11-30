@@ -1,0 +1,64 @@
+Furniture
+{
+    Name EE_WallPatchPanel
+    Base Painting
+    Thumbnail Icons/Wall-Mounted_Patch_Panel.png
+    Models
+    [
+        {
+            File Models/Wall-Mounted_Patch_Panel.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wall-Mounted Patch Panel"
+        ButtonDescription "An open wall frame with two socket rows and three looped patch cords."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 45
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CustomHeight True
+        WallHeight 1.45
+        ValidHeights [ 1.68; 1.16 ]
+        WallWidth 0.546
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 -0.168
+        Height2 0.168
+        BuildBoundary [ [ -0.273; 0.076 ] [ 0.273; 0.076 ] [ 0.273; 0.227 ] [ -0.273; 0.227 ] ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#81898B"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Socket Rails"
+        ColorSecondaryDefault "#424C51"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.1515 ]
+        size [ 0.546; 0.336; 0.151 ]
+    }
+}

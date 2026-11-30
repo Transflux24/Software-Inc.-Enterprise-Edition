@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_IndoorRouter
+    Base "Table Cactus"
+    Thumbnail Icons/Beige_Wired_Router.png
+    Models
+    [
+        {
+            File Models/Beige_Wired_Router.obj
+            ComponentName IndoorRouterBody
+            Material EE_StaffClutterPaint
+            Replacement IndoorRouterBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Router"
+        ButtonDescription "A desktop router in beige wired or dual-antenna wireless styles."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 25
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.204
+        Height1 0
+        Height2 0.286
+        BuildBoundary [ [ -0.160; -0.125 ] [ 0.160; -0.125 ] [ 0.160; 0.088 ] [ -0.160; 0.088 ] ]
+        ReplacementGroups [ EE_IndoorRouterStyles ]
+        Replacements [ BeigeWiredRouter ]
+        AltStyles
+        [
+            { Color1 "#42494D"; Color2 "#6AA5D1"; Replacement1 DualAntennaWirelessRouter }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#D8CEB6"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#39535A"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.143; -0.0185 ]
+        size [ 0.320; 0.286; 0.213 ]
+    }
+}

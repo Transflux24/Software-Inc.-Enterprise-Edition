@@ -1,0 +1,57 @@
+Furniture
+{
+    Name EE_DesktopModemBank
+    Base "Table Cactus"
+    Thumbnail Icons/Desktop_Modem_Bank.png
+    Models
+    [
+        {
+            File Models/Desktop_Modem_Bank.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desktop Modem Bank"
+        ButtonDescription "Three putty-colored modems with amber indicators in a shallow metal cradle."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 35
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.228
+        Height1 0
+        Height2 0.237
+        BuildBoundary [ [ -0.184; -0.132 ] [ 0.184; -0.132 ] [ 0.184; 0.095 ] [ -0.184; 0.095 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Housings"
+        ColorPrimaryDefault "#C5BB9F"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Cradle"
+        ColorSecondaryDefault "#606D73"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.1185; -0.0185 ]
+        size [ 0.368; 0.237; 0.227 ]
+    }
+}
