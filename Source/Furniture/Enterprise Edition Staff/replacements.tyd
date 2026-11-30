@@ -431,3 +431,57 @@ EE_RooftopReceptionTowerStyles
         ]
     }
 }
+EE_ExteriorServiceLadderStyles
+{
+    GalvanizedServiceLadder
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Galvanized_Service_Ladder.png
+        Meshes
+        [
+            {
+                Name ExteriorServiceLadderBody
+                Mesh Models/Galvanized_Service_Ladder.obj
+            }
+        ]
+    }
+    CagedMaintenanceLadder
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Caged_Maintenance_Ladder.png
+        Meshes
+        [
+            {
+                Name ExteriorServiceLadderBody
+                Mesh Models/Caged_Maintenance_Ladder.obj
+            }
+        ]
+    }
+}
+EE_LeaningLadderStyles
+{
+    TimberHouseholdLadder
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Timber_Household_Ladder.png
+        Meshes
+        [
+            {
+                Name LeaningLadderBody
+                Mesh Models/Timber_Household_Ladder.obj
+            }
+        ]
+    }
+    AluminumExtensionLadder
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Aluminum_Extension_Ladder.png
+        Meshes
+        [
+            {
+                Name LeaningLadderBody
+                Mesh Models/Aluminum_Extension_Ladder.obj
+            }
+        ]
+    }
+}

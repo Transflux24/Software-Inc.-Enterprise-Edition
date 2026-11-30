@@ -1,0 +1,73 @@
+Furniture
+{
+    Name EE_ExteriorServiceLadder
+    Base Painting
+    Thumbnail Icons/Galvanized_Service_Ladder.png
+    Models
+    [
+        {
+            File Models/Galvanized_Service_Ladder.obj
+            ComponentName ExteriorServiceLadderBody
+            Material EE_StaffClutterPaint
+            Replacement ExteriorServiceLadderBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Exterior Service Ladder"
+        ButtonDescription "A decorative exterior ladder in galvanized and caged maintenance styles. Both have grab rails above a standard roof edge."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 85
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        ValidAgainstOutdoorArea True
+        OnlyExteriorWalls True
+        ValidOnFence False
+        CustomHeight False
+        WallHeight 0
+        WallWidth 0.732
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 0.14
+        Height2 2.52
+        BuildBoundary [ [ -0.366; 0.004 ] [ 0.366; 0.004 ] [ 0.366; 0.608 ] [ -0.366; 0.608 ] ]
+        NavBoundary []
+        ReplacementGroups [ EE_ExteriorServiceLadderStyles ]
+        Replacements [ GalvanizedServiceLadder ]
+        AltStyles
+        [
+            { Color1 "#899DA7"; Color2 "#536671"; Replacement1 CagedMaintenanceLadder }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Rails"
+        ColorPrimaryDefault "#A9B5BC"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#667981"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 1.33; 0.306 ]
+        size [ 0.732; 2.38; 0.604 ]
+    }
+}

@@ -1,0 +1,69 @@
+Furniture
+{
+    Name EE_LeaningLadder
+    Base "Floor Plant"
+    Thumbnail Icons/Timber_Household_Ladder.png
+    Models
+    [
+        {
+            File Models/Timber_Household_Ladder.obj
+            ComponentName LeaningLadderBody
+            Material EE_StaffClutterPaint
+            Replacement LeaningLadderBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Leaning Ladder"
+        ButtonDescription "A decorative leaning ladder in timber household and aluminum extension styles. Place it with the upper pads toward a wall."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 40
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.86
+        BuildBoundary [ [ -0.290; -0.401 ] [ 0.290; -0.401 ] [ 0.290; 0.152 ] [ -0.290; 0.152 ] ]
+        MeshBoundary []
+        NavBoundary [ [ -0.290; -0.401 ] [ 0.290; -0.401 ] [ 0.290; 0.152 ] [ -0.290; 0.152 ] ]
+        ReplacementGroups [ EE_LeaningLadderStyles ]
+        Replacements [ TimberHouseholdLadder ]
+        AltStyles
+        [
+            { Color1 "#B3C4CE"; Color2 "#B8642C"; Replacement1 AluminumExtensionLadder }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Rails"
+        ColorPrimaryDefault "#AB7B4B"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Accents"
+        ColorSecondaryDefault "#73533D"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.93; -0.1245 ]
+        size [ 0.580; 1.86; 0.553 ]
+    }
+}
