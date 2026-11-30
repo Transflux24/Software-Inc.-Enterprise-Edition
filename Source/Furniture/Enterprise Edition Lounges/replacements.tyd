@@ -521,3 +521,391 @@ EE_LoungeVendingStyles
         ]
     }
 }
+
+EE_LoungeFoosballStyles
+{
+    WalnutFoosballTable
+    {
+        Material EE_LoungeGames
+        Thumbnail Icons/Walnut_Foosball_Table.png
+        Meshes
+        [
+            {
+                Name FoosballCase
+                Mesh Models/Walnut_Foosball_Table.obj
+            }
+            {
+                Name FoosballGoals
+                Mesh Models/Walnut_Foosball_Table_Goals.obj
+            }
+            {
+                Name FoosballPlayfield
+                Mesh Models/Walnut_Foosball_Table_Playfield.obj
+            }
+            {
+                Name FoosballRod01
+                Mesh Models/Walnut_Foosball_Table_Rod01.obj
+            }
+            {
+                Name FoosballRod02
+                Mesh Models/Walnut_Foosball_Table_Rod02.obj
+            }
+            {
+                Name FoosballRod03
+                Mesh Models/Walnut_Foosball_Table_Rod03.obj
+            }
+            {
+                Name FoosballRod04
+                Mesh Models/Walnut_Foosball_Table_Rod04.obj
+            }
+            {
+                Name FoosballRod05
+                Mesh Models/Walnut_Foosball_Table_Rod05.obj
+            }
+            {
+                Name FoosballRod06
+                Mesh Models/Walnut_Foosball_Table_Rod06.obj
+            }
+            {
+                Name FoosballRod07
+                Mesh Models/Walnut_Foosball_Table_Rod07.obj
+            }
+            {
+                Name FoosballRod08
+                Mesh Models/Walnut_Foosball_Table_Rod08.obj
+            }
+            {
+                Name FoosballBall
+                Mesh Models/Walnut_Foosball_Table_Ball.obj
+            }
+        ]
+    }
+
+    BlueLaminateFoosballTable
+    {
+        Material EE_LoungeFoosballLaminate
+        Thumbnail Icons/Blue_Laminate_Foosball_Table.png
+        Meshes
+        [
+            {
+                Name FoosballCase
+                Mesh Models/Blue_Laminate_Foosball_Table.obj
+            }
+            {
+                Name FoosballGoals
+                Mesh Models/Blue_Laminate_Foosball_Table_Goals.obj
+            }
+            {
+                Name FoosballPlayfield
+                Mesh Models/Walnut_Foosball_Table_Playfield.obj
+            }
+            {
+                Name FoosballRod01
+                Mesh Models/Walnut_Foosball_Table_Rod01.obj
+            }
+            {
+                Name FoosballRod02
+                Mesh Models/Walnut_Foosball_Table_Rod02.obj
+            }
+            {
+                Name FoosballRod03
+                Mesh Models/Walnut_Foosball_Table_Rod03.obj
+            }
+            {
+                Name FoosballRod04
+                Mesh Models/Walnut_Foosball_Table_Rod04.obj
+            }
+            {
+                Name FoosballRod05
+                Mesh Models/Walnut_Foosball_Table_Rod05.obj
+            }
+            {
+                Name FoosballRod06
+                Mesh Models/Walnut_Foosball_Table_Rod06.obj
+            }
+            {
+                Name FoosballRod07
+                Mesh Models/Walnut_Foosball_Table_Rod07.obj
+            }
+            {
+                Name FoosballRod08
+                Mesh Models/Walnut_Foosball_Table_Rod08.obj
+            }
+            {
+                Name FoosballBall
+                Mesh Models/Walnut_Foosball_Table_Ball.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeArcadeStyles
+{
+    WoodgrainCRTArcadeCabinet
+    {
+        Material EE_LoungeGames
+        Thumbnail Icons/Woodgrain_CRT_Arcade_Cabinet.png
+        Meshes
+        [
+            {
+                Name ArcadeCase
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet.obj
+            }
+            {
+                Name ArcadeSidePanels
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Wood.obj
+            }
+            {
+                Name ArcadeCRT
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Screen.obj
+            }
+            {
+                Name ArcadeMarquee
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Marquee.obj
+            }
+            {
+                Name ArcadeJoystickCollar
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Joystick_Collar.obj
+            }
+            {
+                Name ArcadeJoystick
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Joystick.obj
+            }
+            {
+                Name ArcadeButton01
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Button01.obj
+            }
+            {
+                Name ArcadeButton02
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Button02.obj
+            }
+            {
+                Name ArcadeButton03
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Button03.obj
+            }
+        ]
+    }
+
+    BrightPaintedArcadeCabinet
+    {
+        Material EE_LoungePaintedArcade
+        Thumbnail Icons/Bright_Painted_Arcade_Cabinet.png
+        Meshes
+        [
+            {
+                Name ArcadeCase
+                Mesh Models/Bright_Painted_Arcade_Cabinet.obj
+            }
+            {
+                Name ArcadeSidePanels
+                Mesh Models/Bright_Painted_Arcade_Cabinet_Sides.obj
+            }
+            {
+                Name ArcadeCRT
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Screen.obj
+            }
+            {
+                Name ArcadeMarquee
+                Mesh Models/Bright_Painted_Arcade_Cabinet_Marquee.obj
+            }
+            {
+                Name ArcadeJoystickCollar
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Joystick_Collar.obj
+            }
+            {
+                Name ArcadeJoystick
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Joystick.obj
+            }
+            {
+                Name ArcadeButton01
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Button01.obj
+            }
+            {
+                Name ArcadeButton02
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Button02.obj
+            }
+            {
+                Name ArcadeButton03
+                Mesh Models/Woodgrain_CRT_Arcade_Cabinet_Button03.obj
+            }
+        ]
+    }
+}
+
+EE_LoungePinballStyles
+{
+    ChromeSpaceRacePinball
+    {
+        Material EE_LoungeRecreation
+        Thumbnail Icons/Chrome_Space_Race_Pinball.png
+        Meshes
+        [
+            {
+                Name PinballCabinet
+                Mesh Models/Chrome_Space_Race_Pinball.obj
+            }
+            {
+                Name PinballBackbox
+                Mesh Models/Chrome_Space_Race_Pinball_Backbox.obj
+            }
+            {
+                Name PinballBackglass
+                Mesh Models/Chrome_Space_Race_Pinball_Backglass.obj
+            }
+            {
+                Name PinballPlayfield
+                Mesh Models/Chrome_Space_Race_Pinball_Playfield.obj
+            }
+            {
+                Name PinballSideArt
+                Mesh Models/Chrome_Space_Race_Pinball_SideArt.obj
+            }
+            {
+                Name PinballHardware
+                Mesh Models/Chrome_Space_Race_Pinball_Hardware.obj
+            }
+            {
+                Name PinballLamps
+                Mesh Models/Chrome_Space_Race_Pinball_Lamps.obj
+            }
+            {
+                Name PinballScore
+                Mesh Models/Chrome_Space_Race_Pinball_Score.obj
+            }
+        ]
+    }
+
+    NeonCityPinball
+    {
+        Material EE_LoungeNeonPinball
+        Thumbnail Icons/Neon_City_Pinball.png
+        Meshes
+        [
+            {
+                Name PinballCabinet
+                Mesh Models/Chrome_Space_Race_Pinball.obj
+            }
+            {
+                Name PinballBackbox
+                Mesh Models/Chrome_Space_Race_Pinball_Backbox.obj
+            }
+            {
+                Name PinballBackglass
+                Mesh Models/Neon_City_Pinball_Backglass.obj
+            }
+            {
+                Name PinballPlayfield
+                Mesh Models/Neon_City_Pinball_Playfield.obj
+            }
+            {
+                Name PinballSideArt
+                Mesh Models/Neon_City_Pinball_SideArt.obj
+            }
+            {
+                Name PinballHardware
+                Mesh Models/Chrome_Space_Race_Pinball_Hardware.obj
+            }
+            {
+                Name PinballLamps
+                Mesh Models/Neon_City_Pinball_Lamps.obj
+            }
+            {
+                Name PinballScore
+                Mesh Models/Chrome_Space_Race_Pinball_Score.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeAirHockeyStyles
+{
+    WhiteBlueAirHockeyTable
+    {
+        Material EE_LoungeRecreation
+        Thumbnail Icons/White_Blue_Air_Hockey_Table.png
+        Meshes
+        [
+            {
+                Name AirHockeyBase
+                Mesh Models/White_Blue_Air_Hockey_Table.obj
+            }
+            {
+                Name AirHockeyRails
+                Mesh Models/White_Blue_Air_Hockey_Table_Rails.obj
+            }
+            {
+                Name AirHockeyRink
+                Mesh Models/White_Blue_Air_Hockey_Table_Rink.obj
+            }
+            {
+                Name AirHockeyScoreHousing
+                Mesh Models/White_Blue_Air_Hockey_Table_ScoreHousing.obj
+            }
+            {
+                Name AirHockeyScoreNear
+                Mesh Models/White_Blue_Air_Hockey_Table_ScoreNear.obj
+            }
+            {
+                Name AirHockeyScoreFar
+                Mesh Models/White_Blue_Air_Hockey_Table_ScoreFar.obj
+            }
+            {
+                Name AirHockeyMalletNear
+                Mesh Models/White_Blue_Air_Hockey_Table_MalletNear.obj
+            }
+            {
+                Name AirHockeyMalletFar
+                Mesh Models/White_Blue_Air_Hockey_Table_MalletFar.obj
+            }
+            {
+                Name AirHockeyPuck
+                Mesh Models/White_Blue_Air_Hockey_Table_Puck.obj
+            }
+        ]
+    }
+
+    LowBlackAirHockeyTable
+    {
+        Material EE_LoungeBlackAirHockey
+        Thumbnail Icons/Low_Black_Air_Hockey_Table.png
+        Meshes
+        [
+            {
+                Name AirHockeyBase
+                Mesh Models/Low_Black_Air_Hockey_Table.obj
+            }
+            {
+                Name AirHockeyRails
+                Mesh Models/Low_Black_Air_Hockey_Table_Rails.obj
+            }
+            {
+                Name AirHockeyRink
+                Mesh Models/White_Blue_Air_Hockey_Table_Rink.obj
+            }
+            {
+                Name AirHockeyScoreHousing
+                Mesh Models/Low_Black_Air_Hockey_Table_ScoreHousing.obj
+            }
+            {
+                Name AirHockeyScoreNear
+                Mesh Models/Low_Black_Air_Hockey_Table_ScoreNear.obj
+            }
+            {
+                Name AirHockeyScoreFar
+                Mesh Models/Low_Black_Air_Hockey_Table_ScoreFar.obj
+            }
+            {
+                Name AirHockeyMalletNear
+                Mesh Models/White_Blue_Air_Hockey_Table_MalletNear.obj
+            }
+            {
+                Name AirHockeyMalletFar
+                Mesh Models/White_Blue_Air_Hockey_Table_MalletFar.obj
+            }
+            {
+                Name AirHockeyPuck
+                Mesh Models/White_Blue_Air_Hockey_Table_Puck.obj
+            }
+        ]
+    }
+}

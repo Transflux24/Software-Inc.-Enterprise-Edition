@@ -1,0 +1,149 @@
+Furniture
+{
+    Name EE_LoungeAirHockeyTable
+    Thumbnail Icons/White_Blue_Air_Hockey_Table.png
+    Models
+    [
+        {
+            File Models/White_Blue_Air_Hockey_Table.obj
+            ComponentName AirHockeyBase
+            Material EE_LoungeRecreation
+            Replacement AirHockeyBase
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_Rails.obj
+            ComponentName AirHockeyRails
+            Material EE_LoungeRecreation
+            Replacement AirHockeyRails
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_Rink.obj
+            ComponentName AirHockeyRink
+            Material EE_LoungeRecreation
+            Replacement AirHockeyRink
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_ScoreHousing.obj
+            ComponentName AirHockeyScoreHousing
+            Material EE_LoungeRecreation
+            Replacement AirHockeyScoreHousing
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_ScoreNear.obj
+            ComponentName AirHockeyScoreNear
+            Material EE_LoungeRecreation
+            Replacement AirHockeyScoreNear
+            Position [ 0; 1.393; 0.123 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_ScoreFar.obj
+            ComponentName AirHockeyScoreFar
+            Material EE_LoungeRecreation
+            Replacement AirHockeyScoreFar
+            Position [ 0; 1.393; -0.059 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_MalletNear.obj
+            ComponentName AirHockeyMalletNear
+            Material EE_LoungeRecreation
+            Replacement AirHockeyMalletNear
+            Position [ 0.082; 0.814; 0.646 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_MalletFar.obj
+            ComponentName AirHockeyMalletFar
+            Material EE_LoungeRecreation
+            Replacement AirHockeyMalletFar
+            Position [ -0.082; 0.814; -0.646 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/White_Blue_Air_Hockey_Table_Puck.obj
+            ComponentName AirHockeyPuck
+            Material EE_LoungeRecreation
+            Replacement AirHockeyPuck
+            Position [ -0.138; 0.825; 0.230 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name AirHockeyPlayerNear
+            Position [ 0; 0; 1.352 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name AirHockeyPlayerFar
+            Position [ 0; 0; -1.352 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Air Hockey Table"
+        ButtonDescription "An air hockey table with score displays and standing room at both goals."
+        Type "Air Hockey Table"
+        Category [ Breakroom ]
+        FunctionCategory Decoration
+        Cost 590
+        Environment 1
+        UnlockYear 1980
+        ValidIndoors True
+        ValidOutside False
+        ValidOutdoors False
+        CanRotate True
+        BlocksFloor True
+        Height1 0
+        Height2 1.46
+        YOffset 0.73
+        BuildBoundary
+        [
+            [ -0.522; -1.59 ]
+            [ 0.522; -1.59 ]
+            [ 0.522; 1.59 ]
+            [ -0.522; 1.59 ]
+        ]
+        NavBoundary
+        [
+            [ -0.522; -1.008 ]
+            [ 0.522; -1.008 ]
+            [ 0.522; 1.008 ]
+            [ -0.522; 1.008 ]
+        ]
+        ReplacementGroups [ EE_LoungeAirHockeyStyles ]
+        Replacements [ WhiteBlueAirHockeyTable ]
+        AltStyles
+        [
+            { Replacement1 LowBlackAirHockeyTable }
+        ]
+        ColorPrimaryEnabled False
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.730; 0 ]
+        size [ 1.036; 1.460; 2.006 ]
+    }
+}

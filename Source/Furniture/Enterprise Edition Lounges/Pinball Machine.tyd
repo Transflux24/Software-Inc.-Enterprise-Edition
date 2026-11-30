@@ -1,0 +1,150 @@
+Furniture
+{
+    Name EE_LoungePinballMachine
+    Thumbnail Icons/Chrome_Space_Race_Pinball.png
+    Models
+    [
+        {
+            File Models/Chrome_Space_Race_Pinball.obj
+            ComponentName PinballCabinet
+            Material EE_LoungeRecreation
+            Replacement PinballCabinet
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Chrome_Space_Race_Pinball_Backbox.obj
+            ComponentName PinballBackbox
+            Material EE_LoungeRecreation
+            Replacement PinballBackbox
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Chrome_Space_Race_Pinball_Backglass.obj
+            ComponentName PinballBackglass
+            Material EE_PinballBackglass
+            Replacement PinballBackglass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Chrome_Space_Race_Pinball_Playfield.obj
+            ComponentName PinballPlayfield
+            Material EE_PinballPlayfield
+            Replacement PinballPlayfield
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Chrome_Space_Race_Pinball_SideArt.obj
+            ComponentName PinballSideArt
+            Material EE_PinballSideArt
+            Replacement PinballSideArt
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Chrome_Space_Race_Pinball_Hardware.obj
+            ComponentName PinballHardware
+            Material EE_LoungeRecreation
+            Replacement PinballHardware
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Chrome_Space_Race_Pinball_Lamps.obj
+            ComponentName PinballLamps
+            Material EE_LoungeRecreation
+            Replacement PinballLamps
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Chrome_Space_Race_Pinball_Score.obj
+            ComponentName PinballScore
+            Material EE_LoungeRecreation
+            Replacement PinballScore
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent PinballBackglass
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent PinballPlayfield
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent PinballSideArt
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name PinballPlayer
+            Position [ 0; 0; 1.102 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pinball Machine"
+        ButtonDescription "A pinball machine with a sloped playfield and standing room at the front."
+        Type "Pinball Machine"
+        Category [ Breakroom ]
+        FunctionCategory Decoration
+        Cost 650
+        Environment 1
+        UnlockYear 1980
+        ValidIndoors True
+        ValidOutside False
+        ValidOutdoors False
+        CanRotate True
+        BlocksFloor True
+        Height1 0
+        Height2 1.735
+        YOffset 0.8675
+        BuildBoundary
+        [
+            [ -0.392; -0.702 ]
+            [ 0.392; -0.702 ]
+            [ 0.392; 1.43 ]
+            [ -0.392; 1.43 ]
+        ]
+        NavBoundary
+        [
+            [ -0.392; -0.702 ]
+            [ 0.392; -0.702 ]
+            [ 0.392; 0.755 ]
+            [ -0.392; 0.755 ]
+        ]
+        ReplacementGroups [ EE_LoungePinballStyles ]
+        Replacements [ ChromeSpaceRacePinball ]
+        AltStyles
+        [
+            { Replacement1 NeonCityPinball }
+        ]
+        ColorPrimaryEnabled False
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.8675; 0.027 ]
+        size [ 0.780; 1.735; 1.460 ]
+    }
+}

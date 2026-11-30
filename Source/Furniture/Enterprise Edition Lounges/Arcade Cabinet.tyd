@@ -1,0 +1,154 @@
+Furniture
+{
+    Name EE_LoungeArcadeCabinet
+    Thumbnail Icons/Woodgrain_CRT_Arcade_Cabinet.png
+    Models
+    [
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet.obj
+            ComponentName ArcadeCase
+            Material EE_LoungeGames
+            Replacement ArcadeCase
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Wood.obj
+            ComponentName ArcadeSidePanels
+            Material EE_ArcadeWoodgrain
+            Replacement ArcadeSidePanels
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Screen.obj
+            ComponentName ArcadeCRT
+            Material EE_LoungeGames
+            Replacement ArcadeCRT
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Marquee.obj
+            ComponentName ArcadeMarquee
+            Material EE_ArcadeMarquee
+            Replacement ArcadeMarquee
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Joystick_Collar.obj
+            ComponentName ArcadeJoystickCollar
+            Material EE_LoungeGames
+            Replacement ArcadeJoystickCollar
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Joystick.obj
+            ComponentName ArcadeJoystick
+            Material EE_LoungeGames
+            Replacement ArcadeJoystick
+            Position [ 0.139; 1.060; 0.340 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Button01.obj
+            ComponentName ArcadeButton01
+            Material EE_LoungeGames
+            Replacement ArcadeButton01
+            Position [ -0.057; 1.064; 0.346 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Button02.obj
+            ComponentName ArcadeButton02
+            Material EE_LoungeGames
+            Replacement ArcadeButton02
+            Position [ -0.121; 1.067; 0.336 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Woodgrain_CRT_Arcade_Cabinet_Button03.obj
+            ComponentName ArcadeButton03
+            Material EE_LoungeGames
+            Replacement ArcadeButton03
+            Position [ -0.184; 1.071; 0.325 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent ArcadeSidePanels
+        ReplaceMaterial False
+    }
+    ReplacementMesh
+    {
+        TransformParent ArcadeMarquee
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name ArcadePlayer
+            Position [ 0; 0; 0.799 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Arcade Cabinet"
+        ButtonDescription "An upright arcade cabinet with a curved CRT and room to stand at the controls."
+        Type "Arcade Cabinet"
+        Category [ Breakroom ]
+        FunctionCategory Decoration
+        Cost 680
+        Environment 1
+        UnlockYear 1980
+        ValidIndoors True
+        ValidOutside False
+        ValidOutdoors False
+        CanRotate True
+        BlocksFloor True
+        Height1 0
+        Height2 1.75
+        YOffset 0.875
+        BuildBoundary
+        [
+            [ -0.356; -0.391 ]
+            [ 0.356; -0.391 ]
+            [ 0.356; 1.074 ]
+            [ -0.356; 1.074 ]
+        ]
+        NavBoundary
+        [
+            [ -0.356; -0.391 ]
+            [ 0.356; -0.391 ]
+            [ 0.356; 0.437 ]
+            [ -0.356; 0.437 ]
+        ]
+        ReplacementGroups [ EE_LoungeArcadeStyles ]
+        Replacements [ WoodgrainCRTArcadeCabinet ]
+        AltStyles
+        [
+            { Replacement1 BrightPaintedArcadeCabinet }
+        ]
+        ColorPrimaryEnabled False
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.875; 0.026 ]
+        size [ 0.70; 1.75; 0.824 ]
+    }
+}

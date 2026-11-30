@@ -97,3 +97,95 @@ EE_LoungeVending
     Texture Textures/LoungeVending.png
     ExtraMap Textures/LoungeVendingExtra.png
 }
+
+EE_LoungeGames
+{
+    Type Standard
+    Texture Textures/LoungeGames.png
+    ExtraMap Textures/LoungeGamesExtra.png
+}
+
+EE_LoungeFoosballLaminate
+{
+    Type Standard
+    Texture Textures/LoungeFoosballLaminate.png
+    ExtraMap Textures/LoungeFoosballLaminateExtra.png
+}
+
+EE_LoungePaintedArcade
+{
+    Type Standard
+    Texture Textures/LoungePaintedArcade.png
+    ExtraMap Textures/LoungePaintedArcadeExtra.png
+}
+
+EE_ArcadeWoodgrain
+{
+    Type Unity
+    Texture Textures/ArcadeWoodgrain.png
+    Floats
+    {
+        _Glossiness 0.14
+    }
+}
+
+EE_ArcadeMarquee
+{
+    Type Unity
+    Texture Textures/RedshiftSalvageMarquee.png
+    Floats
+    {
+        _Glossiness 0.24
+    }
+}
+
+EE_LoungeRecreation
+{
+    Type Standard
+    Texture Textures/LoungeRecreation.png
+    ExtraMap Textures/LoungeRecreationExtra.png
+}
+
+EE_LoungeNeonPinball
+{
+    Type Standard
+    Texture Textures/LoungeNeonPinball.png
+    ExtraMap Textures/LoungeNeonPinballExtra.png
+}
+
+EE_LoungeBlackAirHockey
+{
+    Type Standard
+    Texture Textures/LoungeBlackAirHockey.png
+    ExtraMap Textures/LoungeBlackAirHockeyExtra.png
+}
+
+EE_PinballBackglass
+{
+    Type Unity
+    Texture Textures/SpaceRacePinballBackglass.png
+    Floats
+    {
+        _Glossiness 0.22
+    }
+}
+
+EE_PinballPlayfield
+{
+    Type Unity
+    Texture Textures/SpaceRacePinballPlayfield.png
+    Floats
+    {
+        _Glossiness 0.15
+    }
+}
+
+EE_PinballSideArt
+{
+    Type Unity
+    Texture Textures/SpaceRacePinballSide.png
+    Floats
+    {
+        _Glossiness 0.13
+    }
+}

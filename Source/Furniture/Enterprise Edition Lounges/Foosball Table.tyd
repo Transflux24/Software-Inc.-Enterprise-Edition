@@ -1,0 +1,179 @@
+Furniture
+{
+    Name EE_LoungeFoosballTable
+    Thumbnail Icons/Walnut_Foosball_Table.png
+    Models
+    [
+        {
+            File Models/Walnut_Foosball_Table.obj
+            ComponentName FoosballCase
+            Material EE_LoungeGames
+            Replacement FoosballCase
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Goals.obj
+            ComponentName FoosballGoals
+            Material EE_LoungeGames
+            Replacement FoosballGoals
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Playfield.obj
+            ComponentName FoosballPlayfield
+            Material EE_LoungeGames
+            Replacement FoosballPlayfield
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod01.obj
+            ComponentName FoosballRod01
+            Material EE_LoungeGames
+            Replacement FoosballRod01
+            Position [ -0.504; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod02.obj
+            ComponentName FoosballRod02
+            Material EE_LoungeGames
+            Replacement FoosballRod02
+            Position [ -0.360; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod03.obj
+            ComponentName FoosballRod03
+            Material EE_LoungeGames
+            Replacement FoosballRod03
+            Position [ -0.216; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod04.obj
+            ComponentName FoosballRod04
+            Material EE_LoungeGames
+            Replacement FoosballRod04
+            Position [ -0.072; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod05.obj
+            ComponentName FoosballRod05
+            Material EE_LoungeGames
+            Replacement FoosballRod05
+            Position [ 0.072; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod06.obj
+            ComponentName FoosballRod06
+            Material EE_LoungeGames
+            Replacement FoosballRod06
+            Position [ 0.216; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod07.obj
+            ComponentName FoosballRod07
+            Material EE_LoungeGames
+            Replacement FoosballRod07
+            Position [ 0.360; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Rod08.obj
+            ComponentName FoosballRod08
+            Material EE_LoungeGames
+            Replacement FoosballRod08
+            Position [ 0.504; 0.831; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Foosball_Table_Ball.obj
+            ComponentName FoosballBall
+            Material EE_LoungeGames
+            Replacement FoosballBall
+            Position [ -0.073; 0.797; -0.072 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name FoosballPlayerNear
+            Position [ 0; 0; 0.986 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name FoosballPlayerFar
+            Position [ 0; 0; -0.986 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Foosball Table"
+        ButtonDescription "A foosball table with room for a player on each long side."
+        Type "Foosball Table"
+        Category [ Breakroom ]
+        FunctionCategory Decoration
+        Cost 420
+        Environment 1
+        UnlockYear 1980
+        ValidIndoors True
+        ValidOutside False
+        ValidOutdoors False
+        CanRotate True
+        BlocksFloor True
+        Height1 0
+        Height2 0.94
+        YOffset 0.470
+        BuildBoundary
+        [
+            [ -0.73; -1.17 ]
+            [ 0.73; -1.17 ]
+            [ 0.73; 1.17 ]
+            [ -0.73; 1.17 ]
+        ]
+        NavBoundary
+        [
+            [ -0.73; -0.668 ]
+            [ 0.73; -0.668 ]
+            [ 0.73; 0.668 ]
+            [ -0.73; 0.668 ]
+        ]
+        ReplacementGroups [ EE_LoungeFoosballStyles ]
+        Replacements [ WalnutFoosballTable ]
+        AltStyles
+        [
+            { Color1 "#37689D"; Replacement1 BlueLaminateFoosballTable }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Cabinet
+        ColorPrimaryDefault "#795139"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.469; 0 ]
+        size [ 1.46; 0.938; 1.33 ]
+    }
+}
