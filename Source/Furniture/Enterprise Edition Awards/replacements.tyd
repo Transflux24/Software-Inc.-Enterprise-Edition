@@ -1,0 +1,29 @@
+EE_AwardDisplayAssets
+{
+    LaurelMedallion
+    {
+        Material EE_AwardPlinths
+        Thumbnail Icons/LaurelMedallion.png
+        Meshes
+        [
+            { Name Employer; Mesh Models/LaurelMedallion_Employer.obj }
+            { Name Product; Mesh Models/LaurelMedallion_Product.obj }
+            { Name Designer; Mesh Models/LaurelMedallion_Designer.obj }
+            { Name Profits; Mesh Models/LaurelMedallion_Profits.obj }
+            { Name Plinth; Mesh Models/LaurelMedallion_Plinth.obj }
+        ]
+    }
+    FacetedColumn
+    {
+        Material EE_AwardPlinths
+        Thumbnail Icons/FacetedColumn.png
+        Meshes
+        [
+            { Name Employer; Mesh Models/FacetedColumn_Employer.obj }
+            { Name Product; Mesh Models/FacetedColumn_Product.obj }
+            { Name Designer; Mesh Models/FacetedColumn_Designer.obj }
+            { Name Profits; Mesh Models/FacetedColumn_Profits.obj }
+            { Name Plinth; Mesh Models/FacetedColumn_Plinth.obj }
+        ]
+    }
+}
