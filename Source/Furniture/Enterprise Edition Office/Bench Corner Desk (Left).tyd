@@ -1,0 +1,131 @@
+Furniture
+{
+    Name EE_BenchCornerDeskLeft
+    Base MordernDesk
+    Thumbnail Icons/Bench_Corner_Desk_Left.png
+    Models
+    [
+        {
+            File Models/Bench_Corner_Desk_Left.obj
+            ComponentName CornerBenchBody
+            Material EE_OfficePaint
+            Replacement CornerBenchBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0.5; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Links 1
+            Blocking "4"
+            Surface
+            [
+                [ 0.45; -0.45 ]
+                [ 0.45; 0.45 ]
+                [ -0.5; 0.45 ]
+                [ -0.5; -0.45 ]
+            ]
+        }
+        {
+            Name AtTable
+            Position [ 0.5; 0; 0.7 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name OnTable
+            Position [ -0.5; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Links 3
+            Blocking "4"
+            Surface
+            [
+                [ 0.5; -0.45 ]
+                [ 0.5; 0.45 ]
+                [ -0.45; 0.45 ]
+                [ -0.45; -0.45 ]
+            ]
+        }
+        {
+            Name AtTable
+            Position [ -0.5; 0; 0.7 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name OnDesk
+            Position [ 0; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Links 5
+            Blocking "0,2"
+        }
+        {
+            Name AtTable
+            Position [ 0; 0; 0.7 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name OnTable
+            ComponentName ReturnSurface
+            Position [ 1.015; 0.64; 0.8245 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface
+            [
+                [ 0.235; -0.3055 ]
+                [ 0.235; 0.3055 ]
+                [ -0.235; 0.3055 ]
+                [ -0.235; -0.3055 ]
+            ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Bench Corner Desk (Left)"
+        ButtonDescription "A wide workstation with a left-hand return. Choose splayed-leg or steel-loop styling."
+        ReplacementGroups [ EE_BenchCornerDeskLeftStyles ]
+        Replacements [ BenchCornerLeft ]
+        AltStyles
+        [
+            { Color1 "#C1C7C8"; Color2 "#333D43"; Replacement1 SteelLoopCornerLeft }
+        ]
+        BuildBoundary
+        [
+            [ -0.99; -0.499 ]
+            [ 1.27; -0.499 ]
+            [ 1.27; 1.15 ]
+            [ 0.76; 1.15 ]
+            [ 0.76; 0.499 ]
+            [ -0.99; 0.499 ]
+        ]
+        NavBoundary
+        [
+            [ -0.99; -0.499 ]
+            [ 1.27; -0.499 ]
+            [ 1.27; 1.15 ]
+            [ 0.76; 1.15 ]
+            [ 0.76; 0.499 ]
+            [ -0.99; 0.499 ]
+        ]
+        Unlockable ""
+        ColorPrimaryEnabled True
+        PrimaryColorName "Worktop"
+        ColorPrimaryDefault "#DBDDDA"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.14; 0.3162; 0.3255 ]
+        size [ 2.26; 0.6325; 1.649 ]
+    }
+}

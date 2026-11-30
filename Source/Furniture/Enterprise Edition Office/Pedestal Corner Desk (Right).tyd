@@ -1,0 +1,128 @@
+Furniture
+{
+    Name EE_PedestalCornerDeskRight
+    Base Desk
+    Thumbnail Icons/Pedestal_Corner_Desk_Right.png
+    Models
+    [
+        {
+            File Models/Pedestal_Corner_Desk_Right.obj
+            ComponentName CornerPedestalBody
+            Material EE_OfficePaint
+            Replacement CornerPedestalBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Links 3
+            Blocking "4"
+        }
+        {
+            Name OnTable
+            Position [ 0.5; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Blocking "4"
+            Surface
+            [
+                [ 0.3; -0.4 ]
+                [ 0.3; 0.4 ]
+                [ -0.5; 0.4 ]
+                [ -0.5; -0.4 ]
+            ]
+        }
+        {
+            Name OnTable
+            Position [ -0.5; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Blocking "4"
+            Surface
+            [
+                [ 0.5; -0.4 ]
+                [ 0.5; 0.4 ]
+                [ -0.3; 0.4 ]
+                [ -0.3; -0.4 ]
+            ]
+        }
+        {
+            Name AtTable
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name OnDesk
+            Position [ 0; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Links 3
+            Blocking "0,1,2"
+        }
+        {
+            Name OnTable
+            ComponentName ReturnSurface
+            Position [ -0.5295; 0.64; 0.712 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface
+            [
+                [ 0.2495; -0.293 ]
+                [ 0.2495; 0.293 ]
+                [ -0.2495; 0.293 ]
+                [ -0.2495; -0.293 ]
+            ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pedestal Corner Desk (Right)"
+        ButtonDescription "A single workstation with a right-hand return. Choose pedestal, cubicle-panel, writing-desk, or crank-frame styling."
+        ReplacementGroups [ EE_PedestalCornerDeskRightStyles ]
+        Replacements [ PedestalCornerRight ]
+        AltStyles
+        [
+            { Color1 "#DBDDDA"; Color2 "#52626A"; Replacement1 CubiclePanelCornerRight }
+            { Color1 "#976943"; Color2 "#493832"; Replacement1 WritingCornerRight }
+            { Color1 "#BCC8CC"; Color2 "#3C484C"; Replacement1 CrankFrameCornerRight }
+        ]
+        BuildBoundary
+        [
+            [ -0.799; -0.399 ]
+            [ 0.799; -0.399 ]
+            [ 0.799; 0.399 ]
+            [ -0.26; 0.399 ]
+            [ -0.26; 1.025 ]
+            [ -0.799; 1.025 ]
+        ]
+        NavBoundary
+        [
+            [ -0.799; -0.399 ]
+            [ 0.799; -0.399 ]
+            [ 0.799; 0.399 ]
+            [ -0.26; 0.399 ]
+            [ -0.26; 1.025 ]
+            [ -0.799; 1.025 ]
+        ]
+        Unlockable ""
+        ColorPrimaryEnabled True
+        PrimaryColorName "Worktop"
+        ColorPrimaryDefault "#AE8255"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#554D41"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.315; 0.313 ]
+        size [ 1.598; 0.63; 1.424 ]
+    }
+}

@@ -1,3 +1,127 @@
+EE_PedestalCornerDeskRightStyles
+{
+    PedestalCornerRight
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Pedestal_Corner_Desk_Right.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Pedestal_Corner_Desk_Right.obj }
+        ]
+    }
+    CubiclePanelCornerRight
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Cubicle_Panel_Corner_Desk_Right.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Cubicle_Panel_Corner_Desk_Right.obj }
+        ]
+    }
+    WritingCornerRight
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Writing_Corner_Desk_Right.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Writing_Corner_Desk_Right.obj }
+        ]
+    }
+    CrankFrameCornerRight
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Crank_Frame_Corner_Desk_Right.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Crank_Frame_Corner_Desk_Right.obj }
+        ]
+    }
+}
+
+EE_PedestalCornerDeskLeftStyles
+{
+    PedestalCornerLeft
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Pedestal_Corner_Desk_Left.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Pedestal_Corner_Desk_Left.obj }
+        ]
+    }
+    CubiclePanelCornerLeft
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Cubicle_Panel_Corner_Desk_Left.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Cubicle_Panel_Corner_Desk_Left.obj }
+        ]
+    }
+    WritingCornerLeft
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Writing_Corner_Desk_Left.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Writing_Corner_Desk_Left.obj }
+        ]
+    }
+    CrankFrameCornerLeft
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Crank_Frame_Corner_Desk_Left.png
+        Meshes
+        [
+            { Name CornerPedestalBody; Mesh Models/Crank_Frame_Corner_Desk_Left.obj }
+        ]
+    }
+}
+
+EE_BenchCornerDeskRightStyles
+{
+    BenchCornerRight
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Bench_Corner_Desk_Right.png
+        Meshes
+        [
+            { Name CornerBenchBody; Mesh Models/Bench_Corner_Desk_Right.obj }
+        ]
+    }
+    SteelLoopCornerRight
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Steel_Loop_Corner_Desk_Right.png
+        Meshes
+        [
+            { Name CornerBenchBody; Mesh Models/Steel_Loop_Corner_Desk_Right.obj }
+        ]
+    }
+}
+
+EE_BenchCornerDeskLeftStyles
+{
+    BenchCornerLeft
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Bench_Corner_Desk_Left.png
+        Meshes
+        [
+            { Name CornerBenchBody; Mesh Models/Bench_Corner_Desk_Left.obj }
+        ]
+    }
+    SteelLoopCornerLeft
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Steel_Loop_Corner_Desk_Left.png
+        Meshes
+        [
+            { Name CornerBenchBody; Mesh Models/Steel_Loop_Corner_Desk_Left.obj }
+        ]
+    }
+}
+
 EE_PedestalDeskStyles
 {
     PedestalDesk
