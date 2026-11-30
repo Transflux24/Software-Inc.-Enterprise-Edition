@@ -1,0 +1,93 @@
+Furniture
+{
+    Name EE_SurveillanceEnd
+    Base "Floor Plant"
+    Thumbnail Icons/Surveillance_Rack_End.png
+    Models
+    [
+        {
+            File Models/Surveillance_Rack_End.obj
+            ComponentName SecurityModuleBody
+            Material EE_SecurityDeskPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.738; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface [ [ -0.39; -0.35 ]; [ 0.39; -0.35 ]; [ 0.39; 0.35 ]; [ -0.39; 0.35 ] ]
+        }
+    ]
+    InteractionPoints []
+    Furniture
+    {
+        LocalizedName "Surveillance Rack End"
+        ButtonDescription "A finished end with a decorative equipment rack and a usable worktop."
+        ReplacementGroups [ EE_SurveillanceEndStyles ]
+        Replacements [ LowLCDConsole ]
+        Type "Security Module"
+        Category [ Common ]
+        FunctionCategory Security
+        UnlockYear 0
+        Cost 95
+        CanAssign False
+        Environment 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        AirCleaning 0
+        Noisiness 0
+        Lighting 0
+        Wattage 0
+        Water 0
+        Gas 0
+        AlwaysOn False
+        DefaultOn False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.738
+        BuildBoundary [
+            [ -0.498; -0.454 ]
+            [ 0.498; -0.454 ]
+            [ 0.498; 0.454 ]
+            [ -0.498; 0.454 ]
+        ]
+        NavBoundary [
+            [ -0.498; -0.454 ]
+            [ 0.498; -0.454 ]
+            [ 0.498; 0.454 ]
+            [ -0.498; 0.454 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#D3D8DA"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#41494D"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#41474B"; Color2 "#637F91"; Replacement1 LowLCDConsole }
+            { Color1 "#DAD1B8"; Color2 "#414748"; Replacement1 CRTRackConsole }
+            { Color1 "#6F7567"; Color2 "#272B2D"; Replacement1 CRTRackConsole }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.369; 0 ]
+        size [ 0.996; 0.738; 0.908 ]
+    }
+}

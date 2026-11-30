@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_CCTVControlPad
+    Base "Table Cactus"
+    Thumbnail Icons/CCTV_Control_Pad.png
+    Models
+    [
+        {
+            File Models/CCTV_Control_Pad.obj
+            Material EE_SecurityClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "CCTV Control Pad"
+        ButtonDescription "A sloped camera controller with a joystick and jog wheel."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.10617
+        Height1 0
+        Height2 0.07200
+        BuildBoundary
+        [
+            [ -0.09200; -0.05300 ]
+            [ 0.09200; -0.05300 ]
+            [ 0.09200; 0.05300 ]
+            [ -0.09200; 0.05300 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#DAD1B8"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#414748"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#41474B"; Color2 "#637F91" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.036000; 0 ]
+        size [ 0.18400; 0.07200; 0.10600 ]
+    }
+}

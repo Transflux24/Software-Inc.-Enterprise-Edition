@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_RadioChargingCradle
+    Base "Table Cactus"
+    Thumbnail Icons/Radio_Charging_Cradle.png
+    Models
+    [
+        {
+            File Models/Radio_Charging_Cradle.obj
+            Material EE_SecurityClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Radio Charging Cradle"
+        ButtonDescription "Two handheld radios in a weighted desktop charger."
+        Type "Desk Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 10
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        CanRotate True
+        Only180Rotation False
+        SnapsTo [ OnTable; OnShelf ]
+        SurfaceSnapRadius 0.09503
+        Height1 0
+        Height2 0.20720
+        BuildBoundary
+        [
+            [ -0.07750; -0.05500 ]
+            [ 0.07750; -0.05500 ]
+            [ 0.07750; 0.05500 ]
+            [ -0.07750; 0.05500 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#43494B"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#7A8588"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#59604E"; Color2 "#292F32" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.103600; 0 ]
+        size [ 0.15500; 0.20720; 0.11000 ]
+    }
+}

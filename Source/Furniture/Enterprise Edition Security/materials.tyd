@@ -1,0 +1,18 @@
+EE_SecurityCameraPaint
+{
+    Type Standard
+    Texture Textures/CameraPaint.png
+    ExtraMap Textures/CameraExtra.png
+}
+EE_SecurityDeskPaint
+{
+    Type Standard
+    Texture Textures/SecurityDeskPaint.png
+    ExtraMap Textures/SecurityDeskExtra.png
+}
+EE_SecurityClutterPaint
+{
+    Type Standard
+    Texture Textures/StationClutterPaint.png
+    ExtraMap Textures/StationClutterExtra.png
+}

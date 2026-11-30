@@ -1,0 +1,72 @@
+Furniture
+{
+    Name EE_SecurityKeyCabinet
+    Base Painting
+    Thumbnail Icons/Wall-Mounted_Security_Key_Cabinet.png
+    Models
+    [
+        {
+            File Models/Wall-Mounted_Security_Key_Cabinet.obj
+            Material EE_SecurityClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wall-Mounted Security Key Cabinet"
+        ButtonDescription "A wall cabinet with numbered key rails and a fixed lock."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 45
+        AirCleaning 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        Environment 1
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        Height1 -0.23200
+        Height2 0.23200
+        BuildBoundary [
+            [ -0.19300; 0.07300 ]
+            [ 0.19300; 0.07300 ]
+            [ 0.19300; 0.20500 ]
+            [ -0.19300; 0.20500 ]
+        ]
+        CustomHeight True
+        WallHeight 1.45
+        ValidHeights [ 1.65; 1.18 ]
+        WallWidth 0.38600
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        NavBoundary []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#BDB6A2"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#43494B"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#536473"; Color2 "#ACB8B7" }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0.000000; 0.000000; 0.139000 ]
+        size [ 0.38600; 0.46400; 0.13200 ]
+    }
+}

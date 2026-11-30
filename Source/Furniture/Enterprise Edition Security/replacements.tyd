@@ -1,0 +1,280 @@
+EE_SecurityCameraAssets
+{
+    VintageBoxCamera
+    {
+        Material EE_SecurityCameraPaint
+        Thumbnail Icons/Vintage_Box_Camera.png
+        Meshes
+        [
+            {
+                Name Mount
+                Mesh Models/Vintage_Box_Camera_Mount.obj
+            }
+            {
+                Name Head
+                Mesh Models/Vintage_Box_Camera.obj
+            }
+        ]
+    }
+    SmokedDomeCamera
+    {
+        Material EE_SecurityCameraPaint
+        Thumbnail Icons/Smoked_Dome_Camera.png
+        Meshes
+        [
+            {
+                Name Mount
+                Mesh Models/Smoked_Dome_Camera_Mount.obj
+            }
+            {
+                Name Head
+                Mesh Models/Smoked_Dome_Camera.obj
+            }
+        ]
+    }
+    YokeMountCamera
+    {
+        Material EE_SecurityCameraPaint
+        Thumbnail Icons/Yoke-Mount_Camera.png
+        Meshes
+        [
+            {
+                Name Mount
+                Mesh Models/Yoke-Mount_Camera_Mount.obj
+            }
+            {
+                Name Head
+                Mesh Models/Yoke-Mount_Camera.obj
+            }
+        ]
+    }
+}
+EE_SecurityDeskAssets
+{
+    SteelCheckpointCounter
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Steel_Checkpoint_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Steel_Checkpoint_Counter.obj
+            }
+        ]
+    }
+    CRTRackConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/CRT_Rack_Console.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/CRT_Rack_Console.obj
+            }
+        ]
+    }
+    OpenLobbyPost
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Open_Lobby_Post.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Open_Lobby_Post.obj
+            }
+        ]
+    }
+    LowLCDConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Low_LCD_Console.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Low_LCD_Console.obj
+            }
+            {
+                Name Display1
+                Mesh Models/Low_LCD_Console_Display1.obj
+            }
+            {
+                Name Display2
+                Mesh Models/Low_LCD_Console_Display2.obj
+            }
+            {
+                Name Display3
+                Mesh Models/Low_LCD_Console_Display3.obj
+            }
+            {
+                Name Display4
+                Mesh Models/Low_LCD_Console_Display4.obj
+            }
+        ]
+    }
+}
+EE_CheckpointStraightStyles
+{
+    OpenLobbyPost
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Checkpoint_Straight_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Checkpoint_Straight_Counter.obj
+            }
+        ]
+    }
+    SteelCheckpointCounter
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Steel_Straight_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Steel_Straight_Counter.obj
+            }
+        ]
+    }
+}
+EE_CheckpointCornerStyles
+{
+    OpenLobbyPost
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Checkpoint_Corner_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Checkpoint_Corner_Counter.obj
+            }
+        ]
+    }
+    SteelCheckpointCounter
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Steel_Corner_Counter.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Steel_Corner_Counter.obj
+            }
+        ]
+    }
+}
+EE_CheckpointEndStyles
+{
+    OpenLobbyPost
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Checkpoint_End_Pedestal.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Checkpoint_End_Pedestal.obj
+            }
+        ]
+    }
+    SteelCheckpointCounter
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Steel_End_Pedestal.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Steel_End_Pedestal.obj
+            }
+        ]
+    }
+}
+EE_SurveillanceStraightStyles
+{
+    LowLCDConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Surveillance_Rear_Worktop.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Surveillance_Rear_Worktop.obj
+            }
+        ]
+    }
+    CRTRackConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/CRT_Rear_Worktop.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/CRT_Rear_Worktop.obj
+            }
+        ]
+    }
+}
+EE_SurveillanceCornerStyles
+{
+    LowLCDConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Surveillance_Corner_Worktop.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Surveillance_Corner_Worktop.obj
+            }
+        ]
+    }
+    CRTRackConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/CRT_Corner_Worktop.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/CRT_Corner_Worktop.obj
+            }
+        ]
+    }
+}
+EE_SurveillanceEndStyles
+{
+    LowLCDConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/Surveillance_Rack_End.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/Surveillance_Rack_End.obj
+            }
+        ]
+    }
+    CRTRackConsole
+    {
+        Material EE_SecurityDeskPaint
+        Thumbnail Icons/CRT_Rack_End.png
+        Meshes
+        [
+            {
+                Name Body
+                Mesh Models/CRT_Rack_End.obj
+            }
+        ]
+    }
+}

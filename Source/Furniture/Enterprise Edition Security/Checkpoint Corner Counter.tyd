@@ -1,0 +1,93 @@
+Furniture
+{
+    Name EE_CheckpointCorner
+    Base "Floor Plant"
+    Thumbnail Icons/Checkpoint_Corner_Counter.png
+    Models
+    [
+        {
+            File Models/Checkpoint_Corner_Counter.obj
+            ComponentName SecurityModuleBody
+            Material EE_SecurityDeskPaint
+            Replacement Body
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.743; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface [ [ -0.39; -0.35 ]; [ 0.39; -0.35 ]; [ 0.39; 0.35 ]; [ -0.39; 0.35 ] ]
+        }
+    ]
+    InteractionPoints []
+    Furniture
+    {
+        LocalizedName "Checkpoint Corner Counter"
+        ButtonDescription "A 90-degree turn for the modular checkpoint counter."
+        ReplacementGroups [ EE_CheckpointCornerStyles ]
+        Replacements [ OpenLobbyPost ]
+        Type "Security Module"
+        Category [ Common ]
+        FunctionCategory Security
+        UnlockYear 0
+        Cost 55
+        CanAssign False
+        Environment 0
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        AirCleaning 0
+        Noisiness 0
+        Lighting 0
+        Wattage 0
+        Water 0
+        Gas 0
+        AlwaysOn False
+        DefaultOn False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.743
+        BuildBoundary [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        NavBoundary [
+            [ -0.498; -0.498 ]
+            [ 0.498; -0.498 ]
+            [ 0.498; 0.498 ]
+            [ -0.498; 0.498 ]
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#C9AE7C"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#404649"
+        ColorTertiaryEnabled False
+        AltStyles
+        [
+            { Color1 "#755238"; Color2 "#E7E0CD"; Replacement1 OpenLobbyPost }
+            { Color1 "#BDB6A2"; Color2 "#43494B"; Replacement1 SteelCheckpointCounter }
+            { Color1 "#55788E"; Color2 "#7A8588"; Replacement1 SteelCheckpointCounter }
+        ]
+    }
+    BoxCollider
+    {
+        center [ 0; 0.3715; 0 ]
+        size [ 0.996; 0.743; 0.996 ]
+    }
+}
