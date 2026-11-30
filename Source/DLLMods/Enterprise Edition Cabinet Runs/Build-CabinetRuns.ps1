@@ -14,7 +14,7 @@ $references = @('mscorlib', 'System', 'System.Core', 'UnityEngine', 'UnityEngine
     'Assembly-CSharp-firstpass', 'Assembly-CSharp') |
     ForEach-Object { '/reference:' + (Join-Path $managed "$_.dll") }
 $source = Join-Path $PSScriptRoot 'CabinetRuns.cs'
-$arguments = @('/nologo', '/noconfig', '/nostdlib', '/target:library', '/langversion:7.3', "/out:$OutputPath") +
+$arguments = @('/nologo', '/noconfig', '/nostdlib', '/target:library', '/langversion:6', "/out:$OutputPath") +
     $references + $source
 & dotnet $compiler @arguments
 if ($LASTEXITCODE -ne 0) { throw 'Cabinet Runs did not compile.' }

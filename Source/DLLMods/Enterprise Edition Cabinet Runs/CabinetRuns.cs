@@ -46,7 +46,8 @@ namespace EnterpriseEdition.CabinetRuns
 
         public override void OnDeactivate()
         {
-            if (SelectorController.RightClickActions.TryGetValue(SelectRunAction, out var current) && current == action)
+            SelectorController.RightClickAction current;
+            if (SelectorController.RightClickActions.TryGetValue(SelectRunAction, out current) && current == action)
                 SelectorController.RightClickActions.Remove(SelectRunAction);
             action = null;
             foreach (var cabinet in cabinets.Values)
@@ -57,7 +58,8 @@ namespace EnterpriseEdition.CabinetRuns
         private static void RegisterLabel()
         {
             const string key = "Action" + SelectRunAction;
-            if (Localization.English != null && !Localization.English.TryGetValue(key, out _))
+            string[] translations;
+            if (Localization.English != null && !Localization.English.TryGetValue(key, out translations))
                 Localization.English.GetAllValues().Add(key, new[] { "Select cabinet run" });
         }
 
@@ -130,7 +132,7 @@ namespace EnterpriseEdition.CabinetRuns
         {
             row.Clear();
             var first = cabinet;
-            while (FindAdjacent(first, -1f) is Cabinet previous)
+            for (var previous = FindAdjacent(first, -1f); previous != null; previous = FindAdjacent(first, -1f))
                 first = previous;
 
             for (var current = first; current != null; current = FindAdjacent(current, 1f))
@@ -165,7 +167,8 @@ namespace EnterpriseEdition.CabinetRuns
             RefreshRuns();
             foreach (var furniture in selection.OfType<Furniture>())
             {
-                if (!cabinets.TryGetValue(furniture, out var cabinet))
+                Cabinet cabinet;
+                if (!cabinets.TryGetValue(furniture, out cabinet))
                     continue;
                 CollectRow(cabinet);
                 selector.SetSelection(row.Select(member => (Selectable)member.Furniture));
