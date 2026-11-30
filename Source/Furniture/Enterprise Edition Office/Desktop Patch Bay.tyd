@@ -1,0 +1,40 @@
+Furniture
+{
+    Name EE_DesktopPatchBay
+    Base "Drawing Tablet"
+    Thumbnail Icons/Desktop_Patch_Bay.png
+    Models
+    [
+        {
+            File Models/Desktop_Patch_Bay.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Desktop Patch Bay"
+        ButtonDescription "A sloped audio patch bay with two rows of jacks and short looped leads. Snaps beside the Studio Music Workstation's CRT."
+        SnapsTo [ EE_ArtistMusicAddon ]
+        SnapPointOffset [ 0; 0; 0 ]
+        UnlockYear 1990
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#444D58"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Jack Panel"
+        SecondaryColorDefault "#323942"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.082; 0 ]
+        size [ 0.219; 0.164; 0.125 ]
+    }
+}

@@ -1,0 +1,43 @@
+Furniture
+{
+    Name EE_CompactMIDIKeyboard
+    Base Calculator
+    Thumbnail Icons/Compact_MIDI_Keyboard.png
+    Models
+    [
+        {
+            File Models/Compact_MIDI_Keyboard.obj
+            ComponentName InstrumentBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Compact MIDI Keyboard"
+        ButtonDescription "A 37-key MIDI controller with eight drum pads and transport controls. Fits the regular keyboard slot on modular office towers."
+        SnapsTo [ EE_OfficeKeyboard; EE_RGBKeyboard ]
+        UnlockYear 2000
+        Cost 0
+        Wattage 3
+        ComputerPowerModifier 0.10
+        UseEffects {}
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#9C9EA0"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Control Panel"
+        ColorSecondaryDefault "#323942"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.072; 0.042; 0.028 ]
+        size [ 0.606; 0.085; 0.322 ]
+    }
+}

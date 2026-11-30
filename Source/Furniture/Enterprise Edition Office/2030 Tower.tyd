@@ -35,23 +35,33 @@ Furniture
     [
         {
             Name EE_RGBMonitor
+            Blocking "4"
             Position [ 0.135; 0; -0.092 ]
             Rotation [ 0; 0; 0 ]
         }
         {
             Name EE_RGBKeyboard
+            Blocking "4"
             Position [ 0.114; 0; 0.182 ]
             Rotation [ 0; 0; 0 ]
         }
         {
             Name EE_RGBMouse
+            Blocking "4"
             Position [ -0.175; 0; 0.204 ]
             Rotation [ 0; 0; 0 ]
         }
         {
             Name PCAddon
+            Blocking "4"
             Position [ 0.387; 0; -0.018 ]
             Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_ArtistWorkSurface
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Blocking "0,1,2,3"
         }
     ]
     Furniture

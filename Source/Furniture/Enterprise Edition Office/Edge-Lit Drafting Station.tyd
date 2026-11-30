@@ -1,0 +1,57 @@
+Furniture
+{
+    Name EE_EdgeLitDraftingStation
+    Base Calculator
+    Thumbnail Icons/Edge_Lit_Drafting_Station.png
+    Models
+    [
+        {
+            File Models/Edge_Lit_Drafting_Station.obj
+            ComponentName DraftingStationBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Edge_Lit_Drafting_Station_Diffuser.obj
+            ComponentName DraftingStationDiffuser
+            TransformParent DraftingStationBody
+            Material EE_OfficePalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Edge-Lit Drafting Station"
+        ButtonDescription "A thin drafting surface with blank paper and a reference card on a jointed arm. Snaps to the 2030 Precision Drafting Kit."
+        SnapsTo [ EE_EdgeLitSurface ]
+        UnlockYear 2030
+        Cost 0
+        Wattage 150
+        ComputerPowerModifier 0.30
+        UseEffects {}
+        OnWithParent True
+        TheScreen DraftingStationDiffuser
+        OnMat EE_OfficeDisplay
+        OffMat EE_OfficePalette
+        ChangeColorOffSecondary False
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#BDC3C9"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.170; 0.204; 0.084 ]
+        size [ 0.646; 0.409; 0.552 ]
+    }
+}

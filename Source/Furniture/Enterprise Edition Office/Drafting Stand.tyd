@@ -1,0 +1,61 @@
+Furniture
+{
+    Name EE_DraftingStand
+    Base Desk
+    Thumbnail Icons/Drafting_Stand.png
+    Models
+    [
+        {
+            File Models/Drafting_Stand.obj
+            ComponentName DraftingStandBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.64; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Links 1
+        }
+        {
+            Name AtTable
+            Position [ 0; 0; 0.60 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Drafting Stand"
+        ButtonDescription "An open steel drafting desk frame with a side tray. Add a tilting drafting board and a chair."
+        Unlockable ""
+        Height1 0
+        Height2 0.688
+        BuildBoundary
+        [
+            [ 0.574; -0.360 ]
+            [ 0.574; 0.360 ]
+            [ -0.574; 0.360 ]
+            [ -0.574; -0.360 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Worktop"
+        ColorPrimaryDefault "#AE8255"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.344; 0 ]
+        size [ 1.147; 0.688; 0.719 ]
+    }
+}

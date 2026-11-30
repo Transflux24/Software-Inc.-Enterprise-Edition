@@ -1,0 +1,35 @@
+Furniture
+{
+    Name EE_SpiralSketchbook
+    Base "Drawing Tablet"
+    Thumbnail Icons/Spiral_Sketchbook.png
+    Models
+    [
+        {
+            File Models/Spiral_Sketchbook.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Spiral-bound Sketchbook"
+        ButtonDescription "An open pocket sketchbook with blank paper and a pencil. Snaps beside the starter drafting board."
+        SnapsTo [ EE_ArtistDrawingAddon ]
+        SnapPointOffset [ 0; 0; 0 ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Cover"
+        ColorPrimaryDefault "#374850"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.010; 0 ]
+        size [ 0.089; 0.020; 0.185 ]
+    }
+}

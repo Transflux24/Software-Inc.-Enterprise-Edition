@@ -1,0 +1,85 @@
+Furniture
+{
+    Name EE_CelAnimationSupplyKit
+    Base "90s Computer"
+    Thumbnail Icons/Cel_Animation_Supply_Kit.png
+    Models
+    [
+        {
+            File Models/Cel_Animation_Supply_Kit.obj
+            ComponentName AnimationSupplies
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name EE_CelAnimationSurface
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_ArtistDrawingAddon
+            Position [ -0.513; 0.024; 0.135 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName DraftingWorkPoint
+            Name Test
+            Animation Work
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Cel Animation Supply Kit"
+        ButtonDescription "A slim tray for cel paints, a brush, and exposure sheets. Requires a Cel Animation Desk and a chair before employees can work here."
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        IgnorePCRelease True
+        ComputerTransform AnimationSupplies
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        OnWhenUsed True
+        DisableObjs []
+        Height1 0
+        Height2 0.093
+        BuildBoundary
+        [
+            [ 0.465; -0.245 ]
+            [ 0.569; -0.245 ]
+            [ 0.569; 0.267 ]
+            [ 0.465; 0.267 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Tray"
+        ColorPrimaryDefault "#9EA88A"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.517; 0.0465; 0.011 ]
+        size [ 0.104; 0.093; 0.512 ]
+    }
+}

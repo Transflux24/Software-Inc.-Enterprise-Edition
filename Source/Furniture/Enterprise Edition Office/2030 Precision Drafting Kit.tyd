@@ -1,0 +1,76 @@
+Furniture
+{
+    Name EE_PrecisionDraftingKit2030
+    Base HoloComputer
+    Thumbnail Icons/Precision_Drafting_Kit_2030.png
+    Models
+    [
+        {
+            File Models/Precision_Drafting_Kit_2030.obj
+            ComponentName PrecisionSupplies
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name EE_EdgeLitSurface
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName DraftingWorkPoint
+            Name Test
+            Animation Work
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2030 Precision Drafting Kit"
+        ButtonDescription "A slim organizer for precision drawing tools, clips, and reference slips. Employees need an Edge-Lit Drafting Station and a chair before they can work here."
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        Wattage 650
+        IgnorePCRelease True
+        OnWhenUsed True
+        ComputerTransform PrecisionSupplies
+        RunningAnimation ""
+        InteractAnimation False
+        InteractOnAnimation False
+        DisableObjs []
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        Height1 0
+        Height2 0.081
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Tray"
+        ColorPrimaryDefault "#BDC3C9"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Liner"
+        ColorSecondaryDefault "#323942"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.335; 0.040; -0.017 ]
+        size [ 0.300; 0.081; 0.306 ]
+    }
+}

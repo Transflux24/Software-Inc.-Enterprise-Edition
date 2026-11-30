@@ -1,0 +1,72 @@
+Furniture
+{
+    Name EE_StoryboardSupplyKit2015
+    Base "RGB Computer"
+    Thumbnail Icons/Storyboard_Supply_Kit_2015.png
+    Models
+    [
+        {
+            File Models/Storyboard_Supply_Kit_2015.obj
+            ComponentName StoryboardSupplies
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name EE_StoryboardSurface
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName DraftingWorkPoint
+            Name Test
+            Animation Work
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2015 Storyboard Supply Kit"
+        ButtonDescription "Markers, pencils, and spare storyboard cards. Employees need a Storyboard Desk and a chair before they can work here."
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        Wattage 650
+        IgnorePCRelease True
+        ComputerTransform StoryboardSupplies
+        DisableObjs []
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        Height1 0
+        Height2 0.256
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Tray"
+        ColorPrimaryDefault "#323942"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Dividers"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.334; 0.128; -0.014 ]
+        size [ 0.306; 0.256; 0.318 ]
+    }
+}

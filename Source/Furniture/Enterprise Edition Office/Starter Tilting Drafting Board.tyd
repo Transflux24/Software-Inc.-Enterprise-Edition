@@ -1,0 +1,45 @@
+Furniture
+{
+    Name EE_StarterTiltingDraftingBoard
+    Base Calculator
+    Thumbnail Icons/Tilting_Drafting_Board.png
+    Models
+    [
+        {
+            File Models/Tilting_Drafting_Board.obj
+            ComponentName DraftingBoardBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Tilting Drafting Board"
+        ButtonDescription "An angled worktop with blank drawing paper and a T-square. Snap it to a Starter Drafting Supply Kit to complete the workstation."
+        SnapsTo [ EE_StarterDraftingSurface ]
+        UnlockYear 1980
+        Cost 0
+        Wattage 0
+        ComputerPowerModifier 0.30
+        UseEffects {}
+        Height1 0
+        Height2 0.180
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Worktop"
+        ColorPrimaryDefault "#AE8255"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Hardware"
+        ColorSecondaryDefault "#554D41"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.090; 0.039 ]
+        size [ 0.908; 0.180; 0.620 ]
+    }
+}

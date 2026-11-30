@@ -1,0 +1,43 @@
+Furniture
+{
+    Name EE_WeightedKeyScoringConsole
+    Base Calculator
+    Thumbnail Icons/Weighted_Key_Scoring_Console.png
+    Models
+    [
+        {
+            File Models/Weighted_Key_Scoring_Console.obj
+            ComponentName InstrumentBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Weighted-Key Scoring Console"
+        ButtonDescription "A wide 88-key scoring keyboard with walnut end cheeks and a slim control strip. Fits the regular keyboard slot on modular office towers and leaves room for a mouse beside the monitor."
+        SnapsTo [ EE_OfficeKeyboard; EE_RGBKeyboard ]
+        UnlockYear 2015
+        Cost 0
+        Wattage 3
+        ComputerPowerModifier 0.10
+        UseEffects {}
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#444D58"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Control Panel"
+        ColorSecondaryDefault "#323942"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.037; 0.042; 0.089 ]
+        size [ 1.208; 0.085; 0.216 ]
+    }
+}

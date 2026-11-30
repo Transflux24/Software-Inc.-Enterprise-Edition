@@ -1,0 +1,40 @@
+Furniture
+{
+    Name EE_ReferenceCardStand
+    Base "Drawing Tablet"
+    Thumbnail Icons/Reference_Card_Stand.png
+    Models
+    [
+        {
+            File Models/Reference_Card_Stand.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Reference-Card Stand"
+        ButtonDescription "An angled clip stand holding two blank reference cards beside an artist's work surface."
+        SnapsTo [ EE_ArtistDrawingAddon ]
+        SnapPointOffset [ 0; 0; 0 ]
+        UnlockYear 1990
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Base"
+        ColorPrimaryDefault "#444D58"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Card Backing"
+        SecondaryColorDefault "#52626A"
+        ChangeColorOffSecondary False
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.073; 0 ]
+        size [ 0.088; 0.146; 0.137 ]
+    }
+}

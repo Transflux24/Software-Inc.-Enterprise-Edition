@@ -1,0 +1,85 @@
+Furniture
+{
+    Name EE_StarterDraftingSupplyKit
+    Base "Old Computer"
+    Thumbnail Icons/Starter_Drafting_Supply_Kit.png
+    Models
+    [
+        {
+            File Models/Starter_Drafting_Supply_Kit.obj
+            ComponentName DraftingSupplies
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name EE_StarterDraftingSurface
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name EE_ArtistDrawingAddon
+            Position [ -0.513; 0.024; 0.135 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName DraftingWorkPoint
+            Name Test
+            Animation Work
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Starter Drafting Supply Kit"
+        ButtonDescription "A narrow oak tray with pencils, ink, and an eraser. Requires a Tilting Drafting Board and a chair before employees can work here."
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        IgnorePCRelease True
+        ComputerTransform DraftingSupplies
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        OnWhenUsed True
+        DisableObjs []
+        Height1 0
+        Height2 0.185
+        BuildBoundary
+        [
+            [ 0.467; -0.225 ]
+            [ 0.563; -0.225 ]
+            [ 0.563; 0.277 ]
+            [ 0.467; 0.277 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Tray"
+        ColorPrimaryDefault "#AE8255"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Liner"
+        ColorSecondaryDefault "#554D41"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.515; 0.0925; 0.026 ]
+        size [ 0.096; 0.185; 0.501 ]
+    }
+}

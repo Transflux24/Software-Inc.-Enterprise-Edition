@@ -1,0 +1,43 @@
+Furniture
+{
+    Name EE_StoryboardDesk
+    Base Calculator
+    Thumbnail Icons/Storyboard_Desk.png
+    Models
+    [
+        {
+            File Models/Storyboard_Desk.obj
+            ComponentName ArtistSurface
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Storyboard Desk"
+        ButtonDescription "A flat drawing station with blank paper, a reference rail, and clipped cards. Snaps to the 2015 Storyboard Supply Kit."
+        SnapsTo [ EE_StoryboardSurface ]
+        UnlockYear 2015
+        Cost 0
+        Wattage 150
+        ComputerPowerModifier 0.30
+        UseEffects {}
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#DBDDDA"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Reference Rail"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.174; 0.123; 0.086 ]
+        size [ 0.648; 0.246; 0.551 ]
+    }
+}

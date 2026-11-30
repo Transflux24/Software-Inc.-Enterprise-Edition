@@ -305,6 +305,28 @@ EE_Desktop90sPhosphor
     }
 }
 
+EE_StudioSequencer90s
+{
+    Type Unity
+    Texture Textures/StudioSequencer90s.png
+    Textures
+    {
+        _EmissionMap Textures/StudioSequencer90s.png
+    }
+    Colors
+    {
+        _EmissionColor "#777777"
+    }
+    Floats
+    {
+        _Glossiness 0.72
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
 EE_LcdGlass
 {
     Type Unity

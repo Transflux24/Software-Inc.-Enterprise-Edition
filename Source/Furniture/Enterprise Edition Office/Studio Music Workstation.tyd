@@ -1,0 +1,81 @@
+Furniture
+{
+    Name EE_StudioMusicWorkstation
+    Base "90s Computer"
+    Thumbnail Icons/Studio_Music_Workstation.png
+    Models
+    [
+        {
+            File Models/Studio_Music_Workstation.obj
+            ComponentName StudioMusicBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Studio_Music_Workstation_Screen.obj
+            ComponentName StudioCRT
+            TransformParent StudioMusicBody
+            Material EE_TerminalGlass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name PCAddon
+            Position [ 0.326; 0; -0.217 ]
+            Rotation [ 0; 0; 0 ]
+            Blocking "1"
+            CheckValid False
+        }
+        {
+            Name EE_ArtistMusicAddon
+            Position [ 0.383; 0; -0.322 ]
+            Rotation [ 0; 0; 0 ]
+            Blocking "0"
+            CheckValid False
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Studio Music Workstation"
+        ButtonDescription "A seated 61-key studio console with mixer faders, performance pads, and a color CRT for sequencing. Place it on a desk with a chair."
+        ComputerTransform StudioMusicBody
+        TheScreen StudioCRT
+        OnMat EE_StudioSequencer90s
+        OffMat EE_TerminalGlass
+        OnWhenUsed True
+        DisableObjs []
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        Height1 0
+        Height2 0.449
+        BuildBoundary
+        [
+            [ 0.553; -0.381 ]
+            [ 0.553; 0.371 ]
+            [ -0.553; 0.371 ]
+            [ -0.553; -0.381 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#444D58"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Control Panel"
+        ColorSecondaryDefault "#323942"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.2245; -0.005 ]
+        size [ 1.106; 0.449; 0.752 ]
+    }
+}

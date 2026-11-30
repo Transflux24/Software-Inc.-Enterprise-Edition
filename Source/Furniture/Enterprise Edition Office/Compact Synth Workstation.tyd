@@ -1,0 +1,64 @@
+Furniture
+{
+    Name EE_CompactSynthWorkstation
+    Base "Old Computer"
+    Thumbnail Icons/Compact_Synth.png
+    Models
+    [
+        {
+            File Models/Compact_Synth.obj
+            ComponentName SynthBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Compact_Synth_Screen.obj
+            ComponentName SynthCRT
+            TransformParent SynthBody
+            Material EE_TerminalGlass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Compact Synth Workstation"
+        ButtonDescription "A seated music workstation with a 49-key synthesizer and a green monochrome CRT. Place it on a desk with a chair."
+        ComputerTransform SynthBody
+        TheScreen SynthCRT
+        OnMat EE_TerminalPhosphor
+        OffMat EE_TerminalGlass
+        OnWhenUsed True
+        DisableObjs []
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        Height1 0
+        Height2 0.302
+        BuildBoundary
+        [
+            [ 0.406; -0.374 ]
+            [ 0.406; 0.366 ]
+            [ -0.406; 0.366 ]
+            [ -0.406; -0.374 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#292D36"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Control Panel"
+        ColorSecondaryDefault "#464B57"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.151; -0.004 ]
+        size [ 0.811; 0.302; 0.740 ]
+    }
+}

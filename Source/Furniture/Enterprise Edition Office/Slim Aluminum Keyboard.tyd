@@ -1,0 +1,43 @@
+Furniture
+{
+    Name EE_SlimAluminumKeyboard
+    Base Calculator
+    Thumbnail Icons/Slim_Aluminum_Keyboard.png
+    Models
+    [
+        {
+            File Models/Slim_Aluminum_Keyboard.obj
+            ComponentName ArtistSurface
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Slim Aluminum Keyboard"
+        ButtonDescription "A compact 61-key aluminum controller with a flush touch strip. Fits the regular keyboard slot on modular office towers."
+        SnapsTo [ EE_OfficeKeyboard; EE_RGBKeyboard ]
+        UnlockYear 2030
+        Cost 0
+        Wattage 3
+        ComputerPowerModifier 0.10
+        UseEffects {}
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#BDC3C9"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Control Strip"
+        ColorSecondaryDefault "#323942"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.077; 0.031; 0.028 ]
+        size [ 0.608; 0.062; 0.327 ]
+    }
+}

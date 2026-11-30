@@ -1,0 +1,43 @@
+Furniture
+{
+    Name EE_ParallelRuleDraftingBoard
+    Base Calculator
+    Thumbnail Icons/Parallel_Rule_Drafting_Board.png
+    Models
+    [
+        {
+            File Models/Parallel_Rule_Drafting_Board.obj
+            ComponentName ParallelRuleBoard
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Parallel-Rule Drafting Board"
+        ButtonDescription "A drafting surface with blank paper and a sliding straightedge. Complete a drafting supply kit by snapping this board to it."
+        SnapsTo [ EE_DrawingBoard ]
+        UnlockYear 2000
+        Cost 0
+        Wattage 150
+        ComputerPowerModifier 0.30
+        UseEffects {}
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#A9AEB5"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Rails"
+        ColorSecondaryDefault "#5C6870"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0.163; 0.043; 0.0915 ]
+        size [ 0.647; 0.087; 0.532 ]
+    }
+}

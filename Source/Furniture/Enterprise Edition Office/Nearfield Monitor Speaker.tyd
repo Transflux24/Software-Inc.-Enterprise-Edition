@@ -1,0 +1,39 @@
+Furniture
+{
+    Name EE_NearfieldMonitorSpeaker
+    Base "Drawing Tablet"
+    Thumbnail Icons/Nearfield_Monitor_Speaker.png
+    Models
+    [
+        {
+            File Models/Nearfield_Monitor_Speaker.obj
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Nearfield Monitor Speaker"
+        ButtonDescription "A compact studio speaker for monitoring audio while working. Snaps beside the Studio Music Workstation's CRT."
+        SnapsTo [ EE_ArtistMusicAddon ]
+        SnapPointOffset [ 0; 0; 0 ]
+        UnlockYear 1990
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Cabinet"
+        ColorPrimaryDefault "#444D58"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Front Baffle"
+        SecondaryColorDefault "#323942"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.1165; 0.0075 ]
+        size [ 0.154; 0.233; 0.145 ]
+    }
+}

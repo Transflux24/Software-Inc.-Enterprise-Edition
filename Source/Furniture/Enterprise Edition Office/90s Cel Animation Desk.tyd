@@ -1,0 +1,59 @@
+Furniture
+{
+    Name EE_CelAnimationSurface
+    Base Calculator
+    Thumbnail Icons/Cel_Animation_Desk.png
+    Models
+    [
+        {
+            File Models/Cel_Animation_Desk.obj
+            ComponentName CelDeskBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Cel_Animation_Desk_Pane.obj
+            ComponentName CelLightbox
+            TransformParent CelDeskBody
+            Material EE_OfficePalette
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Cel Animation Desk"
+        ButtonDescription "A recessed lightbox with registration pegs and blank cels. Snap it to a Cel Animation Supply Kit to complete the workstation."
+        SnapsTo [ EE_CelAnimationSurface ]
+        UnlockYear 1990
+        Cost 0
+        Wattage 0
+        ComputerPowerModifier 0.30
+        UseEffects {}
+        OnWithParent True
+        TheScreen CelLightbox
+        OnMat EE_OfficeDisplay
+        OffMat EE_OfficePalette
+        ChangeColorOffSecondary False
+        Height1 0
+        Height2 0.199
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Case"
+        ColorPrimaryDefault "#9EA88A"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#52626A"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.100; 0.021 ]
+        size [ 0.916; 0.200; 0.672 ]
+    }
+}

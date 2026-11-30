@@ -1,0 +1,71 @@
+Furniture
+{
+    Name EE_DraftingSupplyKit2000
+    Base "Modern Computer"
+    Thumbnail Icons/Drafting_Supply_Kit_2000.png
+    Models
+    [
+        {
+            File Models/Drafting_Supply_Kit_2000.obj
+            ComponentName DraftingSupplies
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name EE_DrawingBoard
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    InteractionPoints
+    [
+        {
+            ComponentName DraftingWorkPoint
+            Name Test
+            Animation Work
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; 0.6 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "2000 Drafting Supply Kit"
+        ButtonDescription "A pencil tin and drawing supplies for a physical artist's workstation. Requires a Parallel-Rule Drafting Board and a chair before employees can work here."
+        ComputerPowerModifier 0.70
+        Cost 2142.8572
+        Wattage 650
+        IgnorePCRelease True
+        ComputerTransform DraftingSupplies
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        Height1 0
+        Height2 0.230
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Tray"
+        ColorPrimaryDefault "#BDC3C9"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Liner"
+        ColorSecondaryDefault "#464E57"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ -0.331; 0.115; -0.0165 ]
+        size [ 0.287; 0.231; 0.317 ]
+    }
+}

@@ -1,0 +1,51 @@
+Furniture
+{
+    Name EE_TiltingDraftingBoard
+    Base "Old Computer"
+    Thumbnail Icons/Tilting_Drafting_Board.png
+    Models
+    [
+        {
+            File Models/Tilting_Drafting_Board.obj
+            ComponentName DraftingBoardBody
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Tilting Drafting Board"
+        Deprecated True
+        ButtonDescription "A seated drawing workstation with an angled worktop, blank drawing paper, and a T-square. Place it on a drafting stand or desk with a chair."
+        ComputerTransform DraftingBoardBody
+        OriginalOffset [ 0; 0; 0 ]
+        OriginalRotation [ 0; 0; 0 ]
+        LookAtPoints []
+        Height1 0
+        Height2 0.180
+        BuildBoundary
+        [
+            [ 0.453; -0.266 ]
+            [ 0.453; 0.337 ]
+            [ -0.453; 0.337 ]
+            [ -0.453; -0.266 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName "Worktop"
+        ColorPrimaryDefault "#AE8255"
+        ColorSecondaryEnabled True
+        ForceColorSecondary False
+        SecondaryColorName "Hardware"
+        ColorSecondaryDefault "#554D41"
+        ColorTertiaryEnabled False
+        AtlasOff 1
+    }
+    BoxCollider
+    {
+        center [ 0; 0.090; 0.039 ]
+        size [ 0.908; 0.180; 0.620 ]
+    }
+}

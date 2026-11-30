@@ -769,6 +769,17 @@ namespace EnterpriseEdition.Office
         private const string Tower2000 = "EE_OfficeTower2000";
         private const string TowerRgb = "EE_OfficeTowerRGB";
         internal const string Tower2030 = "EE_OfficeTower2030";
+        private const string StarterDraftingSupplyKit = "EE_StarterDraftingSupplyKit";
+        private const string CelAnimationSupplyKit = "EE_CelAnimationSupplyKit";
+        private const string DraftingSupplyKit2000 = "EE_DraftingSupplyKit2000";
+        private const string StoryboardSupplyKit2015 = "EE_StoryboardSupplyKit2015";
+        private const string PrecisionDraftingKit2030 = "EE_PrecisionDraftingKit2030";
+        private const string CompactMIDIKeyboard = "EE_CompactMIDIKeyboard";
+        private const string WeightedScoringConsole = "EE_WeightedKeyScoringConsole";
+        private const string SlimAluminumKeyboard = "EE_SlimAluminumKeyboard";
+        private const string ParallelRuleBoard = "EE_ParallelRuleDraftingBoard";
+        private const string StoryboardDesk = "EE_StoryboardDesk";
+        private const string EdgeLitDraftingStation = "EE_EdgeLitDraftingStation";
 
         public static bool Enabled { get; set; }
 
@@ -776,6 +787,10 @@ namespace EnterpriseEdition.Office
         private SnapPoint monitor;
         private SnapPoint keyboard;
         private SnapPoint mouse;
+        private SnapPoint artistSurface;
+        private SnapPoint drawingAddon;
+        private Vector3 normalMousePosition;
+        private InteractionPoint requiredBoardWorkPoint;
         private float towerPower;
         private float vanillaCost;
 
@@ -789,6 +804,11 @@ namespace EnterpriseEdition.Office
             RegisterTower(Tower2000);
             RegisterTower(TowerRgb);
             RegisterTower(Tower2030);
+            RegisterTower(StarterDraftingSupplyKit);
+            RegisterTower(CelAnimationSupplyKit);
+            RegisterTower(DraftingSupplyKit2000);
+            RegisterTower(StoryboardSupplyKit2015);
+            RegisterTower(PrecisionDraftingKit2030);
         }
 
         private static void RegisterTower(string id)
@@ -827,17 +847,69 @@ namespace EnterpriseEdition.Office
                     case "EE_OfficeMouse":
                     case "EE_RGBMouse":
                         mouse = point;
+                        normalMousePosition = baseline.SnapPoints[point.Id].transform.localPosition;
                         break;
+                    case "EE_ArtistWorkSurface":
+                    case "EE_StarterDraftingSurface":
+                    case "EE_CelAnimationSurface":
+                    case "EE_DrawingBoard":
+                    case "EE_StoryboardSurface":
+                    case "EE_EdgeLitSurface":
+                        artistSurface = point;
+                        break;
+                    case "EE_ArtistDrawingAddon":
+                        drawingAddon = point;
+                        break;
+                }
+            }
+            if (id == StarterDraftingSupplyKit || id == CelAnimationSupplyKit || id == DraftingSupplyKit2000 ||
+                id == StoryboardSupplyKit2015 || id == PrecisionDraftingKit2030)
+            {
+                foreach (InteractionPoint point in tower.InteractionPoints)
+                {
+                    if (point.name == "DraftingWorkPoint")
+                    {
+                        requiredBoardWorkPoint = point;
+                        break;
+                    }
                 }
             }
         }
 
         private void LateUpdate()
         {
+            if (!tower.isTemporary && tower.Parent != null && SelectorController.Instance != null &&
+                SelectorController.Instance.DoneLoading)
+            {
+                if (requiredBoardWorkPoint != null)
+                {
+                    UpdateDraftingWorkPoint(Enabled && GetPower(artistSurface) > 0f);
+                    if (drawingAddon != null)
+                    {
+                        Vector3 position = drawingAddon.transform.localPosition;
+                        Furniture table = tower.SnappedTo == null ? null : tower.SnappedTo.Parent;
+                        // The Drafting Stand has a raised tray; a regular desk is flat.
+                        position.y = table != null && (table.name == "EE_DraftingStand(Clone)" || table.name == "EE_DraftingStand")
+                            ? .024f : 0f;
+                        UpdateAttachmentPosition(drawingAddon, position);
+                    }
+                }
+                else
+                {
+                    if (Enabled && artistSurface != null && keyboard != null && keyboard.MainUsedBy == null)
+                    {
+                        MoveLegacyInstrument();
+                    }
+                    UpdateScoringMousePosition();
+                }
+            }
+
             float power = towerPower;
             if (Enabled)
             {
-                power += GetPower(monitor) + GetPower(keyboard) + GetPower(mouse);
+                power += artistSurface != null && artistSurface.HasMain
+                    ? GetPower(artistSurface)
+                    : GetPower(monitor) + GetPower(keyboard) + GetPower(mouse);
             }
             power = Mathf.Min(power, 1f);
             if (power != tower.ComputerPowerModifier)
@@ -848,12 +920,108 @@ namespace EnterpriseEdition.Office
             }
         }
 
+        private void UpdateDraftingWorkPoint(bool ready)
+        {
+            var point = requiredBoardWorkPoint;
+            if (ready)
+            {
+                if (point.Action != InteractionPoint.ActionType.Use)
+                {
+                    point.Action = InteractionPoint.ActionType.Use;
+                    tower.UpdateComputerChair(tower.SnappedTo != null);
+                    point.UpdateDefer();
+                }
+                return;
+            }
+            if (point.Action == InteractionPoint.ActionType.Test && point.UsedBy == null && tower.Reserved == null)
+            {
+                return;
+            }
+
+            // Reset the native employee action before hiding its use point so the chair and power are released.
+            Actor worker = point.UsedBy;
+            if (worker != null)
+            {
+                if (worker.UsingPoint == point)
+                {
+                    worker.ResetState();
+                    worker.IsWorking = false;
+                }
+                else
+                {
+                    point.UsedBy = null;
+                }
+            }
+            tower.Reserved = null;
+            tower.IsOn = false;
+            point.Action = InteractionPoint.ActionType.Test;
+            point.UpdateDefer();
+        }
+
+        private void MoveLegacyInstrument()
+        {
+            Furniture previous = artistSurface.MainUsedBy;
+            if (previous == null || previous.SnappedTo != artistSurface)
+            {
+                return;
+            }
+            string id = previous.name.Replace("(Clone)", "");
+            if (id != CompactMIDIKeyboard && id != WeightedScoringConsole && id != SlimAluminumKeyboard)
+            {
+                return;
+            }
+            FurnitureBuilder.MoveFurn(keyboard.GetRealPos(), keyboard.transform.rotation, tower.Parent,
+                null, null, 0f, false, keyboard, previous.gameObject, 0f);
+        }
+
+        private void UpdateScoringMousePosition()
+        {
+            if (mouse == null || keyboard == null)
+            {
+                return;
+            }
+            Furniture instrument = keyboard.MainUsedBy;
+            bool useScoringLayout = Enabled && instrument != null && instrument.SnappedTo == keyboard &&
+                instrument.name.Replace("(Clone)", "") == WeightedScoringConsole;
+            Vector3 position = useScoringLayout ? new Vector3(.70f, normalMousePosition.y, .045f) : normalMousePosition;
+            UpdateAttachmentPosition(mouse, position);
+        }
+
+        private static void UpdateAttachmentPosition(SnapPoint slot, Vector3 position)
+        {
+            if ((slot.transform.localPosition - position).sqrMagnitude < .00000001f)
+            {
+                return;
+            }
+
+            // Keep the snap ID and move the attached object with the placement point.
+            slot.transform.localPosition = position;
+            slot.pos = slot.GetRealPos();
+            Furniture attachment = slot.MainUsedBy;
+            if (attachment != null && attachment.SnappedTo == slot)
+            {
+                FurnitureBuilder.MoveFurn(slot.FixPosition(attachment), attachment.transform.rotation, slot.Parent.Parent,
+                    null, null, 0f, false, slot, attachment.gameObject, attachment.RotationOffset);
+            }
+            slot.UpdateValid(false);
+        }
+
         private static float GetPower(SnapPoint point)
         {
             Furniture part = point == null ? null : point.MainUsedBy;
-            return part != null && part.SnappedTo == point && part.DoesSnapTo(point.Name)
-                ? part.ComputerPowerModifier
-                : 0f;
+            if (part == null || part.SnappedTo != point)
+            {
+                return 0f;
+            }
+            if (part.DoesSnapTo(point.Name))
+            {
+                return part.ComputerPowerModifier;
+            }
+            // Honor already-installed drawing boards from older saves until the player moves them to a supply kit.
+            string id = part.name.Replace("(Clone)", "");
+            bool legacyBoard = point.Name == "EE_ArtistWorkSurface" &&
+                (id == ParallelRuleBoard || id == StoryboardDesk || id == EdgeLitDraftingStation);
+            return legacyBoard ? part.ComputerPowerModifier : 0f;
         }
     }
 }
