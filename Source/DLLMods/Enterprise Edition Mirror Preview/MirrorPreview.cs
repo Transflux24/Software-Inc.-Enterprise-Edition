@@ -61,7 +61,8 @@ namespace EnterpriseEdition.MirrorPreview
                 mirror.Release();
             }
             mirrors.Clear();
-            if (SelectorController.RightClickActions.TryGetValue(ToggleAction, out var current) && current == toggle)
+            SelectorController.RightClickAction current;
+            if (SelectorController.RightClickActions.TryGetValue(ToggleAction, out current) && current == toggle)
                 SelectorController.RightClickActions.Remove(ToggleAction);
             toggle = null;
             if (reflectionCamera != null)
@@ -109,7 +110,8 @@ namespace EnterpriseEdition.MirrorPreview
         private void FindMirrors()
         {
             const string label = "Action" + ToggleAction;
-            if (Localization.English != null && !Localization.English.TryGetValue(label, out _))
+            string[] translations;
+            if (Localization.English != null && !Localization.English.TryGetValue(label, out translations))
                 Localization.English.GetAllValues().Add(label, new[] { "Mirror reflections" });
 
             placed.Clear();
@@ -124,8 +126,10 @@ namespace EnterpriseEdition.MirrorPreview
                     if (!mirrors.Exists(mirror => mirror.Furniture == furniture))
                     {
                         var part = furniture.transform.Find(SurfaceName);
-                        if (part == null || !part.TryGetComponent(out MeshFilter filter) ||
-                            !filter.TryGetComponent(out MeshRenderer renderer) || filter.sharedMesh == null ||
+                        MeshFilter filter;
+                        MeshRenderer renderer;
+                        if (part == null || !part.TryGetComponent(out filter) ||
+                            !filter.TryGetComponent(out renderer) || filter.sharedMesh == null ||
                             !filter.sharedMesh.isReadable)
                             continue;
                         mirrors.Add(new Mirror(furniture, filter, renderer));
