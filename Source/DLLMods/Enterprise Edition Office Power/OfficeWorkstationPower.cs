@@ -556,12 +556,15 @@ namespace EnterpriseEdition.Office
         private const string CrtStyle = "FlatCRT2000";
         private const string PortraitStyle = "PortraitLCD2000";
         private const string StackedStyle = "StackedDualDisplay2030";
+        private const string DualWidescreenStyle = "DualWidescreensRGB";
+        private const string SilverPortraitPairStyle = "SilverPortraitPair2000";
         private const string UpperPanelKey = "Monitor2030Upper";
         private static readonly Dictionary<string, MonitorBinding> Bindings = new Dictionary<string, MonitorBinding>();
 
         private Furniture monitor;
         private MeshFilter panel;
         private MeshRenderer upperPanel;
+        private BoxCollider selection;
 
         public static void Register(ObjectDatabase database)
         {
@@ -611,6 +614,22 @@ namespace EnterpriseEdition.Office
                 tv != null ? tv.OnMat : null, upper != null ? upper.sharedMaterial : null);
             foreach (var style in group.Replacements)
             {
+                bool portraitPair = style.Name == SilverPortraitPairStyle;
+                if (portraitPair || style.Name == DualWidescreenStyle)
+                {
+                    string bodyKey = portraitPair ? "Monitor2000Body" : "MonitorRGBBody";
+                    foreach (var part in style.Keys)
+                    {
+                        if (part.Key == bodyKey)
+                        {
+                            Bounds bounds = part.Mesh.bounds;
+                            bounds.Expand(.008f);
+                            binding.DualSelection = bounds;
+                            binding.DualStyle = style.Name;
+                            break;
+                        }
+                    }
+                }
                 foreach (var part in style.Keys)
                 {
                     if (part.Key != panelKey)
@@ -618,7 +637,8 @@ namespace EnterpriseEdition.Office
                         continue;
                     }
                     // Keep the whole RGB desktop visible on the ultrawide. The 2000 portrait has its own artwork.
-                    float aspect = style.Name == CrtStyle ? 4f / 3f : style.Name == "AluminumLCD2000" ? 16f / 10f : 0f;
+                    float aspect = style.Name == CrtStyle || portraitPair ? 4f / 3f :
+                        style.Name == "AluminumLCD2000" ? 16f / 10f : 0f;
                     Mesh desktop = style.Name == PortraitStyle ? null :
                         OfficeMaterials.CreateDesktopMesh(part.Mesh, reference.sharedMesh, aspect);
                     binding.Styles.Add(style.Name, new PanelStyle(part.Mesh, desktop));
@@ -642,7 +662,8 @@ namespace EnterpriseEdition.Office
             MonitorBinding binding;
             if (Bindings.TryGetValue(item.name, out binding) && item.TheScreen != null)
             {
-                binding.Apply(item, item.TheScreen.GetComponent<MeshFilter>(), FindUpperPanel(item), useStock);
+                binding.Apply(item, item.TheScreen.GetComponent<MeshFilter>(), FindUpperPanel(item),
+                    item.GetComponent<BoxCollider>(), useStock);
             }
         }
 
@@ -661,6 +682,7 @@ namespace EnterpriseEdition.Office
             monitor = GetComponent<Furniture>();
             panel = monitor.TheScreen.GetComponent<MeshFilter>();
             upperPanel = FindUpperPanel(monitor);
+            selection = GetComponent<BoxCollider>();
         }
 
         private void LateUpdate()
@@ -668,7 +690,7 @@ namespace EnterpriseEdition.Office
             MonitorBinding binding;
             if (Bindings.TryGetValue(monitor.name, out binding))
             {
-                binding.Apply(monitor, panel, upperPanel, true);
+                binding.Apply(monitor, panel, upperPanel, selection, true);
             }
         }
 
@@ -685,6 +707,8 @@ namespace EnterpriseEdition.Office
         {
             public readonly Furniture Prefab;
             public readonly Dictionary<string, PanelStyle> Styles = new Dictionary<string, PanelStyle>();
+            public Bounds? DualSelection;
+            public string DualStyle;
             private readonly string defaultStyle;
             private readonly Material originalOn;
             private readonly Material lcdOff;
@@ -692,6 +716,7 @@ namespace EnterpriseEdition.Office
             private readonly Material crtOff;
             private readonly Material upperOn;
             private readonly Material upperFallback;
+            private readonly Bounds originalSelection;
 
             public MonitorBinding(Furniture prefab, string defaultStyle, Material desktopOn, Material crtOff,
                                   Material upperOn, Material upperFallback)
@@ -704,9 +729,14 @@ namespace EnterpriseEdition.Office
                 this.crtOff = crtOff;
                 this.upperOn = upperOn;
                 this.upperFallback = upperFallback;
+                var selection = prefab.GetComponent<BoxCollider>();
+                if (selection != null)
+                {
+                    originalSelection = new Bounds(selection.center, selection.size);
+                }
             }
 
-            public void Apply(Furniture item, MeshFilter filter, MeshRenderer upper, bool useStock)
+            public void Apply(Furniture item, MeshFilter filter, MeshRenderer upper, BoxCollider selection, bool useStock)
             {
                 string key = item.GetReplacement(0) ?? defaultStyle;
                 PanelStyle style;
@@ -733,13 +763,23 @@ namespace EnterpriseEdition.Office
                         upper.sharedMaterial = upperMaterial;
                     }
                 }
+                if (selection != null && DualSelection.HasValue)
+                {
+                    Bounds bounds = key == DualStyle ? DualSelection.Value : originalSelection;
+                    if (selection.center != bounds.center || selection.size != bounds.size)
+                    {
+                        selection.center = bounds.center;
+                        selection.size = bounds.size;
+                    }
+                }
             }
 
             public void Restore()
             {
                 if (Prefab != null)
                 {
-                    Apply(Prefab, Prefab.TheScreen.GetComponent<MeshFilter>(), FindUpperPanel(Prefab), false);
+                    Apply(Prefab, Prefab.TheScreen.GetComponent<MeshFilter>(), FindUpperPanel(Prefab),
+                        Prefab.GetComponent<BoxCollider>(), false);
                 }
                 foreach (PanelStyle style in Styles.Values)
                 {

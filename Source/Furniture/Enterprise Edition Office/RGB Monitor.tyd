@@ -32,6 +32,15 @@ Furniture
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
         }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName SecondaryDesktop
+            Material EE_DesktopStacked2030
+            Replacement MonitorRGBSecondary
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
     ]
     ReplacementMesh
     {
@@ -43,10 +52,15 @@ Furniture
         TransformParent MonitorDisplay
         ReplaceMaterial False
     }
+    ReplacementMesh
+    {
+        TransformParent SecondaryDesktop
+        ReplaceMaterial False
+    }
     Furniture
     {
         LocalizedName "RGB Widescreen Monitor"
-        ButtonDescription "Choose from flat widescreen, curved ultrawide, silver reference display and hooded studio monitor styles. Adds 15 percentage points of workstation power to a modular office tower."
+        ButtonDescription "Choose from flat widescreen, curved ultrawide, silver reference display, hooded studio monitor and dual widescreen styles. Adds 15 percentage points of workstation power to a modular office tower."
         ReplacementGroups [ EE_OfficeMonitorStylesRGB ]
         Replacements [ WidescreenRGB ]
         AltStyles
@@ -66,6 +80,11 @@ Furniture
                 Color2 "#252A30"
                 Replacement1 HoodedStudioRGB
             }
+            {
+                Color1 "#343941"
+                Color2 "#505961"
+                Replacement1 DualWidescreensRGB
+            }
         ]
         SnapsTo [ EE_OfficeMonitor; EE_RGBMonitor ]
         UnlockYear 2015
@@ -75,7 +94,7 @@ Furniture
         TheScreen LCDPanel
         OnMat EE_DesktopRGB
         OffMat EE_LcdGlass
-        DisableObjs [ MonitorDisplay ]
+        DisableObjs [ MonitorDisplay; SecondaryDesktop ]
         ComputerPowerModifier 0.15
         ColorPrimaryEnabled True
         ForceColorPrimary False

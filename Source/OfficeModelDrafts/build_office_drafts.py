@@ -45,6 +45,7 @@ POWER_OVERLAYS = {
     "Flat_CRT_2000": "Flat_CRT_2000_Display",
     "Aluminum_LCD_2000": "Aluminum_LCD_2000_Display",
     "Portrait_LCD_2000": "Portrait_LCD_2000_Display",
+    "Silver_Portrait_LCD_Pair_2000": "Silver_Portrait_LCD_Pair_2000_Display",
     "Computer_90s": "Computer_90s_Indicator",
     "Tower_RGB": "Tower_RGB_Lights",
     "Solid_Front_Tower_RGB": "Solid_Front_Tower_RGB_Lights",
@@ -56,6 +57,7 @@ POWER_OVERLAYS = {
     "Curved_Ultrawide_RGB": "Curved_Ultrawide_RGB_Display",
     "Silver_Reference_RGB": "Silver_Reference_RGB_Display",
     "Hooded_Studio_RGB": "Hooded_Studio_RGB_Display",
+    "Dual_Widescreens_RGB": "Dual_Widescreens_RGB_Display",
     "Stacked_Display_2030": "Stacked_Display_2030_Display",
     "Arm_Widescreen_2030": "Arm_Widescreen_2030_Display",
     "Low_Twin_Foot_Display_2030": "Low_Twin_Foot_Display_2030_Display",
@@ -104,10 +106,12 @@ SCREEN_EXPORTS = {
     "Flat_CRT_2000": "Flat_CRT_2000_Panel",
     "Aluminum_LCD_2000": "Aluminum_LCD_2000_Panel",
     "Portrait_LCD_2000": "Portrait_LCD_2000_Panel",
+    "Silver_Portrait_LCD_Pair_2000": "Silver_Portrait_LCD_Pair_2000_Panel",
     "Monitor_RGB": "Monitor_RGB_Panel",
     "Curved_Ultrawide_RGB": "Curved_Ultrawide_RGB_Panel",
     "Silver_Reference_RGB": "Silver_Reference_RGB_Panel",
     "Hooded_Studio_RGB": "Hooded_Studio_RGB_Panel",
+    "Dual_Widescreens_RGB": "Dual_Widescreens_RGB_Panel",
     "Stacked_Display_2030": "Stacked_Display_2030_Panel",
     "Arm_Widescreen_2030": "Arm_Widescreen_2030_Panel",
     "Low_Twin_Foot_Display_2030": "Low_Twin_Foot_Display_2030_Panel",
@@ -151,8 +155,8 @@ TOWER_2000_STYLES = ("Slim_Tower_2000", "Black_Workstation_2000", "Beige_Bay_Tow
 TOWER_RGB_STYLES = (
     "Solid_Front_Tower_RGB", "Low_Cube_Tower_RGB", "Showcase_Tower_RGB", "Angular_Tower_RGB", "Perforated_Tower_RGB",
 )
-MONITOR_2000_STYLES = ("Flat_CRT_2000", "Aluminum_LCD_2000", "Portrait_LCD_2000")
-MONITOR_RGB_STYLES = ("Curved_Ultrawide_RGB", "Silver_Reference_RGB", "Hooded_Studio_RGB")
+MONITOR_2000_STYLES = ("Flat_CRT_2000", "Aluminum_LCD_2000", "Portrait_LCD_2000", "Silver_Portrait_LCD_Pair_2000")
+MONITOR_RGB_STYLES = ("Curved_Ultrawide_RGB", "Silver_Reference_RGB", "Hooded_Studio_RGB", "Dual_Widescreens_RGB")
 MONITOR_2030_STYLES = ("Stacked_Display_2030", "Arm_Widescreen_2030", "Low_Twin_Foot_Display_2030")
 KEYBOARD_2000_STYLES = ("Ergonomic_Keyboard_2000", "Aluminum_Keyboard_2000", "Compact_Keyboard_2000")
 KEYBOARD_RGB_STYLES = ("Full_Size_Mechanical_RGB", "Two_Piece_Split_RGB", "Compact_65_Mechanical_RGB")
@@ -783,12 +787,13 @@ def display_panel(group, name, frame, offset, size, material):
 
 def flat_screen(group, frame, depth, width, height, material, center_z=0, part="screen"):
     position, angle = frame
+    rotation = angle if isinstance(angle, tuple) else (angle, 0, 0)
     left, right = -width / 2, width / 2
     bottom, top = center_z - height / 2, center_z + height / 2
     panel = mesh_object(group, "LCD panel",
                         [(left, depth, bottom), (right, depth, bottom),
                          (right, depth, top), (left, depth, top)],
-                        [(0, 1, 2, 3)], material, position, (angle, 0, 0))
+                        [(0, 1, 2, 3)], material, position, rotation)
     panel["export_part"] = part
     uv = panel.data.uv_layers.new(name="LCD screen")
     for loop, coordinate in zip(uv.data, [(0, 0), (1, 0), (1, 1), (0, 1)]):
@@ -1059,6 +1064,66 @@ def build_portrait_monitor(group):
                    (0.006, 0.004, 0.010), "Graphite detail", 0.001)
     display_panel(group, "Portrait power light", display, (-0.169, -0.022, -0.211),
                   (0.006, 0.004, 0.005), "Indicator mint")
+
+
+def create_portrait_build_queue(path):
+    blocks = [
+        (0, 0, 192, 12, "35445A"), (7, 4, 59, 3, "A7B6C2"),
+        (0, 12, 192, 16, "343A43"), (8, 17, 33, 4, "8494A2"), (50, 17, 32, 4, "667685"),
+        (7, 37, 178, 27, "2B3641"), (14, 43, 54, 3, "A2ABB3"), (14, 51, 154, 5, "48535E"),
+        (14, 51, 100, 5, "6B9C88"), (7, 72, 178, 16, "37414D"),
+        (14, 78, 54, 3, "A2ABB3"), (137, 78, 37, 3, "8494A2"),
+        (7, 197, 178, 48, "202630"), (14, 203, 39, 3, "8D9BA7"),
+        (0, 250, 192, 6, "3E5970"),
+    ]
+    for index, (width, status) in enumerate(((74, "729E88"), (56, "729E88"), (85, "A8996C"),
+                                              (61, "647C8E"), (69, "647C8E"), (51, "647C8E"))):
+        top = 89 + index * 17
+        blocks.extend(((7, top, 178, 16, "303943" if index % 2 else "29323D"),
+                       (14, top + 5, width, 3, "9BA8B5"), (139, top + 5, 32, 5, status)))
+    for index, width in enumerate((113, 130, 87, 105, 73)):
+        blocks.append((14, 213 + index * 5, width, 1, "687279"))
+    create_screen_material(path, "Portrait build queue", "242C37", blocks, width=192, height=256)
+
+
+def build_silver_portrait_pair(group):
+    main_x = .061
+    main = ((main_x, .113, .338), math.radians(-5))
+    box(group, "Silver LCD rounded stand foot", (main_x, .144, .012),
+        (.208, .135, .024), "Graphite plastic", .013)
+    box(group, "Silver LCD stand neck", (main_x, .169, .115),
+        (.059, .048, .205), "Fixed silver", .007)
+    framed_box(group, "Silver LCD rear enclosure", main, (0, .029, 0),
+               (.408, .035, .311), "Graphite detail", .012)
+    framed_box(group, "Thick silver 4:3 frame", main, (0, 0, 0),
+               (.430, .037, .334), "Silver plastic", .008)
+    framed_box(group, "Silver LCD dark panel recess", main, (0, -.020, 0),
+               (.392, .007, .295), "Black rubber", .004)
+    flat_screen(group, main, -.024, .376, .282, "2000 desktop image")
+    for index in range(3):
+        framed_box(group, "Silver LCD control", main, (.133 + .018 * index, -.022, -.157),
+                   (.009, .005, .004), "Graphite detail", .001)
+    display_panel(group, "Silver LCD pilot light", main, (.111, -.023, -.157),
+                  (.006, .002, .004), "Indicator mint")
+
+    portrait_x = -.282
+    portrait = ((portrait_x, .126, .294), (math.radians(-4), 0, math.radians(9)))
+    box(group, "Portrait oval-edged swivel foot", (portrait_x, .155, .011),
+        (.150, .127, .022), "RGB trim detail", .016)
+    box(group, "Portrait pivot stand", (portrait_x, .174, .138), (.038, .034, .237),
+        "RGB trim detail", .005)
+    framed_box(group, "Portrait rear hinge block", portrait, (0, .048, -.011),
+               (.067, .041, .060), "Graphite detail", .006)
+    framed_box(group, "Portrait rear enclosure", portrait, (0, .025, 0),
+               (.211, .038, .283), "Graphite detail", .008)
+    framed_box(group, "Graphite portrait frame", portrait, (0, 0, 0),
+               (.223, .029, .302), "RGB trim detail", .005)
+    framed_box(group, "Portrait dark panel gasket", portrait, (0, -.015, .003),
+               (.205, .005, .275), "Black rubber", .002)
+    flat_screen(group, portrait, -.018, .195, .260, "Portrait build queue", .003)
+    flat_screen(group, portrait, -.020, .195, .260, "Portrait build queue", .003, part="upper_screen")
+    display_panel(group, "Portrait LCD pilot light", portrait, (.081, -.016, -.141),
+                  (.005, .0028, .004), "Indicator mint")
 
 
 def full_size_keycaps(group, frame, material, key_z, depth, row_pitch):
@@ -2047,6 +2112,35 @@ def build_rgb_studio_monitor(group):
                    (0.011, 0.004, 0.006), "RGB trim detail", 0.001)
     display_panel(group, "Studio monitor power light", face, (0.244, -0.010, -0.169),
                   (0.006, 0.002, 0.004), "Indicator mint")
+
+
+def build_rgb_dual_widescreens(group):
+    # Keep the full assembly behind the tower, with a common monitor snap.
+    center = -.032
+    box(group, "Weighted shared crossbar foot", (center, .258, .012), (.256, .092, .024), "RGB trim", .009)
+    box(group, "Dual arm post", (center, .273, .142), (.046, .034, .250), "RGB trim", .006)
+    for side in (-1, 1):
+        x = center + side * .205
+        elbow = center + side * .114
+        frame = ((x, .240, .371), (-.035, 0, -side * math.radians(7.5)))
+        framed_box(group, "Matching slim widescreen shell", frame, (0, .009, 0),
+                   (.397, .025, .229), "RGB case", .005)
+        framed_box(group, "Rear electronics housing", frame, (0, .024, -.013),
+                   (.233, .012, .119), "RGB trim detail", .004)
+        framed_box(group, "Mounting plate", frame, (0, .035, -.011),
+                   (.062, .021, .050), "RGB trim", .004)
+        beam(group, "Dual arm inner link", (center, .273, .257), (elbow, .286, .339),
+             (.029, .018), "RGB trim")
+        beam(group, "Dual arm outer link", (elbow, .286, .339), (x, .274, .36),
+             (.026, .017), "RGB trim")
+        disc(group, "Articulated hinge cap", (elbow, .295, .339), .017, .009,
+             "Graphite detail", math.pi / 2)
+        flat_screen(group, frame, -.0048, .379, .2131875, "RGB desktop image", .0015)
+        if side == -1:
+            flat_screen(group, frame, -.007, .379, .2131875, "Stacked display activity", .0015,
+                        part="upper_screen")
+        display_panel(group, "Widescreen power indicator", frame, (.173, -.0052, -.109),
+                      (.006, .002, .003), "Indicator mint")
 
 
 def build_stacked_display_2030(group):
@@ -4517,6 +4611,7 @@ def build_all():
         (55, 51, 141, 6, "59B9D7"), (55, 74, 105, 6, "A8CCCF"), (55, 97, 118, 6, "A868CD"),
     ))
     create_portrait_desktop(EXPORTS / "DesktopPortrait2000.png")
+    create_portrait_build_queue(EXPORTS / "PortraitBuildQueue2000.png")
     activity = [
         (0, 0, 256, 14, "30363F"), (9, 5, 37, 4, "697888"), (54, 5, 19, 4, "4D5964"),
         (222, 5, 23, 4, "566B65"), (11, 24, 151, 85, "272D34"), (171, 24, 74, 85, "282E36"),
@@ -4591,6 +4686,7 @@ def build_all():
         ("38 2000 Flat CRT", MONITOR_2000_STYLES[0], build_flat_crt_monitor),
         ("39 2000 Aluminum Widescreen", MONITOR_2000_STYLES[1], build_aluminum_monitor),
         ("40 2000 Portrait LCD", MONITOR_2000_STYLES[2], build_portrait_monitor),
+        ("2000 Silver and Portrait LCD Pair", MONITOR_2000_STYLES[3], build_silver_portrait_pair),
         ("42 2000 Ergonomic Keyboard", KEYBOARD_2000_STYLES[0], build_ergonomic_keyboard),
         ("43 2000 Aluminum Keyboard", KEYBOARD_2000_STYLES[1], build_aluminum_keyboard),
         ("44 2000 Compact Keyboard", KEYBOARD_2000_STYLES[2], build_compact_keyboard),
@@ -4605,6 +4701,7 @@ def build_all():
         ("56 RGB Curved Ultrawide", MONITOR_RGB_STYLES[0], build_rgb_ultrawide),
         ("57 RGB Silver Reference Display", MONITOR_RGB_STYLES[1], build_rgb_reference_monitor),
         ("58 RGB Hooded Studio Monitor", MONITOR_RGB_STYLES[2], build_rgb_studio_monitor),
+        ("RGB Dual Widescreens", MONITOR_RGB_STYLES[3], build_rgb_dual_widescreens),
         ("60 RGB Full-Size Mechanical", KEYBOARD_RGB_STYLES[0], build_rgb_mechanical_keyboard),
         ("61 RGB Two-Piece Ergonomic Split", KEYBOARD_RGB_STYLES[1], build_rgb_split_keyboard),
         ("62 RGB Compact 65% Mechanical", KEYBOARD_RGB_STYLES[2], build_rgb_compact_mechanical_keyboard),
@@ -4666,12 +4763,12 @@ def build_all():
     monitor_review = bpy.data.scenes.new("37 2000 Monitor Comparison")
     monitor_review.unit_settings.system = "METRIC"
     for index, (tower, monitor) in enumerate(zip(
-            ("Tower_2000", "Beige_Bay_Tower_2000", "Aluminum_Tower_2000", "Black_Workstation_2000"),
+            ("Tower_2000", "Beige_Bay_Tower_2000", "Aluminum_Tower_2000", "Black_Workstation_2000", "Slim_Tower_2000"),
             ("Monitor_2000", *MONITOR_2000_STYLES))):
         for name, (x, y, z) in ASSEMBLY.items():
             asset = {"Tower_2000": tower, "Monitor_2000": monitor}.get(name, name)
             instance(monitor_review, assets[asset][1], f"Monitor setup {index + 1} {name}",
-                     ((index - 1.5) * 0.98 + x, y, z))
+                     ((index - len(MONITOR_2000_STYLES) / 2) * .98 + x, y, z))
 
     keyboard_review = bpy.data.scenes.new("41 2000 Keyboard Comparison")
     keyboard_review.unit_settings.system = "METRIC"
@@ -4776,7 +4873,7 @@ def build_all():
     rgb_monitor_review = bpy.data.scenes.new("55 RGB Monitor Comparison")
     rgb_monitor_review.unit_settings.system = "METRIC"
     for index, (tower, monitor) in enumerate(zip(
-            ("Tower_RGB", "Angular_Tower_RGB", "Perforated_Tower_RGB", "Solid_Front_Tower_RGB"),
+            ("Tower_RGB", "Angular_Tower_RGB", "Perforated_Tower_RGB", "Solid_Front_Tower_RGB", "Low_Cube_Tower_RGB"),
             ("Monitor_RGB", *MONITOR_RGB_STYLES))):
         for part, (x, y, z) in RGB_ASSEMBLY.items():
             asset = {"Tower_RGB": tower, "Monitor_RGB": monitor}.get(part, part)
@@ -4853,7 +4950,7 @@ def build_all():
          0.54, (128, 128), TOWER_2030_STYLES[1] + ".png"),
         (assets[TOWER_2030_STYLES[2]][0], (0.045, 0.01, 0.20), (1.03, -2.56, 1.67),
          0.58, (128, 128), TOWER_2030_STYLES[2] + ".png"),
-        (rgb_monitor_review, (0.01, 0, 0.27), (0.54, -4.5, 2.7), 4.56, (1740, 580), "rgb-monitor-comparison.png"),
+        (rgb_monitor_review, (0.01, 0, 0.27), (0.54, -4.5, 2.7), 5.62, (1950, 580), "rgb-monitor-comparison.png"),
         (monitor_2030_review, (0.01, 0, 0.32), (0.56, -4.5, 2.65), 3.46, (1690, 650), "2030-monitor-comparison.png"),
         (assets[MONITOR_2030_STYLES[0]][0], (-0.019, 0.025, 0.345), (0.77, -2.7, 1.7),
          0.79, (128, 128), MONITOR_2030_STYLES[0] + ".png"),
@@ -4867,6 +4964,8 @@ def build_all():
          0.76, (128, 128), MONITOR_RGB_STYLES[1] + ".png"),
         (assets[MONITOR_RGB_STYLES[2]][0], (-0.020, -0.01, 0.27), (1.75, -2.6, 1.65),
          0.73, (128, 128), MONITOR_RGB_STYLES[2] + ".png"),
+        (assets[MONITOR_RGB_STYLES[3]][0], (0, .248, .27), (.85, -2.85, 1.75),
+         .96, (128, 128), MONITOR_RGB_STYLES[3] + ".png"),
         (assets[TOWER_RGB_STYLES[0]][0], (0.008, 0.01, 0.23), (0.94, -2.7, 1.5),
          0.59, (128, 128), TOWER_RGB_STYLES[0] + ".png"),
         (assets[TOWER_RGB_STYLES[1]][0], (0.064, 0.01, 0.14), (1.1, -2.8, 1.8),
@@ -4877,7 +4976,7 @@ def build_all():
          0.67, (128, 128), TOWER_RGB_STYLES[3] + ".png"),
         (assets[TOWER_RGB_STYLES[4]][0], (0.052, 0.015, 0.256), (1.08, -2.62, 1.43),
          0.64, (128, 128), TOWER_RGB_STYLES[4] + ".png"),
-        (monitor_review, (0.02, 0.02, 0.25), (1.1, -4.5, 2.2), 4.10, (1620, 560), "2000-monitor-comparison.png"),
+        (monitor_review, (0.02, 0.02, 0.25), (1.1, -4.5, 2.2), 5.18, (1880, 560), "2000-monitor-comparison.png"),
         (keyboard_review, (0.0, 0.005, 0.02), (0.17, -2.0, 3.4), 2.03, (1640, 435), "2000-keyboard-comparison.png"),
         (rgb_keyboard_review, (0, 0.006, 0.02), (0.18, -2.0, 3.4), 1.96, (1790, 450), "rgb-keyboard-comparison.png"),
         (keyboard_2030_review, (0, 0.008, 0.017), (0.18, -2.0, 3.4), 1.55, (1650, 535), "2030-keyboard-comparison.png"),
@@ -4949,6 +5048,8 @@ def build_all():
           for name in MONITOR_2000_STYLES[:2]),
         (assets["Portrait_LCD_2000"][0], (0, 0.045, 0.257), (1.2, -2.8, 1.7), 0.72,
          (128, 128), "Portrait_LCD_2000.png"),
+        (assets[MONITOR_2000_STYLES[3]][0], (-.077, .126, .241), (.75, -2.8, 1.65),
+         .80, (128, 128), MONITOR_2000_STYLES[3] + ".png"),
         *((assets[name][0], (center, -0.028, 0.16), (1.0, -2.8, 1.9), width, (128, 128), name + ".png")
           for name, center, width in zip(STARTER_STYLES, (0.023, 0.080, 0.0, 0.026, 0.064),
                                          (0.74, 0.80, 0.74, 0.80, 0.84))),
@@ -4979,6 +5080,8 @@ def build_all():
     export_asset(*assets["Oval_Mouse_2000"], "Oval_Mouse_2000_Rim", part="oval_mouse_rim")
     export_asset(*assets["Showcase_Tower_RGB"], "Showcase_Tower_RGB_Glass", part="showcase_glass")
     export_asset(*assets["Stacked_Display_2030"], "Stacked_Display_2030_Upper", part="upper_screen")
+    export_asset(*assets["Dual_Widescreens_RGB"], "Dual_Widescreens_RGB_Upper", part="upper_screen")
+    export_asset(*assets["Silver_Portrait_LCD_Pair_2000"], "Silver_Portrait_LCD_Pair_2000_Upper", part="upper_screen")
 
     bpy.context.window.scene = overview
     for screen in bpy.data.screens:

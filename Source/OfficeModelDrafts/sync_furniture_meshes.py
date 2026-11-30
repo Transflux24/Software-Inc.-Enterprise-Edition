@@ -17,8 +17,8 @@ TOWER_RGB_STYLES = (
     "Solid_Front_Tower_RGB", "Low_Cube_Tower_RGB", "Showcase_Tower_RGB", "Angular_Tower_RGB", "Perforated_Tower_RGB",
 )
 TOWER_2030_STYLES = ("Low_Aluminum_Desktop_2030", "Slim_Upright_2030", "Sculpted_Workstation_2030")
-MONITOR_2000_STYLES = ("Flat_CRT_2000", "Aluminum_LCD_2000", "Portrait_LCD_2000")
-MONITOR_RGB_STYLES = ("Curved_Ultrawide_RGB", "Silver_Reference_RGB", "Hooded_Studio_RGB")
+MONITOR_2000_STYLES = ("Flat_CRT_2000", "Aluminum_LCD_2000", "Portrait_LCD_2000", "Silver_Portrait_LCD_Pair_2000")
+MONITOR_RGB_STYLES = ("Curved_Ultrawide_RGB", "Silver_Reference_RGB", "Hooded_Studio_RGB", "Dual_Widescreens_RGB")
 MONITOR_2030_STYLES = ("Stacked_Display_2030", "Arm_Widescreen_2030", "Low_Twin_Foot_Display_2030")
 KEYBOARD_2000_STYLES = ("Ergonomic_Keyboard_2000", "Aluminum_Keyboard_2000", "Compact_Keyboard_2000")
 KEYBOARD_RGB_STYLES = ("Full_Size_Mechanical_RGB", "Two_Piece_Split_RGB", "Compact_65_Mechanical_RGB")
@@ -83,6 +83,8 @@ ASSETS = (
     "Monitor_RGB_Display",
     "Monitor_RGB_Panel",
     *(style + suffix for style in MONITOR_RGB_STYLES for suffix in ("", "_Panel", "_Display")),
+    "Dual_Widescreens_RGB_Upper",
+    "Silver_Portrait_LCD_Pair_2000_Upper",
     *(style + suffix for style in MONITOR_2030_STYLES for suffix in ("", "_Panel", "_Display")),
     "Stacked_Display_2030_Upper",
     "Keyboard_RGB",
@@ -147,7 +149,8 @@ if __name__ == "__main__":
         (PACKAGE / "Models" / filename).write_text(obj, encoding="utf-8")
     for texture in ("OfficeDraftPalette.png", "OfficePaintPalette.png", "OfficePaintExtra.png",
                     "TerminalPhosphor.png", "Desktop90s.png",
-                    "Desktop2000.png", "DesktopPortrait2000.png", "DesktopRGB.png", "DesktopStacked2030.png"):
+                    "Desktop2000.png", "DesktopPortrait2000.png", "PortraitBuildQueue2000.png",
+                    "DesktopRGB.png", "DesktopStacked2030.png"):
         copyfile(DRAFTS / "Exports" / texture, PACKAGE / "Textures" / texture)
     for style in (*STARTER_STYLES, *NINETIES_STYLES, *LAPTOP_1995_STYLES, *LAPTOP_2000_STYLES, *LAPTOP_RGB_STYLES,
                   *LAPTOP_2030_STYLES,

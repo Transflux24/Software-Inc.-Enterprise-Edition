@@ -41,6 +41,15 @@ Furniture
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
         }
+        {
+            File Models/Computer_90s_Empty_Shell.obj
+            ComponentName PairDesktop
+            Material EE_PortraitBuildQueue2000
+            Replacement Monitor2000PairDesktop
+            Position [ 0; 0; 0.0008 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
     ]
     ReplacementMesh
     {
@@ -57,10 +66,15 @@ Furniture
         TransformParent PortraitDesktop
         ReplaceMaterial False
     }
+    ReplacementMesh
+    {
+        TransformParent PairDesktop
+        ReplaceMaterial False
+    }
     Furniture
     {
         LocalizedName "2000 Office Monitor"
-        ButtonDescription "Office monitor with 4:3 LCD, flat CRT, aluminum widescreen and portrait LCD styles. Adds 15 percentage points of workstation power to a modular office tower."
+        ButtonDescription "Choose from a 4:3 LCD, flat CRT, aluminum widescreen, portrait LCD, or silver and portrait LCD pair. Adds 15 percentage points of workstation power to a modular office tower."
         ReplacementGroups [ EE_OfficeMonitorStyles2000 ]
         Replacements [ OfficeLCD2000 ]
         AltStyles
@@ -80,6 +94,11 @@ Furniture
                 Color2 "#A5ADB4"
                 Replacement1 PortraitLCD2000
             }
+            {
+                Color1 "#B8BABD"
+                Color2 "#41464D"
+                Replacement1 SilverPortraitPair2000
+            }
         ]
         SnapsTo [ EE_OfficeMonitor; EE_RGBMonitor ]
         UnlockYear 2000
@@ -89,7 +108,7 @@ Furniture
         TheScreen LCDPanel
         OnMat EE_Desktop2000
         OffMat EE_LcdGlass
-        DisableObjs [ MonitorDisplay; PortraitDesktop ]
+        DisableObjs [ MonitorDisplay; PortraitDesktop; PairDesktop ]
         ComputerPowerModifier 0.15
         ColorPrimaryEnabled True
         ForceColorPrimary False

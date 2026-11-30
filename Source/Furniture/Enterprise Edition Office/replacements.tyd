@@ -1533,6 +1533,7 @@ EE_OfficeMonitorStyles2000
             { Name Monitor2000Panel; Mesh Models/Monitor_2000_Panel.obj }
             { Name Monitor2000Light; Mesh Models/Monitor_2000_Display.obj }
             { Name Monitor2000Portrait; Mesh Models/Computer_90s_Empty_Shell.obj }
+            { Name Monitor2000PairDesktop; Mesh Models/Computer_90s_Empty_Shell.obj }
         ]
     }
     FlatCRT2000
@@ -1545,6 +1546,7 @@ EE_OfficeMonitorStyles2000
             { Name Monitor2000Panel; Mesh Models/Flat_CRT_2000_Panel.obj }
             { Name Monitor2000Light; Mesh Models/Flat_CRT_2000_Display.obj }
             { Name Monitor2000Portrait; Mesh Models/Computer_90s_Empty_Shell.obj }
+            { Name Monitor2000PairDesktop; Mesh Models/Computer_90s_Empty_Shell.obj }
         ]
     }
     AluminumLCD2000
@@ -1557,6 +1559,7 @@ EE_OfficeMonitorStyles2000
             { Name Monitor2000Panel; Mesh Models/Aluminum_LCD_2000_Panel.obj }
             { Name Monitor2000Light; Mesh Models/Aluminum_LCD_2000_Display.obj }
             { Name Monitor2000Portrait; Mesh Models/Computer_90s_Empty_Shell.obj }
+            { Name Monitor2000PairDesktop; Mesh Models/Computer_90s_Empty_Shell.obj }
         ]
     }
     PortraitLCD2000
@@ -1569,6 +1572,20 @@ EE_OfficeMonitorStyles2000
             { Name Monitor2000Panel; Mesh Models/Portrait_LCD_2000_Panel.obj }
             { Name Monitor2000Light; Mesh Models/Portrait_LCD_2000_Display.obj }
             { Name Monitor2000Portrait; Mesh Models/Portrait_LCD_2000_Panel.obj }
+            { Name Monitor2000PairDesktop; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    SilverPortraitPair2000
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Silver_Portrait_LCD_Pair_2000.png
+        Meshes
+        [
+            { Name Monitor2000Body; Mesh Models/Silver_Portrait_LCD_Pair_2000.obj }
+            { Name Monitor2000Panel; Mesh Models/Silver_Portrait_LCD_Pair_2000_Panel.obj }
+            { Name Monitor2000Light; Mesh Models/Silver_Portrait_LCD_Pair_2000_Display.obj }
+            { Name Monitor2000Portrait; Mesh Models/Computer_90s_Empty_Shell.obj }
+            { Name Monitor2000PairDesktop; Mesh Models/Silver_Portrait_LCD_Pair_2000_Upper.obj }
         ]
     }
 }
@@ -1584,6 +1601,7 @@ EE_OfficeMonitorStylesRGB
             { Name MonitorRGBBody; Mesh Models/Monitor_RGB.obj }
             { Name MonitorRGBPanel; Mesh Models/Monitor_RGB_Panel.obj }
             { Name MonitorRGBLight; Mesh Models/Monitor_RGB_Display.obj }
+            { Name MonitorRGBSecondary; Mesh Models/Computer_90s_Empty_Shell.obj }
         ]
     }
     CurvedUltrawideRGB
@@ -1595,6 +1613,7 @@ EE_OfficeMonitorStylesRGB
             { Name MonitorRGBBody; Mesh Models/Curved_Ultrawide_RGB.obj }
             { Name MonitorRGBPanel; Mesh Models/Curved_Ultrawide_RGB_Panel.obj }
             { Name MonitorRGBLight; Mesh Models/Curved_Ultrawide_RGB_Display.obj }
+            { Name MonitorRGBSecondary; Mesh Models/Computer_90s_Empty_Shell.obj }
         ]
     }
     SilverReferenceRGB
@@ -1606,6 +1625,7 @@ EE_OfficeMonitorStylesRGB
             { Name MonitorRGBBody; Mesh Models/Silver_Reference_RGB.obj }
             { Name MonitorRGBPanel; Mesh Models/Silver_Reference_RGB_Panel.obj }
             { Name MonitorRGBLight; Mesh Models/Silver_Reference_RGB_Display.obj }
+            { Name MonitorRGBSecondary; Mesh Models/Computer_90s_Empty_Shell.obj }
         ]
     }
     HoodedStudioRGB
@@ -1617,6 +1637,19 @@ EE_OfficeMonitorStylesRGB
             { Name MonitorRGBBody; Mesh Models/Hooded_Studio_RGB.obj }
             { Name MonitorRGBPanel; Mesh Models/Hooded_Studio_RGB_Panel.obj }
             { Name MonitorRGBLight; Mesh Models/Hooded_Studio_RGB_Display.obj }
+            { Name MonitorRGBSecondary; Mesh Models/Computer_90s_Empty_Shell.obj }
+        ]
+    }
+    DualWidescreensRGB
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Dual_Widescreens_RGB.png
+        Meshes
+        [
+            { Name MonitorRGBBody; Mesh Models/Dual_Widescreens_RGB.obj }
+            { Name MonitorRGBPanel; Mesh Models/Dual_Widescreens_RGB_Panel.obj }
+            { Name MonitorRGBLight; Mesh Models/Dual_Widescreens_RGB_Display.obj }
+            { Name MonitorRGBSecondary; Mesh Models/Dual_Widescreens_RGB_Upper.obj }
         ]
     }
 }

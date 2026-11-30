@@ -1025,6 +1025,24 @@ EE_DesktopPortrait2000
     }
 }
 
+EE_PortraitBuildQueue2000
+{
+    Type Unity
+    Texture Textures/PortraitBuildQueue2000.png
+    Textures
+    {
+        _EmissionMap Textures/PortraitBuildQueue2000.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
 EE_DesktopStacked2030
 {
     Type Unity
