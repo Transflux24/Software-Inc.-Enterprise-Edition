@@ -246,6 +246,40 @@ def build_binder_bookcase(group):
             add_ring_binder(group, x, shelf + .016, width, height, cover)
 
 
+def build_sliding_door_credenza(group):
+    steel, charcoal, wood = "Silver plastic", "Graphite detail", "Fixed tobacco"
+    plinth = drafts.box(group, "Inset plinth", (0, .013, .042), (.898, .360, .084), charcoal)
+    shell = drafts.box(group, "Painted sheet steel cabinet", (0, 0, .332), (.964, .437, .526), steel, .010)
+    drafts.box(group, "Dark track recess", (0, -.219, .339), (.922, .014, .470), charcoal)
+    plinth["export_part"] = "Plinth"
+    shell["export_part"] = "Shell"
+    for y, height in ((-.223, .105), (-.225, .574)):
+        track = drafts.box(group, "Slotted track channel", (0, y, height), (.926, .032, .016), steel)
+        track["export_part"] = "Shell"
+    for x, y in ((-.229, -.241), (.217, -.228)):
+        drafts.box(group, "Flush sliding door", (x, y, .340), (.450, .025, .444), steel)
+        pull_x = x * .39
+        drafts.box(group, "Recessed finger pull", (pull_x, y - .014, .454),
+                   (.091, .008, .031), charcoal)
+        drafts.box(group, "Finger-pull metal lip", (pull_x, y - .019, .462),
+                   (.069, .005, .007), "Fixed silver")
+    drafts.box(group, "Sliding door overlap seam", (-.005, -.255, .340),
+               (.005, .003, .439), charcoal)
+    for x in (-.420, .420):
+        drafts.box(group, "Squared metal stile", (x * 1.12, -.226, .336), (.021, .025, .480), steel)
+    edge = drafts.box(group, "Laminate edge", (0, -.001, .606), (.989, .464, .032), charcoal)
+    top = drafts.box(group, "Wood laminate top", (0, -.001, .635), (.994, .470, .034), wood, .008)
+    edge["export_part"] = top["export_part"] = "Top"
+
+
+def export_storage(scene, group, filename, bottom, parts=()):
+    for part in (None, *parts):
+        asset = filename if part is None else f"{filename}_{part}"
+        drafts.export_asset(scene, group, asset, part=part, bottom_height=bottom)
+        mesh = drafts.EXPORTS / (asset + ".obj")
+        (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
@@ -269,15 +303,16 @@ def build():
          (0, .31, .52), (1.48, -3.8, 1.62), 1.27, 0),
         ("Four_Drawer_Filing_Cabinet", "Four-Drawer Filing Cabinet", partial(build_modular_filing_cabinet, drawers=4),
          (0, .31, .68), (1.48, -3.8, 1.62), 1.60, 0),
+        ("Sliding_Door_Credenza", "Sliding-Door Credenza", build_sliding_door_credenza,
+         (0, 0, .326), (1.48, -3.8, 1.62), 1.20, .096),
     )
 
     with TemporaryDirectory(prefix="siee-storage-") as directory:
         drafts.EXPORTS = Path(directory)
         for filename, title, model, center, view, width, bottom in styles:
             scene, group = drafts.create_asset(title, filename, model)
-            drafts.export_asset(scene, group, filename, bottom_height=bottom)
-            mesh = drafts.EXPORTS / (filename + ".obj")
-            (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+            parts = ("Top", "Plinth", "Shell") if model is build_sliding_door_credenza else ()
+            export_storage(scene, group, filename, bottom, parts)
 
             drafts.studio(scene, center, view, width, (128, 128))
             fixtures = scene.collection.children[scene.name + " lighting"].objects

@@ -1,0 +1,106 @@
+Furniture
+{
+    Name EE_OfficeStorageCabinet
+    Base Shelf
+    Thumbnail Icons/Sliding_Door_Credenza.png
+    Models
+    [
+        {
+            File Models/Sliding_Door_Credenza.obj
+            ComponentName OfficeStorageCabinetBody
+            Material EE_OfficePaint
+            Replacement OfficeStorageCabinetBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Sliding_Door_Credenza_Top.obj
+            ComponentName CabinetRunTop
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Sliding_Door_Credenza_Plinth.obj
+            ComponentName CabinetRunPlinth
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Sliding_Door_Credenza_Shell.obj
+            ComponentName CabinetRunShell
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.652; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Surface
+            [
+                [ 0.488; -0.226 ]
+                [ 0.488; 0.226 ]
+                [ -0.488; 0.226 ]
+                [ -0.488; -0.226 ]
+            ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Office Storage Cabinet"
+        ButtonDescription "A low steel credenza with sliding doors and a usable laminate top."
+        Type "Office Cabinet"
+        Category [ Office; Meeting; Reception ]
+        FunctionCategory Decoration
+        Cost 120
+        WallFurn False
+        WallWidth 0
+        WallHeight 0
+        CustomHeight False
+        PokesThroughWall False
+        IsSnapping False
+        BlocksFloor True
+        CanRotate True
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.652
+        YOffset 0.326
+        BuildBoundary
+        [
+            [ -0.5; -0.237 ]
+            [ 0.5; -0.237 ]
+            [ 0.5; 0.267 ]
+            [ -0.5; 0.267 ]
+        ]
+        NavBoundary
+        [
+            [ -0.5; -0.237 ]
+            [ 0.5; -0.237 ]
+            [ 0.5; 0.267 ]
+            [ -0.5; 0.267 ]
+        ]
+        ReplacementGroups [ EE_OfficeStorageCabinetStyles ]
+        Replacements [ SlidingDoorCredenza ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Cabinet
+        ColorPrimaryDefault "#9C9EA0"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.326; 0.015 ]
+        size [ 1; 0.652; 0.504 ]
+    }
+}

@@ -1038,6 +1038,19 @@ EE_OfficeShelfStyles
     }
 }
 
+EE_OfficeStorageCabinetStyles
+{
+    SlidingDoorCredenza
+    {
+        Material EE_OfficePaint
+        Thumbnail Icons/Sliding_Door_Credenza.png
+        Meshes
+        [
+            { Name OfficeStorageCabinetBody; Mesh Models/Sliding_Door_Credenza.obj }
+        ]
+    }
+}
+
 EE_OfficeFilingCabinetStyles
 {
     SteelFilingCabinet
