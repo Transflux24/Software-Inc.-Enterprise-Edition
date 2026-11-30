@@ -1,0 +1,52 @@
+Furniture
+{
+    Name EE_UltraShortThrowProjector
+    Base "Table Cactus"
+    Thumbnail Icons/Ultra_Short_Throw_Projector.png
+    Models
+    [
+        {
+            File Models/Ultra_Short_Throw_Projector.obj
+            ComponentName ShortThrowHousing
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Ultra-Short-Throw Projector"
+        ButtonDescription "A low tabletop projector with a recessed upward-facing lens for placement close to a screen."
+        Type "Office Projector"
+        Category [ Meeting; Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 300
+        CanAssign False
+        AirCleaning 0
+        Environment 1
+        SnapsTo [ OnTable ]
+        SurfaceSnapRadius 0.197
+        Height1 0
+        Height2 0.131
+        BuildBoundary
+        [
+            [ 0.203; -0.176 ]
+            [ 0.203; 0.176 ]
+            [ -0.203; 0.176 ]
+            [ -0.203; -0.176 ]
+        ]
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        PrimaryColorName Housing
+        SecondaryColorName Trim
+        ColorPrimaryDefault "#C8CDC7"
+        ColorSecondaryDefault "#4C5A61"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0655; 0 ]
+        size [ 0.406; 0.131; 0.352 ]
+    }
+}

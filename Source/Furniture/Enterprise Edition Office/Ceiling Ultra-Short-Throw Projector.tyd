@@ -1,0 +1,78 @@
+Furniture
+{
+    Name EE_CeilingUltraShortThrowProjector
+    Base "Thin Hanging Lamp"
+    Thumbnail Icons/Ultra_Short_Throw_Ceiling_Mount.png
+    Models
+    [
+        {
+            File Models/Ultra_Short_Throw_Projector.obj
+            ComponentName ShortThrowHousing
+            Material EE_OfficePaint
+            Position [ 0; 1.880; 0 ]
+            Rotation [ 0; 0; 180 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Ultra_Short_Throw_Ceiling_Mount.obj
+            ComponentName ShortThrowCeilingBracket
+            Material EE_OfficePaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    LampScript
+    {
+        RemoveComponent True
+    }
+    Upgradable
+    {
+        RemoveComponent True
+    }
+    InteractionPoints []
+    Furniture
+    {
+        LocalizedName "Ceiling Ultra-Short-Throw Projector"
+        ButtonDescription "An inverted ultra-short-throw housing on a short ceiling bracket for placement close to a screen."
+        Type "Office Projector"
+        Category [ Meeting; Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Cost 300
+        CanAssign False
+        Environment 1
+        Lighting 0
+        Wattage 0
+        Noisiness 0
+        TurnOnOccupants False
+        UseEffects {}
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        OnXEdge False
+        OnYEdge False
+        Height1 1.749
+        Height2 2
+        BuildBoundary
+        [
+            [ 0.203; -0.176 ]
+            [ 0.203; 0.176 ]
+            [ -0.203; 0.176 ]
+            [ -0.203; -0.176 ]
+        ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        ColorSecondaryEnabled True
+        ColorTertiaryEnabled False
+        PrimaryColorName Housing
+        SecondaryColorName "Bracket and trim"
+        ColorPrimaryDefault "#C8CDC7"
+        ColorSecondaryDefault "#4C5A61"
+    }
+    BoxCollider
+    {
+        center [ 0; 1.8745; 0 ]
+        size [ 0.406; 0.251; 0.352 ]
+    }
+}

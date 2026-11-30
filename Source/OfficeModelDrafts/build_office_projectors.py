@@ -153,6 +153,59 @@ def ceiling_conference_projector(group):
         box(group, "Mount plate fastener", (x, -.028, 1.963), (.014, .014, .007), "Fixed silver", .002)
 
 
+def ultra_short_throw_projector(group):
+    box, disc, ring = drafts.box, drafts.disc, drafts.ring
+    for x in (-.132, .132):
+        box(group, "Low rubber runner", (x, .004, .005), (.059, .232, .010), "Black rubber", .003)
+    drafts.loft(group, "Low cabinet housing", [
+        ring(.366, -.151, .151, .018, .009),
+        ring(.392, -.163, .164, .022, .029),
+        ring(.392, -.158, .160, .022, .084),
+        ring(.379, -.149, .154, .023, .103),
+    ], "Off-white laminate", cap_end=False)
+    box(group, "Matte front top cover", (0, -.048, .100), (.364, .204, .012), "Off-white laminate", .007)
+    box(group, "Angled optical well backing", (0, .098, .088), (.347, .111, .023), "Graphite detail", .004,
+        rotation=(-.13, 0, 0))
+    for x in (-.167, .167):
+        box(group, "Optical well shoulder", (x, .097, .103), (.035, .100, .020), "Off-white laminate", .004)
+    for x in (-.179, .179):
+        box(group, "Top case edge", (x, -.048, .099), (.026, .202, .009), "Off-white laminate", .002)
+    box(group, "Low wall-side rim", (0, .145, .103), (.311, .019, .014), "Bench frame", .003)
+    box(group, "Recessed forward grille", (0, -.161, .052), (.340, .010, .037), "Bench frame", .003)
+    for x in (-.139, -.116, -.093, -.070, -.047, .047, .070, .093, .116, .139):
+        box(group, "Front grille slot", (x, -.167, .052), (.009, .004, .019), "Graphite detail", .001)
+    box(group, "Front indicator slit", (0, -.167, .054), (.031, .004, .006), "Indicator mint", .001)
+    for y in (-.073, -.052, -.031, -.010, .011, .032):
+        box(group, "Side intake slot", (.194, y, .051), (.006, .009, .026), "Bench frame", .001)
+    box(group, "Wall-side cable plate", (-.071, .161, .051), (.182, .009, .033), "Graphite detail", .003)
+    for x in (-.121, -.072, -.021):
+        box(group, "Rear connector", (x, .167, .051), (.026, .006, .013), "Fixed silver", .001)
+    box(group, "Flush control key", (.135, -.099, .107), (.023, .018, .004), "Bench frame", .001)
+
+    tilt = .76 - pi / 2
+    disc(group, "Oblique lens recess", (0, .079, .093), .036, .017, "Black rubber", angle=tilt, sides=16)
+    disc(group, "Reflecting lens collar", (0, .087, .100), .029, .007, "Fixed silver", angle=tilt, sides=16)
+    disc(group, "Recessed lens surface", (0, .091, .104), .023, .004, "CRT inner shield", angle=tilt, sides=16)
+
+
+def ultra_short_throw_ceiling_mount(group):
+    box = drafts.box
+    # Instanced in the editable preview. The game uses the same housing mesh with a half turn.
+    body = bpy.data.objects.new("Shared inverted projector housing", None)
+    group.objects.link(body)
+    body.instance_type = "COLLECTION"
+    body.instance_collection = bpy.data.collections["Ultra_Short_Throw_Projector"]
+    body.location.z = 1.880
+    body.rotation_euler.y = pi
+    box(group, "Mount saddle", (0, -.014, 1.884), (.345, .204, .018), "Bench frame", .005)
+    for x in (-.163, .163):
+        box(group, "Short saddle clamp", (x, -.014, 1.863), (.040, .118, .040), "Bench frame", .004)
+    box(group, "Drop post", (0, -.014, 1.929), (.061, .063, .083), "Bench frame", .007)
+    box(group, "Ceiling plate", (0, -.014, 1.983), (.185, .165, .034), "Off-white laminate", .008)
+    for x in (-.062, .062):
+        box(group, "Mount fastener", (x, -.014, 1.965), (.013, .013, .006), "Fixed silver", .002)
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
@@ -166,6 +219,10 @@ def build():
          (0, 0, .072), (-.88, 2.70, 1.59), .58, 0),
         ("Ceiling_Conference_Projector", "Ceiling-Mounted Conference Projector", ceiling_conference_projector,
          (0, 0, 1.84), (-.92, 2.48, -.88), .72, 1.680),
+        ("Ultra_Short_Throw_Projector", "Ultra-Short-Throw Projector", ultra_short_throw_projector,
+         (0, 0, .057), (-.92, 2.64, 2.01), .54, 0),
+        ("Ultra_Short_Throw_Ceiling_Mount", "Ceiling Ultra-Short-Throw Projector", ultra_short_throw_ceiling_mount,
+         (0, 0, 1.88), (-.94, 2.51, -1.46), .59, 1.843),
     )
     with TemporaryDirectory(prefix="siee-projectors-") as directory:
         drafts.EXPORTS = Path(directory)
@@ -191,7 +248,7 @@ def build():
             bpy.ops.render.render(write_still=True, scene=scene.name)
             scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
 
-    bpy.context.window.scene = bpy.data.scenes["Ceiling-Mounted Conference Projector"]
+    bpy.context.window.scene = bpy.data.scenes["Ultra-Short-Throw Projector"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Projection Drafts.blend"))
 
 
