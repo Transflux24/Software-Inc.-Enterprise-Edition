@@ -47,6 +47,13 @@ EE_LoungeTVHousing
     ExtraMap Textures/LoungeTVHousingExtra.png
 }
 
+EE_LoungeCRTHousing
+{
+    Type Standard
+    Texture Textures/LoungeCRTHousing.png
+    ExtraMap Textures/LoungeCRTHousingExtra.png
+}
+
 EE_LoungeTVBlank
 {
     Type Unity

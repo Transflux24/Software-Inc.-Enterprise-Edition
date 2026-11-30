@@ -1,0 +1,117 @@
+Furniture
+{
+    Name EE_LoungeFloorTV
+    Base TV
+    Thumbnail Icons/Walnut_Console_TV.png
+    Models
+    [
+        {
+            File Models/Walnut_Console_TV.obj
+            ComponentName FloorTVHousing
+            Material EE_LoungeCRTHousing
+            Replacement FloorTVHousing
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Walnut_Console_TV_Panel.obj
+            ComponentName FloorTVPanel
+            Material EE_LoungeTVBlank
+            Replacement FloorTVPanel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent FloorTVPanel
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name FloorTVSmoke
+            Position [ 0; 0.574; -0.126 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    Upgradable
+    {
+        SmokePosition FloorTVSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName FloorTVRepairLeft
+            Name Repair
+            Animation Repair
+            Child 1
+            Position [ -0.30; 0; 0.60 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            ComponentName FloorTVRepairRight
+            Name Repair
+            Animation Repair
+            Child 0
+            Position [ 0.30; 0; 0.60 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Floor TV"
+        ButtonDescription "A floor-standing CRT television in walnut console and steel AV cart styles."
+        UnlockYear 1980
+        WallFurn False
+        WallWidth 0
+        WallHeight 0
+        CustomHeight False
+        PokesThroughWall False
+        BlocksFloor True
+        OnXEdge False
+        OnYEdge False
+        IsSnapping False
+        CanRotate True
+        Height1 0
+        Height2 0.635
+        YOffset 0.3175
+        BuildBoundary
+        [
+            [ -0.505; -0.242 ]
+            [ 0.505; -0.242 ]
+            [ 0.505; 0.278 ]
+            [ -0.505; 0.278 ]
+        ]
+        NavBoundary
+        [
+            [ -0.505; -0.242 ]
+            [ 0.505; -0.242 ]
+            [ 0.505; 0.278 ]
+            [ -0.505; 0.278 ]
+        ]
+        ReplacementGroups [ EE_LoungeFloorTVStyles ]
+        Replacements [ WalnutConsoleTV ]
+        AltStyles
+        [
+            {
+                Color1 "#343C3F"
+                Replacement1 CRTonAVCart
+            }
+        ]
+        TheScreen FloorTVPanel
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Cabinet
+        ColorPrimaryDefault "#835A3D"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.3175; 0.018 ]
+        size [ 1.01; 0.635; 0.52 ]
+    }
+}

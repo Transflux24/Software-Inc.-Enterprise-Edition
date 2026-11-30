@@ -72,6 +72,24 @@ TV_PALETTE = {
     "Thin charcoal frame": ("46494E", 255, 66),
 }
 TV_PANEL_ASPECT = 1.45 / .76
+CRT_PALETTE = {
+    "CRT walnut": ("835A3D", 255, 66),
+    "CRT dark veneer": ("68462F", 205, 58),
+    "CRT light veneer": ("9B7450", 0, 64),
+    "CRT rear shell": ("3E3732", 0, 34),
+    "CRT bezel": ("292628", 0, 72),
+    "CRT glass": ("22272B", 0, 112),
+    "CRT speaker cloth": ("55493B", 0, 18),
+    "CRT speaker shadow": ("352D27", 0, 19),
+    "CRT bronze trim": ("AD9670", 0, 103),
+    "CRT dial": ("444241", 0, 58),
+    "CRT dial index": ("D9CEAB", 0, 42),
+    "Portable CRT charcoal": ("434B50", 255, 54),
+    "CRT cart steel": ("343C3F", 255, 76),
+    "CRT plastic trim": ("566167", 0, 53),
+    "CRT rubber": ("272B2D", 0, 30),
+    "CRT status lens": ("85B9A2", 0, 107),
+}
 TABLE_PALETTE = {
     "Café laminate": ("427871", 255, 99),
     "Café edge": ("DEC495", 0, 65),
@@ -161,7 +179,7 @@ def create_materials():
 
     palettes = (PALETTE | WOVEN_PALETTE | LEATHER_PALETTE | MODERN_PALETTE |
                 WAITING_PALETTE | PADDED_PALETTE | TV_PALETTE | TABLE_PALETTE | LAMP_PALETTE | BOOKSHELF_PALETTE |
-                WATER_COOLER_PALETTE | VENDING_PALETTE)
+                WATER_COOLER_PALETTE | VENDING_PALETTE | CRT_PALETTE)
     for name, (rgb, _, gloss) in palettes.items():
         material = bpy.data.materials.new(name)
         material.diffuse_color = tuple(map(linear, bytes.fromhex(rgb))) + (1,)
@@ -177,7 +195,7 @@ def create_materials():
             shader.inputs["Metallic"].default_value = .40
         if name == "Brushed silver fascia":
             shader.inputs["Metallic"].default_value = .38
-        if name in ("Brushed brass stem", "Brass foot trim", "Steel shelving frame", "Steel shelf boards"):
+        if name in ("Brushed brass stem", "Brass foot trim", "Steel shelving frame", "Steel shelf boards", "CRT bronze trim"):
             shader.inputs["Metallic"].default_value = .55
         if name in ("Brushed tower steel", "Light tower steel", "Metal spout"):
             shader.inputs["Metallic"].default_value = .48
@@ -896,6 +914,154 @@ def thin_charcoal_panel_tv():
     return width - .007, center, .131
 
 
+def crt_dial(name, x, depth, height, radius):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=radius, depth=.019,
+                                        location=(x, -depth, height), rotation=(math.pi / 2, 0, 0))
+    dial = bpy.context.object
+    dial.name = name
+    dial.data.materials.append(MATERIALS["CRT dial"])
+    bevel = dial.modifiers.new("Dial edge", "BEVEL")
+    bevel.width = .003
+    bevel.segments = 1
+    dial.modifiers.new("Weighted normals", "WEIGHTED_NORMAL")
+    soft_box("Dial index", x, depth + .010, height + radius * .59,
+             (.004, .003, radius * .42), .001, "CRT dial index")
+
+
+def wood_trim_dial_tv():
+    soft_box("Walnut wrap cabinet", 0, .004, .280, (.678, .405, .500), .026, "CRT walnut", segments=2)
+    soft_box("Tapered rear tube housing", 0, -.185, .275, (.545, .123, .410), .031,
+             "CRT rear shell", segments=2)
+    soft_box("Dark face inlay", 0, .207, .281, (.626, .026, .440), .014, "CRT bezel")
+    soft_box("Walnut fascia", 0, .222, .283, (.607, .018, .423), .010, "CRT dark veneer")
+    soft_box("Bright picture surround", -.087, .233, .293, (.437, .010, .337), .008, "CRT bronze trim")
+    soft_box("Deep picture gasket", -.087, .238, .293, (.422, .008, .320), .009, "CRT bezel")
+    soft_box("Recessed switch panel", .214, .234, .291, (.137, .009, .363), .007, "CRT bezel")
+    crt_dial("Channel dial", .214, .249, .397, .030)
+    crt_dial("Volume dial", .214, .248, .321, .022)
+    soft_box("Vertical speaker cloth", .214, .241, .208, (.101, .011, .126), .006, "CRT speaker cloth")
+    for x in (-.035, -.021, -.007, .007, .021, .035):
+        soft_box("Speaker grille groove", .214 + x, .247, .208, (.004, .002, .102), .001, "CRT speaker shadow")
+    soft_box("Walnut lower rail", 0, .231, .084, (.593, .007, .007), .001, "CRT light veneer")
+    for x in (-.242, .242):
+        for depth in (-.131, .139):
+            soft_box("Rubber foot", x, depth, .024, (.069, .056, .048), .007, "CRT rear shell")
+    return -.087, .293, .405, .263, .012
+
+
+def walnut_console_tv():
+    soft_box("Console walnut cabinet", 0, .009, .364, (.994, .432, .528), .018, "CRT walnut")
+    soft_box("Dark console back", 0, -.210, .355, (.868, .058, .450), .014, "CRT rear shell")
+    soft_box("Inset walnut front", 0, .224, .371, (.940, .025, .465), .012, "CRT dark veneer")
+    soft_box("Bronze picture surround", 0, .240, .389, (.583, .013, .442), .010, "CRT bronze trim")
+    soft_box("Console picture gasket", 0, .247, .388, (.563, .010, .418), .010, "CRT bezel")
+    for x in (-.378, .378):
+        soft_box("Cloth speaker panel", x, .244, .361, (.142, .016, .342), .008, "CRT speaker cloth")
+        soft_box("Recessed cloth strip", x, .253, .361, (.108, .004, .281), .005, "CRT speaker shadow")
+        for gap in (-.035, 0, .035):
+            soft_box("Cloth weave stripe", x + gap, .256, .361, (.010, .003, .265), .001, "CRT speaker cloth")
+    soft_box("Control plate", 0, .248, .145, (.260, .013, .037), .006, "CRT bezel")
+    for x in (-.078, -.039, 0, .039, .078):
+        soft_box("Console selector", x, .256, .145, (.018, .009, .012), .003, "CRT bronze trim")
+    soft_box("Walnut lower edge", 0, .237, .111, (.920, .009, .009), .002, "CRT light veneer")
+    for x in (-.392, .392):
+        for depth in (-.151, .153):
+            leg("Short walnut foot", (x, depth, 0), (x * .97, depth, .111), .069, .094, "CRT dark veneer")
+    return 0, .388, .543, .272, .013
+
+
+def charcoal_portable_crt():
+    soft_box("Charcoal molded cabinet", 0, .004, .221, (.530, .379, .390), .024,
+             "Portable CRT charcoal", segments=2)
+    soft_box("Inset picture tube rear", 0, -.181, .221, (.465, .104, .312), .024, "CRT rubber")
+    soft_box("Front fascia", 0, .194, .218, (.501, .040, .371), .016, "CRT plastic trim")
+    soft_box("Recessed black glass surround", 0, .217, .244, (.436, .015, .318), .010, "CRT bezel")
+    for x in (-.081, .081):
+        soft_box("Carry-handle upright", x, -.020, .436, (.034, .040, .052), .008, "Portable CRT charcoal")
+    soft_box("Rounded carry grip", 0, -.020, .463, (.188, .040, .028), .009, "CRT rubber")
+    soft_box("Recessed button tray", .119, .222, .068, (.186, .018, .031), .006, "CRT bezel")
+    for x in (.056, .100, .144, .188):
+        soft_box("Small recessed button", x, .233, .068, (.024, .005, .013), .002, "CRT plastic trim")
+    soft_box("Speaker inset", -.130, .224, .068, (.153, .008, .026), .006, "CRT rubber")
+    for x in (-.178, -.153, -.128, -.103, -.078):
+        soft_box("Speaker slot", x, .229, .069, (.006, .002, .015), .001, "CRT speaker shadow")
+    for x in (-.183, .183):
+        for depth in (-.121, .126):
+            soft_box("Rubber glide", x, depth, .016, (.054, .049, .032), .006, "CRT rubber")
+    return 0, .244, .408, .245, .011
+
+
+def crt_on_av_cart():
+    for x in (-.296, .296):
+        for depth in (-.151, .157):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=.032, depth=.023,
+                                                location=(x, -depth, .032),
+                                                rotation=(0, math.pi / 2, 0))
+            wheel = bpy.context.object
+            wheel.name = "Cart caster"
+            wheel.data.materials.append(MATERIALS["CRT rubber"])
+            soft_box("Caster fork", x, depth, .065, (.049, .049, .036), .004, "CRT plastic trim")
+            leg("Steel upright", (x, depth, .077), (x, depth, .317), .028, .028, "CRT cart steel")
+    soft_box("Lower VCR shelf", 0, .001, .139, (.628, .366, .029), .005, "CRT cart steel")
+    soft_box("TV platform", 0, .001, .319, (.669, .401, .035), .008, "CRT cart steel")
+    soft_box("VCR", 0, .019, .186, (.380, .237, .062), .009, "CRT rubber")
+    soft_box("Cassette slot", -.084, .141, .196, (.164, .009, .023), .004, "CRT bezel")
+    soft_box("VCR clock window", .099, .141, .196, (.075, .009, .017), .003, "CRT plastic trim")
+    soft_box("VCR clock indicator", .099, .147, .196, (.046, .003, .005), .001, "CRT status lens")
+    soft_box("Cart set cabinet", 0, .012, .478, (.542, .359, .284), .018, "CRT cart steel")
+    soft_box("Inset dark rear tube housing", 0, -.167, .477, (.454, .119, .229), .019, "CRT rubber")
+    soft_box("Charcoal fascia", 0, .193, .477, (.511, .031, .265), .010, "CRT plastic trim")
+    soft_box("Black picture surround", -.045, .210, .483, (.346, .020, .255), .010, "CRT bezel")
+    soft_box("Recessed TV side controls", .177, .211, .479, (.091, .017, .167), .007, "CRT rubber")
+    for y in (.521, .489, .457):
+        soft_box("TV side button", .177, .221, y, (.028, .006, .013), .002, "CRT plastic trim")
+    soft_box("TV power lens", .177, .222, .421, (.012, .004, .006), .002, "CRT status lens")
+    return -.045, .483, .322, .245, .012
+
+
+def crt_surface(name, glass, *, picture=False):
+    center_x, center, width, depth, bulge = glass
+    glass_height = width * .75
+    view_width = width * .95 if picture else width
+    view_height = view_width / TV_PANEL_ASPECT if picture else glass_height
+    columns, rows = 9, 7
+    vertices, faces, uv = [], [], []
+    for row in range(rows):
+        v = row / (rows - 1)
+        for col in range(columns):
+            u = col / (columns - 1)
+            x, y = 2 * u - 1, 2 * v - 1
+            dx = x * view_width / 2
+            dy = y * view_height / 2
+            if not picture:
+                dx *= 1 - .055 * abs(y) ** 5
+                dy *= 1 - .045 * abs(x) ** 5
+            curve = bulge * ((2 * dx / width) ** 2 + (2 * dy / glass_height) ** 2)
+            z = depth - curve + (.002 if picture else 0)
+            vertices.append((center_x + dx, -z, center + dy))
+            uv.append((u, v))
+    for row in range(rows - 1):
+        for col in range(columns - 1):
+            i = row * columns + col
+            faces.append((i, i + 1, i + columns + 1, i + columns))
+    part = mesh_object(name, vertices, faces, "CRT glass", smooth=True)
+    return part, uv
+
+
+def export_crt_picture(asset, glass):
+    part, uv = crt_surface("Curved native presentation panel", glass, picture=True)
+    mesh = part.data
+    lines = [f"o {asset}_Panel"]
+    lines.extend(f"v {-v.co.x:.6f} {v.co.z:.6f} {-v.co.y:.6f}" for v in mesh.vertices)
+    lines.extend(f"vn {-v.normal.x:.6f} {v.normal.z:.6f} {-v.normal.y:.6f}" for v in mesh.vertices)
+    lines.extend(f"vt {u:.6f} {v:.6f}" for u, v in uv)
+    mesh.calc_loop_triangles()
+    for triangle in mesh.loop_triangles:
+        ids = (i + 1 for i in reversed(triangle.vertices))
+        lines.append("f " + " ".join(f"{i}/{i}/{i}" for i in ids))
+    (PACKAGE / "Models" / f"{asset}_Panel.obj").write_text("\n".join([*lines, ""]), encoding="utf-8")
+
+
 def round_pedestal_cafe_table():
     rings = (
         (.277, .008, "Cast iron"), (.301, .018, "Cast iron"),
@@ -1576,6 +1742,7 @@ def build():
     write_palette_maps(maps, "LoungeWaitingChairs", WAITING_PALETTE)
     write_palette_maps(maps, "LoungePaddedChair", PADDED_PALETTE)
     write_palette_maps(maps, "LoungeTVHousing", TV_PALETTE)
+    write_palette_maps(maps, "LoungeCRTHousing", CRT_PALETTE)
     write_palette_maps(maps, "LoungeTable", TABLE_PALETTE)
     write_palette_maps(maps, "LoungeBookshelf", BOOKSHELF_PALETTE,
                        secondary=("Oak shelf boards", "Steel shelf boards", "Walnut shelves and panels"))
@@ -1618,6 +1785,19 @@ def build():
         export_mesh(list(scene.objects), asset, TV_PALETTE)
         export_tv_panel(asset, *panel)
         render_icon(scene, asset, size=1.80, target=(0, -.13, 1.31))
+    for name, asset, model, size, target in (
+        ("Wood-Trim Dial TV", "Wood_Trim_Dial_TV", wood_trim_dial_tv, .93, (0, 0, .271)),
+        ("Walnut Console TV", "Walnut_Console_TV", walnut_console_tv, 1.20, (0, 0, .331)),
+        ("Charcoal Portable CRT", "Charcoal_Portable_CRT", charcoal_portable_crt, .77, (0, 0, .240)),
+        ("CRT on an AV Cart", "CRT_on_AV_Cart", crt_on_av_cart, .96, (0, 0, .310)),
+    ):
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        glass = model()
+        crt_surface("Curved 4:3 CRT glass", glass)
+        export_mesh(list(scene.objects), asset, CRT_PALETTE)
+        export_crt_picture(asset, glass)
+        render_icon(scene, asset, size=size, target=target)
     table_styles = (
         ("Round Pedestal Café Table", "Round_Pedestal_Cafe_Table", round_pedestal_cafe_table),
         ("Square Butcher-Block Table", "Square_Butcher_Block_Table", square_butcher_block_table),

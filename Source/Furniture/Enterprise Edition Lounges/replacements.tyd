@@ -198,6 +198,78 @@ EE_LoungePaddedChairStyles
     }
 }
 
+EE_LoungeTabletopTVStyles
+{
+    WoodTrimDialTV
+    {
+        Material EE_LoungeCRTHousing
+        Thumbnail Icons/Wood_Trim_Dial_TV.png
+        Meshes
+        [
+            {
+                Name TabletopTVHousing
+                Mesh Models/Wood_Trim_Dial_TV.obj
+            }
+            {
+                Name TabletopTVPanel
+                Mesh Models/Wood_Trim_Dial_TV_Panel.obj
+            }
+        ]
+    }
+    CharcoalPortableCRT
+    {
+        Material EE_LoungeCRTHousing
+        Thumbnail Icons/Charcoal_Portable_CRT.png
+        Meshes
+        [
+            {
+                Name TabletopTVHousing
+                Mesh Models/Charcoal_Portable_CRT.obj
+            }
+            {
+                Name TabletopTVPanel
+                Mesh Models/Charcoal_Portable_CRT_Panel.obj
+            }
+        ]
+    }
+}
+
+EE_LoungeFloorTVStyles
+{
+    WalnutConsoleTV
+    {
+        Material EE_LoungeCRTHousing
+        Thumbnail Icons/Walnut_Console_TV.png
+        Meshes
+        [
+            {
+                Name FloorTVHousing
+                Mesh Models/Walnut_Console_TV.obj
+            }
+            {
+                Name FloorTVPanel
+                Mesh Models/Walnut_Console_TV_Panel.obj
+            }
+        ]
+    }
+    CRTonAVCart
+    {
+        Material EE_LoungeCRTHousing
+        Thumbnail Icons/CRT_on_AV_Cart.png
+        Meshes
+        [
+            {
+                Name FloorTVHousing
+                Mesh Models/CRT_on_AV_Cart.obj
+            }
+            {
+                Name FloorTVPanel
+                Mesh Models/CRT_on_AV_Cart_Panel.obj
+            }
+        ]
+    }
+}
+
 EE_LoungeTVStyles
 {
     BroadBezelWallMonitor

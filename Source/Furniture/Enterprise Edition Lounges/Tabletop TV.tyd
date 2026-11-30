@@ -1,0 +1,113 @@
+Furniture
+{
+    Name EE_LoungeTabletopTV
+    Base TV
+    Thumbnail Icons/Wood_Trim_Dial_TV.png
+    Models
+    [
+        {
+            File Models/Wood_Trim_Dial_TV.obj
+            ComponentName TabletopTVHousing
+            Material EE_LoungeCRTHousing
+            Replacement TabletopTVHousing
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Wood_Trim_Dial_TV_Panel.obj
+            ComponentName TabletopTVPanel
+            Material EE_LoungeTVBlank
+            Replacement TabletopTVPanel
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    ReplacementMesh
+    {
+        TransformParent TabletopTVPanel
+        ReplaceMaterial False
+    }
+    Transforms
+    [
+        {
+            Name TabletopTVSmoke
+            Position [ 0; 0.476; -0.124 ]
+            Rotation [ 270; 0; 0 ]
+        }
+    ]
+    Upgradable
+    {
+        SmokePosition TabletopTVSmoke
+    }
+    InteractionPoints
+    [
+        {
+            ComponentName TabletopTVRepairLeft
+            Name Repair
+            Animation Repair
+            Child 1
+            Position [ -0.24; -0.63; 0.72 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            ComponentName TabletopTVRepairRight
+            Name Repair
+            Animation Repair
+            Child 0
+            Position [ 0.24; -0.63; 0.72 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Tabletop TV"
+        ButtonDescription "A tabletop television with curved CRT glass and wood-trim or charcoal portable styling."
+        UnlockYear 1980
+        WallFurn False
+        WallWidth 0
+        WallHeight 0
+        CustomHeight False
+        PokesThroughWall False
+        BlocksFloor False
+        OnXEdge False
+        OnYEdge False
+        IsSnapping True
+        CanNotSnap False
+        CanRotate True
+        SnapsTo [ OnTable ]
+        Height1 0
+        Height2 0.535
+        YOffset 0.2675
+        BuildBoundary
+        [
+            [ -0.345; -0.249 ]
+            [ 0.345; -0.249 ]
+            [ 0.345; 0.269 ]
+            [ -0.345; 0.269 ]
+        ]
+        NavBoundary []
+        ReplacementGroups [ EE_LoungeTabletopTVStyles ]
+        Replacements [ WoodTrimDialTV ]
+        AltStyles
+        [
+            {
+                Color1 "#434B50"
+                Replacement1 CharcoalPortableCRT
+            }
+        ]
+        TheScreen TabletopTVPanel
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Cabinet
+        ColorPrimaryDefault "#835A3D"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.2675; 0.01 ]
+        size [ 0.69; 0.535; 0.518 ]
+    }
+}
