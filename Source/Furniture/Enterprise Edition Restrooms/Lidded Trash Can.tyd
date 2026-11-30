@@ -1,0 +1,75 @@
+Furniture
+{
+    Name EE_LiddedTrashCan
+    Base "Trash Can"
+    Thumbnail Icons/Peaked_Lid_Trash_Can.png
+    Models
+    [
+        {
+            File Models/Peaked_Lid_Trash_Can.obj
+            ComponentName LiddedTrashCanBody
+            Material EE_RestroomPaint
+            Replacement LiddedTrashCanBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Trash_Can_Contents.obj
+            ComponentName LiddedTrashPile
+            Material EE_RestroomPaint
+            Tag IgnoreMesh
+            Position [ 0; 0.009; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 0.86; 0.035; 0.86 ]
+        }
+    ]
+    Transforms
+    [
+        {
+            Name LiddedTrashStart
+            Position [ 0; 0.009; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 0.86; 0.035; 0.86 ]
+        }
+        {
+            Name LiddedTrashEnd
+            Position [ 0; 0.110; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 0.91; 1; 0.91 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Lidded Trash Can"
+        ButtonDescription "A tall waste bin with a fixed peaked or domed lid and an open drop slot."
+        Height2 0.53
+        ReplacementGroups [ EE_LiddedTrashCanStyles ]
+        Replacements [ PeakedLid ]
+        AltStyles
+        [
+            {
+                Color1 "#788A74"
+                Replacement1 DomedLid
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Finish
+        ColorPrimaryDefault "#434C4D"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.265; 0 ]
+        size [ 0.26; 0.53; 0.258 ]
+    }
+    TrashCan
+    {
+        Furn self
+        TrashPile LiddedTrashPile
+        TrashStart LiddedTrashStart
+        TrashEnd LiddedTrashEnd
+    }
+}

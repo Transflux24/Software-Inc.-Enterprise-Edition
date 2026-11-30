@@ -1,0 +1,55 @@
+Furniture
+{
+    Name EE_RestroomWallSoapDispenser
+    Base Painting
+    Thumbnail Icons/Wall_Push_Soap_Dispenser.png
+    Models
+    [
+        {
+            File Models/Wall_Push_Soap_Dispenser.obj
+            ComponentName WallSoapBody
+            Material EE_RestroomPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wall Soap Dispenser"
+        ButtonDescription "A wall-mounted hand soap dispenser with a push paddle and a supply window."
+        Type "Wall Soap Dispenser"
+        Category [ Bathroom ]
+        FunctionCategory Decoration
+        Cost 25
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        CustomHeight True
+        WallHeight 1.2
+        ValidHeights [ 1.5; 1.35; 1.2; 1.05 ]
+        WallWidth 0.174
+        Height1 -0.126
+        Height2 0.13
+        PokesThroughWall False
+        BlocksFloor False
+        BuildBoundary
+        [
+            [ -0.087; 0.075 ]
+            [ 0.087; 0.075 ]
+            [ 0.087; 0.224 ]
+            [ -0.087; 0.224 ]
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Housing
+        ColorPrimaryDefault "#CAD4D0"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.002; 0.1495 ]
+        size [ 0.174; 0.256; 0.149 ]
+    }
+}

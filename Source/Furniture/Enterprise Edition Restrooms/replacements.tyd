@@ -162,6 +162,90 @@ EE_PaperTowelDispenserStyles
     }
 }
 
+EE_CountertopSoapDispenserStyles
+{
+    AmberPumpBottle
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Amber_Pump_Bottle.png
+        Meshes
+        [
+            {
+                Name CountertopSoapBody
+                Mesh Models/Amber_Pump_Bottle.obj
+            }
+        ]
+    }
+    CeramicPump
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Ceramic_Pump_Dispenser.png
+        Meshes
+        [
+            {
+                Name CountertopSoapBody
+                Mesh Models/Ceramic_Pump_Dispenser.obj
+            }
+        ]
+    }
+}
+
+EE_HandDryerStyles
+{
+    RoundedEnamelPushButton
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Rounded_Enamel_Hand_Dryer.png
+        Meshes
+        [
+            {
+                Name HandDryerBody
+                Mesh Models/Rounded_Enamel_Hand_Dryer.obj
+            }
+        ]
+    }
+    BrushedSteelSensor
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Brushed_Steel_Sensor_Hand_Dryer.png
+        Meshes
+        [
+            {
+                Name HandDryerBody
+                Mesh Models/Brushed_Steel_Sensor_Hand_Dryer.obj
+            }
+        ]
+    }
+}
+
+EE_LiddedTrashCanStyles
+{
+    PeakedLid
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Peaked_Lid_Trash_Can.png
+        Meshes
+        [
+            {
+                Name LiddedTrashCanBody
+                Mesh Models/Peaked_Lid_Trash_Can.obj
+            }
+        ]
+    }
+    DomedLid
+    {
+        Material EE_RestroomPaint
+        Thumbnail Icons/Domed_Lid_Trash_Can.png
+        Meshes
+        [
+            {
+                Name LiddedTrashCanBody
+                Mesh Models/Domed_Lid_Trash_Can.obj
+            }
+        ]
+    }
+}
+
 EE_OpenTopTrashCanStyles
 {
     BrushedSteel

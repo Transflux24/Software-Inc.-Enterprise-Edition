@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_RestroomHandDryer
+    Base Painting
+    Thumbnail Icons/Rounded_Enamel_Hand_Dryer.png
+    Models
+    [
+        {
+            File Models/Rounded_Enamel_Hand_Dryer.obj
+            ComponentName HandDryerBody
+            Material EE_RestroomPaint
+            Replacement HandDryerBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Hand Dryer"
+        ButtonDescription "A wall-mounted hand dryer in rounded push-button and brushed-steel sensor styles."
+        Type "Hand Dryer"
+        Category [ Bathroom ]
+        FunctionCategory Decoration
+        Cost 65
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        CustomHeight True
+        WallHeight 1.2
+        ValidHeights [ 1.5; 1.35; 1.2; 1.05 ]
+        WallWidth 0.3
+        Height1 -0.149
+        Height2 0.149
+        PokesThroughWall False
+        BlocksFloor False
+        BuildBoundary
+        [
+            [ -0.15; 0.074 ]
+            [ 0.15; 0.074 ]
+            [ 0.15; 0.269 ]
+            [ -0.15; 0.269 ]
+        ]
+        ReplacementGroups [ EE_HandDryerStyles ]
+        Replacements [ RoundedEnamelPushButton ]
+        AltStyles
+        [
+            {
+                Color1 "#BAC4C8"
+                Replacement1 BrushedSteelSensor
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Housing
+        ColorPrimaryDefault "#DDD5BC"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.1715 ]
+        size [ 0.3; 0.298; 0.195 ]
+    }
+}

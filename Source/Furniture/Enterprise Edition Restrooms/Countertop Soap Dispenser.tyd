@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_RestroomCountertopSoapDispenser
+    Base "Table Cactus"
+    Thumbnail Icons/Amber_Pump_Bottle.png
+    Models
+    [
+        {
+            File Models/Amber_Pump_Bottle.obj
+            ComponentName CountertopSoapBody
+            Material EE_RestroomPaint
+            Replacement CountertopSoapBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Countertop Soap Dispenser"
+        ButtonDescription "A countertop hand soap pump in amber bottle and glazed ceramic styles."
+        Type "Countertop Soap Dispenser"
+        Category [ Bathroom; Breakroom; Canteen ]
+        FunctionCategory Decoration
+        Cost 15
+        Environment 1
+        AirCleaning 0
+        Water 0
+        AlwaysOn False
+        DefaultOn False
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        SnapsTo [ OnTable ]
+        SurfaceSnapRadius 0.056
+        Height1 0
+        Height2 0.179
+        BuildBoundary
+        [
+            [ -0.053; -0.048 ]
+            [ 0.053; -0.048 ]
+            [ 0.053; 0.049 ]
+            [ -0.053; 0.049 ]
+        ]
+        ReplacementGroups [ EE_CountertopSoapDispenserStyles ]
+        Replacements [ AmberPumpBottle ]
+        AltStyles
+        [
+            {
+                Color1 "#E7DFCF"
+                Replacement1 CeramicPump
+            }
+        ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Bottle
+        ColorPrimaryDefault "#9D5B26"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.0895; 0.0005 ]
+        size [ 0.106; 0.179; 0.097 ]
+    }
+}

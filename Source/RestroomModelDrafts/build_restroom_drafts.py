@@ -44,6 +44,21 @@ SWATCHES = {
     "Roll dispenser enamel": ("537B79", "FF0000", 109),
     "Dispenser recess": ("39484B", None, 41),
     "Supply window": ("627D81", None, 106),
+    "Amber soap bottle": ("9D5B26", "FF0000", 137),
+    "Amber heel": ("69401E", None, 98),
+    "Ceramic soap bottle": ("E7DFCF", "FF0000", 132),
+    "Soap pump graphite": ("343A37", None, 64),
+    "Soap label": ("DED0AD", None, 38),
+    "Wall soap enamel": ("CAD4D0", "FF0000", 86),
+    "Soap push pad": ("5A7676", None, 75),
+    "Dryer enamel": ("DDD5BC", "FF0000", 104),
+    "Brushed dryer steel": ("BAC4C8", "FF0000", 126),
+    "Dryer vent": ("283336", None, 42),
+    "Dryer indicator": ("92BBB3", None, 103),
+    "Peaked bin enamel": ("434C4D", "FF0000", 67),
+    "Dome bin enamel": ("788A74", "FF0000", 89),
+    "Galvanized lid": ("AAB5B1", None, 113),
+    "Galvanized lip": ("BEC9C7", None, 121),
 }
 MATERIALS = {}
 
@@ -61,7 +76,7 @@ def make_materials():
         shader = material.node_tree.nodes["Principled BSDF"]
         shader.inputs["Base Color"].default_value = material.diffuse_color
         shader.inputs["Roughness"].default_value = 1 - smoothness / 255
-        metal = name in ("Chrome", "Stainless steel", "Steel underside") or name.startswith(("Brushed steel", "Holder "))
+        metal = name in ("Chrome", "Stainless steel", "Steel underside") or name.startswith(("Brushed ", "Holder ", "Galvanized "))
         shader.inputs["Metallic"].default_value = 0.55 if metal else 0
         MATERIALS[name] = material
 
@@ -459,6 +474,86 @@ def molded_plastic_trash_can():
         box("Rounded grip lip", (0, depth * 1.05, .286), (.103, .012, .012), .004, "Molded plastic rim")
 
 
+def peaked_lid_trash_can():
+    rings("Square steel body with open interior", [
+        (0, .102, .100, 0), (.009, .110, .108, 0),
+        (.051, .114, .112, 0), (.352, .119, .117, 0),
+        (.370, .123, .121, 0), (.379, .121, .119, 0),
+        (.379, .107, .105, 0), (.360, .105, .103, 0),
+        (.021, .096, .094, 0),
+    ], "Peaked bin enamel", segments=24, exponent=.39)
+    box("Dark front kick plate", (0, .111, .027), (.208, .018, .048), .004, "Dryer vent")
+    for x in (-.065, .065):
+        box("Pressed front rib", (x, .116, .207), (.013, .008, .236), .003, "Peaked bin enamel")
+    box("Galvanized mouth sill", (0, .118, .374), (.243, .016, .017), .004, "Galvanized lip")
+    box("Rear hood panel", (0, -.119, .407), (.232, .015, .067), .004, "Galvanized lid")
+    for x in (-.114, .114):
+        box("Side hood cheek", (x, 0, .409), (.020, .234, .070), .004, "Galvanized lid")
+        box("Front opening jamb", (x * .92, .114, .407), (.031, .017, .064), .004, "Galvanized lip")
+        end = [(side, depth, height) for side in (x - .006, x + .006)
+               for depth, height in ((.118, .435), (0, .514), (-.118, .435))]
+        make_mesh("Galvanized gable end", end,
+                  [(2, 1, 0), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], "Galvanized lid")
+
+    profile = ((-.124, .444), (0, .526), (.124, .444),
+               (.124, .431), (0, .513), (-.124, .431))
+    vertices = [(x, -depth, height) for x in (-.128, .128) for depth, height in profile]
+    size = len(profile)
+    faces = [tuple(reversed(range(size))), tuple(range(size, size * 2))]
+    for i in range(size):
+        j = (i + 1) % size
+        faces.append((i, j, j + size, i + size))
+    roof = make_mesh("Folded galvanized roof", vertices, faces, "Galvanized lid")
+    bevel = roof.modifiers.new("Folded sheet edges", "BEVEL")
+    bevel.width = .002
+    bevel.segments = 1
+    bevel.harden_normals = True
+
+
+def domed_lid_trash_can():
+    rings("Sage enamel barrel with open interior", [
+        (0, .100, .100, 0), (.008, .110, .110, 0),
+        (.041, .116, .116, 0), (.326, .122, .122, 0),
+        (.365, .125, .125, 0), (.378, .122, .122, 0),
+        (.378, .110, .110, 0), (.351, .106, .106, 0),
+        (.028, .099, .099, 0),
+    ], "Dome bin enamel", segments=20)
+    rings("Brushed rolled rim", [
+        (.354, .121, .121, 0), (.362, .127, .127, 0),
+        (.371, .129, .129, 0), (.381, .125, .125, 0),
+        (.384, .116, .116, 0), (.375, .112, .112, 0),
+        (.362, .114, .114, 0),
+    ], "Brushed steel", closed=True, segments=20)
+    dome = rings("Enamel dome with rolled aperture", [
+        (.377, .123, .123, 0), (.393, .128, .128, 0),
+        (.420, .124, .124, 0), (.451, .111, .111, 0),
+        (.479, .087, .087, 0), (.501, .054, .054, 0),
+        (.511, .020, .020, 0), (.512, .0001, .0001, 0),
+        (.502, .0001, .0001, 0), (.501, .020, .020, 0),
+        (.492, .052, .052, 0), (.471, .081, .081, 0),
+        (.446, .101, .101, 0), (.417, .114, .114, 0),
+        (.391, .116, .116, 0), (.377, .113, .113, 0),
+    ], "Dome bin enamel", closed=True, segments=24)
+
+    sides = 32
+    vertices = [
+        (.079 * math.cos(math.tau * i / sides), -depth, .437 + .039 * math.sin(math.tau * i / sides))
+        for depth in (.012, .155) for i in range(sides)
+    ]
+    faces = [tuple(reversed(range(sides))), tuple(range(sides, sides * 2))]
+    for i in range(sides):
+        j = (i + 1) % sides
+        faces.append((i, j, j + sides, i + sides))
+    slot = make_mesh("Oval drop opening cutter", vertices, faces, "Dome bin enamel")
+    modifier = dome.modifiers.new("Oval drop opening", "BOOLEAN")
+    modifier.operation = "DIFFERENCE"
+    modifier.solver = "EXACT"
+    modifier.object = slot
+    bpy.context.view_layer.objects.active = dome
+    bpy.ops.object.modifier_apply(modifier=modifier.name)
+    bpy.data.objects.remove(slot, do_unlink=True)
+
+
 def trash_can_contents():
     rings("Waste beneath the papers", [
         (.005, .071, .062, 0), (.113, .081, .069, 0),
@@ -555,6 +650,114 @@ def rounded_roll_dispenser():
         box("Tear lip notch", (x, .231, -.155), (.006, .003, .005), .001, "Dispenser recess")
 
 
+def amber_pump_bottle():
+    sections = 24
+    bottle = rings("Amber bottle and shoulders", [
+        (0, .033, .031, 0),
+        (.006, .039, .037, 0),
+        (.014, .040, .038, 0),
+        (.022, .043, .037, 0),
+        (.101, .043, .037, 0),
+        (.114, .037, .031, 0),
+        (.129, .022, .019, 0),
+        (.138, .017, .017, 0),
+    ], "Amber soap bottle", segments=sections, exponent=.72)
+    bottle.data.materials.append(MATERIALS["Amber heel"])
+    for face in bottle.data.polygons[:2 * sections]:
+        face.material_index = 1
+    bottle.data.polygons[-2].material_index = 1
+    rings("Ribbed dark pump collar", [
+        (.132, .019, .019, 0),
+        (.137, .023, .023, 0),
+        (.149, .023, .023, 0),
+        (.152, .020, .020, 0),
+    ], "Soap pump graphite", segments=20)
+    box("Pump stem", (0, 0, .159), (.013, .013, .017), .003, "Soap pump graphite")
+    box("Dark pump head", (0, .014, .171), (.025, .046, .012), .004, "Soap pump graphite")
+    box("Pump outlet", (0, .034, .165), (.014, .010, .010), .002, "Soap pump graphite")
+    box("Paper label", (0, .037, .063), (.047, .003, .044), .003, "Soap label")
+    box("Label graphic", (0, .039, .070), (.024, .002, .004), .001, "Amber heel")
+    box("Label fine rule", (0, .039, .060), (.015, .002, .003), .001, "Amber heel")
+
+
+def ceramic_pump_dispenser():
+    rings("Rounded glazed ceramic bottle", [
+        (0, .034, .033, 0),
+        (.005, .045, .043, 0),
+        (.013, .049, .047, 0),
+        (.043, .051, .047, 0),
+        (.088, .045, .042, 0),
+        (.107, .034, .032, 0),
+        (.118, .022, .021, 0),
+        (.126, .019, .019, 0),
+    ], "Ceramic soap bottle", segments=28)
+    rings("Brushed pump collar", [
+        (.121, .018, .018, 0),
+        (.125, .023, .023, 0),
+        (.139, .023, .023, 0),
+        (.143, .020, .020, 0),
+    ], "Brushed steel", segments=20)
+    rings("Round steel stem", [
+        (.142, .008, .008, 0),
+        (.157, .008, .008, 0),
+    ], "Brushed steel light", segments=12)
+    box("Flat steel pump head", (0, .017, .159), (.029, .055, .010), .004, "Brushed steel light")
+    box("Downturned outlet", (0, .041, .153), (.018, .013, .008), .003, "Brushed steel")
+
+
+def wall_push_soap_dispenser():
+    box("Wall mount", (0, .089, .005), (.133, .026, .216), .006, "Steel underside")
+    box("Curved soap cartridge housing", (0, .137, .011), (.166, .106, .231), .017, "Wall soap enamel")
+    box("Service gap", (0, .188, .024), (.139, .009, .183), .010, "Dispenser recess")
+    box("Lift-off cover", (0, .195, .036), (.133, .019, .150), .009, "Wall soap enamel")
+    box("Soap level window", (0, .205, .056), (.016, .006, .058), .004, "Supply window")
+    box("Visible soap level", (0, .209, .042), (.007, .003, .021), .001, "Soap label")
+    box("Push paddle", (0, .203, -.056), (.104, .031, .052), .011, "Soap push pad").rotation_euler.x = -.13
+    box("Outlet recess", (0, .167, -.104), (.080, .054, .023), .005, "Dispenser recess")
+    box("Soap nozzle", (0, .179, -.116), (.025, .019, .018), .004, "Soap pump graphite")
+
+
+def enamel_push_button_dryer():
+    box("Wall plate", (0, .088, .007), (.248, .026, .222), .007, "Steel underside")
+    rings("Rounded enamel cover", [
+        (-.093, .104, .069, .151),
+        (-.069, .134, .078, .157),
+        (-.017, .144, .087, .164),
+        (.067, .144, .086, .162),
+        (.110, .128, .070, .151),
+        (.134, .099, .053, .135),
+        (.145, .067, .035, .120),
+    ], "Dryer enamel", segments=28, exponent=.72)
+    for name, depth, profile, material in (
+        ("Chrome button bezel", .247, [(0, .030, .030, 0), (.009, .028, .028, 0)], "Chrome"),
+        ("Enamel push button", .254, [(0, .021, .021, 0), (.010, .019, .019, 0)], "Dryer enamel"),
+    ):
+        button = rings(name, profile, material, segments=24)
+        button.rotation_euler.x = math.pi / 2
+        button.location = (0, -depth, .030)
+    box("Dryer outlet collar", (0, .190, -.103), (.127, .087, .039), .011, "Brushed steel")
+    box("Downward enamel dryer outlet", (0, .192, -.124), (.100, .064, .026), .007, "Steel underside")
+    box("Dryer outlet opening", (0, .193, -.138), (.078, .039, .007), .002, "Dryer vent")
+    for x in (-.025, 0, .025):
+        box("Outlet grille rib", (x, .193, -.143), (.005, .045, .006), .002, "Chrome")
+
+
+def brushed_steel_sensor_dryer():
+    box("Slim mounting plate", (0, .089, .014), (.260, .027, .193), .005, "Steel underside")
+    box("Brushed steel housing", (0, .152, .015), (.284, .126, .220), .019, "Brushed dryer steel")
+    box("Panel seam", (0, .213, .026), (.254, .014, .182), .010, "Steel underside")
+    box("Steel faceplate", (0, .220, .029), (.250, .019, .172), .012, "Brushed dryer steel")
+    box("Sensor recess", (0, .231, -.017), (.076, .008, .026), .006, "Dryer vent")
+    for x in (-.016, .016):
+        box("Infrared lens", (x, .236, -.017), (.012, .004, .010), .002, "Supply window")
+    box("Power jewel", (.086, .232, .077), (.010, .005, .006), .002, "Dryer indicator")
+    box("Short nozzle body", (0, .193, -.098), (.180, .089, .040), .008, "Dryer vent")
+    box("Nozzle lip", (0, .201, -.121), (.170, .075, .016), .005, "Brushed steel")
+    box("Downward sensor dryer slot", (0, .203, -.129), (.146, .035, .007), .002, "Dryer vent")
+    for x in (-.049, 0, .049):
+        box("Nozzle rib", (x, .203, -.133), (.006, .035, .005), .002, "Steel underside")
+
+
 def png(path, swatches):
     """Write an 8 by 8 atlas of solid RGBA swatches matching the mesh UVs."""
     size = 64
@@ -604,6 +807,33 @@ def export(objects, asset):
         raise ValueError(f"{asset} has {len(vertices)} game vertices. The furniture loader expects up to 800.")
     data = "\n".join([f"o {asset}", *vertices, *normals, *texture_coordinates, *faces, ""])
     (PACKAGE / "Models" / (asset + ".obj")).write_text(data, encoding="utf-8")
+
+
+def build_bathroom_mirror():
+    asset = "Small_Bathroom_Mirror"
+    scene = bpy.data.scenes.new("Small Bathroom Mirror")
+    bpy.context.window.scene = scene
+    frame = [box("Slim painted backing", (0, .092, 0), (.556, .022, .512), .007, "Bracket enamel")]
+    for side in (-1, 1):
+        frame.append(box("Vertical frame rail", (side * .268, .108, 0),
+                         (.023, .018, .510), .003, "Bracket enamel"))
+        frame.append(box("Horizontal frame rail", (0, .108, side * .245),
+                         (.519, .018, .022), .003, "Bracket enamel"))
+    # The even grid keeps the reflection aligned at an oblique viewing angle.
+    segments = 12
+    stride = segments + 1
+    vertices = [(.518 * (col / segments - .5), -.113, .470 * (row / segments - .5))
+                for row in range(stride) for col in range(stride)]
+    faces = []
+    for row in range(segments):
+        for col in range(segments):
+            i = row * stride + col
+            faces.append((i, i + 1, i + stride + 1, i + stride))
+    face = make_mesh("Mirror surface", vertices, faces, "Brushed steel light")
+    export(frame, asset)
+    export([face], asset + "_Surface")
+    icon(scene, asset, (0, -.100, 0), .69)
+    scene.render.filepath = "//../Furniture/Enterprise Edition Restrooms/Icons/" + asset + ".png"
 
 
 def point_at(obj, target):
@@ -662,10 +892,17 @@ def build():
         ("Slim Shower Panel", "Slim_Shower_Panel", slim_shower_panel, (0, -.29, .92), 2.08),
         ("Brushed Steel Trash Can", "Brushed_Steel_Trash_Can", brushed_steel_trash_can, (0, 0, .17), .44),
         ("Molded Plastic Trash Can", "Molded_Plastic_Trash_Can", molded_plastic_trash_can, (0, 0, .17), .44),
+        ("Peaked-Lid Trash Can", "Peaked_Lid_Trash_Can", peaked_lid_trash_can, (0, 0, .256), .628),
+        ("Domed-Lid Trash Can", "Domed_Lid_Trash_Can", domed_lid_trash_can, (0, 0, .252), .625),
         ("Exposed Spindle Toilet Paper Holder", "Exposed_Spindle_Holder", exposed_spindle_holder, (0, -.137, .002), .276),
         ("Recessed Toilet Paper Holder", "Recessed_Insert_Holder", recessed_insert_holder, (0, -.122, 0), .298),
         ("Folded-Towel Cabinet", "Folded_Towel_Cabinet", folded_towel_cabinet, (0, -.150, -.005), .486),
         ("Rounded Roll Dispenser", "Rounded_Roll_Dispenser", rounded_roll_dispenser, (0, -.161, -.009), .475),
+        ("Amber Pump Bottle", "Amber_Pump_Bottle", amber_pump_bottle, (0, -.004, .084), .205),
+        ("Ceramic Pump Dispenser", "Ceramic_Pump_Dispenser", ceramic_pump_dispenser, (0, -.004, .080), .196),
+        ("Wall Push Soap Dispenser", "Wall_Push_Soap_Dispenser", wall_push_soap_dispenser, (0, -.147, .001), .306),
+        ("Rounded Enamel Hand Dryer", "Rounded_Enamel_Hand_Dryer", enamel_push_button_dryer, (0, -.16, .002), .386),
+        ("Brushed Steel Sensor Hand Dryer", "Brushed_Steel_Sensor_Hand_Dryer", brushed_steel_sensor_dryer, (0, -.15, .002), .367),
     ]
     for index, (name, asset, model, target, size) in enumerate(scenes):
         scene = bpy.context.scene if index == 0 else bpy.data.scenes.new(name)
@@ -682,6 +919,7 @@ def build():
         bpy.context.window.scene = scene
         model()
         export(list(scene.objects), asset)
+    build_bathroom_mirror()
     bpy.context.window.scene = bpy.data.scenes[scenes[0][0]]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Restroom Model Drafts.blend"))
 

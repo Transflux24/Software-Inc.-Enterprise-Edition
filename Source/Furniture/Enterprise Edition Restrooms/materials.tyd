@@ -4,3 +4,17 @@ EE_RestroomPaint
     Texture Textures/RestroomPaint.png
     ExtraMap Textures/RestroomPaintExtra.png
 }
+
+EE_BathroomMirrorGlass
+{
+    Type Unity
+    Colors
+    {
+        _Color "#A0B0B7"
+    }
+    Floats
+    {
+        _Metallic 0.15
+        _Glossiness 0.38
+    }
+}

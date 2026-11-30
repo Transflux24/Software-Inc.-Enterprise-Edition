@@ -1,0 +1,65 @@
+Furniture
+{
+    Name EE_SmallBathroomMirror
+    Base Painting
+    UpgradeTo WallDeco
+    Thumbnail Icons/Small_Bathroom_Mirror.png
+    Models
+    [
+        {
+            File Models/Small_Bathroom_Mirror.obj
+            ComponentName BathroomMirrorFrame
+            Material EE_RestroomPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Small_Bathroom_Mirror_Surface.obj
+            ComponentName BathroomMirrorSurface
+            Material EE_BathroomMirrorGlass
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Bathroom Mirror"
+        ButtonDescription "A small adjustable wall mirror for mounting above a sink."
+        Type "Bathroom Mirror"
+        Category [ Common; Bathroom ]
+        FunctionCategory Decoration
+        Cost 40
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        CustomHeight True
+        WallHeight 1.36
+        ValidHeights [ 1.47; 1.36; 1.24 ]
+        WallWidth 0.560
+        Height1 -0.257
+        Height2 0.257
+        PokesThroughWall False
+        BlocksFloor False
+        BuildBoundary
+        [
+            [ -0.280; 0.080 ]
+            [ 0.280; 0.080 ]
+            [ 0.280; 0.118 ]
+            [ -0.280; 0.118 ]
+        ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Frame
+        ColorPrimaryDefault "#363E45"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.099 ]
+        size [ 0.560; 0.514; 0.038 ]
+    }
+}
