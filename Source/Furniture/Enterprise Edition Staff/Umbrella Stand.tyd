@@ -1,0 +1,80 @@
+Furniture
+{
+    Name EE_ReceptionUmbrellaStand
+    Base "Floor Plant"
+    Thumbnail Icons/Slatted_Walnut_Umbrella_Stand.png
+    Models
+    [
+        {
+            File Models/Slatted_Walnut_Umbrella_Stand.obj
+            ComponentName ReceptionUmbrellaStand
+            Material EE_StaffClutterPaint
+            Replacement ReceptionUmbrellaStand
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Umbrella Stand"
+        ButtonDescription "A freestanding umbrella holder with a recessed drip tray."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 30
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.82
+        BuildBoundary
+        [
+            [ -0.185; -0.185 ]
+            [ 0.185; -0.185 ]
+            [ 0.185; 0.185 ]
+            [ -0.185; 0.185 ]
+        ]
+        NavBoundary
+        [
+            [ -0.185; -0.185 ]
+            [ 0.185; -0.185 ]
+            [ 0.185; 0.185 ]
+            [ -0.185; 0.185 ]
+        ]
+        ReplacementGroups [ EE_ReceptionUmbrellaStandStyles ]
+        Replacements [ SlattedWalnutUmbrellaStand ]
+        AltStyles
+        [
+            { Color1 "#E8E6DB"; Color2 "#4E5B68"; Replacement1 FoldedShellUmbrellaStand }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#765039"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#A5926B"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.41; 0 ]
+        size [ 0.37; 0.82; 0.37 ]
+    }
+}

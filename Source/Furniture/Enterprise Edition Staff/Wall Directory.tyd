@@ -1,0 +1,77 @@
+Furniture
+{
+    Name EE_ReceptionWallDirectory
+    Base Painting
+    Thumbnail Icons/Walnut_Letterboard.png
+    Models
+    [
+        {
+            File Models/Walnut_Letterboard.obj
+            ComponentName ReceptionDirectory
+            Material EE_StaffClutterPaint
+            Replacement ReceptionDirectory
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Wall Directory"
+        ButtonDescription "A wall-mounted visitor directory with letterboard and folded-panel styles."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 45
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CustomHeight True
+        WallHeight 1.45
+        ValidHeights [ 1.65; 1.18 ]
+        WallWidth 0.912
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 -0.235
+        Height2 0.235
+        BuildBoundary
+        [
+            [ -0.456; 0.076 ]
+            [ 0.456; 0.076 ]
+            [ 0.456; 0.147 ]
+            [ -0.456; 0.147 ]
+        ]
+        NavBoundary []
+        ReplacementGroups [ EE_ReceptionDirectoryStyles ]
+        Replacements [ WalnutLetterboard ]
+        AltStyles
+        [
+            { Color1 "#E8E6DB"; Color2 "#4E5B68"; Replacement1 FoldedDirectoryPanel }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Frame"
+        ColorPrimaryDefault "#765039"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#A5926B"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.1115 ]
+        size [ 0.912; 0.470; 0.071 ]
+    }
+}

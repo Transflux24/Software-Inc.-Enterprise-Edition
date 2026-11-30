@@ -1,0 +1,80 @@
+Furniture
+{
+    Name EE_ReceptionCoatRack
+    Base "Floor Plant"
+    Thumbnail Icons/Turned-Wood_Hall_Stand.png
+    Models
+    [
+        {
+            File Models/Turned-Wood_Hall_Stand.obj
+            ComponentName ReceptionCoatRack
+            Material EE_StaffClutterPaint
+            Replacement ReceptionCoatRack
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Coat Rack"
+        ButtonDescription "A freestanding coat rack in turned wood or folded steel."
+        Type "Office Room Clutter"
+        Category [ Office ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 45
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.64
+        BuildBoundary
+        [
+            [ -0.23; -0.23 ]
+            [ 0.23; -0.23 ]
+            [ 0.23; 0.23 ]
+            [ -0.23; 0.23 ]
+        ]
+        NavBoundary
+        [
+            [ -0.23; -0.23 ]
+            [ 0.23; -0.23 ]
+            [ 0.23; 0.23 ]
+            [ -0.23; 0.23 ]
+        ]
+        ReplacementGroups [ EE_ReceptionCoatRackStyles ]
+        Replacements [ TurnedWoodHallStand ]
+        AltStyles
+        [
+            { Color1 "#4E5B68"; Color2 "#E8E6DB"; Replacement1 FoldedSteelCoatStand }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Body"
+        ColorPrimaryDefault "#765039"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Trim"
+        ColorSecondaryDefault "#A5926B"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.82; 0 ]
+        size [ 0.46; 1.64; 0.46 ]
+    }
+}

@@ -242,3 +242,84 @@ EE_ReceptionEndCabinetStyles
         ]
     }
 }
+EE_ReceptionDirectoryStyles
+{
+    WalnutLetterboard
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Walnut_Letterboard.png
+        Meshes
+        [
+            {
+                Name ReceptionDirectory
+                Mesh Models/Walnut_Letterboard.obj
+            }
+        ]
+    }
+    FoldedDirectoryPanel
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Folded_Directory_Panel.png
+        Meshes
+        [
+            {
+                Name ReceptionDirectory
+                Mesh Models/Folded_Directory_Panel.obj
+            }
+        ]
+    }
+}
+EE_ReceptionCoatRackStyles
+{
+    TurnedWoodHallStand
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Turned-Wood_Hall_Stand.png
+        Meshes
+        [
+            {
+                Name ReceptionCoatRack
+                Mesh Models/Turned-Wood_Hall_Stand.obj
+            }
+        ]
+    }
+    FoldedSteelCoatStand
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Folded-Steel_Coat_Stand.png
+        Meshes
+        [
+            {
+                Name ReceptionCoatRack
+                Mesh Models/Folded-Steel_Coat_Stand.obj
+            }
+        ]
+    }
+}
+EE_ReceptionUmbrellaStandStyles
+{
+    SlattedWalnutUmbrellaStand
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Slatted_Walnut_Umbrella_Stand.png
+        Meshes
+        [
+            {
+                Name ReceptionUmbrellaStand
+                Mesh Models/Slatted_Walnut_Umbrella_Stand.obj
+            }
+        ]
+    }
+    FoldedShellUmbrellaStand
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Folded-Shell_Umbrella_Stand.png
+        Meshes
+        [
+            {
+                Name ReceptionUmbrellaStand
+                Mesh Models/Folded-Shell_Umbrella_Stand.obj
+            }
+        ]
+    }
+}
