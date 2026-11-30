@@ -1,0 +1,73 @@
+Furniture
+{
+    Name EE_CagedLadderSection
+    Base Painting
+    Thumbnail Icons/Caged_Ladder_Base.png
+    Models
+    [
+        {
+            File Models/Caged_Ladder_Base.obj
+            ComponentName CagedLadderSectionBody
+            Material EE_StaffClutterPaint
+            Replacement CagedLadderSectionBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Caged Ladder Section"
+        ButtonDescription "A decorative wall ladder section for the caged Exterior Service Ladder. Choose the base with a raised cage or the middle with a full cage."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 75
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        ValidAgainstOutdoorArea True
+        OnlyExteriorWalls True
+        ValidOnFence False
+        CustomHeight False
+        WallHeight 0
+        WallWidth 0.732
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 0.15
+        Height2 2.152
+        BuildBoundary [ [ -0.366; 0.075 ] [ 0.366; 0.075 ] [ 0.366; 0.608 ] [ -0.366; 0.608 ] ]
+        NavBoundary []
+        ReplacementGroups [ EE_CagedLadderSectionStyles ]
+        Replacements [ CagedLadderBase ]
+        AltStyles
+        [
+            { Color1 "#899DA7"; Color2 "#536671"; Replacement1 CagedLadderMiddle }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Rails"
+        ColorPrimaryDefault "#899DA7"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#536671"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 1.1525; 0.3415 ]
+        size [ 0.732; 1.999; 0.533 ]
+    }
+}

@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_GalvanizedLadderSection
+    Base Painting
+    Thumbnail Icons/Galvanized_Ladder_Section.png
+    Models
+    [
+        {
+            File Models/Galvanized_Ladder_Section.obj
+            ComponentName GalvanizedLadderSectionBody
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Galvanized Ladder Section"
+        ButtonDescription "A straight galvanized wall ladder section. Use it at the base or repeat it up the wall below the galvanized Exterior Service Ladder."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 60
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        ValidAgainstOutdoorArea True
+        OnlyExteriorWalls True
+        ValidOnFence False
+        CustomHeight False
+        WallHeight 0
+        WallWidth 0.56
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 0.15
+        Height2 2.152
+        BuildBoundary [ [ -0.28; 0.075 ] [ 0.28; 0.075 ] [ 0.28; 0.27 ] [ -0.28; 0.27 ] ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Rails"
+        ColorPrimaryDefault "#A9B5BC"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#667981"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 1.1525; 0.1725 ]
+        size [ 0.56; 1.999; 0.195 ]
+    }
+}

@@ -12,13 +12,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_station_clutter import PACKAGES, SOURCE, box, disc, drafts, export_prop, tube
 
 
-def galvanized_service_ladder(group):
+SECTION_BOTTOM = .153
+SECTION_TOP = 2.152
+
+
+def galvanized_service_ladder(group, section=False):
     for x in (-.221, .221):
-        tube(group, "Continuous galvanized rail and roof grab handle", [
-            (x, -.239, .153), (x, -.239, 1.885), (x, -.239, 2.312),
-            (x, -.223, 2.409), (x, -.184, 2.462), (x, -.112, 2.480), (x, -.036, 2.480),
-        ], .023, "Body", 2)
-        tube(group, "Grab handle end cap", [(x, -.057, 2.480), (x, -.029, 2.480)], .023, "Trim", 2)
+        if section:
+            tube(group, "Straight galvanized rail",
+                 [(x, -.239, SECTION_BOTTOM), (x, -.239, SECTION_TOP)], .023, "Body", 2)
+        else:
+            tube(group, "Continuous galvanized rail and roof grab handle", [
+                (x, -.239, .153), (x, -.239, 1.885), (x, -.239, 2.312),
+                (x, -.223, 2.409), (x, -.184, 2.462), (x, -.112, 2.480), (x, -.036, 2.480),
+            ], .023, "Body", 2)
+            tube(group, "Grab handle end cap", [(x, -.057, 2.480), (x, -.029, 2.480)], .023, "Trim", 2)
         for z in (.337, 1.054, 1.766):
             box(group, "Galvanized wall plate", (x, -.090, z), (.099, .028, .120), "Trim", .004)
             for dz in (-.038, .038):
@@ -27,19 +35,25 @@ def galvanized_service_ladder(group):
             tube(group, "Cantilever wall standoff", [(x, -.101, z), (x, -.239, z)], .022, "Body", 1)
             tube(group, "Diagonal bracket gusset", [(x, -.101, z - .038), (x, -.216, z - .008)], .012, "Trim", 1)
 
-    for z in (.244, .484, .724, .964, 1.204, 1.444, 1.684, 1.924):
+    spacing = .25 if section else .24
+    for z in (.244 + index * spacing for index in range(8)):
         tube(group, "Round galvanized rung", [(-.224, -.239, z), (.224, -.239, z)], .016, "Body", 2)
         for x in (-.143, -.095, -.047, 0, .047, .095, .143):
             box(group, "Pressed rung tread", (x, -.241, z + .014), (.016, .022, .006), "Trim", .002)
 
 
-def caged_maintenance_ladder(group):
+def caged_maintenance_ladder(group, cage_start=None):
+    section = cage_start is not None
     for x in (-.218, .218):
-        box(group, "Painted steel upright", (x, -.246, 1.1165), (.049, .052, 1.927), "Body", .006)
-        tube(group, "Rounded roof grab rail", [
-            (x, -.246, 1.98), (x, -.246, 2.302), (x, -.231, 2.403),
-            (x, -.182, 2.465), (x, -.111, 2.484), (x, -.032, 2.484),
-        ], .024, "Body", 2)
+        if section:
+            box(group, "Painted steel upright", (x, -.246, (SECTION_BOTTOM + SECTION_TOP) / 2),
+                (.049, .052, SECTION_TOP - SECTION_BOTTOM), "Body", .006)
+        else:
+            box(group, "Painted steel upright", (x, -.246, 1.1165), (.049, .052, 1.927), "Body", .006)
+            tube(group, "Rounded roof grab rail", [
+                (x, -.246, 1.98), (x, -.246, 2.302), (x, -.231, 2.403),
+                (x, -.182, 2.465), (x, -.111, 2.484), (x, -.032, 2.484),
+            ], .024, "Body", 2)
         for z in (.337, 1.020, 1.713):
             box(group, "Bolted mount plate", (x, -.090, z), (.106, .028, .124), "Trim", .005)
             box(group, "Square standoff", (x, -.170, z), (.051, .151, .043), "Body", .004)
@@ -47,23 +61,33 @@ def caged_maintenance_ladder(group):
                 disc(group, "Wall plate bolt", (x, -.108, z + dz), .013, .009,
                      "Steel", angle=pi / 2, sides=6)
 
-    for z in (.241, .481, .721, .961, 1.201, 1.441, 1.681, 1.921):
+    spacing = .25 if section else .24
+    for z in (.241 + index * spacing for index in range(8)):
         box(group, "Serrated steel rung", (0, -.246, z), (.428, .056, .026), "Steel", .005)
         for x in (-.158, -.105, -.052, 0, .052, .105, .158):
             box(group, "Raised rung grip", (x, -.250, z + .015), (.017, .026, .007), "Trim", .002)
 
+    if not section:
+        ladder_cage(group, (.938, 1.330, 1.722), .928, 1.732)
+    else:
+        # Keep the hoop pitch consistent when one section meets the next.
+        hoops = (.350, .750, 1.150, 1.550, 1.950)
+        ladder_cage(group, tuple(z for z in hoops if z >= cage_start), cage_start, SECTION_TOP)
+
+
+def ladder_cage(group, hoops, bottom, top):
     def cage_point(angle, height):
         return (.329 * cos(angle), -.244 - .330 * sin(angle), height)
 
-    for z in (.938, 1.330, 1.722):
+    for z in hoops:
         arch = [cage_point(index * pi / 16, z) for index in range(17)]
         tube(group, "Rolled cage hoop", [(.216, -.244, z), *arch, (-.216, -.244, z)], .016, "Trim", 2)
         for x in (-.264, .264):
             box(group, "Cage mount lug", (x, -.244, z), (.119, .048, .063), "Body", .004)
 
     for angle in (pi / 6, pi / 3, pi / 2, 2 * pi / 3, 5 * pi / 6):
-        x, y, z = cage_point(angle, 1.330)
-        box(group, "Vertical cage strap", (x, y, z), (.031, .023, .804), "Trim", .004,
+        x, y, z = cage_point(angle, (bottom + top) / 2)
+        box(group, "Vertical cage strap", (x, y, z), (.031, .023, top - bottom), "Trim", .004,
             (0, 0, pi / 2 - angle))
 
 
@@ -146,6 +170,22 @@ def build():
         _, extension = export_prop(PACKAGES["Staff"], "Aluminum Extension Ladder", aluminum_extension_ladder,
                                    "B3C4CE", "B8642C", 1.99, (1.15, -2.70, 1.15), (0, .129, .918))
         assert all(abs(x) <= .290 and 0 <= y <= 1.86 and -.401 <= z <= .152 for x, y, z in timber + extension)
+        _, straight = export_prop(PACKAGES["Staff"], "Galvanized Ladder Section",
+                                  lambda group: galvanized_service_ladder(group, section=True),
+                                  "A9B5BC", "667981", 2.33, (.70, -3.15, .83), (0, -.156, 1.153),
+                                  bottom_height=SECTION_BOTTOM)
+        _, base = export_prop(PACKAGES["Staff"], "Caged Ladder Base",
+                              lambda group: caged_maintenance_ladder(group, cage_start=1.54),
+                              "899DA7", "536671", 2.33, (1.15, -3.15, .83), (0, -.270, 1.153),
+                              bottom_height=SECTION_BOTTOM)
+        _, middle = export_prop(PACKAGES["Staff"], "Caged Ladder Middle",
+                                lambda group: caged_maintenance_ladder(group, cage_start=SECTION_BOTTOM),
+                                "899DA7", "536671", 2.33, (1.15, -3.15, .83), (0, -.307, 1.153),
+                                bottom_height=SECTION_BOTTOM)
+        for vertices, half_width, depth in ((straight, .28, .27), (base, .366, .608), (middle, .366, .608)):
+            assert all(abs(x) <= half_width and .1529 <= y <= 2.1521 and .004 <= z <= depth
+                       for x, y, z in vertices)
+            assert abs(max(y for _, y, _ in vertices) - SECTION_TOP) < .0001
     bpy.context.window.scene = bpy.data.scenes["Galvanized Service Ladder"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Ladder Props Drafts.blend"))
 

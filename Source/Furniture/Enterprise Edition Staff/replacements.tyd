@@ -458,6 +458,33 @@ EE_ExteriorServiceLadderStyles
         ]
     }
 }
+EE_CagedLadderSectionStyles
+{
+    CagedLadderBase
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Caged_Ladder_Base.png
+        Meshes
+        [
+            {
+                Name CagedLadderSectionBody
+                Mesh Models/Caged_Ladder_Base.obj
+            }
+        ]
+    }
+    CagedLadderMiddle
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Caged_Ladder_Middle.png
+        Meshes
+        [
+            {
+                Name CagedLadderSectionBody
+                Mesh Models/Caged_Ladder_Middle.obj
+            }
+        ]
+    }
+}
 EE_LeaningLadderStyles
 {
     TimberHouseholdLadder
