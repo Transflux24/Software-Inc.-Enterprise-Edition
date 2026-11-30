@@ -1,0 +1,45 @@
+Furniture
+{
+    Name EE_OutdoorTroughPlanter
+    Base "Floor Plant"
+    UpgradeTo "Floor Decoration"
+    Thumbnail Icons/Concrete_Trough_Planter.png
+    Models
+    [
+        {
+            File Models/Concrete_Trough_Planter.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Concrete Trough Planter"
+        ButtonDescription "A low cast-concrete trough planted with tufted ornamental grasses."
+        Cost 95
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.05
+        BuildBoundary [ [ -0.876; -0.325 ] [ 0.876; -0.325 ] [ 0.876; 0.325 ] [ -0.876; 0.325 ] ]
+        MeshBoundary []
+        NavBoundary [ [ -0.876; -0.325 ] [ 0.876; -0.325 ] [ 0.876; 0.325 ] [ -0.876; 0.325 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Concrete"
+        ColorPrimaryDefault "#AEA99A"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Base"
+        ColorSecondaryDefault "#7B7669"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.525; 0 ]
+        size [ 1.752; 1.05; 0.650 ]
+    }
+}

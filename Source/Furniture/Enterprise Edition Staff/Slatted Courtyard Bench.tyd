@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_OutdoorBench
+    Base "Waiting Chairs"
+    UpgradeTo Couch
+    Thumbnail Icons/Slatted_Courtyard_Bench.png
+    Models
+    [
+        {
+            File Models/Slatted_Courtyard_Bench.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Slatted Courtyard Bench"
+        ButtonDescription "A two-seat outdoor bench with timber slats and a galvanized frame."
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        ColorPrimaryEnabled True
+        PrimaryColorName "Timber"
+        ColorPrimaryDefault "#B48754"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#859499"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.442; -0.0795 ]
+        size [ 1.568; 0.884; 0.601 ]
+    }
+}

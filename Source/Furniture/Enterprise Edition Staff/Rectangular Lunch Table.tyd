@@ -1,0 +1,75 @@
+Furniture
+{
+    Name EE_OutdoorLunchTable
+    Base Table
+    UpgradeTo "Standard Table"
+    Thumbnail Icons/Rectangular_Lunch_Table.png
+    Models
+    [
+        {
+            File Models/Rectangular_Lunch_Table.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name AtTable
+            Position [ -0.449; 0; -0.620 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name AtTable
+            Position [ 0.449; 0; -0.620 ]
+            Rotation [ 0; 0; 0 ]
+        }
+        {
+            Name AtTable
+            Position [ -0.449; 0; 0.620 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name AtTable
+            Position [ 0.449; 0; 0.620 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name OnTable
+            Position [ 0; 0.664; 0 ]
+            Rotation [ 0; 0; 0 ]
+            CheckValid False
+            Surface [ [ -0.86; -0.37 ]; [ 0.86; -0.37 ]; [ 0.86; 0.37 ]; [ -0.86; 0.37 ] ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Rectangular Lunch Table"
+        ButtonDescription "A slatted lunch table with four outdoor chair positions and a usable tabletop."
+        Cost 135
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.675
+        BuildBoundary [ [ -0.902; -0.403 ] [ 0.902; -0.403 ] [ 0.902; 0.403 ] [ -0.902; 0.403 ] ]
+        MeshBoundary []
+        NavBoundary [ [ -0.902; -0.403 ] [ 0.902; -0.403 ] [ 0.902; 0.403 ] [ -0.902; 0.403 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Timber"
+        ColorPrimaryDefault "#B48754"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#859499"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.3375; 0 ]
+        size [ 1.804; 0.675; 0.806 ]
+    }
+}

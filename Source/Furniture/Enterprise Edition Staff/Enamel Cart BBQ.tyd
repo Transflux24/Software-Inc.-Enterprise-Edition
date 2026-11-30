@@ -1,0 +1,72 @@
+Furniture
+{
+    Name EE_OutdoorBBQ
+    Base Stove
+    UpgradeTo "Misc Food"
+    Thumbnail Icons/Enamel_Cart_BBQ.png
+    Transforms
+    [
+        {
+            Name BBQFrontLeftPot
+            Position [ -0.18; 0.965; 0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name BBQFrontRightPot
+            Position [ 0.18; 0.965; 0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name BBQRearLeftPot
+            Position [ -0.18; 0.965; -0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+        {
+            Name BBQRearRightPot
+            Position [ 0.18; 0.965; -0.12 ]
+            Rotation [ 0; 35; 0 ]
+            Scale [ 0.8; 0.8; 0.8 ]
+        }
+    ]
+    Models
+    [
+        {
+            File Models/Enamel_Cart_BBQ.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Enamel Cart BBQ"
+        ButtonDescription "An electric cart grill with side shelves and four cooking positions. Cooks use it like a stove."
+        HoldablePoints [ BBQFrontLeftPot; BBQFrontRightPot; BBQRearLeftPot; BBQRearRightPot ]
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 1.43
+        BuildBoundary [ [ -0.777; -0.455 ] [ 0.777; -0.455 ] [ 0.777; 0.367 ] [ -0.777; 0.367 ] ]
+        MeshBoundary []
+        NavBoundary [ [ -0.777; -0.455 ] [ 0.777; -0.455 ] [ 0.777; 0.367 ] [ -0.777; 0.367 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Enamel"
+        ColorPrimaryDefault "#313A3C"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Metalwork"
+        ColorSecondaryDefault "#899799"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.715; -0.044 ]
+        size [ 1.554; 1.43; 0.822 ]
+    }
+}

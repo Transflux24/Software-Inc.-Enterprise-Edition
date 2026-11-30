@@ -1,0 +1,37 @@
+Furniture
+{
+    Name EE_OutdoorChair
+    Base "Dining Chair"
+    UpgradeTo Chair
+    Thumbnail Icons/Slatted_Courtyard_Chair.png
+    Models
+    [
+        {
+            File Models/Slatted_Courtyard_Chair.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Slatted Courtyard Chair"
+        ButtonDescription "A slatted timber dining chair that attaches to outdoor tables."
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside False
+        ColorPrimaryEnabled True
+        PrimaryColorName "Timber"
+        ColorPrimaryDefault "#B48754"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Frame"
+        ColorSecondaryDefault "#859499"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.36; -0.021 ]
+        size [ 0.438; 0.72; 0.458 ]
+    }
+}
