@@ -25,3 +25,10 @@ EE_KitchenClutter
     Texture Textures/KitchenClutter.png
     ExtraMap Textures/KitchenClutterExtra.png
 }
+
+EE_KitchenCabinets
+{
+    Type Standard
+    Texture Textures/KitchenCabinets.png
+    ExtraMap Textures/KitchenCabinetsExtra.png
+}

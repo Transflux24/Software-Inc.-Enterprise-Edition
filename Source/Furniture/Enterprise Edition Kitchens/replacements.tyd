@@ -390,6 +390,32 @@ EE_UprightPaperTowelHolderStyles
     }
 }
 
+EE_KitchenBaseCabinetStyles
+{
+    ShakerBaseCabinet
+    {
+        Material EE_KitchenCabinets
+        Thumbnail Icons/Shaker_Base_Cabinet.png
+        Meshes
+        [
+            { Name KitchenBaseCabinetBody; Mesh Models/Shaker_Base_Cabinet.obj }
+        ]
+    }
+}
+
+EE_OverheadCabinetStyles
+{
+    OakDoubleDoorOverhead
+    {
+        Material EE_KitchenCabinets
+        Thumbnail Icons/Oak_Double_Door_Overhead.png
+        Meshes
+        [
+            { Name OverheadCabinetBody; Mesh Models/Oak_Double_Door_Overhead.obj }
+        ]
+    }
+}
+
 EE_KitchenEspressoMachineStyles
 {
     ChromeLeverEspresso

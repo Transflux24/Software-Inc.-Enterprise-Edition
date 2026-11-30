@@ -67,6 +67,18 @@ CLUTTER_PALETTE = {
     "Towel edge": ("DCD4C5", None, 31),
     "Towel core": ("A79476", None, 37),
 }
+CABINET_PALETTE = {
+    "Sage cabinet enamel": ("748C77", "FF0000", 63),
+    "Shaker panel enamel": ("687D6B", "E00000", 49),
+    "Warm worktop": ("D5CCB9", None, 74),
+    "Rounded worktop edge": ("BFB29D", None, 66),
+    "Cabinet toe kick": ("3B4742", None, 34),
+    "Cabinet shadow gap": ("3F4B42", None, 39),
+    "Cabinet satin hardware": ("AEBABB", None, 124),
+    "Upper cabinet oak": ("B48A5D", "FF0000", 63),
+    "Upper recessed oak": ("9C754C", "DB0000", 56),
+    "Oak door highlight": ("BA976C", None, 51),
+}
 MATERIALS = {}
 # Blender scene coordinates for the game's (-.33661, 0, .15230) hinge.
 HINGE = Vector((.33661, -.15230, 0))
@@ -78,14 +90,16 @@ def make_materials():
         value = channel / 255
         return value / 12.92 if value <= .04045 else ((value + .055) / 1.055) ** 2.4
 
-    for name, (color, _, smoothness) in {**PALETTE, **COUNTER_PALETTE, **COOKER_PALETTE, **CLUTTER_PALETTE}.items():
+    palettes = PALETTE | COUNTER_PALETTE | COOKER_PALETTE | CLUTTER_PALETTE | CABINET_PALETTE
+    for name, (color, _, smoothness) in palettes.items():
         material = bpy.data.materials.new(name)
         material.diffuse_color = tuple(map(linear, bytes.fromhex(color))) + (1,)
         material.use_nodes = True
         shader = material.node_tree.nodes["Principled BSDF"]
         shader.inputs["Base Color"].default_value = material.diffuse_color
         shader.inputs["Roughness"].default_value = 1 - smoothness / 255
-        if name in {"Chrome", "Stainless steel", "Steel in shadow", "Rack chrome", "Brushed holder steel"}:
+        if name in {"Chrome", "Stainless steel", "Steel in shadow", "Rack chrome",
+                    "Brushed holder steel", "Cabinet satin hardware"}:
             shader.inputs["Metallic"].default_value = .55
         MATERIALS[name] = material
 
@@ -1050,6 +1064,50 @@ def brushed_steel_towel_holder():
     box("Tear guide tip", -.079, .029, .171, .020, .018, .015, .005, "Brushed holder steel")
 
 
+def shaker_base_cabinet():
+    plinth = box("Recessed toe kick", 0, -.037, .043, .862, .461, .086, .008, "Cabinet toe kick")
+    shell = box("Sage base carcass", 0, -.009, .386, .941, .540, .610, .009, "Sage cabinet enamel")
+    box("Dark door shadow", 0, .263, .314, .901, .017, .472, .006, "Cabinet shadow gap")
+    box("Wide top drawer", 0, .270, .612, .903, .025, .128, .006, "Sage cabinet enamel")
+    box("Shelf-height drawer reveal", 0, .280, .539, .909, .005, .008, .001, "Cabinet shadow gap")
+    box("Brushed drawer pull", 0, .298, .619, .180, .024, .022, .006, "Cabinet satin hardware")
+    for x in (-.230, .230):
+        box("Recessed Shaker door panel", x, .270, .313, .425, .020, .429, .004, "Shaker panel enamel")
+        for rail in (.118, .509):
+            box("Shaker door rail", x, .286, rail, .425, .019, .036, .004, "Sage cabinet enamel")
+        for stile in (-.195, .195):
+            box("Shaker door stile", x + stile, .286, .313, .035, .019, .355, .004, "Sage cabinet enamel")
+        pull_x = x * .37
+        box("Vertical cabinet pull", pull_x, .306, .447, .019, .032, .091, .005, "Cabinet satin hardware")
+    edge = box("Rolled worktop edge", 0, .003, .708, .983, .598, .039, .009, "Rounded worktop edge")
+    top = box("Warm stone worktop", 0, .003, .733, .994, .607, .030, .010, "Warm worktop")
+    return {"Top": (edge, top), "Plinth": (plinth,), "Shell": (shell,)}
+
+
+def oak_overhead_cabinet():
+    shell = (
+        box("Recessed wall cleat", 0, .088, -.025, .877, .026, .351, .005, "Cabinet shadow gap"),
+        box("Oak upper cabinet box", 0, .208, 0, .933, .235, .409, .009, "Upper cabinet oak"),
+        box("Recessed cabinet underside", 0, .220, -.197, .876, .219, .026, .006, "Upper recessed oak"),
+    )
+    box("Door shadow reveal", 0, .328, .010, .905, .018, .375, .005, "Cabinet shadow gap")
+    for x in (-.226, .226):
+        box("Oak door frame", x, .344, .010, .437, .027, .365, .007, "Upper cabinet oak")
+        box("Recessed door center", x, .357, .012, .373, .007, .304, .005, "Upper recessed oak")
+        for grain, height in enumerate((-.102, -.028, .055, .118)):
+            box("Oak veneer accent", x + (.006 if grain % 2 else -.009), .361, height,
+                .285 + .020 * (grain % 3), .001, .003, .0004, "Oak door highlight")
+        box("Under-door handle", x * .48, .371, -.145, .099, .024, .016, .004, "Cabinet satin hardware")
+    return {"Shell": shell}
+
+
+def export_cabinet(scene, asset, continuous_parts):
+    continuous_objects = {part for parts in continuous_parts.values() for part in parts}
+    export([part for part in scene.objects if part not in continuous_objects], asset, swatches=CABINET_PALETTE)
+    for name, parts in continuous_parts.items():
+        export(parts, f"{asset}_{name}", swatches=CABINET_PALETTE)
+
+
 def write_png(path, swatches):
     size = 32
     pixels = swatches + [bytes((0, 0, 0, 255))] * (16 - len(swatches))
@@ -1143,6 +1201,7 @@ def build():
     write_paint_maps("WoodCounterPaint", COUNTER_PALETTE)
     write_paint_maps("KitchenCountertopCooker", COOKER_PALETTE)
     write_paint_maps("KitchenClutter", CLUTTER_PALETTE)
+    write_paint_maps("KitchenCabinets", CABINET_PALETTE)
     fridge_styles = (
         ("Rounded Enamel Fridge", "Rounded_Enamel_Fridge", fridge_cabinet, fridge_door, HINGE, (0, .095, .76), 1.77),
         ("Stainless Commercial Reach-In Fridge", "Stainless_Reach_In_Fridge",
@@ -1287,6 +1346,14 @@ def build():
         model()
         export(list(scene.objects), asset, swatches=CLUTTER_PALETTE)
         render_icon(scene, asset, target, size, angle=(2.3, -3.4, 2.2))
+    for name, asset, model, target, size in (
+        ("Shaker Base Cabinet", "Shaker_Base_Cabinet", shaker_base_cabinet, (0, 0, .374), 1.25),
+        ("Oak Double-Door Overhead", "Oak_Double_Door_Overhead", oak_overhead_cabinet, (0, -.218, 0), 1.13),
+    ):
+        scene = bpy.data.scenes.new(name)
+        bpy.context.window.scene = scene
+        export_cabinet(scene, asset, model())
+        render_icon(scene, asset, target, size, angle=(1.7, -3.8, 1.8))
 
     bpy.context.window.scene = bpy.data.scenes[fridge_styles[0][0]]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Kitchen Model Drafts.blend"))

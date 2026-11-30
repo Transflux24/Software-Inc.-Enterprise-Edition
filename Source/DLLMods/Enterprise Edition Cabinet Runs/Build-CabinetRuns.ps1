@@ -1,0 +1,20 @@
+#Requires -Version 7.0
+[CmdletBinding()]
+param(
+    [string]$GamePath = 'E:/SteamLibrary/steamapps/common/Software Inc',
+    [Parameter(Mandatory)] [string]$OutputPath
+)
+
+$ErrorActionPreference = 'Stop'
+$managed = Join-Path (Resolve-Path -LiteralPath $GamePath).Path 'Software Inc_Data/Managed'
+$sdk = dotnet --list-sdks | Select-Object -Last 1
+if ($sdk -notmatch '^(\S+) \[(.+)\]$') { throw 'Install a .NET SDK to compile Cabinet Runs.' }
+$compiler = Join-Path $Matches[2] "$($Matches[1])/Roslyn/bincore/csc.dll"
+$references = @('mscorlib', 'System', 'System.Core', 'UnityEngine', 'UnityEngine.CoreModule',
+    'Assembly-CSharp-firstpass', 'Assembly-CSharp') |
+    ForEach-Object { '/reference:' + (Join-Path $managed "$_.dll") }
+$source = Join-Path $PSScriptRoot 'CabinetRuns.cs'
+$arguments = @('/nologo', '/noconfig', '/nostdlib', '/target:library', '/langversion:7.3', "/out:$OutputPath") +
+    $references + $source
+& dotnet $compiler @arguments
+if ($LASTEXITCODE -ne 0) { throw 'Cabinet Runs did not compile.' }

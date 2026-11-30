@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_OverheadCabinet
+    Base Shelf
+    Thumbnail Icons/Oak_Double_Door_Overhead.png
+    Models
+    [
+        {
+            File Models/Oak_Double_Door_Overhead.obj
+            ComponentName OverheadCabinetBody
+            Material EE_KitchenCabinets
+            Replacement OverheadCabinetBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Oak_Double_Door_Overhead_Shell.obj
+            ComponentName CabinetRunShell
+            Material EE_KitchenCabinets
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints []
+    Furniture
+    {
+        LocalizedName "Overhead Cabinet"
+        ButtonDescription "An oak double-door cabinet that mounts above a counter or desk."
+        Type "Overhead Cabinet"
+        Category [ Breakroom; Canteen; Office; Utility ]
+        FunctionCategory Decoration
+        Cost 110
+        WallFurn True
+        CustomHeight True
+        WallHeight 1.55
+        ValidHeights [ 1.65; 1.55; 1.45 ]
+        WallWidth 0.947
+        Height1 -0.213
+        Height2 0.206
+        PokesThroughWall False
+        BlocksFloor False
+        BuildBoundary
+        [
+            [ -0.474; 0.074 ]
+            [ 0.474; 0.074 ]
+            [ 0.474; 0.384 ]
+            [ -0.474; 0.384 ]
+        ]
+        NavBoundary []
+        ReplacementGroups [ EE_OverheadCabinetStyles ]
+        Replacements [ OakDoubleDoorOverhead ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Cabinet
+        ColorPrimaryDefault "#B48A5D"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; -0.0035; 0.229 ]
+        size [ 0.948; 0.419; 0.310 ]
+    }
+}

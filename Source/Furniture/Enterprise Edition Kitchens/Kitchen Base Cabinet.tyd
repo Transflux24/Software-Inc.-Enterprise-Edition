@@ -1,0 +1,106 @@
+Furniture
+{
+    Name EE_KitchenBaseCabinet
+    Base Shelf
+    Thumbnail Icons/Shaker_Base_Cabinet.png
+    Models
+    [
+        {
+            File Models/Shaker_Base_Cabinet.obj
+            ComponentName KitchenBaseCabinetBody
+            Material EE_KitchenCabinets
+            Replacement KitchenBaseCabinetBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Shaker_Base_Cabinet_Top.obj
+            ComponentName CabinetRunTop
+            Material EE_KitchenCabinets
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Shaker_Base_Cabinet_Plinth.obj
+            ComponentName CabinetRunPlinth
+            Material EE_KitchenCabinets
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+        {
+            File Models/Shaker_Base_Cabinet_Shell.obj
+            ComponentName CabinetRunShell
+            Material EE_KitchenCabinets
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    SnapPoints
+    [
+        {
+            Name OnTable
+            Position [ 0; 0.748; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Surface
+            [
+                [ 0.486; -0.29 ]
+                [ 0.486; 0.298 ]
+                [ -0.486; 0.298 ]
+                [ -0.486; -0.29 ]
+            ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Kitchen Base Cabinet"
+        ButtonDescription "A Shaker-style base cabinet with a usable stone worktop."
+        Type "Kitchen Cabinet"
+        Category [ Breakroom; Canteen ]
+        FunctionCategory Decoration
+        Cost 140
+        WallFurn False
+        WallWidth 0
+        WallHeight 0
+        CustomHeight False
+        PokesThroughWall False
+        IsSnapping False
+        BlocksFloor True
+        CanRotate True
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.748
+        YOffset 0.374
+        BuildBoundary
+        [
+            [ -0.5; -0.305 ]
+            [ 0.5; -0.305 ]
+            [ 0.5; 0.323 ]
+            [ -0.5; 0.323 ]
+        ]
+        NavBoundary
+        [
+            [ -0.5; -0.305 ]
+            [ 0.5; -0.305 ]
+            [ 0.5; 0.323 ]
+            [ -0.5; 0.323 ]
+        ]
+        ReplacementGroups [ EE_KitchenBaseCabinetStyles ]
+        Replacements [ ShakerBaseCabinet ]
+        ColorPrimaryEnabled True
+        ForceColorPrimary False
+        PrimaryColorName Cabinet
+        ColorPrimaryDefault "#748C77"
+        ColorSecondaryEnabled False
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.374; 0.009 ]
+        size [ 1; 0.748; 0.628 ]
+    }
+}
