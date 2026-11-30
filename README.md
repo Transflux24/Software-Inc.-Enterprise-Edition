@@ -1,7 +1,10 @@
 # Software Inc. Enterprise Edition
 
-Software Inc. Enterprise Edition is an all-in-one overhaul in development. It will expand software, hardware, game genres, and company mechanics as part of the same progression.
+Enterprise Edition is a Steam Workshop collection in development for Software Inc. MegaMod Data and Core provide the gameplay foundation. Our work focuses on original furniture and office equipment, optional add-ons, and compatibility bridges.
 
-The [player reference source](docs/) contains a spoiler-light home page and a full catalog for GitHub Pages.
+- [Collection setup](docs/collection/index.html) lists the current Workshop lineup and its compatibility status.
+- [Gameplay reference](docs/reference/index.html) covers selected stock and MegaMod unlocks, tools, and mechanics.
+- [Visual furniture catalog](docs/furniture/index.html) shows in-game thumbnails, styles, and placement.
+- [Project direction](Design/Project%20Direction.md) defines package boundaries and the approach to compatibility.
 
-See the [project direction](Design/Project%20Direction.md) for the design and integration approach. Mod implementation will live in `Source/`.
+The former standalone gameplay build is preserved in the local workspace archive and the repository's history.

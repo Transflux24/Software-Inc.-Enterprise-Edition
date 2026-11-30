@@ -1,8 +1,28 @@
 # Project Direction
 
-Build a standalone overhaul with an original catalog and mechanics. Design software, game genres, hardware, and company systems together so their unlocks, dependencies, and player choices fit the same progression.
+Enterprise Edition is a curated Software Inc. Steam Workshop collection built around MegaMod Data and MegaMod Core. MegaMod supplies the gameplay foundation. We author furniture and equipment, modular additions, and focused bridges for selected mods. Download the upstream mods from their authors.
 
-Use existing mods as design references. Build the features and data definitions in this project. Add optional integrations for specific third-party mods once we choose which ones to support and define what should work across them.
+## Package boundaries
+
+| Package | Scope |
+| --- | --- |
+| Enterprise Edition Furniture | Placeable furnishings and equipment, including office computers, server housings, game tables, and art workstations. |
+| Enterprise Edition Furniture - Code Addon | Logic for the furniture's ordinary use and furnishing options. This includes Office Power, cabinet runs, reflections, fridge doors, heating and security styles, and cooker behavior. |
+| Enterprise Edition Characters - Code Mod | Character models and changes to character generation. |
+| Enterprise Edition Animations - Code Mod | New employee actions, AI behavior, and animations for activities such as playing a game or using art equipment. Keep audio assets and logic that are specific to those activities with the activity. |
+| Enterprise Edition Audio - Code Mod | Music Radio and audio features shared across the game. |
+| Enterprise Edition Hardware | Products players design or manufacture, including PC parts and consoles. Develop this as an optional data expansion around verified gaps in MegaMod. Give optional code its own add-on. Document code as a required dependency when the hardware cannot function without it. |
+
+These are the planned release packages. Existing source folders and in-game item IDs serve the current development builds. Keep IDs stable for saves and blueprints through package changes. Make ordinary placement and furniture use available without the Animations package where practical.
+
+## Compatibility and release scope
+
+- Name bridges and patches for the mods they connect, for example **MegaMod - Server Operations Bridge**. Keep each independent and write down its required items, tested versions, what it changes, and when players should start a new save.
+- Start compatibility testing with MegaMod Data and Core enabled in a fresh company. Add one module at a time. Report the exact tested combination and distinguish configuration reads from in-game results.
+- Prefer furniture and data packages or game-compiled source for Workshop distribution. Keep compiled DLL or full-access integrations in a separate manual-install track.
+- Keep third-party mods in their original install or reference locations. Add only original work and material we have permission to modify and distribute. Ship from an explicit list of active packages.
+- Retire the standalone software and game progression, Database Market, Early Start, and their pilots from the active tree. Preserve working snapshots and supporting evidence under the workspace's Resources/Archive.
+- Use the Steam collection for subscriptions and GitHub Pages for setup, compatibility, furniture placement, and focused lookup references for stock and MegaMod gameplay. Label source versions and scope for lookup tables.
 
 ## Furniture availability during playtesting
 

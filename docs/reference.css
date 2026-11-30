@@ -73,6 +73,7 @@ p + p { margin-top: .75rem; }
 
 .header-inner nav {
   display: flex;
+  flex-wrap: wrap;
   gap: .25rem;
 }
 
@@ -258,6 +259,40 @@ h1 {
   margin-top: .6rem;
 }
 
+.steps {
+  padding-left: 1.35rem;
+  margin-block: .65rem;
+}
+
+.steps li + li { margin-top: .35rem; }
+
+.entry .mod-list {
+  grid-template-columns: minmax(9rem, .9fr) minmax(0, 1.5fr);
+  row-gap: .65rem;
+}
+
+.lookup-scroll {
+  max-width: 100%;
+  margin-top: .75rem;
+  overflow-x: auto;
+}
+
+.lookup-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lookup-table th, .lookup-table td {
+  padding: .55rem .7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lookup-table thead { background: var(--wash); }
+.lookup-table tbody th { font-weight: 650; }
+.lookup-table td { color: var(--muted); }
+
 .entry dt { font-weight: 650; }
 .entry dd { margin: 0; }
 .entry details { margin-top: .65rem; }
@@ -292,7 +327,9 @@ h1 {
 }
 
 @media (max-width: 34rem) {
-  .entry dl { grid-template-columns: 1fr; }
+  .entry dl, .entry .mod-list { grid-template-columns: 1fr; }
+  .entry .mod-list { row-gap: .25rem; }
+  .lookup-table:has(th:nth-child(3)) { min-width: 29rem; }
   .entry dd + dt { margin-top: .35rem; }
   .item-list { columns: 1; }
 }
