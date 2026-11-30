@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_PadMountedTelecomCabinet
+    Base "Floor Plant"
+    Thumbnail Icons/Pad-Mounted_Telecom_Cabinet.png
+    Models
+    [
+        {
+            File Models/Pad-Mounted_Telecom_Cabinet.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Pad-Mounted Telecom Cabinet"
+        ButtonDescription "A vented double-door telecom enclosure on a concrete plinth."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 90
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.87
+        BuildBoundary [ [ -0.465; -0.325 ] [ 0.465; -0.325 ] [ 0.465; 0.325 ] [ -0.465; 0.325 ] ]
+        NavBoundary [ [ -0.465; -0.325 ] [ 0.465; -0.325 ] [ 0.465; 0.325 ] [ -0.465; 0.325 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Enclosure"
+        ColorPrimaryDefault "#697A69"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#49595B"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.435; 0 ]
+        size [ 0.93; 0.87; 0.65 ]
+    }
+}

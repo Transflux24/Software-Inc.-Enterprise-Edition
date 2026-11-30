@@ -404,3 +404,30 @@ EE_IndoorRouterStyles
         ]
     }
 }
+EE_RooftopReceptionTowerStyles
+{
+    GalvanizedLatticeTower
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Galvanized_Lattice_Tower.png
+        Meshes
+        [
+            {
+                Name RooftopReceptionTowerBody
+                Mesh Models/Galvanized_Lattice_Tower.obj
+            }
+        ]
+    }
+    PanelAntennaMast
+    {
+        Material EE_StaffClutterPaint
+        Thumbnail Icons/Panel_Antenna_Mast.png
+        Meshes
+        [
+            {
+                Name RooftopReceptionTowerBody
+                Mesh Models/Panel_Antenna_Mast.obj
+            }
+        ]
+    }
+}

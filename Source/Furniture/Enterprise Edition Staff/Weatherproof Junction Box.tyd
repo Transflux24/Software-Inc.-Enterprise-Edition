@@ -1,0 +1,66 @@
+Furniture
+{
+    Name EE_WeatherproofJunctionBox
+    Base Painting
+    Thumbnail Icons/Weatherproof_Junction_Box.png
+    Models
+    [
+        {
+            File Models/Weatherproof_Junction_Box.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Weatherproof Junction Box"
+        ButtonDescription "A gasketed exterior enclosure with two latches and a short conduit drop."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 45
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        ValidAgainstOutdoorArea True
+        OnlyExteriorWalls True
+        ValidOnFence False
+        CustomHeight True
+        WallHeight 1.32
+        ValidHeights [ 1.58; 1.11 ]
+        WallWidth 0.404
+        PokesThroughWall False
+        PunchHoleThroughWall False
+        BlocksFloor False
+        Height1 -0.349
+        Height2 0.210
+        BuildBoundary [ [ -0.202; 0.075 ] [ 0.202; 0.075 ] [ 0.202; 0.212 ] [ -0.202; 0.212 ] ]
+        NavBoundary []
+        ColorPrimaryEnabled True
+        PrimaryColorName "Enclosure"
+        ColorPrimaryDefault "#B7B9A9"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#586467"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; -0.0695; 0.1435 ]
+        size [ 0.404; 0.559; 0.137 ]
+    }
+}

@@ -1,0 +1,60 @@
+Furniture
+{
+    Name EE_LowProfileReceiverDish
+    Base "Floor Plant"
+    Thumbnail Icons/Low-Profile_Receiver_Dish.png
+    Models
+    [
+        {
+            File Models/Low-Profile_Receiver_Dish.obj
+            Material EE_StaffClutterPaint
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Low-Profile Receiver Dish"
+        ButtonDescription "A shallow reflector tilted upward on a short steel pedestal."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 70
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 0.77
+        BuildBoundary [ [ -0.375; -0.375 ] [ 0.375; -0.375 ] [ 0.375; 0.375 ] [ -0.375; 0.375 ] ]
+        NavBoundary [ [ -0.375; -0.375 ] [ 0.375; -0.375 ] [ 0.375; 0.375 ] [ -0.375; 0.375 ] ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Reflector"
+        ColorPrimaryDefault "#DEDCD2"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Mount"
+        ColorSecondaryDefault "#66757D"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.385; 0 ]
+        size [ 0.75; 0.77; 0.75 ]
+    }
+}

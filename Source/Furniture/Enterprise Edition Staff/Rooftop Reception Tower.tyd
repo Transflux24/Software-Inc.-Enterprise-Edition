@@ -1,0 +1,68 @@
+Furniture
+{
+    Name EE_RooftopReceptionTower
+    Base "Floor Plant"
+    Thumbnail Icons/Galvanized_Lattice_Tower.png
+    Models
+    [
+        {
+            File Models/Galvanized_Lattice_Tower.obj
+            ComponentName RooftopReceptionTowerBody
+            Material EE_StaffClutterPaint
+            Replacement RooftopReceptionTowerBody
+            Position [ 0; 0; 0 ]
+            Rotation [ 0; 0; 0 ]
+            Scale [ 1; 1; 1 ]
+        }
+    ]
+    Furniture
+    {
+        LocalizedName "Rooftop Reception Tower"
+        ButtonDescription "A rooftop aerial in galvanized lattice or panel antenna mast styles."
+        Type "Office Room Clutter"
+        Category [ Common ]
+        FunctionCategory Decoration
+        UnlockYear 0
+        Unlockable ""
+        Cost 110
+        Environment 1
+        AuraValues [ -1; -1; -1 ]
+        CapAura False
+        AcousticDampening 0
+        Noisiness 0
+        Wattage 0
+        Water 0
+        Gas 0
+        Lighting 0
+        CanAssign False
+        ValidIndoors False
+        ValidOutdoors True
+        ValidOutside True
+        CanRotate True
+        Only180Rotation False
+        OnXEdge False
+        OnYEdge False
+        Height1 0
+        Height2 2.35
+        BuildBoundary [ [ -0.475; -0.475 ] [ 0.475; -0.475 ] [ 0.475; 0.475 ] [ -0.475; 0.475 ] ]
+        NavBoundary [ [ -0.475; -0.475 ] [ 0.475; -0.475 ] [ 0.475; 0.475 ] [ -0.475; 0.475 ] ]
+        ReplacementGroups [ EE_RooftopReceptionTowerStyles ]
+        Replacements [ GalvanizedLatticeTower ]
+        AltStyles
+        [
+            { Color1 "#465158"; Color2 "#DADDD9"; Replacement1 PanelAntennaMast }
+        ]
+        ColorPrimaryEnabled True
+        PrimaryColorName "Tower"
+        ColorPrimaryDefault "#A2B1B8"
+        ColorSecondaryEnabled True
+        SecondaryColorName "Fittings"
+        ColorSecondaryDefault "#5F747E"
+        ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 1.175; 0 ]
+        size [ 0.95; 2.35; 0.95 ]
+    }
+}
