@@ -65,6 +65,14 @@
   font: 700 clamp(1.5rem, 3vw, 2rem)/1.15 var(--display);
 }
 
+.furniture-subgroup {
+  margin-top: 1.25rem;
+}
+
+.furniture-subgroup > h3 {
+  font-size: 1.2rem;
+}
+
 .furniture-group-note {
   margin-top: .45rem;
   color: var(--muted);
@@ -109,7 +117,8 @@
   padding: .8rem .85rem 1rem;
 }
 
-.furniture-card h3 {
+.furniture-card h3,
+.furniture-card-body h4 {
   font-size: 1.05rem;
   overflow-wrap: anywhere;
 }

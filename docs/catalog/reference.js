@@ -3,13 +3,20 @@ const searchField = document.querySelector("#catalog-query");
 const searchStatus = document.querySelector("#search-status");
 const sections = [...document.querySelectorAll(".catalog-section")];
 const groups = [...document.querySelectorAll(".catalog-group")];
-const entries = [...document.querySelectorAll(".entry")].map((element) => ({
-  element,
-  text: element.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " "),
-}));
+const entries = [...document.querySelectorAll(".entry")].map((element) => {
+  const category = element.closest(".catalog-group")?.querySelector(":scope > h3").textContent ?? "";
+  return {
+    element,
+    text: normalizeCatalogText(`${element.textContent} ${category}`).replace(/[^\p{L}\p{N}]+/gu, " "),
+  };
+});
+
+function normalizeCatalogText(text) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+}
 
 function filterCatalog() {
-  const terms = searchField.value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const terms = normalizeCatalogText(searchField.value).match(/[\p{L}\p{N}]+/gu) ?? [];
   let total = 0;
 
   for (const { element, text } of entries) {

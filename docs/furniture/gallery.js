@@ -1,24 +1,28 @@
 const furnitureSearch = document.querySelector(".furniture-search");
 const furnitureQuery = document.querySelector("#furniture-query");
 const furnitureStatus = document.querySelector("#furniture-status");
-const furnitureJump = document.querySelector(".furniture-jump");
-const furnitureGroups = [...document.querySelectorAll(".furniture-group")].map((group) => ({
-  group,
-  cards: [...group.querySelectorAll(".furniture-card")].map((card) => ({
-    card,
-    words: furnitureWords(card.textContent + " " + group.querySelector("h2").textContent),
-  })),
-}));
+const furnitureGroups = [...document.querySelectorAll(".furniture-group")].map((group) => {
+  const category = group.querySelector(":scope > h2").textContent;
+  const subgroups = group.querySelectorAll(".furniture-subgroup");
+  const cards = [...group.querySelectorAll(".furniture-card")].map((card) => {
+    const subgroup = card.closest(".furniture-subgroup")?.querySelector(":scope > h3").textContent ?? "";
+    return {
+      card,
+      words: furnitureWords(`${card.textContent} ${category} ${subgroup}`),
+    };
+  });
+  return { group, subgroups, cards };
+});
 
 function furnitureWords(text) {
-  return text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 function filterFurniture() {
   const terms = furnitureWords(furnitureQuery.value);
   let matches = 0;
 
-  for (const { group, cards } of furnitureGroups) {
+  for (const { group, subgroups, cards } of furnitureGroups) {
     let visible = false;
     for (const { card, words } of cards) {
       const match = terms.every((term) => words.some((word) => word.includes(term)));
@@ -27,6 +31,9 @@ function filterFurniture() {
         visible = true;
         matches += 1;
       }
+    }
+    for (const subgroup of subgroups) {
+      subgroup.hidden = !subgroup.querySelector(".furniture-card:not([hidden])");
     }
     group.hidden = !visible;
   }
@@ -44,8 +51,10 @@ furnitureQuery.addEventListener("input", filterFurniture);
 furnitureSearch.hidden = false;
 filterFurniture();
 
-furnitureJump.addEventListener("click", (event) => {
-  if (furnitureQuery.value && event.target.closest("a")) {
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  const target = link && document.getElementById(link.hash.slice(1));
+  if (furnitureQuery.value && (link?.closest(".furniture-jump") || target?.closest("[hidden]"))) {
     furnitureQuery.value = "";
     filterFurniture();
   }
@@ -69,8 +78,8 @@ for (const link of document.querySelectorAll(".furniture-variants-link")) {
 }
 
 function openLinkedVariant() {
-  const variant = document.getElementById(location.hash.slice(1));
-  const dialog = variant?.closest(".furniture-variants");
+  const target = document.getElementById(location.hash.slice(1));
+  const dialog = target?.closest(".furniture-variants");
   if (dialog?.showModal && !dialog.open) {
     const card = dialog.closest(".furniture-card");
     if (card.hidden) {
@@ -79,7 +88,7 @@ function openLinkedVariant() {
     }
     card.scrollIntoView({ block: "center" });
     dialog.showModal();
-    variant.scrollIntoView({ block: "center" });
+    target.scrollIntoView({ block: "center" });
   }
 }
 
