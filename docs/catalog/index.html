@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Look up Enterprise Edition furniture placement, code companions, and Music Radio setup.">
   <title>Mod Reference | Software Inc. Enterprise Edition</title>
+  <link rel="icon" type="image/png" href="../mod-icon.png">
   <link rel="stylesheet" href="../reference.css">
   <script src="reference.js" defer></script>
 </head>
@@ -43,7 +44,8 @@
           <li>
             <a href="#furniture">Furniture</a>
             <ul>
-              <li><a href="#workshop-furniture">Workshop compatibility</a></li>
+              <li><a href="#office-packs">Office installation</a></li>
+              <li><a href="#workshop-furniture">Furniture companions</a></li>
               <li><a href="#desks-and-seating">Desks, tables, seating and dividers</a></li>
               <li><a href="#workstation-gear">Computers and workstation gear</a></li>
               <li><a href="#office-equipment">Office equipment</a></li>
@@ -105,19 +107,37 @@
         <section class="catalog-section" id="furniture" aria-labelledby="furniture-title">
           <h2 id="furniture-title">Furniture</h2>
           <p>Use the Furnish catalog to find these entries. In-game style pickers show the available finishes and housing variants. The <a href="../furniture/index.html">furniture gallery</a> shows in-game thumbnails and placement for furnishings and fixture styles.</p>
+          <article class="entry" id="office-packs">
+            <h3>Office installation</h3>
+            <p>For a local install, copy all five folders from <a href="https://github.com/Transflux24/Software-Inc.-Enterprise-Edition/tree/main/Source/Furniture"><code>Source/Furniture</code></a> into the game’s <code>Furniture</code> directory. Keep each folder separate so each pack has its own entry in the Mods menu.</p>
+            <p><strong>Upgrading from the combined Office folder?</strong> Move the old <strong>Enterprise Edition Office</strong> folder out of the game before copying the five new folders. Keeping the full set preserves the furniture IDs and styles used by existing saves and blueprints.</p>
+            <dl class="mod-list">
+              <dt>Enterprise Edition Office</dt>
+              <dd><a href="../furniture/index.html#desks-and-seating">Desks, tables, and seating</a>, plus dividers, storage, boards, and desk supplies.</dd>
+              <dt>Enterprise Edition Office Workstations</dt>
+              <dd><a href="../furniture/index.html#workstation-gear">Computers and peripherals</a>, the Slim Aluminum Keyboard, the Desktop All-in-One printer, and <a href="#server-housings">server housings</a>.</dd>
+              <dt>Enterprise Edition Office Creative Workstations</dt>
+              <dd><a href="../furniture/index.html#creative-workstations">Drawing, animation, and music equipment</a>, including matching work surfaces and supply kits.</dd>
+              <dt>Enterprise Edition Office Equipment</dt>
+              <dd><a href="../furniture/index.html#office-equipment">Printers, copiers, and projectors</a>, plus phones, calculators, and handheld electronics.</dd>
+              <dt>Enterprise Edition Office Decor</dt>
+              <dd><a href="../furniture/index.html#office-decoration">Artwork and acoustic panels</a>, lighting, clocks, and plants.</dd>
+            </dl>
+          </article>
           <article class="entry" id="workshop-furniture">
-            <h3>Workshop compatibility</h3>
-            <p>On Software Inc. 1.8.42, a local Workshop-style setup loaded all 92 new Furnish entries and their catalog thumbnails. The test used the stock game with furniture data and game-compiled source mods. It checked representative placements, snap points, and style pickers. A starter drafting station, an IT Station on its workbench, and a selected Game Art poster style survived a save and reload.</p>
-            <p>Enterprise Edition Furniture - Code Addon is the planned Workshop home for the source companions below. In the current development setup, enable each companion separately.</p>
-            <p>Office Power, Security Styles, Temperature Styles, and Lounge Comfort loaded as source mods. Enable Office Power for drafting station readiness and the stock server housings. Enable Security Styles for the alternate camera, guard desk, surveillance, IT, and reception looks. Temperature Styles supplies alternate stock HVAC housings. Lounge Comfort restores the couch comfort values.</p>
-            <p>Enable these game-compiled source companions for cabinet joins, live reflections, and kitchen animations. All three ran in Software Inc. 1.8.42 with furniture data and game-compiled source only. If you previously installed a development DLL for one of these companions, replace that installation with the source mod.</p>
+            <h3>Furniture companions</h3>
+            <p>For a local development build, copy the source companion folders you need from <a href="https://github.com/Transflux24/Software-Inc.-Enterprise-Edition/tree/main/Source/DLLMods"><code>Source/DLLMods</code></a> into the game’s <code>DLLMods</code> folder. Enable each one under Code Mods before opening a company. Replace any older DLL copy of the same companion.</p>
             <ul class="item-list">
+              <li><strong>Office Power</strong> enables full <a href="#workstations">modular workstation</a> power, drafting station readiness, animated clock hands, and <a href="#server-housings">server styles</a>.</li>
+              <li><strong>Security Styles</strong> adds camera, desk, and IT station styles and connects the stock sound to both <a href="#smoke-alarms">smoke alarms</a> in Beta 2.</li>
+              <li><strong>Temperature Styles</strong> adds alternate housings for <a href="#temperature-furniture">heating and cooling equipment</a>.</li>
+              <li><strong>Lounge Comfort</strong> restores the <a href="#lounge">comfort values</a> of the leather and modern couches.</li>
               <li><strong>Cabinet Runs</strong> joins matching base, overhead, and office cabinets. Use <strong>Select cabinet run</strong> to hand the row to the stock Move and Duplicate tools.</li>
               <li><strong>Mirror Preview</strong> adds live reflections to the Bathroom Mirror. Use <strong>Mirror reflections</strong> in the furniture context menu to switch between the live image and satin glass.</li>
               <li><strong>Kitchen Animations</strong> opens and closes full-size and mini-fridge doors during use. A free Countertop Cooker can reheat a packed lunch before the employee eats it.</li>
             </ul>
-            <p>The source-only playtest verified cabinet selection and the Move and Duplicate previews, live mirror motion and the reflection toggle, and fridge doors and reheating with all three cooker styles. Furniture unlock years and rewards still apply. The wall-sconce placement check was inconclusive because the same test also rejected the stock Wall Lamp. Steam upload and subscription were outside this local test. <a href="https://softwareinc.coredumping.com/wiki/index.php/Code_Modding">Software Inc. code modding rules</a>.</p>
-            <p><a href="#carpet-patterns">Carpet Patterns</a> uses a source code add-on. <a href="#award-styles">Award Styles</a> requires a manual DLL install with ModFramework.</p>
+            <p><a href="#carpet-patterns">Carpet Patterns</a> also uses a source companion. <a href="#award-styles">Award Styles</a> requires a separate manual DLL install with ModFramework.</p>
+            <p>All eight furniture source companions compiled in Software Inc. Beta 2.0.4. The local placement and reload test also included Award Styles. The five Office packs were checked separately in the Beta 2 Mods menu.</p>
           </article>
 
           <section class="catalog-group" id="desks-and-seating" aria-labelledby="desks-and-seating-title">
@@ -410,7 +430,7 @@
 
             <article class="entry" id="award-styles">
               <h4>Tabletop awards</h4>
-              <p>Install the Enterprise Edition Awards furniture assets and enable the manual Award Styles DLL with ModFramework. When placing an earned trophy on a compatible tabletop, choose Vanilla, Laurel Medallion, or Faceted Column.</p>
+              <p>Install the Enterprise Edition Awards furniture assets and enable the manual Award Styles DLL with ModFramework. When placing an earned trophy on a compatible tabletop, choose Vanilla, Laurel Medallion, or Faceted Column. Leaving the style unset keeps the vanilla trophy.</p>
               <p>Both new styles have emblems for Best Employer, Best Product, Best Designer, and Most Profitable. All eight style and category combinations kept the trophy’s earned tier, year, recipient, tabletop snap, room bonus, and sell value after reload in a local test. <a href="../furniture/index.html#award-styles">Browse the two award styles</a>.</p>
             </article>
           </section>
@@ -578,7 +598,7 @@
 
             <article class="entry" id="smoke-alarms">
               <h4>Smoke alarms</h4>
-              <p>The furniture pack supplies both alarms. They use the stock Fire Alarm behavior. Both red indicators activated in a local room fire test and reset when the fire cleared. The test passed again after reload. <a href="../furniture/index.html#smoke-alarms">Browse smoke alarm thumbnails</a>.</p>
+              <p>Both alarms come with <strong>Enterprise Edition Staff</strong>. Their red indicators light up during a room fire and reset when it clears. In Beta 2, enable <strong>Security Styles</strong> for the stock Fire Alarm sound. <a href="../furniture/index.html#smoke-alarms">Browse smoke alarm thumbnails</a>.</p>
               <ul class="item-list">
                 <li><strong>Ceiling Smoke Alarm</strong> mounts flush on an indoor ceiling and leaves the floor below clear.</li>
                 <li><strong>Wall Smoke Alarm</strong> mounts indoors at an adjustable height.</li>
