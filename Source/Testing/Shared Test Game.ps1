@@ -1,10 +1,11 @@
 #Requires -Version 7.0
 
-function Get-SharedTestGame([string]$Workspace) {
+function Get-SharedTestGame([string]$Workspace, [switch]$Beta2) {
     $resources = Join-Path $Workspace 'Resources'
     $area = Join-Path $resources 'Test Game'
-    $game = Join-Path $area 'Software Inc'
-    foreach ($path in @($resources, $area, $game)) {
+    $version = if ($Beta2) { Join-Path $area 'Beta 2' } else { $area }
+    $game = Join-Path $version 'Software Inc'
+    foreach ($path in @($resources, $area, $version, $game) | Select-Object -Unique) {
         $item = Get-Item -LiteralPath $path -Force -ErrorAction Stop
         if (!$item.PSIsContainer -or $item.FullName -ine $path -or
             ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
@@ -78,10 +79,10 @@ function Save-SharedTestOutput($Session, [string]$Folder) {
     }
 }
 
-function Invoke-SharedTestGame([string]$Workspace, [string]$Pilot, [string]$Label, [scriptblock]$RunTest) {
-    $game = Get-SharedTestGame $Workspace
+function Invoke-SharedTestGame([string]$Workspace, [string]$Pilot, [string]$Label, [scriptblock]$RunTest, [switch]$Beta2) {
+    $game = Get-SharedTestGame $Workspace -Beta2:$Beta2
     $area = Split-Path -Parent $game
-    $lockPath = Join-Path $area '.session.lock'
+    $lockPath = Join-Path $Workspace 'Resources/Test Game/.session.lock'
     try {
         $lock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
     } catch [IO.IOException] {
