@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_KitchenCountertopCooker
-    Base "Mini Fridge"
     Thumbnail Icons/Countertop_Microwave.png
     Transforms
     [
@@ -33,11 +32,58 @@ Furniture
             Scale [ 1; 1; 1 ]
         }
     ]
+    InteractionPoints
+    [
+        {
+            Name Use
+            Animation Fridge
+            Position [ 0; 0; 0.8 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; 0.8 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ -0.8; 0; 0 ]
+            Rotation [ 0; 90; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0.8; 0; 0 ]
+            Rotation [ 0; 270; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; -0.8 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Upgradable
+    {
+        TimeToAtrophy 48
+        FireStarter 0.01
+    }
     Furniture
     {
         LocalizedName "Countertop Cooker"
         ButtonDescription "Employees can heat a packed lunch here after taking it from a nearby mini fridge."
         Type "Countertop Cooker"
+        Category [ Breakroom; Canteen ]
+        FunctionCategory Needs
+        IsSnapping True
+        CanAssign True
+        SnapsTo [ OnTable ]
+        BlocksFloor False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
         Cost 250
         Wait 8
         Wattage 1000
@@ -69,5 +115,10 @@ Furniture
         ForceColorPrimary False
         PrimaryColorName Finish
         ColorPrimaryDefault "#DAD6C9"
+    }
+    BoxCollider
+    {
+        center [ 0; 0.25; 0.014 ]
+        size [ 0.50; 0.50; 0.296 ]
     }
 }

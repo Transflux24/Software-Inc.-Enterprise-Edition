@@ -28,6 +28,8 @@ namespace EnterpriseEdition.Security
         private const string WalnutReception = "CurvedWalnutReception";
         private const string OperationsPod = "SlimOperationsPod";
         private const string FoldedReception = "FoldedShellReception";
+        private static readonly string[] SmokeAlarms = { "EE_CeilingSmokeAlarm", "EE_WallSmokeAlarm" };
+        private readonly List<AudioSource> alarmAudio = new List<AudioSource>();
 
         private readonly SecurityFixtureStyles[] fixtures =
         {
@@ -77,6 +79,13 @@ namespace EnterpriseEdition.Security
         public override void OnDeactivate()
         {
             foreach (var fixture in fixtures) fixture.Unregister();
+            foreach (var source in alarmAudio)
+            {
+                if (source == null) continue;
+                source.GetComponent<Furniture>().AudioSrc = null;
+                Destroy(source);
+            }
+            alarmAudio.Clear();
         }
 
         private void Update()
@@ -90,6 +99,34 @@ namespace EnterpriseEdition.Security
         {
             var database = ObjectDatabase.Instance;
             foreach (var fixture in fixtures) fixture.Register(database);
+            RegisterAlarmAudio(database);
+        }
+
+        private void RegisterAlarmAudio(ObjectDatabase database)
+        {
+            if (database == null) return;
+            var stock = database.GetFurnitureComponent("Fire Alarm");
+            var reference = stock == null ? null : stock.GetComponent<AudioSource>();
+            if (reference == null || reference.clip == null) return;
+
+            foreach (string id in SmokeAlarms)
+            {
+                var alarm = database.GetFurnitureComponent(id);
+                if (alarm == null || alarm.GetComponent<AudioSource>() != null) continue;
+                var audio = alarm.gameObject.AddComponent<AudioSource>();
+                audio.playOnAwake = false;
+                audio.clip = reference.clip;
+                audio.loop = reference.loop;
+                audio.volume = reference.volume;
+                audio.pitch = reference.pitch;
+                audio.spatialBlend = reference.spatialBlend;
+                audio.minDistance = reference.minDistance;
+                audio.maxDistance = reference.maxDistance;
+                audio.rolloffMode = reference.rolloffMode;
+                audio.outputAudioMixerGroup = reference.outputAudioMixerGroup;
+                alarm.AudioSrc = audio;
+                alarmAudio.Add(audio);
+            }
         }
     }
 

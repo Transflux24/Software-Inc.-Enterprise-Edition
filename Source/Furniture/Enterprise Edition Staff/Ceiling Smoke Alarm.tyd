@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_CeilingSmokeAlarm
-    Base "Fire Alarm"
     UpgradeTo "Misc Ceiling"
     Thumbnail Icons/Ceiling_Smoke_Alarm.png
     Models
@@ -27,7 +26,13 @@ Furniture
     {
         LocalizedName "Ceiling Smoke Alarm"
         ButtonDescription "A low-profile ceiling alarm with a vented housing and a red alarm indicator."
+        Type FireAlarm
+        Category [ Common; Utility; Kitchen ]
+        FunctionCategory Security
+        Cost 100
         WallFurn False
+        CeilingFixture True
+        DefaultOn False
         ReverseWallSide False
         ValidIndoors True
         ValidOutdoors False

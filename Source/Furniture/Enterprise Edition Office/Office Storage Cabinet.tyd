@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_OfficeStorageCabinet
-    Base Shelf
     Thumbnail Icons/Sliding_Door_Credenza.png
     Models
     [
@@ -63,6 +62,9 @@ Furniture
         FunctionCategory Decoration
         Cost 120
         WallFurn False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
         WallWidth 0
         WallHeight 0
         CustomHeight False

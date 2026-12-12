@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_OverheadCabinet
-    Base Shelf
     Thumbnail Icons/Oak_Double_Door_Overhead.png
     Models
     [
@@ -33,6 +32,9 @@ Furniture
         FunctionCategory Decoration
         Cost 110
         WallFurn True
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
         CustomHeight True
         WallHeight 1.55
         ValidHeights [ 1.65; 1.55; 1.45 ]

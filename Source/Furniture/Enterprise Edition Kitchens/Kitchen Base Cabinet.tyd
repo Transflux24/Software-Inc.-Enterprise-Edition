@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_KitchenBaseCabinet
-    Base Shelf
     Thumbnail Icons/Shaker_Base_Cabinet.png
     Models
     [
@@ -63,6 +62,9 @@ Furniture
         FunctionCategory Decoration
         Cost 140
         WallFurn False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
         WallWidth 0
         WallHeight 0
         CustomHeight False

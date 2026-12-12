@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_WallSmokeAlarm
-    Base "Fire Alarm"
     UpgradeTo WallSec
     Thumbnail Icons/Wall_Smoke_Alarm.png
     Models
@@ -27,7 +26,12 @@ Furniture
     {
         LocalizedName "Wall Smoke Alarm"
         ButtonDescription "A low-profile indoor wall alarm with a vented housing and a red alarm indicator."
+        Type FireAlarm
+        Category [ Common; Utility; Kitchen ]
+        FunctionCategory Security
+        Cost 100
         WallFurn True
+        DefaultOn False
         ReverseWallSide False
         ValidIndoors True
         ValidOutdoors False

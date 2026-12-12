@@ -58,6 +58,7 @@ Furniture
         IsSnapping True
         CanNotSnap False
         SnapsTo [ OnTable; OnShelf ]
+        CeilingFixture False
         SurfaceSnapRadius 0.192
         OnXEdge False
         OnYEdge False

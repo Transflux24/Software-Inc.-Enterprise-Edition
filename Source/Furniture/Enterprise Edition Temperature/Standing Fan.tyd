@@ -55,6 +55,7 @@ Furniture
         LocalizedName "Standing Fan"
         ButtonDescription "A freestanding fan that cools the room while it is occupied."
         IsSnapping False
+        CeilingFixture False
         OnXEdge False
         OnYEdge False
         Height1 0

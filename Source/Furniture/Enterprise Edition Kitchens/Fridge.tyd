@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_KitchenFridge
-    Base Fridge
     UpgradeTo "Misc Food"
     Thumbnail Icons/Rounded_Enamel_Fridge.png
     Transforms
@@ -40,10 +39,38 @@ Furniture
             Scale [ 1; 1; 1 ]
         }
     ]
+    InteractionPoints
+    [
+        {
+            Name Use
+            Animation Fridge
+            Position [ 0; 0; 0.8 ]
+            Rotation [ 0; 180; 0 ]
+        }
+    ]
     Furniture
     {
         LocalizedName "Kitchen Fridge"
         ButtonDescription "Stores ingredients for cooks."
+        Type Fridge
+        Category [ Kitchen ]
+        FunctionCategory Needs
+        Cost 350
+        Capacity 50
+        RefillCapacity True
+        UnitCost 100
+        MaxQueue 3
+        Wattage 400
+        Noisiness 5
+        AlwaysOn True
+        BlocksFloor True
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        Height1 0
+        Height2 1.6
+        BuildBoundary [ [ -0.333; -0.445 ] [ 0.333; -0.445 ] [ 0.333; 0.222 ] [ -0.333; 0.222 ] ]
+        NavBoundary [ [ -0.333; -0.445 ] [ 0.333; -0.445 ] [ 0.333; 0.222 ] [ -0.333; 0.222 ] ]
         InteractAnimation False
         ReplacementGroups [ EE_KitchenFridgeStyles ]
         Replacements [ RoundedEnamel ]
@@ -64,5 +91,10 @@ Furniture
         ColorPrimaryDefault "#86BAA8"
         ColorSecondaryEnabled False
         ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.75; -0.15 ]
+        size [ 0.75; 1.5; 0.60 ]
     }
 }

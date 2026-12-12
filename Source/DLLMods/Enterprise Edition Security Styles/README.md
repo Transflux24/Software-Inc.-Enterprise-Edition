@@ -12,6 +12,10 @@ The styles use the stock $400 camera, 5 W active draw, indoor and exterior wall 
 
 Edit the original models in `Source/SecurityModelDrafts/Security Camera Drafts.blend`. Run `build_security_cameras.py` with Blender 4.2 to rebuild the meshes, paint textures, and thumbnails.
 
+## Smoke alarms
+
+The ceiling and wall smoke alarms come from **Enterprise Edition Staff**. In Beta 2, enable Security Styles to use the game's Fire Alarm sound for both models. Their red indicators follow the room fire state.
+
 ## Security and surveillance desks
 
 | Catalog entry | Style | Paint presets |

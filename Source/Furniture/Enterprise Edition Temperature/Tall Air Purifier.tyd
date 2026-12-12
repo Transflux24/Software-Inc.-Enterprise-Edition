@@ -60,6 +60,7 @@ Furniture
         ValidOutdoors False
         ValidOutside False
         IsSnapping False
+        CeilingFixture False
         OnXEdge False
         OnYEdge False
         Height1 0

@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_KitchenMiniFridge
-    Base "Mini Fridge"
     Thumbnail Icons/Rounded_Hotel_Mini_Fridge.png
     Transforms
     [
@@ -56,10 +55,64 @@ Furniture
         TransformParent KitchenFridgeGlazing
         ReplaceMaterial False
     }
+    InteractionPoints
+    [
+        {
+            Name Use
+            Animation Fridge
+            Position [ 0; 0; 0.8 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; 0.8 ]
+            Rotation [ 0; 180; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ -0.8; 0; 0 ]
+            Rotation [ 0; 90; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0.8; 0; 0 ]
+            Rotation [ 0; 270; 0 ]
+        }
+        {
+            Name Repair
+            Animation Repair
+            Position [ 0; 0; -0.8 ]
+            Rotation [ 0; 0; 0 ]
+        }
+    ]
+    Upgradable
+    {
+        TimeToAtrophy 48
+        FireStarter 0.01
+    }
     Furniture
     {
         LocalizedName "Kitchen Mini Fridge"
         ButtonDescription "Stores packed lunches for employees."
+        Type Minifridge
+        Category [ Breakroom; Canteen ]
+        FunctionCategory Needs
+        Cost 200
+        Wait 3
+        Capacity 5
+        RefillCapacity False
+        Wattage 50
+        AlwaysOn True
+        IsSnapping True
+        CanAssign True
+        SnapsTo [ OnTable ]
+        BlocksFloor False
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
         InteractAnimation False
         ReplacementGroups [ EE_KitchenMiniFridgeStyles ]
         Replacements [ RoundedHotel ]
@@ -80,5 +133,10 @@ Furniture
         ColorPrimaryDefault "#E8DFCC"
         ColorSecondaryEnabled False
         ColorTertiaryEnabled False
+    }
+    BoxCollider
+    {
+        center [ 0; 0.25; 0.014 ]
+        size [ 0.50; 0.50; 0.296 ]
     }
 }

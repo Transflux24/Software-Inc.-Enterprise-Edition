@@ -1,7 +1,6 @@
 Furniture
 {
     Name EE_OfficeShelf
-    Base Shelf
     Thumbnail Icons/Folded_Steel_Shelf.png
     Models
     [
@@ -15,11 +14,42 @@ Furniture
             Replacement OfficeShelfBody
         }
     ]
+    SnapPoints
+    [
+        {
+            Name OnShelf
+            Position [ 0.25; 0.04; 0.30 ]
+            Rotation [ 0; 0; 0 ]
+            Surface [ [ 0.25; -0.20 ] [ 0.25; 0.20 ] [ -0.25; 0.20 ] [ -0.25; -0.20 ] ]
+        }
+        {
+            Name OnShelf
+            Position [ -0.25; 0.04; 0.30 ]
+            Rotation [ 0; 0; 0 ]
+            Surface [ [ 0.25; -0.20 ] [ 0.25; 0.20 ] [ -0.25; 0.20 ] [ -0.25; -0.20 ] ]
+        }
+    ]
     Furniture
     {
         LocalizedName "Folded Steel Shelf"
         ButtonDescription "A height-adjustable wall shelf in folded steel and timber bracket styles."
+        Type Shelf
+        Category [ Office; Meeting; Common; Canteen; Breakroom; Reception; Utility ]
+        FunctionCategory Decoration
+        Cost 50
+        WallFurn True
         CustomHeight True
+        WallHeight 0.1
+        ValidHeights [ 1.2; 0.4 ]
+        WallWidth 1
+        ValidIndoors True
+        ValidOutdoors False
+        ValidOutside False
+        BlocksFloor False
+        Height1 -0.035
+        Height2 0.035
+        BuildBoundary [ [ 0.499; 0.10 ] [ 0.499; 0.50 ] [ -0.499; 0.50 ] [ -0.499; 0.10 ] ]
+        NavBoundary []
         ReplacementGroups [ EE_OfficeShelfStyles ]
         Replacements [ FoldedSteelShelf ]
         AltStyles
@@ -35,5 +65,11 @@ Furniture
         ]
         PrimaryColorName "Finish"
         ColorPrimaryDefault "#9C9EA0"
+        ColorPrimaryEnabled True
+    }
+    BoxCollider
+    {
+        center [ 0; 0; 0.30 ]
+        size [ 1; 0.07; 0.40 ]
     }
 }
