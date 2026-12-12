@@ -1,0 +1,99 @@
+EE_OfficePalette
+{
+    Type Unity
+    Texture Textures/OfficeDraftPalette.png
+    Floats
+    {
+        _Glossiness 0.12
+    }
+}
+
+EE_OfficePaint
+{
+    Type Standard
+    Texture Textures/OfficePaintPalette.png
+    ExtraMap Textures/OfficePaintExtra.png
+}
+
+EE_OfficeDisplay
+{
+    Type Unity
+    Texture Textures/OfficeDraftPalette.png
+    Textures
+    {
+        _EmissionMap Textures/OfficeDraftPalette.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Floats
+    {
+        _Glossiness 0.18
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_TerminalGlass
+{
+    Type Unity
+    Colors
+    {
+        _Color "#121619"
+    }
+    Floats
+    {
+        _Glossiness 0.72
+    }
+    Keywords
+    {
+        _EMISSION False
+    }
+}
+
+EE_TerminalPhosphor
+{
+    Type Unity
+    Texture Textures/TerminalPhosphor.png
+    Textures
+    {
+        _EmissionMap Textures/TerminalPhosphor.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Floats
+    {
+        _Glossiness 0.72
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}
+
+EE_StudioSequencer90s
+{
+    Type Unity
+    Texture Textures/StudioSequencer90s.png
+    Textures
+    {
+        _EmissionMap Textures/StudioSequencer90s.png
+    }
+    Colors
+    {
+        _EmissionColor "#777777"
+    }
+    Floats
+    {
+        _Glossiness 0.72
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}

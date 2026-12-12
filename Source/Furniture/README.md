@@ -1,8 +1,22 @@
 # Enterprise Edition office furniture
 
-Tested with Software Inc. Beta 1.8.42. The furniture package is `Enterprise Edition Office` in this directory. It loads from the game's `Furniture` directory. The `Enterprise Edition Office Power` companion lives under `Source/DLLMods` and goes in the game's `DLLMods` directory. Enable it for vanilla desktop images, vanilla CRT glass, the Aqua All-in-One's translucent shell, the full modular computer power, and the vanilla server styles. The furniture package has its own fallback materials and desktop images.
+Install the five Office folders below into the game's `Furniture` directory. Install them together for the complete Office lineup, including desks and accessories that use matching snap points. For a local upgrade, replace the previous all-in-one `Enterprise Edition Office` folder with the new one before adding the four other folders. All furniture IDs and style keys carry forward.
 
-Small Server has an upright tabletop style with a recessed intake. Medium Server has a tabletop housing with three drive trays. Tower Server has a floor-standing case with a louvered intake. Server Rack has an open-frame style with six trays and brass-colored grips. Big Server Rack has a double-width cabinet with vented doors and recessed latches. These appear on the existing vanilla server entries and use their original placement rules, network capacity, and repair points.
+When rebuilding Office artwork or screen textures from source, put FFmpeg on your path. The export tools use Lanczos scaling to produce power-of-two textures while retaining the full image on the model.
+
+| Folder | Contents |
+| --- | --- |
+| `Enterprise Edition Office` | Desks, tables, seating, storage, boards, and desk supplies |
+| `Enterprise Edition Office Workstations` | Computers, laptops, modular peripherals, server housings, Slim Aluminum Keyboard, and the Desktop All-in-One printer |
+| `Enterprise Edition Office Creative Workstations` | Drafting, storyboarding, animation, and music workstations and accessories |
+| `Enterprise Edition Office Equipment` | Printers, copiers, phones, handheld electronics, calculators, and projection equipment |
+| `Enterprise Edition Office Decor` | Artwork, lighting, plants, clocks, and acoustic panels |
+
+The `Enterprise Edition Office Power` companion lives under `Source/DLLMods` and goes in the game's `DLLMods` directory. Enable it for vanilla desktop images, vanilla CRT glass, the Aqua All-in-One's translucent shell, the full modular computer power, and the vanilla server styles. The furniture packages have their own fallback materials and desktop images.
+
+In Beta 2, enable Office Power and choose Upright Tabletop, Drive Tray, or Louvered Tower from the stock tabletop **Server** style picker. The tower rests on its side. All three fit the same chassis and leave its hardware face accessible. The installed product determines capacity. In 1.8.42 these styles appear on Small Server, Medium Server, and the floor-standing Tower Server respectively.
+
+Both game versions offer the open-frame style on Server Rack and the double-width cabinet on Big Server Rack. The cases keep the stock placement rules and repair points.
 
 All six desktop printers snap to desk and shelf surfaces. All five standing copiers, including the department model with a separate finisher cabinet, have front-facing standing use points. Both lines are available from game start as decorative office furnishings.
 
@@ -23,7 +37,7 @@ The overhead cart, portable projector, ceiling conference projector, ultra-short
 | Office Cubicle Wall | Cubicle Wall | Rounded Fabric Tackboard, Frosted-Glass Transom, and Recessed Rail Panel share the stock divider's build and navigation bounds |
 | 2000 Office Tower | Modern Computer | Snaps to a desk and provides individual monitor, keyboard, mouse, and PC accessory slots |
 | RGB Mesh Tower | RGB Computer | Snaps to a desk and provides slots for a modular monitor, keyboard, mouse, and one normal PC accessory |
-| 2030 Office Computer | HoloComputer | Three case styles share four modular attachment slots |
+| 2030 Office Computer | RGB Computer with a 2030 unlock | Three case styles share four modular attachment slots |
 | 2030 Office Monitor | Calculator | Three display styles share one modular monitor slot |
 | 2030 Office Keyboard | Calculator | Shortcut-Strip Keyboard, Left-Side Control Deck, and Ergonomic Keyboard share one modular keyboard slot |
 | 2030 Office Mouse | Calculator | Low Wedge Mouse, Thumb Trackball, and Round Puck Mouse share one modular mouse slot |

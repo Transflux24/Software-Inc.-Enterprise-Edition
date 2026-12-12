@@ -11,7 +11,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import WORKSTATIONS, game_obj
 
 
 PALETTE = {
@@ -227,7 +227,7 @@ def build():
     bpy.context.preferences.filepaths.save_version = 0
     drafts.PALETTE = PALETTE
     drafts.create_palette()
-    textures = PACKAGE / "Textures"
+    textures = WORKSTATIONS / "Textures"
     drafts.write_palette(textures / "ServerPaintPalette.png",
                          (PAINT.get(name, color) for name, (color, _, _) in PALETTE.items()))
     drafts.write_palette(textures / "ServerPaintExtra.png",
@@ -251,7 +251,7 @@ def build():
             scene, group = drafts.create_asset(title, filename, model)
             drafts.export_asset(scene, group, filename)
             mesh = drafts.EXPORTS / (filename + ".obj")
-            (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+            (WORKSTATIONS / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
 
             drafts.studio(scene, (0, 0, height), view, width, (128, 128))
             scene.render.film_transparent = True
@@ -260,9 +260,9 @@ def build():
             for fixture in fixtures:
                 if fixture.type == "MESH":
                     fixture.hide_render = True
-            scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
+            scene.render.filepath = str(WORKSTATIONS / "Icons" / (filename + ".png"))
             bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
+            scene.render.filepath = f"//../Furniture/{WORKSTATIONS.name}/Icons/" + filename + ".png"
 
     bpy.context.window.scene = bpy.data.scenes["Dual-Bay Server Cabinet"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Server Drafts.blend"))

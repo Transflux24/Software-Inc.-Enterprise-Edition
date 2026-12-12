@@ -13,7 +13,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import DECOR, game_obj
 
 
 DIAL_HEIGHT = 1.50
@@ -218,9 +218,9 @@ def build():
     drafts.create_palette()
     glass = drafts.MATERIALS["Frosted jade glass"]
     glass.node_tree.nodes.get("Principled BSDF").inputs["Alpha"].default_value = .62
-    drafts.write_palette(PACKAGE / "Textures" / "OfficeClockPalette.png",
+    drafts.write_palette(DECOR / "Textures" / "OfficeClockPalette.png",
                          (PAINT.get(name, values[0]) for name, values in PALETTE.items()))
-    drafts.write_palette(PACKAGE / "Textures" / "OfficeClockExtra.png",
+    drafts.write_palette(DECOR / "Textures" / "OfficeClockExtra.png",
                          (f"{round((1 - values[1]) * 255):02X}00{'FF' if name in PAINT else '00'}"
                           for name, values in PALETTE.items()))
     styles = (
@@ -236,27 +236,27 @@ def build():
             add_preview_hands(group)
             drafts.export_asset(scene, group, filename, bottom_height=bottom)
             mesh = drafts.EXPORTS / (filename + ".obj")
-            (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+            (DECOR / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
             if model is build_frosted_glass:
                 pane_name = filename + "_Pane"
                 drafts.export_asset(scene, group, pane_name, "glass", bottom_height=1.236)
                 pane = drafts.EXPORTS / (pane_name + ".obj")
-                (PACKAGE / "Models" / pane.name).write_text(game_obj(pane), encoding="utf-8")
+                (DECOR / "Models" / pane.name).write_text(game_obj(pane), encoding="utf-8")
             drafts.studio(scene, (0, -.128, DIAL_HEIGHT), (1.23, -4.5, .73), .66, (128, 128))
             for fixture in scene.collection.children[scene.name + " lighting"].objects:
                 if fixture.type == "MESH":
                     fixture.hide_render = True
             scene.render.film_transparent = True
             scene.render.image_settings.color_mode = "RGBA"
-            scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
+            scene.render.filepath = str(DECOR / "Icons" / (filename + ".png"))
             bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
+            scene.render.filepath = f"//../Furniture/{DECOR.name}/Icons/" + filename + ".png"
         for filename, model in (("Office_Clock_Hour_Hand", build_hour_hand),
                                 ("Office_Clock_Minute_Hand", build_minute_hand)):
             scene, group = drafts.create_asset(filename.replace("_", " "), filename, model)
             drafts.export_asset(scene, group, filename, bottom_height=-.02)
             mesh = drafts.EXPORTS / (filename + ".obj")
-            (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+            (DECOR / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
     bpy.context.window.scene = bpy.data.scenes["Recessed Instrument Clock"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Clock Drafts.blend"))
 

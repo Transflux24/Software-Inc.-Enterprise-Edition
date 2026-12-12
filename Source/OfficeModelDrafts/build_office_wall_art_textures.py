@@ -3,12 +3,23 @@
 from math import cos, pi, sin
 from pathlib import Path
 from random import Random
+from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageDraw, ImageOps
 
+from sync_furniture_meshes import DECOR, resize_texture
+
 
 SOURCE = Path(__file__).resolve().parent
-TEXTURES = SOURCE.parent / "Furniture" / "Enterprise Edition Office" / "Textures"
+
+
+def save_print(image, filename):
+    # Fit the original print first. Full-range UVs restore its aspect ratio on the frame.
+    size = (512, 1024 if image.height > image.width else 512)
+    with TemporaryDirectory() as directory:
+        original = Path(directory) / filename
+        image.save(original)
+        resize_texture(original, DECOR / "Textures" / filename, *size)
 
 
 def geometric_screen_print():
@@ -103,8 +114,8 @@ def architectural_line_study():
 
 
 def build():
-    geometric_screen_print().save(TEXTURES / "Geometric_Screen_Print.png")
-    architectural_line_study().save(TEXTURES / "Architectural_Line_Study.png")
+    save_print(geometric_screen_print(), "Geometric_Screen_Print.png")
+    save_print(architectural_line_study(), "Architectural_Line_Study.png")
     for filename, size in (
         ("Black_and_White_City_Photo.png", (640, 640)),
         ("Botanical_Plate.png", (640, 960)),
@@ -112,7 +123,7 @@ def build():
     ):
         with Image.open(SOURCE / "Artwork" / filename) as original:
             texture = ImageOps.fit(original.convert("RGB"), size, method=Image.Resampling.LANCZOS)
-            texture.save(TEXTURES / filename)
+            save_print(texture, filename)
 
 
 if __name__ == "__main__":

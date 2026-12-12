@@ -12,7 +12,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import DECOR, game_obj
 
 
 def rectangle(width, height, depth):
@@ -46,7 +46,7 @@ def art_face(group, width, height, depth, filename):
     shader = nodes.get("Principled BSDF")
     shader.inputs["Roughness"].default_value = .82
     texture = nodes.new("ShaderNodeTexImage")
-    texture.image = bpy.data.images.load(str(PACKAGE / "Textures" / (filename + ".png")), check_existing=True)
+    texture.image = bpy.data.images.load(str(DECOR / "Textures" / (filename + ".png")), check_existing=True)
     texture.image.pack()
     material.node_tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
     obj.data.materials[0] = material
@@ -106,7 +106,7 @@ def build_art_collection(styles, blend_filename):
                     mesh_name = mesh_prefix + "_" + suffix
                     drafts.export_asset(scene, group, mesh_name, part, bottom_height=-height / 2)
                     mesh = drafts.EXPORTS / (mesh_name + ".obj")
-                    (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh, palette=part is None), encoding="utf-8")
+                    (DECOR / "Models" / mesh.name).write_text(game_obj(mesh, palette=part is None), encoding="utf-8")
                 exported.add(mesh_prefix)
 
             drafts.studio(scene, (0, -.119, 0), (.32, -2.6, .14), .665, (128, 128))
@@ -116,9 +116,9 @@ def build_art_collection(styles, blend_filename):
                 if fixture.type == "MESH":
                     fixture.hide_render = True
             icon = filename + ".png"
-            scene.render.filepath = str(PACKAGE / "Icons" / icon)
+            scene.render.filepath = str(DECOR / "Icons" / icon)
             bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + icon
+            scene.render.filepath = f"//../Furniture/{DECOR.name}/Icons/" + icon
 
         bpy.context.window.scene = bpy.data.scenes[styles[0][0]]
         bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / blend_filename))

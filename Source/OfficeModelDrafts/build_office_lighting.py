@@ -14,7 +14,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import DECOR, game_obj
 
 
 def oval_layer(height, width, depth, y):
@@ -352,7 +352,7 @@ def write_diffuser_textures():
         texture = bpy.data.images.new(name, width=8, height=8, alpha=True)
         texture.colorspace_settings.name = "Non-Color"
         texture.pixels = pixel * 64
-        texture.filepath_raw = str(PACKAGE / "Textures" / (name + ".png"))
+        texture.filepath_raw = str(DECOR / "Textures" / (name + ".png"))
         texture.file_format = "PNG"
         texture.save()
         bpy.data.images.remove(texture)
@@ -405,7 +405,7 @@ def export_compact_lamp(group, asset, part):
     if not 0 < len(points) <= 800:
         raise ValueError(f"{asset} has {len(points)} vertices, expected at most 800 per game mesh")
     model = "\n".join([f"o {asset}", *points, *normals, *uv, *faces, ""])
-    (PACKAGE / "Models" / (asset + ".obj")).write_text(model, encoding="utf-8")
+    (DECOR / "Models" / (asset + ".obj")).write_text(model, encoding="utf-8")
 
 
 def build():
@@ -451,7 +451,7 @@ def build():
                 else:
                     drafts.export_asset(scene, group, asset, part, bottom_height=bottom)
                     mesh = drafts.EXPORTS / (asset + ".obj")
-                    (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+                    (DECOR / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
             if model is build_frosted_cylinder_wall_sconce:
                 preview_finishes(group, {"Bench frame": "24282B"})
             elif model is build_flexible_gooseneck_desk_lamp:
@@ -469,9 +469,9 @@ def build():
                 fill.rotation_euler = (Vector(center) - fill.location).to_track_quat("-Z", "Y").to_euler()
             scene.render.film_transparent = True
             scene.render.image_settings.color_mode = "RGBA"
-            scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
+            scene.render.filepath = str(DECOR / "Icons" / (filename + ".png"))
             bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
+            scene.render.filepath = f"//../Furniture/{DECOR.name}/Icons/" + filename + ".png"
     write_diffuser_textures()
     bpy.context.window.scene = bpy.data.scenes["Twin-Post Floor Lamp"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Lighting Drafts.blend"))

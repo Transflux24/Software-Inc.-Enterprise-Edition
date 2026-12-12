@@ -13,7 +13,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import EQUIPMENT, game_obj
 
 
 def overhead_projector_cart(group):
@@ -236,7 +236,7 @@ def build():
                 parts.append(glass)
             for part in parts:
                 obj = drafts.EXPORTS / (part + ".obj")
-                (PACKAGE / "Models" / obj.name).write_text(game_obj(obj), encoding="utf-8")
+                (EQUIPMENT / "Models" / obj.name).write_text(game_obj(obj), encoding="utf-8")
 
             drafts.studio(scene, center, view, width, (128, 128))
             scene.render.film_transparent = True
@@ -244,9 +244,9 @@ def build():
             for fixture in scene.collection.children[scene.name + " lighting"].objects:
                 if fixture.type == "MESH":
                     fixture.hide_render = True
-            scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
+            scene.render.filepath = str(EQUIPMENT / "Icons" / (filename + ".png"))
             bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
+            scene.render.filepath = f"//../Furniture/{EQUIPMENT.name}/Icons/" + filename + ".png"
 
     bpy.context.window.scene = bpy.data.scenes["Ultra-Short-Throw Projector"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Projection Drafts.blend"))

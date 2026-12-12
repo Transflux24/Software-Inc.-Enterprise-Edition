@@ -13,7 +13,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import asset_path, game_obj, relative_icon
 
 
 def dot_matrix_printer(group):
@@ -475,7 +475,7 @@ def build():
             scene, group = drafts.create_asset(title, filename, model)
             drafts.export_asset(scene, group, filename)
             mesh = drafts.EXPORTS / (filename + ".obj")
-            (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+            asset_path("Models", mesh.name).write_text(game_obj(mesh), encoding="utf-8")
 
             drafts.studio(scene, center, view, width, (128, 128))
             scene.render.film_transparent = True
@@ -483,9 +483,9 @@ def build():
             for fixture in scene.collection.children[scene.name + " lighting"].objects:
                 if fixture.type == "MESH":
                     fixture.hide_render = True
-            scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
+            scene.render.filepath = str(asset_path("Icons", filename + ".png"))
             bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
+            scene.render.filepath = relative_icon(filename + ".png")
 
     bpy.context.window.scene = bpy.data.scenes["Low-Profile Office Printer"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Printing Drafts.blend"))

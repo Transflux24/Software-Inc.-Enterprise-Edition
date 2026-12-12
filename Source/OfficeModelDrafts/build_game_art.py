@@ -35,14 +35,13 @@ POSTERS = (
 
 def build_poster_textures(posters, artwork_folder):
     from PIL import Image, ImageOps
+    from build_office_wall_art_textures import save_print
 
     artwork = SOURCE / "Artwork" / artwork_folder
-    textures = SOURCE.parent / "Furniture" / "Enterprise Edition Office" / "Textures"
     for _, filename, size in posters:
         with Image.open(artwork / (filename + "_Glyphs.png")) as source:
-            ImageOps.fit(source.convert("RGB"), size, method=Image.Resampling.LANCZOS).save(
-                textures / (filename + ".png")
-            )
+            texture = ImageOps.fit(source.convert("RGB"), size, method=Image.Resampling.LANCZOS)
+            save_print(texture, filename + ".png")
 
 
 def build_poster_collection(posters, blend_filename, export_meshes=True):

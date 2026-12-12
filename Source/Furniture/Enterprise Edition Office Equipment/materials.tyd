@@ -1,0 +1,28 @@
+EE_OfficePaint
+{
+    Type Standard
+    Texture Textures/OfficePaintPalette.png
+    ExtraMap Textures/OfficePaintExtra.png
+}
+
+EE_OfficeDisplay
+{
+    Type Unity
+    Texture Textures/OfficeDraftPalette.png
+    Textures
+    {
+        _EmissionMap Textures/OfficeDraftPalette.png
+    }
+    Colors
+    {
+        _EmissionColor "#999999"
+    }
+    Floats
+    {
+        _Glossiness 0.18
+    }
+    Keywords
+    {
+        _EMISSION True
+    }
+}

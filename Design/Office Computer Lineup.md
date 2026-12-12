@@ -34,6 +34,20 @@ The 2030 mouse offers a low wedge with a tapered nose, a thumb trackball with an
 
 Modular peripherals unlock with their design era and keep the same contribution throughout the game. Towers alone set the workstation's performance tier and obsolescence. The Low Aluminum Desktop, Slim Upright, and Sculpted Workstation share the 2030 Office Computer's style picker. The 2030 tower joins the modular replacement group and keeps the monitor, keyboard, mouse, and PC accessory slots in the same order so players can keep their peripherals when upgrading.
 
+## Artist workstations
+
+Each desktop era offers one music workstation and one drawing or animation workstation. The Compact Synth Workstation pairs a 49-key instrument with a curved green monochrome CRT. The Starter Drafting Supply Kit forms a physical workstation when the Tilting Drafting Board is snapped to it and a chair is linked. Its narrow tool tray fits beside the board on the Drafting Stand. Both complete starter setups match the vanilla Old Computer tier.
+
+The 1990 Studio Music Workstation pairs its 61-key console with a curved color CRT and an original sequencer display. The Cel Animation Supply Kit holds paint pots, a brush, and exposure sheets beside the Cel Animation Desk. The kit needs the desk and a chair to offer a work point. Its blank cel lights up while the animator works. Both complete setups match the vanilla ’90s Computer tier.
+
+The Spiral-bound Sketchbook and Reference-Card Stand share the accessory snap beside the drawing surface on the starter and cel animation supply kits. The Nearfield Monitor Speaker and Desktop Patch Bay share the music accessory snap beside the Studio Music Workstation's CRT. The console accepts one accessory at a time, including regular PC add-ons. All four inherit the vanilla Drawing Tablet's work effects.
+
+The 2000 Compact MIDI Keyboard is a 37-key controller with drum pads. It takes the normal keyboard slot and works alongside a monitor and mouse. The 2000 Drafting Supply Kit forms a physical workstation with the Parallel-Rule Drafting Board. The kit accepts only that board. It needs a chair and a board to offer a work point, and removing the board releases the artist and chair. Both complete setups use the vanilla Modern Computer baseline.
+
+The 2015 Weighted-Key Scoring Console is an 88-key instrument with walnut end cheeks. It fits the regular keyboard slot and shifts the mouse beside the monitor for clearance. The Storyboard Supply Kit needs the Storyboard Desk and a chair. It supplies the workstation's core stats, while the board supplies the combined contribution of a monitor, keyboard, and mouse. Both complete 2015 setups match the vanilla RGB Computer tier.
+
+The 2030 Slim Aluminum Keyboard is a 61-key controller with a flush touch strip. It uses the regular keyboard slot alongside a monitor and mouse. The Precision Drafting Kit requires the Edge-Lit Drafting Station and a chair. The station has blank paper and a blank reference card on a jointed arm, and its edge light follows the kit's power. Both complete setups match the vanilla HoloComputer tier. The tower or supply kit sets the power tier and obsolescence.
+
 ## Laptops
 
 Laptops stay as complete units, with a successor in each later desktop generation. The 1995, Modern, and RGB eras each get two Windows-inspired designs and one Mac-inspired design. The 2030 tier has an ultrathin and a kickstand convertible.

@@ -1,11 +1,19 @@
-"""Sync Blender OBJ exports to the office furniture package."""
+"""Sync Blender exports to the Office packages that reference each asset."""
 
+from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
+import re
 from shutil import copyfile
+import subprocess
 
 
 DRAFTS = Path(__file__).resolve().parent
 PACKAGE = DRAFTS.parent / "Furniture" / "Enterprise Edition Office"
+DECOR = PACKAGE.with_name(PACKAGE.name + " Decor")
+WORKSTATIONS = PACKAGE.with_name(PACKAGE.name + " Workstations")
+CREATIVE = PACKAGE.with_name(PACKAGE.name + " Creative Workstations")
+EQUIPMENT = PACKAGE.with_name(PACKAGE.name + " Equipment")
 STARTER_STYLES = ("Compact_All_In_One", "Upright_Desktop", "Boxy_Terminal", "Horizontal_Office_PC", "Keyboard_Wedge")
 NINETIES_STYLES = ("Beige_Minitower_90s", "Graphite_Workstation_90s", "Aqua_All_In_One_90s")
 LAPTOP_1995_STYLES = ("Business_Notebook_1995", "Trackball_Portable_1995", "Clamshell_Laptop_1995")
@@ -111,6 +119,41 @@ ASSETS = (
 )
 
 
+@lru_cache(maxsize=1)
+def office_assets():
+    # Some palettes and the empty shell belong to several packs. Read the
+    # declarations so a missing output can still be rebuilt in every owner.
+    paths = defaultdict(list)
+    for pack in (PACKAGE, WORKSTATIONS, CREATIVE, EQUIPMENT, DECOR):
+        for definition in pack.glob("*.tyd"):
+            text = definition.read_text(encoding="utf-8-sig")
+            for name in re.findall(r"(?:Models|Textures|Icons)/[\w.-]+\.(?:obj|png)", text):
+                path = pack / name
+                if path not in paths[name]:
+                    paths[name].append(path)
+    return dict(paths)
+
+
+def asset_path(folder, filename):
+    """Resolve an unshared export from a draft containing several packages."""
+    path, = office_assets()[f"{folder}/{filename}"]
+    return path
+
+
+def relative_icon(filename):
+    icon = asset_path("Icons", filename)
+    return "//../" + icon.relative_to(DRAFTS.parent).as_posix()
+
+
+def resize_texture(source, target, width, height):
+    """Keep full-frame UVs and use the same RGB conversion as the Beta 2 artwork."""
+    subprocess.run([
+        "ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(source), "-map_metadata", "-1",
+        "-vf", f"scale={width}:{height}:flags=lanczos,setsar=1", "-frames:v", "1",
+        "-threads", "1", "-pix_fmt", "rgb24", str(target),
+    ], check=True)
+
+
 def game_obj(source, palette=True):
     geometry = []
     texture_coordinates = {}
@@ -146,16 +189,19 @@ if __name__ == "__main__":
     for asset in ASSETS:
         filename = asset + ".obj"
         obj = game_obj(DRAFTS / "Exports" / filename, palette=not asset.endswith(("_CRT", "_Panel", "_Upper")))
-        (PACKAGE / "Models" / filename).write_text(obj, encoding="utf-8")
+        for target in office_assets()["Models/" + filename]:
+            target.write_text(obj, encoding="utf-8")
     for texture in ("OfficeDraftPalette.png", "OfficePaintPalette.png", "OfficePaintExtra.png",
-                    "TerminalPhosphor.png", "Desktop90s.png",
-                    "Desktop2000.png", "DesktopPortrait2000.png", "PortraitBuildQueue2000.png",
-                    "DesktopRGB.png", "DesktopStacked2030.png"):
-        copyfile(DRAFTS / "Exports" / texture, PACKAGE / "Textures" / texture)
+                    "TerminalPhosphor.png", "Desktop90s.png", "Desktop2000.png", "DesktopRGB.png"):
+        for target in office_assets()["Textures/" + texture]:
+            copyfile(DRAFTS / "Exports" / texture, target)
+    for texture in ("DesktopPortrait2000.png", "PortraitBuildQueue2000.png", "DesktopStacked2030.png"):
+        height = 128 if texture == "DesktopStacked2030.png" else 256
+        resize_texture(DRAFTS / "Exports" / texture, asset_path("Textures", texture), 256, height)
     for style in (*STARTER_STYLES, *NINETIES_STYLES, *LAPTOP_1995_STYLES, *LAPTOP_2000_STYLES, *LAPTOP_RGB_STYLES,
                   *LAPTOP_2030_STYLES,
                   *TOWER_2000_STYLES, *TOWER_RGB_STYLES, *TOWER_2030_STYLES,
                   *MONITOR_2000_STYLES, *MONITOR_RGB_STYLES, *MONITOR_2030_STYLES, *KEYBOARD_2000_STYLES, *KEYBOARD_RGB_STYLES,
                   *KEYBOARD_2030_STYLES, *MOUSE_2000_STYLES, *MOUSE_RGB_STYLES, *MOUSE_2030_STYLES, *ACCESSORY_ICONS):
         icon = style + ".png"
-        copyfile(DRAFTS / "Exports" / icon, PACKAGE / "Icons" / icon)
+        copyfile(DRAFTS / "Exports" / icon, asset_path("Icons", icon))

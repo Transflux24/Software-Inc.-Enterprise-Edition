@@ -15,7 +15,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import DECOR, game_obj
 
 
 PALETTE = {
@@ -171,9 +171,9 @@ def build():
     bpy.context.preferences.filepaths.save_version = 0
     drafts.PALETTE = PALETTE
     drafts.create_palette()
-    drafts.write_palette(PACKAGE / "Textures" / "OfficeAcousticPalette.png",
+    drafts.write_palette(DECOR / "Textures" / "OfficeAcousticPalette.png",
                          (PAINT.get(name, values[0]) for name, values in PALETTE.items()))
-    drafts.write_palette(PACKAGE / "Textures" / "OfficeAcousticExtra.png",
+    drafts.write_palette(DECOR / "Textures" / "OfficeAcousticExtra.png",
                          (f"{round((1 - values[1]) * 255):02X}00{'FF' if name in PAINT else '00'}"
                           for name, values in PALETTE.items()))
     styles = (
@@ -188,16 +188,16 @@ def build():
             scene, group = drafts.create_asset(title, filename, model)
             drafts.export_asset(scene, group, filename, bottom_height=bottom)
             mesh = drafts.EXPORTS / (filename + ".obj")
-            (PACKAGE / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
+            (DECOR / "Models" / mesh.name).write_text(game_obj(mesh), encoding="utf-8")
             drafts.studio(scene, (0, -.13, 0), (1.4, -4.8, .75), size, (128, 128))
             for fixture in scene.collection.children[scene.name + " lighting"].objects:
                 if fixture.type == "MESH":
                     fixture.hide_render = True
             scene.render.film_transparent = True
             scene.render.image_settings.color_mode = "RGBA"
-            scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
+            scene.render.filepath = str(DECOR / "Icons" / (filename + ".png"))
             bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
+            scene.render.filepath = f"//../Furniture/{DECOR.name}/Icons/" + filename + ".png"
     bpy.context.window.scene = bpy.data.scenes["Perforated Steel Tile"]
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Office Acoustic Panel Drafts.blend"))
 

@@ -12,7 +12,7 @@ sys.path.insert(0, str(SOURCE))
 sys.dont_write_bytecode = True
 
 import build_office_drafts as drafts
-from sync_furniture_meshes import PACKAGE, game_obj
+from sync_furniture_meshes import CREATIVE, asset_path, game_obj, relative_icon, resize_texture
 
 
 def piano_keys(group, white_keys, *, center_x=0, center_y=-.193, pitch=.0226, depth=.291, first_note=0):
@@ -793,9 +793,11 @@ def build(only=()):
         raise ValueError("Unknown artist workstation export name")
     with TemporaryDirectory(prefix="siee-artist-workstations-") as directory:
         drafts.EXPORTS = Path(directory)
-        sequencer_path = PACKAGE / "Textures" / "StudioSequencer90s.png"
-        create_studio_sequencer(sequencer_path if not only or "Studio_Music_Workstation" in only
-                                else drafts.EXPORTS / sequencer_path.name)
+        sequencer_path = CREATIVE / "Textures" / "StudioSequencer90s.png"
+        sequencer = drafts.EXPORTS / sequencer_path.name
+        create_studio_sequencer(sequencer)
+        if not only or "Studio_Music_Workstation" in only:
+            resize_texture(sequencer, sequencer_path, 256, 256)
         for filename, title, make, center, width, parts in models:
             scene, group = drafts.create_asset(title, filename, make)
             if not only or filename in only:
@@ -803,7 +805,7 @@ def build(only=()):
                     name = filename if part is None else f"{filename}_{part.title()}"
                     drafts.export_asset(scene, group, name, part=part)
                     obj = drafts.EXPORTS / (name + ".obj")
-                    (PACKAGE / "Models" / obj.name).write_text(game_obj(obj, palette=part != "screen"), encoding="utf-8")
+                    asset_path("Models", obj.name).write_text(game_obj(obj, palette=part != "screen"), encoding="utf-8")
 
             drafts.studio(scene, center, (1.4, -2.7, 2.3), width, (128, 128))
             scene.render.film_transparent = True
@@ -812,9 +814,9 @@ def build(only=()):
                 if fixture.type == "MESH":
                     fixture.hide_render = True
             if not only or filename in only:
-                scene.render.filepath = str(PACKAGE / "Icons" / (filename + ".png"))
+                scene.render.filepath = str(asset_path("Icons", filename + ".png"))
                 bpy.ops.render.render(write_still=True, scene=scene.name)
-            scene.render.filepath = "//../Furniture/Enterprise Edition Office/Icons/" + filename + ".png"
+            scene.render.filepath = relative_icon(filename + ".png")
 
     bpy.context.window.scene = bpy.data.scenes[models[0][1] if not only else next(
         model[1] for model in models if model[0] == only[-1])]
