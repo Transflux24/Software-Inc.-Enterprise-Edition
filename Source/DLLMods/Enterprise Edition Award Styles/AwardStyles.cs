@@ -314,7 +314,7 @@ namespace EnterpriseEdition.Awards
 
             public void SetDisplay(Furniture item, string display)
             {
-                if (!DisplayStyles.Contains(display)) display = Stock;
+                if (display != Laurel && display != Column) display = Stock;
                 item.SetReplacement(0, display);
                 item.SetReplacement(1, display);
                 var trophy = item.GetComponent<AwardTrophy>();
