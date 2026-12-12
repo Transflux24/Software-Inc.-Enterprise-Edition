@@ -16,16 +16,15 @@
       <a class="wordmark" href="../index.html">Software Inc. <strong>Enterprise Edition</strong></a>
       <nav aria-label="Main navigation">
         <a href="../index.html">Home</a>
-        <a href="../collection/index.html">Collection</a>
-        <a href="../reference/index.html">Gameplay</a>
-        <a href="index.html" aria-current="page">Furniture</a>
+        <a href="index.html" aria-current="page">Furniture catalog</a>
+        <a href="../catalog/index.html">Mod reference</a>
       </nav>
     </div>
   </header>
   <main class="furniture-page page-width" id="main" tabindex="-1">
     <h1>Furniture catalog</h1>
     <p class="lede">Find furniture by its in-game Furnish name and see where each piece fits.</p>
-    <p><a href="../catalog/index.html">Furniture reference</a> for office systems and code companions.</p>
+    <p><a href="../catalog/index.html">Mod reference</a> for office systems and code companions.</p>
     <div class="furniture-search" role="search" hidden>
       <label for="furniture-query">Search furniture</label>
       <input id="furniture-query" type="search" placeholder="Try serving tray, wall, or server" autocomplete="off" aria-describedby="furniture-status">
@@ -4157,7 +4156,7 @@
       <h2 id="servers-and-networking-title">Servers and networking</h2>
       <section class="furniture-subgroup" id="server-housings" aria-labelledby="server-housings-title">
         <h3 id="server-housings-title">Server housings</h3>
-        <p class="furniture-group-note">With Office Power enabled, choose these housings in the style picker of the corresponding stock server. Each uses the stock server’s capacity and placement rules.</p>
+        <p class="furniture-group-note">With Office Power enabled in Beta 2, open the style picker on the tabletop Server for Upright Tabletop, Drive Tray, and Louvered Tower. All three share one hardware slot and the native front panel. The thumbnails show their original 1.8.42 shapes.</p>
         <div class="furniture-grid">
           <article class="furniture-card" id="tabletop-servers">
             <div class="furniture-thumbnail">
@@ -4165,8 +4164,8 @@
             </div>
             <div class="furniture-card-body">
               <h4>Tabletop Servers</h4>
-              <a class="furniture-variants-link" href="../catalog/index.html#server-housings" data-variants-dialog="tabletop-servers-variants" aria-label="View 2 variants of Tabletop Servers">View 2 variants</a>
-              <p class="furniture-placement">Snap to a compatible table or desk. Leave walking space around the unit for repairs.</p>
+              <a class="furniture-variants-link" href="../catalog/index.html#server-housings" data-variants-dialog="tabletop-servers-variants" aria-label="View 3 variants of Tabletop Servers">View 3 variants</a>
+              <p class="furniture-placement">Snap to a compatible table or desk. In 1.8.42, place the Tower Server on the floor.</p>
             </div>
             <dialog class="furniture-variants" id="tabletop-servers-variants" aria-labelledby="tabletop-servers-variants-title" closedby="any">
               <div class="furniture-variants-heading">
@@ -4180,16 +4179,24 @@
                   <img src="images/Upright_Tabletop_Server.png" alt="" width="128" height="128" loading="lazy" decoding="async">
                   <div>
                     <h3>Upright Tabletop Server</h3>
-                    <p class="furniture-meta">Style of Small Server</p>
-                    <p>Snap to a compatible table or desk. Keep the four stock repair approaches clear around the unit.</p>
+                    <p class="furniture-meta">Server in Beta 2 · Small Server in 1.8.42</p>
+                    <p>Snap to a compatible table or desk. Leave the stock repair approaches clear.</p>
                   </div>
                 </li>
                 <li id="drive-tray-server">
                   <img src="images/Drive_Tray_Server.png" alt="" width="128" height="128" loading="lazy" decoding="async">
                   <div>
                     <h3>Drive Tray Server</h3>
-                    <p class="furniture-meta">Style of Medium Server · Unlocks in 1985</p>
-                    <p>Snap to a compatible table or desk. Keep the four stock repair approaches clear around the unit.</p>
+                    <p class="furniture-meta">Server in Beta 2 · Medium Server in 1.8.42</p>
+                    <p>Snap to a compatible table or desk. The 1.8.42 Medium Server unlocks in 1985.</p>
+                  </div>
+                </li>
+                <li id="louvered-tower-server">
+                  <img src="images/Louvered_Tower_Server.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+                  <div>
+                    <h3>Louvered Tower Server</h3>
+                    <p class="furniture-meta">Server in Beta 2 · Tower Server in 1.8.42</p>
+                    <p>The case lies on its side in Beta 2. The 1.8.42 Tower Server stands on the floor and unlocks in 1990.</p>
                   </div>
                 </li>
               </ul>
@@ -4197,29 +4204,21 @@
           </article>
           <article class="furniture-card" id="floor-servers">
             <div class="furniture-thumbnail">
-              <img src="images/Louvered_Tower_Server.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+              <img src="images/Open_Frame_Server_Rack.png" alt="" width="128" height="128" loading="lazy" decoding="async">
             </div>
             <div class="furniture-card-body">
-              <h4>Floor Servers</h4>
-              <a class="furniture-variants-link" href="../catalog/index.html#server-housings" data-variants-dialog="floor-servers-variants" aria-label="View 3 variants of Floor Servers">View 3 variants</a>
-              <p class="furniture-placement">Place on the floor. Keep access around towers and at the front and rear of racks.</p>
+              <h4>Server Racks</h4>
+              <a class="furniture-variants-link" href="../catalog/index.html#server-housings" data-variants-dialog="floor-servers-variants" aria-label="View 2 variants of Server Racks">View 2 variants</a>
+              <p class="furniture-placement">Place on the floor. Keep access clear at the front and rear.</p>
             </div>
             <dialog class="furniture-variants" id="floor-servers-variants" aria-labelledby="floor-servers-variants-title" closedby="any">
               <div class="furniture-variants-heading">
-                <h2 id="floor-servers-variants-title">Floor server variants</h2>
+                <h2 id="floor-servers-variants-title">Server rack variants</h2>
                 <form method="dialog">
                   <button type="submit" autofocus>Close</button>
                 </form>
               </div>
               <ul class="furniture-variants-list">
-                <li id="louvered-tower-server">
-                  <img src="images/Louvered_Tower_Server.png" alt="" width="128" height="128" loading="lazy" decoding="async">
-                  <div>
-                    <h3>Louvered Tower Server</h3>
-                    <p class="furniture-meta">Style of Tower Server · Unlocks in 1990</p>
-                    <p>Place on the floor. Keep clear routes around the tower to its four repair points.</p>
-                  </div>
-                </li>
                 <li id="open-frame-server-rack">
                   <img src="images/Open_Frame_Server_Rack.png" alt="" width="128" height="128" loading="lazy" decoding="async">
                   <div>

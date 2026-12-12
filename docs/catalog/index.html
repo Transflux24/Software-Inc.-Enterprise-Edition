@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Look up Enterprise Edition furniture placement, office systems, and code companions.">
-  <title>Furniture Reference | Software Inc. Enterprise Edition</title>
+  <meta name="description" content="Look up Enterprise Edition furniture placement, code companions, and Music Radio setup.">
+  <title>Mod Reference | Software Inc. Enterprise Edition</title>
   <link rel="stylesheet" href="../reference.css">
   <script src="reference.js" defer></script>
 </head>
@@ -15,17 +15,16 @@
       <a class="wordmark" href="../index.html">Software Inc. <strong>Enterprise Edition</strong></a>
       <nav aria-label="Main navigation">
         <a href="../index.html">Home</a>
-        <a href="../collection/index.html">Collection</a>
-        <a href="../reference/index.html">Gameplay</a>
-        <a href="../furniture/index.html">Furniture</a>
+        <a href="../furniture/index.html">Furniture catalog</a>
+        <a href="index.html" aria-current="page">Mod reference</a>
       </nav>
     </div>
   </header>
   <main class="catalog-page page-width" id="main" tabindex="-1">
-    <h1>Furniture reference</h1>
-    <p class="lede">Look up placement, code companions, and office systems by in-game furniture name.</p>
+    <h1>Mod reference</h1>
+    <p class="lede">Find setup and placement notes for Enterprise Edition furniture, code companions, and Music Radio.</p>
     <div class="catalog-search" role="search" hidden>
-      <label for="catalog-query">Find in catalog</label>
+      <label for="catalog-query">Search mod reference</label>
       <input id="catalog-query" type="search" autocomplete="off" aria-describedby="search-status">
       <p id="search-status" role="status"></p>
     </div>
@@ -73,12 +72,12 @@
 
           <article class="entry" id="servers">
             <h3>Server placement and repair</h3>
-            <p>Leave a walking route for technicians to reach the stock repair points. Small, Medium, and Tower Servers have repair points around the unit. Leave access at the front and rear of both rack sizes. Network capacity depends on the stock server tier. See <a href="#server-housings">server housings</a> for the alternate cases.</p>
+            <p>Leave a walking route for technicians to reach the stock repair points and keep access clear at the front and rear of both rack sizes. In Beta 2, the installed server hardware determines network capacity per slot. In 1.8.42, capacity depends on the stock server tier. See <a href="#server-housings">server housings</a> for the alternate cases.</p>
           </article>
 
           <article class="entry" id="room-effects">
             <h3>Room effects</h3>
-            <p>Use acoustic tiles and cubicle dividers where noise matters. Boards and clocks have passive room effects. Check room overlays for the effects of your layout.</p>
+            <p>Check the room overlays after placing our <a href="#wall-acoustics">acoustic panels</a> or office dividers. The writing boards and clocks also provide passive room effects.</p>
           </article>
 
           <article class="entry" id="temperature">
@@ -94,12 +93,7 @@
 
           <article class="entry" id="lounge">
             <h3>Lounge comfort and refreshments</h3>
-            <p>The Lounge Comfort source mod restores the stock Leather Couch and Modern Couch comfort values of 1.25 and 1.5. Water coolers support drinking and social contact. Vending machines use stock purchases and restocking.</p>
-          </article>
-
-          <article class="entry" id="restroom">
-            <h3>Restroom use and cleaning</h3>
-            <p>Keep a path to toilets, sinks, showers, and trash cans. The fixtures use the game’s routines for water, hygiene, privacy, and cleaning.</p>
+            <p>The Lounge Comfort source mod restores the stock Leather Couch and Modern Couch comfort values of 1.25 and 1.5. Employees can drink and socialize at the Lounge Water Cooler. The Lounge Vending Machine uses the game’s usual purchasing and restocking rules.</p>
           </article>
 
           <article class="entry" id="music-radio">
@@ -527,7 +521,8 @@
             <h3 id="servers-and-networking-title">Servers and networking</h3>
             <article class="entry" id="server-housings">
               <h4>Server housings</h4>
-              <p>Enable Office Power and choose a housing in the stock server’s style picker. <a href="../furniture/index.html#server-housings">Browse all five housings</a> for thumbnails, unlock years, placement, and repair access. Each housing uses its stock server’s capacity.</p>
+              <p>Enable Office Power and open the stock server’s style picker. In Beta 2, the tabletop <strong>Server</strong> offers Stock, Upright Tabletop, Drive Tray, and Louvered Tower. The tower lies on its side. The cases retain the stock server’s hardware slot and front panel. <a href="../furniture/index.html#server-housings">Browse all five housings</a>.</p>
+              <p>In 1.8.42, the three cases are on separate stock items. Both rack styles use the rack named below in either version.</p>
               <ul class="item-list">
                 <li>Small Server — Upright Tabletop Server</li>
                 <li>Medium Server — Drive Tray Server</li>
@@ -691,9 +686,6 @@
 
       </div>
     </div>
-    <footer class="page-footer">
-      <p>See the <a href="../collection/index.html">collection setup</a> for the planned packages and compatibility status.</p>
-    </footer>
   </main>
 </body>
 </html>
