@@ -18,6 +18,7 @@ namespace EnterpriseEdition.Office
         private Furniture hiddenHolo;
         private HUD hiddenHoloHud;
         private bool holoWasDeprecated;
+        private readonly SingleSlotServerStyles singleSlotServerStyles = new SingleSlotServerStyles();
         private readonly ServerHousingStyle[] serverStyles =
         {
             new ServerHousingStyle("Small Server", "SmallServer", "EE_SmallServerStyles", "UprightTabletopServer",
@@ -52,6 +53,7 @@ namespace EnterpriseEdition.Office
             WorkstationPower.Enabled = false;
             RestoreHoloCatalog();
             OfficeMaterials.Restore();
+            singleSlotServerStyles.Unregister();
             foreach (ServerHousingStyle style in serverStyles)
             {
                 style.Unregister();
@@ -74,6 +76,7 @@ namespace EnterpriseEdition.Office
         private void RegisterServerStyles()
         {
             ObjectDatabase database = ObjectDatabase.Instance;
+            singleSlotServerStyles.Register(database);
             foreach (ServerHousingStyle style in serverStyles)
             {
                 style.Register(database);
@@ -84,8 +87,8 @@ namespace EnterpriseEdition.Office
         {
             ObjectDatabase database = ObjectDatabase.Instance;
             GameSettings game = GameSettings.Instance;
-            if (database == null || game == null || !game.AllowModdedFurniture ||
-                database.GetFurnitureComponent(WorkstationPower.Tower2030) == null)
+            Furniture replacement = database == null ? null : database.GetFurnitureComponent(WorkstationPower.Tower2030);
+            if (game == null || !game.AllowModdedFurniture || replacement == null || replacement.Type != "Computer")
             {
                 RestoreHoloCatalog();
                 return;
