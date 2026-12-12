@@ -54,6 +54,7 @@ def alternate_palette(base, finishes):
 
 BLUE_FOOSBALL_PALETTE = alternate_palette(PALETTE, BLUE_FOOSBALL_FINISHES)
 PAINTED_ARCADE_PALETTE = alternate_palette(PALETTE, PAINTED_ARCADE_FINISHES)
+ARCADE_DECK_DROP = .150
 
 RECREATION_PALETTE = {
     "Race navy": ("223449", None, 93),
@@ -381,8 +382,10 @@ def arcade_cabinet(*, painted=False):
     shell = "Painted amber shell" if painted else "Arcade charcoal"
     face = "Painted teal fascia" if painted else "Arcade deck"
     trim = "Ivory arcade trim" if painted else "Arcade warm trim"
-    profile = ((-.385, .032), (.373, .032), (.375, .851), (.402, .947), (.402, 1.017),
-               (.253, 1.079), (.129, 1.529), (.172, 1.585), (.172, 1.744), (-.353, 1.744),
+    drop = ARCADE_DECK_DROP
+    profile = ((-.385, .032), (.373, .032), (.375, .751), (.402, .947 - drop), (.402, 1.017 - drop),
+               (.253, 1.079 - drop), (.253, 1.079), (.129, 1.529), (.172, 1.585),
+               (.172, 1.744), (-.353, 1.744),
                (-.385, 1.678))
     ring_count = len(profile)
     case_vertices = [(x, -depth, height) for x in (-.346, .346) for depth, height in profile]
@@ -397,8 +400,10 @@ def arcade_cabinet(*, painted=False):
         case.append(soft_box("Coin mechanism", x, .411, .497, (.043, .012, .068), .003, "Satin steel"))
         case.append(soft_box("Coin slot", x, .419, .515, (.020, .004, .006), .001, "Black hardware"))
         case.append(soft_box("Coin return", x, .419, .477, (.020, .006, .015), .002, "Arcade red"))
-    case.append(soft_box("Control panel", 0, .328, 1.045, (.626, .168, .039), .008, face, lean=19))
-    case.append(soft_box("Front control trim", 0, .413, 1.012, (.643, .013, .035), .003, trim))
+    case.append(soft_box("Control panel", 0, .328, 1.045 - drop, (.626, .168, .039), .008, face, lean=19))
+    case.append(soft_box("Front control trim", 0, .413, 1.012 - drop, (.643, .013, .035), .003, trim))
+    case.append(soft_box("Lower monitor apron", 0, .252, 1.079 - drop / 2, (.614, .027, drop + .010),
+                         .004, "Black hardware"))
     case.append(soft_box("Recessed CRT bezel", 0, .207, 1.301, (.614, .045, .456), .022,
                          "Black hardware", lean=-16))
     frame_width = .672 if painted else .621
@@ -447,7 +452,7 @@ def arcade_cabinet(*, painted=False):
     export_textured_surface("Fictional arcade marquee", prefix + "_Marquee", marquee, [(0, 1, 2, 3)], uv,
                             "Arcade marquee")
 
-    x, depth, height = -.139, .340, 1.060
+    x, depth, height = -.139, .340, 1.060 - drop
     collar = cylinder("Joystick collar", x, depth, height + .004, .028, .011, "Black hardware")
     if not painted:
         export_part([collar], prefix + "_Joystick_Collar")
@@ -466,6 +471,7 @@ def arcade_cabinet(*, painted=False):
         (.057, .346, 1.064, "Arcade teal"), (.121, .336, 1.067, "Arcade red"),
         (.184, .325, 1.071, "Amber team"),
     ), 1):
+        height -= drop
         button = cylinder("Action button", x, depth, height, .016, .019, finish)
         if not painted:
             export_part([button], f"{prefix}_Button{index:02}", (x, -depth, height))
@@ -823,6 +829,29 @@ def low_black_air_hockey_table():
         replace_finishes(parts, BLACK_AIR_HOCKEY_FINISHES)
 
 
+def rebuild_arcade():
+    draft = SOURCE / "Lounge Game Drafts.blend"
+    bpy.ops.wm.open_mainfile(filepath=str(draft))
+    bpy.context.preferences.filepaths.save_version = 0
+    MATERIALS.update({material.name: material for material in bpy.data.materials})
+    original_scene = bpy.context.window.scene
+    for painted, title, asset in (
+        (False, "Woodgrain CRT Arcade Cabinet", "Woodgrain_CRT_Arcade_Cabinet"),
+        (True, "Bright Painted Arcade Cabinet", "Bright_Painted_Arcade_Cabinet"),
+    ):
+        scene = bpy.data.scenes[title]
+        bpy.context.window.scene = scene
+        for obj in list(scene.objects):
+            if obj.type == "MESH":
+                bpy.data.objects.remove(obj, do_unlink=True)
+        arcade_cabinet(painted=painted)
+        scene.render.filepath = str(PACKAGE / "Icons" / (asset + ".png"))
+        bpy.ops.render.render(write_still=True)
+        scene.render.filepath = "//../Furniture/Enterprise Edition Lounges/Icons/" + asset + ".png"
+    bpy.context.window.scene = original_scene
+    bpy.ops.wm.save_as_mainfile(filepath=str(draft))
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
@@ -874,4 +903,7 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    if "--" in sys.argv and "--arcade-only" in sys.argv[sys.argv.index("--") + 1:]:
+        rebuild_arcade()
+    else:
+        build()

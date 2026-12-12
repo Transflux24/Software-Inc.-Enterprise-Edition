@@ -54,7 +54,7 @@ Furniture
             ComponentName ArcadeJoystick
             Material EE_LoungeGames
             Replacement ArcadeJoystick
-            Position [ 0.139; 1.060; 0.340 ]
+            Position [ 0.139; 0.910; 0.340 ]
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
         }
@@ -63,7 +63,7 @@ Furniture
             ComponentName ArcadeButton01
             Material EE_LoungeGames
             Replacement ArcadeButton01
-            Position [ -0.057; 1.064; 0.346 ]
+            Position [ -0.057; 0.914; 0.346 ]
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
         }
@@ -72,7 +72,7 @@ Furniture
             ComponentName ArcadeButton02
             Material EE_LoungeGames
             Replacement ArcadeButton02
-            Position [ -0.121; 1.067; 0.336 ]
+            Position [ -0.121; 0.917; 0.336 ]
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
         }
@@ -81,7 +81,7 @@ Furniture
             ComponentName ArcadeButton03
             Material EE_LoungeGames
             Replacement ArcadeButton03
-            Position [ -0.184; 1.071; 0.325 ]
+            Position [ -0.184; 0.921; 0.325 ]
             Rotation [ 0; 0; 0 ]
             Scale [ 1; 1; 1 ]
         }
