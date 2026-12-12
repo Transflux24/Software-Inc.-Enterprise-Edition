@@ -7,6 +7,7 @@ Furniture
     [
         {
             File Models/Wide_Rolling_Team_Board.obj
+            LOD1 Models/Wide_Rolling_Team_Board_LOD1.obj
             Material EE_OfficeBoardPalette
             Position [ 0; 0; 0 ]
             Rotation [ 0; 0; 0 ]

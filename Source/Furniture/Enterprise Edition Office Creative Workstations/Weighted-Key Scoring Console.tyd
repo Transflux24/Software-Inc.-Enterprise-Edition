@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Weighted_Key_Scoring_Console.obj
+            LOD1 Models/Weighted_Key_Scoring_Console_LOD1.obj
+            LOD2 Models/Weighted_Key_Scoring_Console_LOD2.obj
             ComponentName InstrumentBody
             Material EE_OfficePaint
             Position [ 0; 0; 0 ]

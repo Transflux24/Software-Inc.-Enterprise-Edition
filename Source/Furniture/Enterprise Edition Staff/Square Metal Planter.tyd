@@ -8,6 +8,8 @@ Furniture
     [
         {
             File Models/Square_Metal_Planter.obj
+            LOD1 Models/Square_Metal_Planter_LOD1.obj
+            LOD2 Models/Square_Metal_Planter_LOD2.obj
             Material EE_StaffClutterPaint
             Position [ 0; 0; 0 ]
             Rotation [ 0; 0; 0 ]

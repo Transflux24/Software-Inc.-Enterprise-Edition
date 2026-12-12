@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Department_Copier_With_Finisher.obj
+            LOD1 Models/Department_Copier_With_Finisher_LOD1.obj
+            LOD2 Models/Department_Copier_With_Finisher_LOD2.obj
             ComponentName DepartmentCopierWithFinisherBody
             Material EE_OfficePaint
             Position [ 0; 0; 0 ]

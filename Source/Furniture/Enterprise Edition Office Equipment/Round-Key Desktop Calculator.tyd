@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Round_Key_Desktop_Calculator.obj
+            LOD1 Models/Round_Key_Desktop_Calculator_LOD1.obj
+            LOD2 Models/Round_Key_Desktop_Calculator_LOD2.obj
             Material EE_OfficePaint
             Position [ 0.092; 0; 0 ]
             Rotation [ 0; 0; 0 ]

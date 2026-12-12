@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Office_Supply_Trolley.obj
+            LOD1 Models/Office_Supply_Trolley_LOD1.obj
+            LOD2 Models/Office_Supply_Trolley_LOD2.obj
             Material EE_OfficePaint
             Position [ 0; 0; 0 ]
             Rotation [ 0; 0; 0 ]

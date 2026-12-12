@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Ultra_Short_Throw_Projector.obj
+            LOD1 Models/Ultra_Short_Throw_Projector_LOD1.obj
+            LOD2 Models/Ultra_Short_Throw_Projector_LOD2.obj
             ComponentName ShortThrowHousing
             Material EE_OfficePaint
             Position [ 0; 1.880; 0 ]

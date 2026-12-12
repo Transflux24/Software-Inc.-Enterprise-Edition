@@ -8,6 +8,8 @@ Furniture
     [
         {
             File Models/Ribbed_Executive_Chair.obj
+            LOD1 Models/Ribbed_Executive_Chair_LOD1.obj
+            LOD2 Models/Ribbed_Executive_Chair_LOD2.obj
             Material EE_OfficePaint
             Position [ 0; 0; 0 ]
             Rotation [ 0; 0; 0 ]

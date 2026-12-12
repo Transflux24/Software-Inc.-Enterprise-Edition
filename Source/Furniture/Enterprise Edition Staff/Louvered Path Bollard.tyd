@@ -8,6 +8,8 @@ Furniture
     [
         {
             File Models/Louvered_Path_Bollard.obj
+            LOD1 Models/Louvered_Path_Bollard_LOD1.obj
+            LOD2 Models/Louvered_Path_Bollard_LOD2.obj
             ComponentName BollardHousing
             Material EE_StaffClutterPaint
             Position [ 0; 0; 0 ]

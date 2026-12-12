@@ -8,6 +8,8 @@ Furniture
     [
         {
             File Models/Perforated_Cafe_Chair.obj
+            LOD1 Models/Perforated_Cafe_Chair_LOD1.obj
+            LOD2 Models/Perforated_Cafe_Chair_LOD2.obj
             Material EE_StaffClutterPaint
             Position [ 0; 0; 0 ]
             Rotation [ 0; 0; 0 ]

@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Digital_Multifunction_Tower.obj
+            LOD1 Models/Digital_Multifunction_Tower_LOD1.obj
+            LOD2 Models/Digital_Multifunction_Tower_LOD2.obj
             ComponentName DigitalMultifunctionTowerBody
             Material EE_OfficePaint
             Position [ 0; 0; 0 ]

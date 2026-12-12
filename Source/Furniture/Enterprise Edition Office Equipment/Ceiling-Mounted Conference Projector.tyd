@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Ceiling_Conference_Projector.obj
+            LOD1 Models/Ceiling_Conference_Projector_LOD1.obj
+            LOD2 Models/Ceiling_Conference_Projector_LOD2.obj
             ComponentName CeilingConferenceProjectorBody
             Material EE_OfficePaint
             Position [ 0; 0; 0 ]

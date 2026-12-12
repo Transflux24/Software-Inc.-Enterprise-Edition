@@ -7,6 +7,8 @@ Furniture
     [
         {
             File Models/Studio_Music_Workstation.obj
+            LOD1 Models/Studio_Music_Workstation_LOD1.obj
+            LOD2 Models/Studio_Music_Workstation_LOD2.obj
             ComponentName StudioMusicBody
             Material EE_OfficePaint
             Position [ 0; 0; 0 ]
